@@ -6,6 +6,7 @@ import { isEmpty, startCase } from "lodash";
 import { useNavigate } from "react-router-dom";
 import helpers from "../../utils/helpers";
 import OSubadminTableHead from '../../components/reusable/OTableHead'
+import dayjs from "dayjs";
 const SubTable = ({
   subAdmin,
   page,
@@ -22,13 +23,6 @@ const SubTable = ({
   useEffect(() => {
     updatePageName(t("SUB_ADMIN_MANAGERS"));
   }, []);
-
-
-  const getDateTable = (dateData) => {
-    return <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-      {dateData || 'N/A'}
-    </td>
-  }
 
 
   const getRoleAssigned = (e) => {
@@ -48,15 +42,13 @@ const SubTable = ({
               </th>
               <OSubadminTableHead sort={sort} fieldName='adminId' setSort={setSort} name='O_ID' />
               <OSubadminTableHead name='FULL_NAME' fieldName='name' sort={sort} setSort={setSort} />
-              <OSubadminTableHead name='O_EMAIL_ID' sort={sort} setSort={setSort} fieldName='email' />
-             
-              <OSubadminTableHead sort={sort} setSort={setSort} name='O_MOBILE' fieldName='mobile' />
-              <OSubadminTableHead sort={sort} setSort={setSort} name='ADDRESS' fieldName='address' />
+              <OSubadminTableHead name='O_EMAIL_ID' sort={sort} setSort={setSort} fieldName='email' /> 
               <th scope="col" className="py-3 px-6 text-center">
                 {t("ROLE_ASSIGNED")}
               </th>
-              <OSubadminTableHead sort={sort} setSort={setSort} name='O_CREATED_AT' fieldName='createdAt' />
-              <OSubadminTableHead sort={sort} name='O_UPDATED_AT' setSort={setSort} fieldName='updatedAt' />
+              <th scope="col" className="py-3 px-6">
+                {t("O_CREATED_AT")}
+              </th>
               {(manager?.add || manager?.edit || user?.role === "admin") && (
                 <OSubadminTableHead sort={sort} setSort={setSort} name='O_STATUS' fieldName='status' />
               )}
@@ -88,21 +80,18 @@ const SubTable = ({
 
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900 font-bold">
                   {item?.email||'N/A'}
-                </td>
-              
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] font-bold">
-                  {item?.mobile || "N/A"}
-                </td>
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] w-[190px]">
-                  {startCase(item?.address) || "N/A"}
-                </td>
+                </td> 
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38]  font-bold text-slate-600 text-center">
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] hover:underline cursor-pointer font-bold text-slate-600 text-center" onClick={() =>
+                          navigate("/sub-admin-manager/add", {
+                            state: { item, type: "view" },
+                          })
+                        }>
                   {getRoleAssigned(item)}
                 </td>
-
-                {getDateTable(helpers.getDateAndTime(item?.createdAt) || 'N/A')}
-                {getDateTable(helpers.getDateAndTime(item?.updatedAt) || 'N/A')}
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900 font-bold">
+                  { dayjs(item?.createdAt).format("YYYY-MM-DD")||'N/A'}
+                </td> 
                 {(manager?.add || manager?.edit || user?.role === "admin") && (
                   <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
                     <label

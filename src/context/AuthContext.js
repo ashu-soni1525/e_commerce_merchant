@@ -93,9 +93,9 @@ export const AuthProvider = ({ children }) => {
     document.getElementById('loader').classList.add('hidden')
   }
 
-  const updateProfile = async formData => {
+  const updateProfile = async data => {
     try {
-      const res = await apiPost(apiPath.editProfile, formData)
+      const res = await apiPost(apiPath.editProfile, data)
       const token = res?.data?.results?.token || null
       const refreshToken = res?.data?.results?.refresh_token || null
       window?.localStorage.setItem('token', token)

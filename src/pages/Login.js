@@ -29,8 +29,7 @@ function Login() {
   const [rememberMe, setRememberMe] = useState(
     window?.localStorage.getItem("rememberMe") === "true"
   );
-  const formValidation = FormValidation()
-
+  const formValidation = FormValidation() 
   const handleRememberMe = (e) => {
     window?.localStorage.setItem("rememberMe", e.target.checked);
     setRememberMe(e.target.checked);
@@ -54,16 +53,16 @@ function Login() {
   }, [isLoginError])
   // login function start
   const onSubmit = async (data) => {
-    if (!captchaInput) {
-      setMessage("Please enter CAPTCHA value");
-      setMessageClass("text-red-600");
-      return;
-    }
-    if (captchaInput !== generatedCaptcha) {
-      setMessage("CAPTCHA validation failed");
-      setMessageClass("text-red-600");
-      return;
-    }
+    // if (!captchaInput) {
+    //   setMessage("Please enter CAPTCHA value");
+    //   setMessageClass("text-red-600");
+    //   return;
+    // }
+    // if (captchaInput !== generatedCaptcha) {
+    //   setMessage("CAPTCHA validation failed");
+    //   setMessageClass("text-red-600");
+    //   return;
+    // }
 
 
     if (rememberMe) {
@@ -114,7 +113,10 @@ function Login() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src={logoImage} alt="logoImage" className="m-auto py-2 max-w-[267px]" style={{ filter: ` brightness(1) invert(1)` }} />
+            {/* <img src={logoImage} alt="logoImage" className="m-auto py-2 max-w-[267px]" style={{ filter: ` brightness(1) invert(1)` }} /> */}
+            <h1 className="text-center text-[40px] font-bold dark:text-white">
+              Quotes for it
+            </h1>
             <h1 className="text-center text-[40px] font-bold dark:text-white">
               {t("LOGIN_LETS_START")}!
             </h1>
@@ -186,7 +188,7 @@ function Login() {
               <ErrorMessage message={errors?.password?.message} />
             </div>
 
-            <div className="flex justify-between">
+            {/* <div className="flex justify-between">
               <div>
                 <input
                   type="text"
@@ -202,12 +204,12 @@ function Login() {
               <div className="mt-2">
                 <Captcha onChange={setGeneratedCaptcha} isLoginError={isLoginError}/>
               </div>
-            </div>
-            <div className="mb-3">
+            </div> */}
+            {/* <div className="mb-3">
               {message && (
                 <p className={`text-sm ${messageClass}`}>{message}.</p>
               )}
-            </div>
+            </div> */}
             <div className="flex items-start mb-8">
               <div className="flex items-center h-5">
                 <div>

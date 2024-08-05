@@ -167,11 +167,19 @@ function NotificationManager() {
                   <div className='relative flex items-center mb-3'>
                     <OSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} placeholder={t('SEARCH_BY_TITLE')} />
                   </div>
-                  <ODateRangePicker
+                  {/* <ODateRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
                     setIsReset={setFilterData}
-                  />
+                  /> */}
+                  <select
+                  onChange={(e)=>console.log("e.target",e.target.value)}
+                  className='block ml-2 mb-3 p-2 text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer'
+                  >
+                    <option value="">{t("ALL")}</option>
+                    <option value="user">{t("USER")}</option>
+                    <option value="supplier">{t("SUPPLIER")}</option>
+                  </select>
                   <button
                     type='button'
                     onClick={handleReset}

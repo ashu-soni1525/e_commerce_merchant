@@ -59,34 +59,6 @@ function EmailTemplate() {
 
   // get all email template function end
 
-
-  // change status of email template start
-  const handelStatusChange = async (item) => {
-    try {
-      const payload = {
-        status: item?.status === "inactive" ? "active" : "inactive",
-        type: 'email'
-      };
-      const path = `${apiPath.changeStatus}/${item?._id}`;
-      const result = await apiPut(path, payload);
-      if (result?.status === 200) {
-        notification.success(result.data.message);
-      }
-    } catch (error) {
-      console.error("error in get all sub admin list==>>>>", error.message);
-    } finally {
-      if (
-        emailTemplate?.nextPage === null &&
-        filterData?.isFilter &&
-        emailTemplate?.prevPage
-      ) {
-        setPage(page - 1);
-      } else {
-        allEmailTemplate();
-      }
-    }
-  };
-
   // change status of email template end
   return (
     <div>
@@ -100,8 +72,7 @@ function EmailTemplate() {
               page={page}
               setSort={setSort}
               sort={sort}
-              manager={manager}
-              handelStatusChange={handelStatusChange}
+              manager={manager} 
             />
 
           </div>

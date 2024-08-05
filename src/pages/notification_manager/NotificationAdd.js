@@ -44,7 +44,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory }) => {
     }),
   };
   const notification = useToastContext();
-  const [availableFor, setAvailableFor] = useState("all");
+  const [availableFor, setAvailableFor] = useState("user");
 
   // add notification function start
   const onSubmit = async (data) => {
@@ -185,22 +185,45 @@ const NotificationAdd = ({ getAllNotifications, handleCategory }) => {
                   <div className="px-2">
                     <div className="relative z-0 mb-6 w-full group flex">
                       <div className="flex items-center w-[200px]">
-                        <input
-                          id="default-checkbox"
-                          type="radio"
-                          checked={availableFor === "all"}
-                          name="default-radio"
-                          onChange={() => {setAvailableFor("all");setSelectedUsers('')}}
-                          className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
-                        />
-                        <label
+                      <label
                           htmlFor="default-checkbox"
                           className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
                         >
+                        <input
+                          id="default-checkbox"
+                          type="radio"
+                          checked={availableFor === "user"}
+                          name="default-radio"
+                          onChange={() => {setAvailableFor("user");setSelectedUsers('')}}
+                          className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
+                        />
+                        
                           {t("ALL_USERS")}
                         </label>
                       </div>
+
                       <div className="flex items-center w-[200px]">
+                      <label
+                          htmlFor="default-checkbox2"
+                          className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
+                        >
+                        <input
+                          id="default-checkbox2"
+                          type="radio"
+                          checked={availableFor === "supplier"}
+                          name="default-radio"
+                          onChange={() => {setAvailableFor("supplier");setSelectedUsers('')}}
+                          className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
+                        />
+                        
+                          {t("ALL_SUPPLIERS")}
+                        </label>
+                      </div>
+                      <div className="flex items-center w-[200px]">
+                      <label
+                          htmlFor="default-checkbox1"
+                          className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
+                        >
                         <input
                           id="default-checkbox1"
                           type="radio"
@@ -209,10 +232,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory }) => {
                           onChange={() => {setAvailableFor("specificUser");setSelectedUsers('')}}
                           className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
                         />
-                        <label
-                          htmlFor="default-checkbox1"
-                          className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
-                        >
+                        
                           {t("ANY_PARTICULAR_USERS")}
                         </label>
                       </div>

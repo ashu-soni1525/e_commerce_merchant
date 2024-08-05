@@ -55,7 +55,7 @@ const FormValidation = () => {
     },
 
     subAdminName: {
-      required: t("PLEASE_ENTER_FIRST_NAME"),
+      required: t("PLEASE_ENTER_FULL_NAME"),
       validate: {
         noSpace: (value) =>
           value.trim() !== "" || t("CANNOT_START_WITH_A_SPACE"),

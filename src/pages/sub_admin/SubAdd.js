@@ -306,10 +306,10 @@ const SubAdd = () => {
                             ?.length,
                           value?.length
                         )
-                      if (inputValue?.length < 10) {
-                        return 'Mobile no. must be 10 digit'
+                      if (inputValue?.length < 7) {
+                        return 'Mobile no. must be greater than 7 digits.'
                       } else if (inputValue?.length > 12) {
-                        return 'Mobile no. should be not exceed 12 digits'
+                        return 'Mobile no. should be not exceed 15 digits.'
                       }
                     }
                   }}
