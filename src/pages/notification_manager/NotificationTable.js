@@ -21,9 +21,10 @@ const NotificationTable = ({
                 {t("S.NO")}
               </th>
               <ONotificationTableHead sort={sort} setSort={setSort} name='O_TITLE' fieldName='title' classTd={'justify-center'} />
-              <ONotificationTableHead sort={sort} setSort={setSort} name='O_MESSAGE' fieldName='description' classTd={'justify-center'} />
-              <ONotificationTableHead sort={sort} setSort={setSort} name='TYPE' fieldName='userData.firstName' classTd={'justify-center'} />
               <ONotificationTableHead sort={sort} setSort={setSort} name='O_CREATED_AT' fieldName='createdAt' classTd={'justify-center'} />
+              <ONotificationTableHead sort={sort} setSort={setSort} name='O_MESSAGE' fieldName='description' classTd={'justify-center'} />
+              <ONotificationTableHead sort={sort} setSort={setSort} name='TYPE' fieldName='userData.firstName' classTd={'justify-center'} /> 
+              <ONotificationTableHead name='O_ACTION' fieldName='userData.firstName' classTd={'justify-center'} />  
             </tr>
           </thead>
           <tbody>

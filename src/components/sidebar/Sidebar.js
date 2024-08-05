@@ -2,9 +2,7 @@ import React, { useContext } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import AuthContext from '../../context/AuthContext'
 import Dashboard from '../../assets/images/sidebar_icon1.svg'
-import SubAdmin from '../../assets/images/sub-admin-manager.svg'
-import userManager from '../../assets/images/user-manager.svg'
-import rewardWithdrawalRequest from '../../assets/images/reward-withdrawal-request.svg'
+import SubAdmin from '../../assets/images/sub-admin-manager.svg' 
 import notificationManager from '../../assets/images/Notification-manager.svg'
 import manageStaticContents from '../../assets/images/manage-static-contents.svg'
 import globalSettings from '../../assets/images/global-settings.svg'
@@ -13,10 +11,7 @@ import emailManager from '../../assets/images/email-manager.svg'
 import Logout from '../../assets/images/logout.svg'
 import { useTranslation } from 'react-i18next'
 import logoImage from '../../assets/images/logo-admin.png'
-import Swal from 'sweetalert2'
-import { MdOutlineLocalOffer } from "react-icons/md";
-import { BsPatchQuestion } from "react-icons/bs";
-import { AiOutlineIdcard,AiOutlineStock  } from "react-icons/ai";
+import Swal from 'sweetalert2' 
 
 import helpers from 'utils/helpers'
 
@@ -124,11 +119,14 @@ const Sidebar = () => {
           onClick={() => updatePageName('Dashboard')}
           className={`px-2 py-8 w-full text-center flex justify-center ${sidebarStatus === 'open' ? 'showToggle' : ''}`}
         >
-          <img
+          {/* <img
             src={logoImage}
             className='inline max-w-[187px]'
             alt=''
-          />
+          /> */}
+          <h1 className="text-center text-[40px] font-bold dark:text-white">
+          Quotes for it
+            </h1>
         </Link>
         <div className='profile text-center'>
           <small className='block text-sm'>Welcome</small>
@@ -148,48 +146,7 @@ const Sidebar = () => {
             path="/sub-admin-manager"
             label="SUB_ADMIN_MANAGERS"
             imgSrc={SubAdmin}
-          />
-          <SidebarNavItem
-            permission="user_manager"
-            path="/users"
-            label="USER_MANAGER"
-            imgSrc={userManager}
-          />
-          <SidebarNavItem
-            permission="banner_manager"
-            path="/banner-manager"
-            label="BANNER_MANAGER"
-            imgSrc={rewardWithdrawalRequest}
-          />
-          <SidebarNavItem
-            permission="offer_manager"
-            path="/offer-manager"
-            label="OFFER_MANAGER"
-            icon={<MdOutlineLocalOffer  size={21} color='#a7a7a7'/>}
-          />
-          <SidebarNavItem
-            permission="trading_question_manager"
-            path="/trading-question-manager"
-            label="TRADING_QUESTION_MANAGER"
-            icon={<BsPatchQuestion size={19} color='#a7a7a7'/>}
-            imgSrc={rewardWithdrawalRequest}
-          />
-
-          <SidebarNavItem
-            permission="player_card_manager"
-            path="/player-card-manager"
-            label="PLAYER_CARD_MANAGER"
-            icon={<AiOutlineIdcard size={20} color='#a7a7a7'/>}
-            imgSrc={rewardWithdrawalRequest}
-          />
-           <SidebarNavItem
-            permission="player_stock_manager"
-            path="/player-stock-manager"
-            label="PLAYER_STOCK_MANAGER"
-            icon={<AiOutlineStock size={20} color='#a7a7a7'/>}
-            imgSrc={rewardWithdrawalRequest}
-          />
-
+          /> 
           <SidebarNavItem
             permission="email_manager"
             path="/email-manager"
