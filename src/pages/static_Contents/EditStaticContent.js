@@ -44,14 +44,8 @@ const EditStaticContent = () => {
     try {
       setLoading(true)
       if (content !== "<p><br></p>") {
-        const formData = new FormData();
-        formData.append("title", data?.title);
-        formData.append("content", content);
-        formData.append("metaTitle", data?.metaTitle);
-        formData.append("metaKeyword", data?.metaKeyword);
-        formData.append("metaDescription", data?.metaDescription);
         const path = apiPath.getStaticContent + "/" + location?.state?._id;
-        const result = await apiPut(path, formData);
+        const result = await apiPut(path, {...data, content:content});
         if (result.data.success) {
           navigate("/static-content");
           notification.success(result?.data.message);

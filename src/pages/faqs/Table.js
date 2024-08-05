@@ -216,7 +216,7 @@ const Table = ({
                                   </li>
                                 ))}
 
-                                {helpers.andOperator((manager?.delete || user?.role === "admin"), (
+                                {/* {helpers.andOperator((manager?.delete || user?.role === "admin"), (
                                   <li
                                     onClick={(e) =>
                                       helpers.alertFunction(
@@ -233,7 +233,7 @@ const Table = ({
                                       <AiFillDelete className="w-5 h-5 text-red-600" />{" "}
                                     </button>
                                   </li>
-                                ))}
+                                ))} */}
                               </ul>
                             </div>
                           </td>
