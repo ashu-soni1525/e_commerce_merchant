@@ -358,6 +358,7 @@ function Home() {
               name="year"
               placeholder={t("ENTER_YEAR")}
               onChange={(e) => setSelectedYear(e.target.value)}
+              maxLength={4}
             />
           </div>
           <button type="button" onClick={handleGraphApiCall} className="bg-gradientTo text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
