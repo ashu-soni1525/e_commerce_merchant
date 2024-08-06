@@ -58,7 +58,10 @@ function ResetPassword() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src={logoImage} alt="" className="m-auto py-2" />
+            {/* <img src={logoImage} alt="" className="m-auto py-2" /> */}
+            <h1 className="text-center text-[40px] font-bold dark:text-white">
+              Quotes for it
+            </h1>
             <h1 className="text-center text-[40px] font-bold mb-6">
               {t("RESET_PASSWORD")}
             </h1>

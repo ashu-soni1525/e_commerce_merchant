@@ -265,7 +265,7 @@ function Home() {
     <>
       <div className="py-4 px-4 md:px-8 dark:bg-slate-900">
         <div className="flex flex-wrap items-center mt-3 mb-3">
-          <div className="flex items-center lg:pt-0 pt-3 justify-center">
+          <div className="flex flex-wrap items-center lg:pt-0 pt-3 justify-center">
             <ODateRangePicker handleDateChange={handleDashboardDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
             <button type="button" onClick={() => handleResetDashboard()} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2" title={t("O_RESET")}>
               <BiReset size={18} /> {t("O_RESET")}
@@ -346,20 +346,27 @@ function Home() {
         </div>
       </div>
       <div className="dark:bg-gray-800 py-7 px-4 md:px-8 bg-[#F9F9F9] border-solid border-2 border-gray m-10 rounded-md">
-        <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5  py-4 md:py-8 border dark:bg-slate-900">
-          <Select className="w-1/6" value={selectedMonth} onChange={(val) => setSelectedMonth(val)} options={months} isSearchable />
-          <input
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block m-5 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            name="year"
-            onChange={(e) => setSelectedYear(e.target.value)}
-          />
-          <button type="button" onClick={handleGraphApiCall} className="bg-gradientTo text-sm px-6 flex gap-2  ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+        <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border dark:bg-slate-900">
+          <div className="sm:w-1/6 w-full mb-4 mr-3 sm:mb-0">
+            <label className="mx-2 text-[#7e8083] whitespace-nowrap">{t("MONTH")}</label>
+            <Select className="w-full" value={selectedMonth} onChange={(val) => setSelectedMonth(val)} options={months} isSearchable />
+          </div>
+          <div className="sm:w-1/6 w-full mb-4 sm:mb-0">
+            <label className="mx-2 text-[#7e8083] t whitespace-nowrap">{t("YEAR")}</label>
+            <input
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              name="year"
+              onChange={(e) => setSelectedYear(e.target.value)}
+            />
+          </div>
+          <button type="button" onClick={handleGraphApiCall} className="bg-gradientTo text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
             <BiSearch size={18} /> {t("O_SEARCH")}
           </button>
-          <button type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2  ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+          <button type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mt-5 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
             <BiReset size={18} /> {t("O_RESET")}
           </button>
         </div>
+
         <div className="dark:bg-gray-900 dark:border sale_report grid grid-cols-1 gap-5 mb-7 bg-white p-4 md:grid-cols-2">
           <div className="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="col-span-1">
@@ -368,15 +375,15 @@ function Home() {
             </div>
             <div className="col-span-1">
               <h4 className="font-medium text-lg dark:text-white">{t("EARNINGS_IN_GBP")}</h4>
-              <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
+              <Chart options={earningsInGBP.options} series={earningsInGBP.series} type="line" height="600" />
             </div>
             <div className="col-span-1">
               <h4 className="font-medium text-lg dark:text-white">{t("EARNINGS_IN_EURO")}</h4>
-              <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
+              <Chart options={earningsInEUR.options} series={earningsInEUR.series} type="line" height="600" />
             </div>
             <div className="col-span-1">
               <h4 className="font-medium text-lg dark:text-white">{t("ORDER_MANAGER")}</h4>
-              <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
+              <Chart options={orderManager.options} series={orderManager.series} type="line" height="600" />
             </div>
           </div>
         </div>
