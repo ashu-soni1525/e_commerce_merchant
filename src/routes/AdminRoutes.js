@@ -65,6 +65,14 @@ const AdminRoutes = {
     },
 
     {
+      path: '/sub-admin-manager/edit',
+      element:<AuthorizationRoute><SubAdd /></AuthorizationRoute>,
+      name: (
+          <UseChange data='SUB_ADMIN_MANAGERS' />
+      )
+    },
+
+    {
       path: '/email-manager',
       element: <AuthorizationRoute><EmailTemplate /></AuthorizationRoute>,
       name: (

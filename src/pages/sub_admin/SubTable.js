@@ -134,7 +134,7 @@ const SubTable = ({
                       {(manager?.add || user?.role === "admin") && (
                         <li
                           onClick={() =>
-                            navigate("/sub-admin-manager/add", {
+                            navigate("/sub-admin-manager/edit", {
                               state: { item, type: "edit" },
                             })
                           }
