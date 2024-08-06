@@ -115,26 +115,27 @@ const Profile = () => {
     });
     setOpen(true);
     setFile(e.target.files[0])
-  };
-  console.log("sssss", file);
+  }; 
+
   const handleSubmitForm = async (data) => {
     try {
       setUpdateProfileLoading(true); 
       const imageReader = new FileReader();
-    if (picture?.croppedImg) {
+    if (picture?.croppedImg && file) {
       imageReader.readAsArrayBuffer(file);
+      imageReader.onloadend = async () => {
+        const binaryData = imageReader.result;
+        const resp = await axios.put(url, binaryData, {
+          headers: {
+            "Content-Type": "application/octet-stream",
+          },
+        });
+        if (resp?.status === 200) {
+          updateProfile({...data, profilePic: key});
+        }
+      };
     }
-    imageReader.onloadend = async () => {
-      const binaryData = imageReader.result;
-      const resp = await axios.put(url, binaryData, {
-        headers: {
-          "Content-Type": "application/octet-stream",
-        },
-      });
-      if (resp?.status === 200) {
-        updateProfile({...data, profilePic: key});
-      }
-    };
+    updateProfile({...data, profilePic: undefined});
     } catch (err) {
       console.error("err:", err);
     } finally {
@@ -190,35 +191,13 @@ const Profile = () => {
                     </>
                   }
                   type="text"
-                  autoFocus
-                  maxLength={15}
-                  onInput={(e) => preventMaxInput(e, 15)}
+                  autoFocus 
+                  // onInput={(e) => preventMaxInput(e, 15)}
                   register={register("fullName", formValidation.subAdminName)}
                   errors={errors}
                 />
               </div>
-            </div>
-            {/* <div className='py-4 px-4 md:px-8'>
-                <div className='relative'>
-                  <OInputField
-                    wrapperClassName='relative z-0 mb-6 w-full group'
-                    name='lastName'
-                    placeholder={t('ENTER_LAST_NAME')}
-
-                    inputLabel={
-                      <>
-                        {t('ADMIN_LAST_NAME')}
-                        <span className='text-red-500'>*</span>
-                      </>
-                    }
-                    type='text'
-                    maxLength={15}
-                    onInput={e => preventMaxInput(e, 15)}
-                    register={register('lastName', formValidation.subAdminName)}
-                    errors={errors}
-                  />
-                </div>
-              </div> */}
+            </div> 
             <div className="py-4 px-4 md:px-8">
               <div className="relative">
                 <OInputField

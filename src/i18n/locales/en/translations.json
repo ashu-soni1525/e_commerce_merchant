@@ -3,7 +3,7 @@
   "O_USERS": "User Manager",
   "NAV_TRANSACTION_MANAGER": "Transaction manager",
   "NAV_MANAGE_ORDERS": "Manage orders",
-  "NAV_STATIC_CONTENTS": "Manage Static Contents",
+  "NAV_STATIC_CONTENTS": "Static Content Manager",
   "NAV_CAREERS": "Careers",
   "NAV_ABOUT_US": "About us",
   "NAV_CONTACT_US": "Contact us",
@@ -499,7 +499,7 @@
   "NEGATIVE_AMOUNT_MAXIMUM_LIMIT": "Negative Amount maximum limit",
   "TIME_TO_LOG_ACTIVE_USERS_ON_THE_APP": "Time to log active users  on the app",
   "REWARD_AMOUNT_PERCENTAGE": "Reward amount (Percentage)",
-  "EMAIL_MANAGER": "Email Manager",
+  "EMAIL_MANAGER": "Email Template",
   "ADD_AMOUNT_IN_WALLET": "Add amount in wallet",
   "ADD_AMOUNT": "Add amount",
   "VIEW_HISTORY": "View History",
@@ -816,7 +816,13 @@
     "SUPPLIER":"Suppliers",
     "ORDER_MANAGER": "Order manager",
     "EARNINGS_IN_EURO": "Earnings in EUR", 
-    "EARNINGS_IN_GBP": "Earnings in GBP"
+    "EARNINGS_IN_GBP": "Earnings in GBP",
+    "MONTH": "Month",
+    "YEAR": "Year",
+    "ADMIN_EMAIL_ID": "Admin email ID",
+    "PAY_BUTTON_VALIDITY" : "Pay button validity (No. of days)",
+    "VAT": "VAT (%)",
+    "VIEW_NOTIFICATION": "View notification"
 
 
 

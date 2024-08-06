@@ -38,6 +38,7 @@ function NotificationManager() {
     searchkey: '',
     startDate: '',
     endDate: '',
+    sendTo: '',
     isReset: false,
     isFilter: false
   })
@@ -49,13 +50,14 @@ function NotificationManager() {
   // get all notification function start
   const getAllNotifications = async () => {
     try {
-      const { startDate, endDate, searchkey } = filterData
+      const { startDate, endDate, searchkey, sendTo } = filterData
 
       const payload = {
         page,
         pageSize,
         startDate: startDate ? dayjs(startDate).format('YYYY-MM-DD') : null,
         endDate: endDate ? dayjs(endDate).format('YYYY-MM-DD') : null,
+        sendTo : filterData?.sendTo ? filterData?.sendTo : undefined,
         keyword: helpers.normalizeSpaces(searchkey)||null,
         sortBy: sort.sortBy,
         sortType: sort.sortType
@@ -135,20 +137,11 @@ function NotificationManager() {
       startDate: '',
       endDate: '',
       isReset: true,
-      isFilter: false
+      isFilter: false,
+      sendTo:''
     })
     setSearchTerm('')
     setPage(1)
-  }
-
-  const handleDateChange = (start, end) => {
-    setPage(1)
-    setFilterData({
-      ...filterData,
-      startDate: start,
-      endDate: end,
-      isFilter: true
-    })
   }
 
   const dynamicPage = e => {
@@ -173,7 +166,11 @@ function NotificationManager() {
                     setIsReset={setFilterData}
                   /> */}
                   <select
-                  onChange={(e)=>console.log("e.target",e.target.value)}
+                  onChange={(e)=>setFilterData({
+                    ...filterData,
+                    sendTo: e.target.value
+                  })}
+                  value={filterData?.sendTo}
                   className='block ml-2 mb-3 p-2 text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer'
                   >
                     <option value="">{t("ALL")}</option>

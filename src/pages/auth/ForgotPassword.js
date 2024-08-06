@@ -49,7 +49,10 @@ function ForgotPassword() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src={logoImage} alt="logoImage" className="m-auto py-2 max-w-[267px]" style={{ filter: ` brightness(1) invert(1)` }} />
+            {/* <img src={logoImage} alt="logoImage" className="m-auto py-2 max-w-[267px]" style={{ filter: ` brightness(1) invert(1)` }} /> */}
+            <h1 className="text-center text-[40px] font-bold dark:text-white">
+              Quotes for it
+            </h1>
             <h1 className="text-center text-[40px] font-bold mb-6 dark:text-white">
               {t("FORGOT_PASSWORD")}
             </h1>

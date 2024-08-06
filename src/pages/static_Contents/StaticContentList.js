@@ -38,12 +38,10 @@ const StaticContentList = ({
                 <OStaticTableHead sort={sort} setSort={setSort} name='Title' fieldName='title' />
                 <OStaticTableHead sort={sort} setSort={setSort} name='O_UPDATED_AT' fieldName='updatedAt' />
                 {(manager?.add || manager?.edit || user?.role === "admin") && (
-                <OStaticTableHead sort={sort} setSort={setSort} name='O_STATUS' fieldName='status' />)}
-                {(manager?.add || user?.role === 'admin') && (
+                <OStaticTableHead sort={sort} setSort={setSort} name='O_STATUS' fieldName='status' />)} 
                   <th scope='col' className='py-3 px-6 text-center  '>
                     {t('O_ACTION')}
-                  </th>
-                )}
+                  </th> 
               </tr>
             </thead>
             <tbody>
@@ -91,7 +89,6 @@ const StaticContentList = ({
                       </td>
                     )}
 
-                    {(manager?.add || user?.role === 'admin') && (
                       <td className='py-2 px-4 border-l '>
                         <div className=''>
                           <ul className='flex justify-center'>
@@ -101,8 +98,7 @@ const StaticContentList = ({
                                 <AiFillEye className='cursor-pointer w-5 h-5 text-slate-600' />
                               </NavLink>
                             </li>}
-
-                            {item?.slug !== 'faq' ?
+                            {(manager?.add || user?.role === 'admin') &&  
                               <li
                                 onClick={() => handleEdit(item)}
                                 className='px-2 py-2 hover:bg-white hover:text-gradientTo'
@@ -114,19 +110,12 @@ const StaticContentList = ({
                                 >
                                   <AiFillEdit className='cursor-pointer w-5 h-5 text-slate-600' />
                                 </a>
-                              </li> :
-                              <>
-                                <li className='px-2 py-2 hover:bg-white hover:text-gradientTo'>
-                                  <Link title='view' className='hover:text-blue-700 transition duration-150 ease-in-out' data-bs-toggle='tooltip' to='/faqs'>
-                                    <AiFillEye className='cursor-pointer w-5 h-5 text-slate-600' />
-                                  </Link>
-                                </li>
-                              </>
+                              </li> 
                             }
                           </ul>
                         </div>
                       </td>
-                    )}
+                    
                   </tr>
                 )
               })}

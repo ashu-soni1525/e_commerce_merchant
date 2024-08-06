@@ -243,11 +243,11 @@ const Settings = () => {
             </div>
         </div>
                         <div className="flex gap-4">
-            <ReusableInputField label={t("ADD_PERCENTAGE_OF_TAX")} id="vat" register={register} errors={errors} manager={manager} validationRules={validationFields?.vat} />
+            <ReusableInputField label={t("VAT")} id="vat" register={register} errors={errors} manager={manager} validationRules={validationFields?.vat} />
 
-            <ReusableInputField label={t("NO_OF_DAYS")} id="payButtonValidity" register={register} errors={errors} manager={manager} validationRules={validationFields?.payButtonValidity} />
+            <ReusableInputField label={t("PAY_BUTTON_VALIDITY")} id="payButtonValidity" register={register} errors={errors} manager={manager} validationRules={validationFields?.payButtonValidity} />
 
-            <ReusableInputField type={"email"} label={t("ENTER_EMAIL_ID")} id="adminEmail" register={register} manager={manager} errors={errors} validationRules={formValidation?.email} /> 
+            <ReusableInputField type={"email"} label={t("ADMIN_EMAIL_ID")} id="adminEmail" register={register} manager={manager} errors={errors} validationRules={formValidation?.email} /> 
             </div>
             {(manager?.add || user?.role === "admin") && (
               <div className="text-center mt-8">

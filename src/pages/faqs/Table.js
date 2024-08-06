@@ -246,7 +246,7 @@ const Table = ({
                     <tr className="bg-white text-center border-b dark:bg-gray-800 dark:border-gray-700">
                       <td
                         className="py-2 px-4 border-r dark:border-[#ffffff38]"
-                        colSpan={6}
+                        colSpan={7}
                       >
                         {t("O_NO_RECORD_FOUND")}
                       </td>
