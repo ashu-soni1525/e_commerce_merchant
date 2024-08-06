@@ -205,10 +205,10 @@ function Home() {
       const path = "/v1/admin/graph";
       const result = await apiGet(path, payload);
       if (result?.data?.success) {
-        setUserRegistrationGraph((prevData) => setChartDataForType(prevData, result?.data?.results.userRegistrationGraph.xAxis, result?.data?.results.userRegistrationGraph.yAxis, "User Registration"));
-        setEarningsInEUR((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInEuroGraph.xAxis, result?.data?.results.earningsInEuroGraph.yAxis, "User Registration"));
-        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, "User Registration"));
-        setOrderManager((prevData) => setChartDataForType(prevData, result?.data?.results.orderManagerGraph.xAxis, result?.data?.results.orderManagerGraph.yAxis, "User Registration"));
+        setUserRegistrationGraph((prevData) => setChartDataForType(prevData, result?.data?.results.userRegistrationGraph.xAxis, result?.data?.results.userRegistrationGraph.yAxis, t("USER_REGISTRATION")));
+        setEarningsInEUR((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInEuroGraph.xAxis, result?.data?.results.earningsInEuroGraph.yAxis, t("EARNINGS_IN_EUR")));
+        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, t("EARNINGS_IN_GBP")));
+        setOrderManager((prevData) => setChartDataForType(prevData, result?.data?.results.orderManagerGraph.xAxis, result?.data?.results.orderManagerGraph.yAxis, t("ORDER_MANAGER")));
       } else {
         notification.error(result?.data?.message);
       }
@@ -349,14 +349,16 @@ function Home() {
         <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border dark:bg-slate-900">
           <div className="sm:w-1/6 w-full mb-4 mr-3 sm:mb-0">
             <label className="mx-2 text-[#7e8083] whitespace-nowrap">{t("MONTH")}</label>
-            <Select className="w-full" value={selectedMonth} onChange={(val) => setSelectedMonth(val)} options={months} isSearchable />
+            <Select className="w-full" value={selectedMonth} onChange={(val) => setSelectedMonth(val)} options={months} isSearchable placeholder={t("SELECT_MONTH")} />
           </div>
           <div className="sm:w-1/6 w-full mb-4 sm:mb-0">
             <label className="mx-2 text-[#7e8083] t whitespace-nowrap">{t("YEAR")}</label>
             <input
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
               name="year"
+              placeholder={t("ENTER_YEAR")}
               onChange={(e) => setSelectedYear(e.target.value)}
+              maxLength={4}
             />
           </div>
           <button type="button" onClick={handleGraphApiCall} className="bg-gradientTo text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">

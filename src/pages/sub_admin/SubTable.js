@@ -83,7 +83,7 @@ const SubTable = ({
                 </td> 
 
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38] hover:underline cursor-pointer font-bold text-slate-600 text-center" onClick={() =>
-                          navigate("/sub-admin-manager/add", {
+                          navigate("/sub-admin-manager/view", {
                             state: { item, type: "view" },
                           })
                         }>
@@ -120,7 +120,7 @@ const SubTable = ({
                     <ul className="flex justify-center">
                       <li
                         onClick={() =>
-                          navigate("/sub-admin-manager/add", {
+                          navigate("/sub-admin-manager/view", {
                             state: { item, type: "view" },
                           })
                         }
@@ -134,7 +134,7 @@ const SubTable = ({
                       {(manager?.add || user?.role === "admin") && (
                         <li
                           onClick={() =>
-                            navigate("/sub-admin-manager/add", {
+                            navigate("/sub-admin-manager/edit", {
                               state: { item, type: "edit" },
                             })
                           }
