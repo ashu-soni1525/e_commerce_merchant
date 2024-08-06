@@ -344,7 +344,7 @@ const SubAdd = () => {
                   name='address'
                   inputLabel={t('ADDRESS')}
                   placeholder={t('ENTER_ADDRESS')}
-
+                  maxLength={250}
                   labelType={true}
                   type='textarea'
                   register={register('address', formValidation.address)}
