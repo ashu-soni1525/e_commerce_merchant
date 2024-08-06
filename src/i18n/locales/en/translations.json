@@ -824,7 +824,9 @@
     "VAT": "VAT (%)",
     "VIEW_NOTIFICATION": "View notification",
     "SELECT_MONTH":"Select month",
-    "ENTER_YEAR":"Enter year"
+    "ENTER_YEAR":"Enter year",
+    "USER_REGISTRATION":"User registration",
+    "EARNINGS_IN_EUR":"Earnings in EUR"
 
 
 

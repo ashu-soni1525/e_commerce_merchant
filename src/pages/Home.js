@@ -205,10 +205,10 @@ function Home() {
       const path = "/v1/admin/graph";
       const result = await apiGet(path, payload);
       if (result?.data?.success) {
-        setUserRegistrationGraph((prevData) => setChartDataForType(prevData, result?.data?.results.userRegistrationGraph.xAxis, result?.data?.results.userRegistrationGraph.yAxis, "User Registration"));
-        setEarningsInEUR((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInEuroGraph.xAxis, result?.data?.results.earningsInEuroGraph.yAxis, "User Registration"));
-        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, "User Registration"));
-        setOrderManager((prevData) => setChartDataForType(prevData, result?.data?.results.orderManagerGraph.xAxis, result?.data?.results.orderManagerGraph.yAxis, "User Registration"));
+        setUserRegistrationGraph((prevData) => setChartDataForType(prevData, result?.data?.results.userRegistrationGraph.xAxis, result?.data?.results.userRegistrationGraph.yAxis, t("USER_REGISTRATION")));
+        setEarningsInEUR((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInEuroGraph.xAxis, result?.data?.results.earningsInEuroGraph.yAxis, t("EARNINGS_IN_EUR")));
+        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, t("EARNINGS_IN_GBP")));
+        setOrderManager((prevData) => setChartDataForType(prevData, result?.data?.results.orderManagerGraph.xAxis, result?.data?.results.orderManagerGraph.yAxis, t("ORDER_MANAGER")));
       } else {
         notification.error(result?.data?.message);
       }
