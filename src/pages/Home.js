@@ -349,13 +349,14 @@ function Home() {
         <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border dark:bg-slate-900">
           <div className="sm:w-1/6 w-full mb-4 mr-3 sm:mb-0">
             <label className="mx-2 text-[#7e8083] whitespace-nowrap">{t("MONTH")}</label>
-            <Select className="w-full" value={selectedMonth} onChange={(val) => setSelectedMonth(val)} options={months} isSearchable />
+            <Select className="w-full" value={selectedMonth} onChange={(val) => setSelectedMonth(val)} options={months} isSearchable placeholder={t("SELECT_MONTH")} />
           </div>
           <div className="sm:w-1/6 w-full mb-4 sm:mb-0">
             <label className="mx-2 text-[#7e8083] t whitespace-nowrap">{t("YEAR")}</label>
             <input
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
               name="year"
+              placeholder={t("ENTER_YEAR")}
               onChange={(e) => setSelectedYear(e.target.value)}
             />
           </div>

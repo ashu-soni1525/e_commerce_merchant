@@ -822,7 +822,9 @@
     "ADMIN_EMAIL_ID": "Admin email ID",
     "PAY_BUTTON_VALIDITY" : "Pay button validity (No. of days)",
     "VAT": "VAT (%)",
-    "VIEW_NOTIFICATION": "View notification"
+    "VIEW_NOTIFICATION": "View notification",
+    "SELECT_MONTH":"Select month",
+    "ENTER_YEAR":"Enter year"
 
 
 
