@@ -826,10 +826,26 @@
     "SELECT_MONTH":"Select month",
     "ENTER_YEAR":"Enter year",
     "USER_REGISTRATION":"User registration",
-    "EARNINGS_IN_EUR":"Earnings in EUR"
-
-
-
-
-
+    "EARNINGS_IN_EUR":"Earnings in EUR",
+    "CATEGORY_MANAGER":"Category manager",
+    "SUB_CATEGORY_MANAGER":"Sub category manager",
+    "SEARCH_BY_CATEGORY_NAME":"Search by category name",
+    "SEARCH_BY_CUSTOMER_NAME":"Search by customer name",
+    "SEARCH_BY_SUB_CATEGORY_NAME":"Search by sub category name",
+    "CLASSIFICATION_OF_CATGORY":"Classification of category",
+    "BUYING":"Buy",
+    "HIRING":"Hire",
+    "ADD_SUB_CATEGORY":"Add sub category",
+    "ADD_CUSTOMER":"Add customer",
+    "EDIT_SUB_CATEGORY":"Edit sub category",
+    "EDIT_CATEGORY":"Edit category",
+    "SELECT_CATEGORY":"Select category",
+    "SELECT_CLASSIFICATION":"Select classification",
+    "CATEGORY_NAME_IS_REQUIRED":"Please enter category name.",
+    "CATEGORY_IS_REQUIRED":"Please select category.",
+    "CLASSIFICATION_IS_REQUIRED":"Please select classification of category.",
+    "SUB_CATEGORY_NAME_IS_REQUIRED":"Please enter subcategory name.",
+    "ABREVIATION_UNIT":"Abbreviation unit",
+    "ABREVIATION_UNIT_IS_REQUIRED":"Please enter abbreviation unit.",
+    "CUSTOMER_MANAGER":"Customer manager"
 }
