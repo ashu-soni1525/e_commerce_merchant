@@ -19,6 +19,10 @@ import Settings from 'pages/settings/Settings'
 import Login from 'pages/Login' 
 import NotificationAdd from 'pages/notification_manager/NotificationAdd'
 import AuthorizationRoute from 'utils/AuthorizationRoute' 
+import Category from 'pages/category_manager/Category'
+import SubCategory from 'pages/sub_category_manager/SubCategory'
+import Customer from 'pages/customer_manager/Customer'
+
 const UseChange = ({ data }) => {
   const { t } = useTranslation()
   return t(data)
@@ -61,6 +65,27 @@ const AdminRoutes = {
       element:<AuthorizationRoute><SubAdd /></AuthorizationRoute>,
       name: (
           <UseChange data='SUB_ADMIN_MANAGERS' />
+      )
+    },
+    {
+      path: '/category-manager',
+      element:<AuthorizationRoute><Category /></AuthorizationRoute>,
+      name: (
+          <UseChange data='CATEGORY_MANAGER' />
+      )
+    },
+    {
+      path: '/sub-category-manager',
+      element:<AuthorizationRoute><SubCategory /></AuthorizationRoute>,
+      name: (
+          <UseChange data='SUB_CATEGORY_MANAGER' />
+      )
+    },
+    {
+      path: '/customer-manager',
+      element:<AuthorizationRoute><Customer /></AuthorizationRoute>,
+      name: (
+          <UseChange data='CUSTOMER_MANAGER' />
       )
     },
 
