@@ -99,16 +99,16 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'
                 > <th
                   scope='row'
-                  className='py-4 px-6 border-r font-medium text-gray-900  dark:text-white'
+                  className='py-2 px-4 border-r font-medium text-gray-900  dark:text-white'
                 >
                     {i + 1 + 10 * (page - 1)}
                   </th>  
                    
-                  <td className='py-4 px-6 border-r'>{startCase(item?.categoryType)}</td> 
-                  <td className='py-4 px-6 border-r'>{item?.name}</td>  
+                  <td className='py-2 px-4 border-r'>{startCase(item?.categoryType)}</td> 
+                  <td className='py-2 px-4 border-r'>{item?.name}</td>  
                   {(user?.permission?.[12]?.add ||
                     user?.permission?.length === 0) && (
-                      <td className='py-4 px-6 border-r text-center'>
+                      <td className='py-2 px-4 border-r text-center'>
                         <label
                           className='inline-flex relative items-center cursor-pointer'
                           title={`${item?.status === 'active' ? 'Active' : 'Inactive'
@@ -131,7 +131,7 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                         </label>
                       </td>
                     )}
-                  <td className='py-4 px-6 border-l'>
+                  <td className='py-2 px-4 border-l'>
                     <div className=''>
                       <ul className='flex justify-center'>
                         {(manager?.add ||
@@ -142,7 +142,7 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                                 setSelectedItem(item)
                                 setType("edit")
                               }}
-                              className='px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
+                              className='px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
                             >
                               <a >
                                 {' '}
@@ -158,7 +158,7 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                                 setSelectedItem(item)
                                 setType("view")
                               }}
-                              className='px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
+                              className='px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
                             >
                               <a >
                                 {' '}

@@ -31,10 +31,10 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
                 <th scope="row" className="py-4 px-6 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + pageSize * (paginationObj?.page - 1)}
                 </th>
-                <td className="py-4 px-6 border-r text-center">{startCase(item?.title) || "N/A"}</td>
-                <td className="py-4 px-6 border-r text-center">{helpers.getDateAndTime(item?.createdAt)}</td>
-                <td className="py-4 px-6 border-r text-center">{startCase(item?.description) || "N/A"}</td>
-                <td className="py-4 px-6 border-r w-60 text-center">
+                <td className="py-2 px-6 border-r text-center">{startCase(item?.title) || "N/A"}</td>
+                <td className="py-2 px-6 border-r text-center">{helpers.getDateAndTime(item?.createdAt)}</td>
+                <td className="py-2 px-6 border-r text-center">{startCase(item?.description) || "N/A"}</td>
+                <td className="py-2 px-6 border-r w-60 text-center">
                   {helpers.ternaryCondition(item?.sendTo == "all", "All Users", startCase(item?.sendTo)) || "N/A"}{" "}
                   {item?.sendTo !== "all" && !isEmpty(item?.userData) && <span className="font-bold text-slate-600">({startCase(item?.userData?.firstName || "N/A") + " " + startCase(item?.userData?.lastName) || ""})</span>}
                 </td>

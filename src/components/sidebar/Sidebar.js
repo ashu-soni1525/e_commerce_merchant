@@ -6,6 +6,7 @@ import SubAdmin from '../../assets/images/sub-admin-manager.svg'
 import Category from '../../assets/images/icons8-categories-100.png' 
 import subCategory from '../../assets/images/icons8-folder-tree-64.png' 
 import customer from '../../assets/images/icons8-consumer-50.png' 
+import supplier from '../../assets/images/icons8-provider-50.png' 
 import notificationManager from '../../assets/images/Notification-manager.svg'
 import manageStaticContents from '../../assets/images/manage-static-contents.svg'
 import globalSettings from '../../assets/images/global-settings.svg'
@@ -167,6 +168,12 @@ const Sidebar = () => {
             path="/customer-manager"
             label="CUSTOMER_MANAGER"
             imgSrc={customer}
+          />
+          <SidebarNavItem
+            permission="supplier-manager"
+            path="/supplier-manager"
+            label="SUPPLIER_MANAGER"
+            imgSrc={supplier}
           />
           <SidebarNavItem
             permission="email_manager"

@@ -28,6 +28,7 @@
     "file-saver": "^2.0.5",
     "i18next": "^22.4.8",
     "jwt-decode": "^3.1.2",
+    "libphonenumber-js": "^1.11.5",
     "lodash": "^4.17.21",
     "path": "^0.12.7",
     "qrcode.react": "^3.1.0",

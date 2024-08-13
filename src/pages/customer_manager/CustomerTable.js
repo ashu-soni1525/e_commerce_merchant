@@ -10,10 +10,12 @@ import AuthContext from 'context/AuthContext'
 import { isEmpty, startCase } from 'lodash'
 import helpers from '../../utils/helpers' 
 import OTableHead from 'components/reusable/OTableHead'
+import { useNavigate } from 'react-router-dom'
 
 const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation() 
   const { user } = useContext(AuthContext)
+  const navigate = useNavigate();
   const notification = useToastContext()
 
   const handelStatusChange = async item => {
@@ -21,7 +23,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
       const payload = {
         status: item?.status === 'inactive' ? 'active' : 'inactive'
       }
-      const path = `${apiPath.categoryStatus}/${item?._id}`
+      const path = `${apiPath.customerStatus}/${item?._id}`
       const result = await apiPut(path, payload)
       if (result?.status === 200) {
         notification.success(result.data.message)
@@ -40,24 +42,24 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
         <table className='dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]'>
           <thead className='text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400'>
             <tr>
-              <th scope='col' className='py-3 px-6'>
+              <th scope='col' className='py-3 px-3'>
               {t('S.NO')}
               </th>  
-              <OTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"NO._OF_ORDERS"} fieldName={"name"} setSort={setSort} /> 
-              <th scope='col' className='py-3 px-6'>
+              <OTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"fullName"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"NO_OF_ORDERS"} fieldName={"orders"} setSort={setSort} /> 
+              <th scope='col' className='py-3 px-3'>
               {t('ADDED_BY')}
               </th>  
-              <OTableHead sort={sort} name={"CREATED_ON"} fieldName={"name"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} /> 
               {(user?.permission?.[12]?.add ||
                 user?.permission?.length === 0) && (
-                  <th scope='col' className='text-center py-3 px-6 '>
+                  <th scope='col' className='text-center py-3 px-3 '>
                     {t('O_STATUS')}
                   </th>
                 )}
-              <th scope='col' className='py-3 px-6 text-center'>
+              <th scope='col' className='py-3 px-3 text-center'>
                 {t('O_ACTION')}
               </th>
             </tr>
@@ -70,16 +72,20 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'
                 > <th
                   scope='row'
-                  className='py-4 px-6 border-r font-medium text-gray-900  dark:text-white'
+                  className='py-2 px-3 border-r font-medium text-gray-900  dark:text-white'
                 >
                     {i + 1 + 10 * (page - 1)}
                   </th>  
                    
-                  <td className='py-4 px-6 border-r'>{startCase(item?.categoryType)}</td> 
-                  <td className='py-4 px-6 border-r'>{item?.name}</td>  
-                  {(user?.permission?.[12]?.add ||
+                  <td className='py-2 px-3 border-r'>{item?.fullName}</td>  
+                  <td className='py-2 px-3 border-r'>{item?.countryCode}-{item?.mobile}</td> 
+                  <td className='py-2 px-3 border-r'>{item?.email}</td>  
+                  <td className='py-2 px-3 border-r'>{item?.orders}</td>  
+                  <td className='py-2 px-3 border-r'>{item?.supplier ? t("O_SUPPLIER") : t("OWN")}</td>  
+                  <td className='py-2 px-3 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>  
+                  {(manager?.add ||
                     user?.permission?.length === 0) && (
-                      <td className='py-4 px-6 border-r text-center'>
+                      <td className='py-2 px-3 border-r text-center'>
                         <label
                           className='inline-flex relative items-center cursor-pointer'
                           title={`${item?.status === 'active' ? 'Active' : 'Inactive'
@@ -92,7 +98,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                             onChange={e =>
                               helpers.alertFunction(
                                 `Are you sure you want to ${e.target.checked ? 'active' : 'inactive'
-                                } "${item.name}" sub admin?`,
+                                } "${item.fullName}" sub admin?`,
                                 item,
                                 handelStatusChange
                               )
@@ -102,32 +108,16 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                         </label>
                       </td>
                     )}
-                  <td className='py-4 px-6 border-l'>
+                  <td className='py-2 px-6 border-l'>
                     <div className=''>
-                      <ul className='flex justify-center'>
-                        {(manager?.add ||
-                          user.permission?.length === 0) && (
-                            <li
-                              onClick={()=>{
-                                setADDShowModal(true)
-                                setSelectedItem(item)
-                                setType("edit")
-                              }}
-                              className='px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
-                            >
-                              <a >
-                                {' '}
-                                <AiFillEdit className='cursor-pointer w-5 h-5 text-slate-600' />
-                              </a>
-                            </li>
-                          )}
+                      <ul className='flex justify-center'> 
                           {(manager?.view ||
                           user.permission?.length === 0) && (
                             <li
-                              onClick={()=>{
-                                setADDShowModal(true)
-                                setSelectedItem(item)
-                                setType("view")
+                              onClick={()=>{ 
+                                navigate("/view-customer",{
+                                  state:item?._id
+                                });                                
                               }}
                               className='px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
                             >
