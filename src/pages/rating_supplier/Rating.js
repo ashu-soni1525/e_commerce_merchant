@@ -11,11 +11,11 @@ import { BiReset } from 'react-icons/bi'
 import RatingTable from './RatingTable'
 import { useLocation } from 'react-router-dom'
 
-function Rating () {
+function Rating ({state}) {
   const { t } = useTranslation() 
   const { user } = useContext(AuthContext)
   const [addShowModal, setADDShowModal] = useState(false)
-  const {state} = useLocation();
+  // const {state} = useLocation();
   const manager = user?.permission?.find(e => e.manager === 'category-manager') ?? {}
   const [category, setCategory] = useState([])
   const [page, setPage] = useState(1)
