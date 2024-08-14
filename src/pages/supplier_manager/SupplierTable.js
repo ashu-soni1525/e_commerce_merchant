@@ -46,11 +46,11 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               {t('S.NO')}
               </th>   
               <OTableHead sort={sort} name={"SUPPLIER_NAME"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"RATING"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"SALES_COMMISSION"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"name"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"SALES_COMMISSION"} fieldName={"adminCommission"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} /> 
               {(user?.permission?.[12]?.add ||
                 user?.permission?.length === 0) && (
                   <th scope='col' className='text-center py-3 px-6 '>

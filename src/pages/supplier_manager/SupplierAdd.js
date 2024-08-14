@@ -257,6 +257,13 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       disable={type === "view"}
                       register={register("zipCode", {
                         required: t("PLEASE_ENTER_ZIPCODE"),
+                        validate: (value) => { 
+                          const gbRegex = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
+                          const niRegex = /^BT\d{1,2} \d[A-Z]{2}$/i;
+                          const ieRegex = /^[A-Za-z]\d{2} [A-Za-z]\d{2}$/; 
+
+                          return gbRegex.test(value) || niRegex.test(value) || ieRegex.test(value) || t("INVALID_ZIP_CODE");
+                        }
                       })}
                       errors={errors}
                     />
@@ -276,6 +283,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       disable={type === "view"}
                       register={register("adminCommission", {
                         required: t("PLEASE_ENTER_COMMISSION"),
+                        validate:(value) => (value < 100 && value > 0) || t("COMMISSION_SHOULD_BE_BETWEEN_0_AND_100")
                       })}
                       errors={errors}
                     />
