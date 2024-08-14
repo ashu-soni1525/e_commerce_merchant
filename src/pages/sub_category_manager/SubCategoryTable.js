@@ -120,7 +120,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                             onChange={e =>
                               helpers.alertFunction(
                                 `Are you sure you want to ${e.target.checked ? 'active' : 'inactive'
-                                } "${item.name}" sub admin?`,
+                                } "${item.name}"?`,
                                 item,
                                 handelStatusChange
                               )

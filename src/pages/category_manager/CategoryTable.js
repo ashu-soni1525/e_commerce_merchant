@@ -121,7 +121,7 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                             onChange={e =>
                               helpers.alertFunction(
                                 `Are you sure you want to ${e.target.checked ? 'active' : 'inactive'
-                                } "${item.name}" sub admin?`,
+                                } "${item.name}"?`,
                                 item,
                                 handelStatusChange
                               )
