@@ -47,6 +47,7 @@ const RatingTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModa
               <OTableHead sort={sort} name={"CUSTOMER_ID"} fieldName={"userId"} setSort={setSort} /> 
               <OTableHead sort={sort} name={"RATING_IN_STARS"} fieldName={"rating"} setSort={setSort} /> 
               <OTableHead sort={sort} name={"CUSTOMER_Review"} fieldName={"description"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} /> 
 
               {/* {(user?.permission?.[12]?.add ||
                 user?.permission?.length === 0) && (
@@ -76,6 +77,7 @@ const RatingTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModa
                   <td className='py-2 px-4 border-r'>{item?.userId}</td>  
                   <td className='py-2 px-4 border-r'>{item?.rating}</td>  
                   <td className='py-2 px-4 border-r'>{item?.description}</td>  
+                  <td className='py-2 px-4 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>  
                   {/* {(user?.permission?.[12]?.add ||
                     user?.permission?.length === 0) && (
                       <td className='py-2 px-4 border-r text-center'>

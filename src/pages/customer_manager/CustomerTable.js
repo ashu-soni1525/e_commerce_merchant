@@ -82,7 +82,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   <td className='py-2 px-3 border-r'>{item?.email}</td>  
                   <td className='py-2 px-3 border-r'>{item?.orders}</td>  
                   <td className='py-2 px-3 border-r'>{item?.supplier ? t("O_SUPPLIER") : t("OWN")}</td>  
-                  <td className='py-2 px-3 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>  
+                  <td className='py-2 px-3 border-r'>{helpers.getDateAndTime(item?.createdAt)}</td>  
                   {(manager?.add ||
                     user?.permission?.length === 0) && (
                       <td className='py-2 px-3 border-r text-center'>
