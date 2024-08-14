@@ -22,6 +22,10 @@ const Permission = [
   generateManager("settings", { shownAdd: true, shownAll: true }),
   generateManager("FAQ", { shownAdd: true, shownAll: true }),
   generateManager("email_manager", { shownAdd: true, shownAll: true }),
+  generateManager("category-manager", { shownAdd: true, shownAll: true }),
+  generateManager("sub-category-manager", { shownAdd: true, shownAll: true }),
+  generateManager("customer-manager", { shownAdd: true, shownAll: true }),
+  generateManager("supplier-manager", { shownAdd: true, shownAll: true }),
 
 ];
 

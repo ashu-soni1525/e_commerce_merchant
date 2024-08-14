@@ -1,5 +1,7 @@
 import ErrorMessage from 'components/ErrorMessage'
+import { capitalize } from 'lodash'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import helpers from 'utils/helpers'
 
 const OInputField = props => {
@@ -19,7 +21,7 @@ const OInputField = props => {
     inputClass,
     ...rest
   } = props
-
+  const {t} = useTranslation();
   switch (type) {
     case 'hidden':
       return (
@@ -98,8 +100,11 @@ const OInputField = props => {
               {...register}
               {...rest}
               disabled={disable}
-            >
-              {selectOptions?.map(item => item)}
+            > 
+              <option value={""}>{t("SELECT")}{" "}{capitalize(name)}</option>
+              {selectOptions?.map(item => (
+                <option value={item}>{item}</option>
+              ))}
             </select>
             {helpers.andOperator(inputLabel,
               <label

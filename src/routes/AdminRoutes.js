@@ -19,6 +19,13 @@ import Settings from 'pages/settings/Settings'
 import Login from 'pages/Login' 
 import NotificationAdd from 'pages/notification_manager/NotificationAdd'
 import AuthorizationRoute from 'utils/AuthorizationRoute' 
+import Category from 'pages/category_manager/Category'
+import SubCategory from 'pages/sub_category_manager/SubCategory'
+import Customer from 'pages/customer_manager/Customer'
+import ViewCustomer from 'pages/customer_manager/ViewCustomer'
+import Supplier from 'pages/supplier_manager/Supplier' 
+import Rating from 'pages/rating_supplier/Rating'
+
 const UseChange = ({ data }) => {
   const { t } = useTranslation()
   return t(data)
@@ -61,6 +68,48 @@ const AdminRoutes = {
       element:<AuthorizationRoute><SubAdd /></AuthorizationRoute>,
       name: (
           <UseChange data='SUB_ADMIN_MANAGERS' />
+      )
+    },
+    {
+      path: '/category-manager',
+      element:<AuthorizationRoute><Category /></AuthorizationRoute>,
+      name: (
+          <UseChange data='CATEGORY_MANAGER' />
+      )
+    },
+    {
+      path: '/sub-category-manager',
+      element:<AuthorizationRoute><SubCategory /></AuthorizationRoute>,
+      name: (
+          <UseChange data='SUB_CATEGORY_MANAGER' />
+      )
+    },
+    {
+      path: '/customer-manager',
+      element:<AuthorizationRoute><Customer /></AuthorizationRoute>,
+      name: (
+          <UseChange data='CUSTOMER_MANAGER' />
+      )
+    },
+    {
+      path: '/customer-manager/view',
+      element:<AuthorizationRoute><ViewCustomer /></AuthorizationRoute>,
+      name: (
+          <UseChange data='VIEW_CUSTOMER' />
+      )
+    },
+    {
+      path: '/supplier-manager',
+      element:<AuthorizationRoute><Supplier /></AuthorizationRoute>,
+      name: (
+          <UseChange data='SUPPLIER_MANAGER' />
+      )
+    },
+    {
+      path: '/supplier-manager/rating',
+      element:<AuthorizationRoute><Rating /></AuthorizationRoute>,
+      name: (
+          <UseChange data='SUPPLIER_MANAGER' />
       )
     },
 
