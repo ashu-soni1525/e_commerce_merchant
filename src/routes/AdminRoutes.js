@@ -25,6 +25,7 @@ import Customer from 'pages/customer_manager/Customer'
 import ViewCustomer from 'pages/customer_manager/ViewCustomer'
 import Supplier from 'pages/supplier_manager/Supplier' 
 import Rating from 'pages/rating_supplier/Rating'
+import Product from 'pages/product_manager/Product'
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation()
@@ -106,10 +107,10 @@ const AdminRoutes = {
       )
     },
     {
-      path: '/supplier-manager/rating',
-      element:<AuthorizationRoute><Rating /></AuthorizationRoute>,
+      path: '/product-manager',
+      element:<AuthorizationRoute><Product /></AuthorizationRoute>,
       name: (
-          <UseChange data='SUPPLIER_MANAGER' />
+          <UseChange data='PRODUCT_MANAGER' />
       )
     },
 

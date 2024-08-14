@@ -252,6 +252,7 @@
   "TOTAL_CATEGORIES": "Total categories",
   "TOTAL_SUBCATEGORIES": "Total subcategories",
   "SEARCH_BY_SUB_ADMIN_NAME_ID": "Subadmin name and ID",
+  "SEARCH_BY_PRODUCT_NAME": "Search by name and ID",
   "O_COUNTRY": "Country",
   "O_CITY": "City",
   "ADD_STATIC_CONTENT": "Add static content",
@@ -893,5 +894,7 @@
     "RATING_IN_STARS":"Rating in stars",
     "CUSTOMER_Review":"Customer review",
     "INVALID_ZIP_CODE":"Invalid zip code.",
-    "COMMISSION_SHOULD_BE_BETWEEN_0_AND_100":"Commission should be between 0 and 100."
+    "COMMISSION_SHOULD_BE_BETWEEN_0_AND_100":"Commission should be between 0 and 100.",
+    "PRODUCT_MANAGER":"Product manager",
+    "ADD_PRODUCT":"Add product"
 }

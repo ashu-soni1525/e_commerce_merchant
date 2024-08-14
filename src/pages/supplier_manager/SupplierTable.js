@@ -129,7 +129,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                     </div>
                   </td>
                 </tr>
-                {helpers.andOperator(activeIndex === i, <tr><td colSpan={9}><Rating state={item?._id} /></td></tr>)}
+                {helpers.andOperator(activeIndex === i, <tr><td colSpan={9}><Rating state={item?._id} rating={"rating"} /></td></tr>)}
               </>
             ))}
 

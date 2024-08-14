@@ -253,7 +253,7 @@ function Supplier() {
                 <div className="flex">
                   {(manager?.add || user.permission?.length === 0) && (
                     <button
-                      title={t("ADD_CATEGORY")}
+                      title={t("ADD_SUPPLIER")}
                       type="button"
                       className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
