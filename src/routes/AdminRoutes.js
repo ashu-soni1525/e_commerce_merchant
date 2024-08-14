@@ -92,7 +92,7 @@ const AdminRoutes = {
       )
     },
     {
-      path: '/view-customer',
+      path: '/customer-manager/view',
       element:<AuthorizationRoute><ViewCustomer /></AuthorizationRoute>,
       name: (
           <UseChange data='VIEW_CUSTOMER' />

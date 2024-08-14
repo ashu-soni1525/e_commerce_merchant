@@ -888,7 +888,7 @@
     "SELECT_COUNTRY":"Select country",
     "SELECT_SUPPLIER_TYPE":"Select supplier type",
     "ZIPCODE":"Zipcode",
-    "COMMISSION":"Commission",
+    "COMMISSION":"Commission (%)",
     "CUSTOMER_ID":"Customer ID",
     "RATING_IN_STARS":"Rating in stars",
     "CUSTOMER_Review":"Customer review"

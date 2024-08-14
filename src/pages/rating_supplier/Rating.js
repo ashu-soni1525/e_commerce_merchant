@@ -9,11 +9,13 @@ import OSearch from 'components/reusable/OSearch'
 import apiPath from 'utils/apiPath' 
 import { BiReset } from 'react-icons/bi'
 import RatingTable from './RatingTable'
+import { useLocation } from 'react-router-dom'
 
 function Rating () {
   const { t } = useTranslation() 
   const { user } = useContext(AuthContext)
   const [addShowModal, setADDShowModal] = useState(false)
+  const {state} = useLocation();
   const manager = user?.permission?.find(e => e.manager === 'category-manager') ?? {}
   const [category, setCategory] = useState([])
   const [page, setPage] = useState(1)
@@ -68,7 +70,7 @@ function Rating () {
         sortType: sort.sortType
       }
 
-      const path = apiPath.category
+      const path = state && apiPath.rating + '/' + state
       
       const result = await apiGet(path, payload)
       const response = result?.data?.results
@@ -80,12 +82,13 @@ function Rating () {
         page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
-        totalItems: resultStatus ? response.totalDocs : null
+        totalItems: resultStatus ? response.totalDocsCount : null
       })
     } catch (error) {
       console.error('error in get all sub admin list==>>>>', error.message)
     }
   }
+
   const handlePageClick = event => {
     const newPage = event.selected + 1
     setPage(newPage)
@@ -93,7 +96,7 @@ function Rating () {
 
   useEffect(() => {
     allSubAdmin()
-  }, [filterData, page, sort])
+  }, [filterData, page, sort, state])
 
   const handleReset = () => {
     setSearchTerm('')
@@ -159,19 +162,19 @@ function Rating () {
             <form className='border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between'>
               <div className='col-span-2 flex flex-wrap  items-center'>
                 <div className='flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0'>
-                <div className='relative flex items-center mb-3'>
+                {/* <div className='relative flex items-center mb-3'>
                     <OSearch
                       searchTerm={searchTerm}
                       placeholder={t("SEARCH_BY_CATEGORY_NAME")}
                       setSearchTerm={setSearchTerm}
                     />
-                  </div>
+                  </div> */}
                   <ODateRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
                     setIsReset={setFilterData}
                   />
-                  <div className='flex items-center  ml-3 mb-3'>
+                  {/* <div className='flex items-center  ml-3 mb-3'>
                     <select
                       id=''
                       type='text '
@@ -187,7 +190,7 @@ function Rating () {
                       <option value='active'>{t('O_ACTIVE')}</option>
                       <option value='inactive'>{t('O_INACTIVE')}</option>
                     </select>
-                  </div>
+                  </div> */}
                   <button
                     title={t('O_RESET')}
                     type='button'
@@ -205,22 +208,7 @@ function Rating () {
                   className='mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white'
                 >
                   {t('O_SEARCH')}
-                </label>
-                {/* <div className='flex'>
-                  {(manager?.add ||
-                    user.permission?.length === 0) && (
-                    <button
-                      title={t('ADD_CATEGORY')}
-                      type='button'
-                      className='bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2'
-                      onClick={() => {
-                        setADDShowModal(true)
-                      setType("add")}}
-                    >
-                      + {t('ADD_CATEGORY')}
-                    </button>
-                  )}
-                </div> */}
+                </label> 
               </div>
             </form>
             <RatingTable

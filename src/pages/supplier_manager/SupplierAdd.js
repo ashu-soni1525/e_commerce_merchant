@@ -31,6 +31,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const formValidation = FormValidation();
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
+    data.countryCode = "+" + data.countryCode
     try {
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.supplier + "/" + selectedItem?._id, { ...data, country: data?.country?.value }) : await apiPost(apiPath.supplier, { ...data, country: data?.country?.value });
       if (res.data.success) {

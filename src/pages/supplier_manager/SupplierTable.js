@@ -78,7 +78,9 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   <td className='py-2 px-6 border-r'>{item?.countryCode + "-" + item?.mobile}</td>  
                   <td className='py-2 px-6 border-r'>{item?.email}</td>  
                   <td className='py-2 px-6 border-r hover:underline cursor-pointer' onClick={()=>{
-                    navigate("/supplier-manager/rating")
+                    navigate("/supplier-manager/rating",{
+                      state:item?._id
+                    })
                   }}>{item?.rating}</td>  
                   <td className='py-2 px-6 border-r'>{item?.adminCommission}</td>  
                   <td className='py-2 px-6 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>  

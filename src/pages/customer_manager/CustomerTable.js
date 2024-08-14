@@ -27,7 +27,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
       const result = await apiPut(path, payload)
       if (result?.status === 200) {
         notification.success(result.data.message)
-        allSubAdmin({ statusChange: 1 })
+        allSubAdmin("listing")
       }
     } catch (error) {
       console.error('error in get all sub admin list==>>>>', error.message)
@@ -115,7 +115,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                           user.permission?.length === 0) && (
                             <li
                               onClick={()=>{ 
-                                navigate("/view-customer",{
+                                navigate("/customer-manager/view",{
                                   state:item?._id
                                 });                                
                               }}
