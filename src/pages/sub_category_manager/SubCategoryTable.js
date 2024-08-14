@@ -99,15 +99,15 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                   className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'
                 > <th
                   scope='row'
-                  className='py-4 px-6 border-r font-medium text-gray-900  dark:text-white'
+                  className='py-2 px-6 border-r font-medium text-gray-900  dark:text-white'
                 >
                     {i + 1 + 10 * (page - 1)}
                   </th>  
-                  <td className='py-4 px-6 border-r'>{item?.categoryDetails?.name}</td> 
-                  <td className='py-4 px-6 border-r'>{item?.name}</td>  
+                  <td className='py-2 px-6 border-r'>{item?.categoryDetails?.name}</td> 
+                  <td className='py-2 px-6 border-r'>{item?.name}</td>  
                   {(user?.permission?.[12]?.add ||
                     user?.permission?.length === 0) && (
-                      <td className='py-4 px-6 border-r text-center'>
+                      <td className='py-2 px-6 border-r text-center'>
                         <label
                           className='inline-flex relative items-center cursor-pointer'
                           title={`${item?.status === 'active' ? 'Active' : 'Inactive'
@@ -130,7 +130,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                         </label>
                       </td>
                     )}
-                  <td className='py-4 px-6 border-l'>
+                  <td className='py-2 px-6 border-l'>
                     <div className=''>
                       <ul className='flex justify-center'>
                         {(manager?.add ||

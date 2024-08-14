@@ -55,7 +55,8 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
               <div className="dark:bg-LightBlue dark:text-white flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_CATEGORY") : t("EDIT_CATEGORY")}</h3>
+                {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_CATEGORY") : t("EDIT_CATEGORY")}</h3>}
+                {type === "view"&& <h3 className="text-xl font-semibold">{ t("VIEW_CATEGORY") }</h3>}
                 <button
                   className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {

@@ -69,7 +69,14 @@ const apiPath = Object.freeze({
   categoryStatus:'/v1/admin/category/status-change',
   subCategory:'/v1/admin/sub-category',
   subCategoryStatus:'/v1/admin/sub-category/status-change',
-  categoryList:"/v1/admin/sub-category/category-list"
+  supplierStatus:'/v1/admin/supplier/status-change',
+  customerStatus:'/v1/admin/user/status-change',
+  categoryList:"/v1/admin/sub-category/category-list",
+  customer:"/v1/admin/user",
+  orders:"/v1/admin/user/orders",
+  supplier:"/v1/admin/supplier",
+  rating:"/v1/admin/supplier/rating-list",
+  countryList:"/v1/admin/country-list"
 
 });
 
