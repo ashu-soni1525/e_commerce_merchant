@@ -891,5 +891,7 @@
     "COMMISSION":"Commission (%)",
     "CUSTOMER_ID":"Customer ID",
     "RATING_IN_STARS":"Rating in stars",
-    "CUSTOMER_Review":"Customer review"
+    "CUSTOMER_Review":"Customer review",
+    "INVALID_ZIP_CODE":"Invalid zip code.",
+    "COMMISSION_SHOULD_BE_BETWEEN_0_AND_100":"Commission should be between 0 and 100."
 }

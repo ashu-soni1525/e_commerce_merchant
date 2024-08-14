@@ -115,7 +115,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                   <span className="text-red-500">*</span>
                 </label>
                 <div className="grid grid-cols-2 gap-x-2">
-                  <div className="px-2 mb-2">
+                  <div className="relative px-2 mb-2">
                     <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                     <span className="inline-block transform scale-150">
                       <input disabled={type === "view"} type="radio" value={"true"} {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })} />
@@ -123,6 +123,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       <br />
                       {t("SUPPLIER_WITHIN")}
                     </label>
+                    <div className="absolute top-[75%] left-[50%] h-50 w-50 whitespace-nowrap">
+                    <ErrorMessage message={errors?.isWithInTheSystem?.message} />
+                    </div>
                   </div>
                   <div className="px-2 mb-2">
                     <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -132,9 +135,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       <br />
                       {t("SUPPLIER_NOT_WITHIN")}
                     </label>
-                  </div>
-                  <ErrorMessage message={errors?.isWithInTheSystem?.message} />
-                  <div></div>
+                  </div> 
                   <div className="px-2 mb-2">
                     <OInputField
                       name="firstName"
@@ -257,6 +258,13 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       disable={type === "view"}
                       register={register("zipCode", {
                         required: t("PLEASE_ENTER_ZIPCODE"),
+                        validate: (value) => { 
+                          const gbRegex = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
+                          const niRegex = /^BT\d{1,2} \d[A-Z]{2}$/i;
+                          const ieRegex = /^[A-Za-z]\d{2} [A-Za-z]\d{2}$/; 
+
+                          return gbRegex.test(value) || niRegex.test(value) || ieRegex.test(value) || t("INVALID_ZIP_CODE");
+                        }
                       })}
                       errors={errors}
                     />
@@ -276,6 +284,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       disable={type === "view"}
                       register={register("adminCommission", {
                         required: t("PLEASE_ENTER_COMMISSION"),
+                        validate:(value) => (value < 100 && value > 0) || t("COMMISSION_SHOULD_BE_BETWEEN_0_AND_100")
                       })}
                       errors={errors}
                     />
