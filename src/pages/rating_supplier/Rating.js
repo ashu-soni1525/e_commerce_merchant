@@ -11,7 +11,7 @@ import { BiReset } from 'react-icons/bi'
 import RatingTable from './RatingTable'
 import { useLocation } from 'react-router-dom'
 
-function Rating ({state}) {
+function Rating ({state, rating}) {
   const { t } = useTranslation() 
   const { user } = useContext(AuthContext)
   const [addShowModal, setADDShowModal] = useState(false)
@@ -70,7 +70,7 @@ function Rating ({state}) {
         sortType: sort.sortType
       }
 
-      const path = state && apiPath.rating + '/' + state
+      const path = state && apiPath[rating] + '/' + state
       
       const result = await apiGet(path, payload)
       const response = result?.data?.results

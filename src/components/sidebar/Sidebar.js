@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import AuthContext from '../../context/AuthContext'
 import Dashboard from '../../assets/images/sidebar_icon1.svg'
 import SubAdmin from '../../assets/images/sub-admin-manager.svg' 
+import Product from '../../assets/images/icons8-management-100.png' 
 import Category from '../../assets/images/icons8-categories-100.png' 
 import subCategory from '../../assets/images/icons8-folder-tree-64.png' 
 import customer from '../../assets/images/icons8-consumer-50.png' 
@@ -174,6 +175,12 @@ const Sidebar = () => {
             path="/supplier-manager"
             label="SUPPLIER_MANAGER"
             imgSrc={supplier}
+          />
+          <SidebarNavItem
+            permission="product-manager"
+            path="/product-manager"
+            label="PRODUCT_MANAGER"
+            imgSrc={Product}
           />
           <SidebarNavItem
             permission="email_manager"
