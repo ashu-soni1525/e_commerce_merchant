@@ -11,7 +11,8 @@ import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 import { useNavigate } from "react-router-dom";
-import Rating from "pages/rating_supplier/Rating";
+import RatingManager from "pages/rating_supplier/Rating";
+import { Rating } from "@mui/material";
 
 const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
@@ -51,6 +52,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
                 {t("S.NO")}
               </th>
               <OTableHead sort={sort} name={"SUPPLIER_NAME"} fieldName={"name"} setSort={setSort} />
+              
               <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} />
               <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} />
               <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} />
@@ -71,28 +73,28 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
               <>
                 <tr key={i} className="bg-white border-b cursor-pointer dark:bg-gray-800 dark:border-gray-700" onClick={() => handleAccordionOnOff(i)}>
                   {" "}
-                  <th scope="row" className="py-2 px-6 border-r font-medium text-gray-900  dark:text-white">
+                  <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
-                  <td className="py-2 px-6 border-r">{item?.fullName}</td>
-                  <td className="py-2 px-6 border-r">{item?.countryCode + "-" + item?.mobile}</td>
-                  <td className="py-2 px-6 border-r">{item?.email}</td>
+                  <td className="py-2 px-3 border-r">{item?.fullName}</td>
+                  <td className="py-2 px-3 border-r">{item?.countryCode + "-" + item?.mobile}</td>
+                  <td className="py-2 px-3 border-r">{item?.email}</td>
                   <td
-                    className="py-2 px-6 border-r hover:underline cursor-pointer" 
+                    className="py-2 px-3 border-r hover:underline cursor-pointer" 
                   >
-                    {item?.rating}
+                    <Rating name="read-only" value={item?.rating} precision={0.5} readOnly /> 
                   </td>
-                  <td className="py-2 px-6 border-r">{item?.adminCommission}</td>
-                  <td className="py-2 px-6 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
+                  <td className="py-2 px-3 border-r">{item?.adminCommission}</td>
+                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                   {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
-                    <td className="py-2 px-6 border-r text-center">
+                    <td className="py-2 px-3 border-r text-center">
                       <label className="inline-flex relative items-center cursor-pointer" title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                         <input type="checkbox" className="sr-only peer" checked={item?.status === "active"} onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"`, item, handelStatusChange)} />
                         <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo" />
                       </label>
                     </td>
                   )}
-                  <td className="py-2 px-6 border-l">
+                  <td className="py-2 px-3 border-l">
                     <div className="">
                       <ul className="flex justify-center">
                         {(manager?.add || user.permission?.length === 0) && (
@@ -129,7 +131,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
                     </div>
                   </td>
                 </tr>
-                {helpers.andOperator(activeIndex === i, <tr><td colSpan={9}><Rating state={item?._id} rating={"productRating"} /></td></tr>)}
+                {helpers.andOperator(activeIndex === i, <tr><td colSpan={9}><RatingManager state={item?._id} rating={"productRating"} /></td></tr>)}
               </>
             ))}
 
