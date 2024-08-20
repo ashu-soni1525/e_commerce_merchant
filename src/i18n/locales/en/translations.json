@@ -252,7 +252,7 @@
   "TOTAL_CATEGORIES": "Total categories",
   "TOTAL_SUBCATEGORIES": "Total subcategories",
   "SEARCH_BY_SUB_ADMIN_NAME_ID": "Subadmin name and ID",
-  "SEARCH_BY_PRODUCT_NAME": "Search by name and ID",
+  "SEARCH_BY_PRODUCT_NAME": "Search by product name and ID",
   "O_COUNTRY": "Country",
   "O_CITY": "City",
   "ADD_STATIC_CONTENT": "Add static content",
@@ -533,6 +533,8 @@
   "PLEASE_SELECT_VALIDITY": "Please select validity.",
   "PLEASE_SELECT_SUPPLIER_CLASSIFICATION": "Please select supplier type.",
   "PLEASE_SELECT_COUNTRY": "Please select country.",
+  "PLEASE_SELECT_CATEGORY": "Please select category.",
+  "PLEASE_SELECT_SUB_CATEGORY": "Please select sub category.",
   "O_REJECT": "Reject",
   "PAID": "Paid",
   "UNUSED": "Unused",
@@ -597,6 +599,7 @@
   "PLEASE_ENTER_MAXIMUM_STOCK_CAN_PURCHASE": "Please enter maximum purchasable stock.",
   "PLEASE_ENTER_MAXIMUM_CARD_CAN_PURCHASE": "Please enter maximum purchasable card.",
   "PLEASE_ENTER_TDS": "Please enter TDS.",
+  "PLEASE_ENTER_DESCRIPTION": "Please enter description.",
   "PLATFORM_FEE_STOCK_PERCENTAGE": "Platform Fee % [Stock]",
   "PLATFORM_FEE_QUESTION_TRADE": "Platform Fee % [Question Trade]",
   "NUMBER_OF_PLAYER_STOCK": "Number of Player Stock",
@@ -896,5 +899,7 @@
     "INVALID_ZIP_CODE":"Invalid zip code.",
     "COMMISSION_SHOULD_BE_BETWEEN_0_AND_100":"Commission should be between 0 and 100.",
     "PRODUCT_MANAGER":"Product manager",
-    "ADD_PRODUCT":"Add product"
+    "ADD_PRODUCT":"Add product",
+    "SELECT_SUB_CATEGORY":"Select sub category",
+    "CATEGORY_IMAGE":"Category image"
 }

@@ -23,8 +23,10 @@ function Product() {
   const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [options, setOptions] = useState([]);
+  const [optionsSub, setOptionsSub] = useState([]);
   const [selectedItem, setSelectedItem] = useState({});
   const [selectedCategory, setSelectedCategory] = useState({ label: t("SELECT_CATEGORY"), value: "" });
+  const [selectedSubCategory, setSelectedSubCategory] = useState({ label: t("SELECT_SUB_CATEGORY"), value: "" });
   const [isInitialized, setIsInitialized] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
@@ -39,6 +41,7 @@ function Product() {
     startDate: "",
     endDate: "",
     category: "",
+    subCategory: "",
     isReset: false,
     isFilter: false,
   });
@@ -49,7 +52,7 @@ function Product() {
 
   const allSubAdmin = async (data) => {
     try {
-      const { status, category, startDate, endDate, searchkey, isFilter } = filterData;
+      const { status, category, startDate, endDate, searchkey, isFilter, subCategory } = filterData;
 
       if ((data?.deletePage && category?.length >= 1) || (isFilter && category && data?.statusChange && category?.length >= 1)) {
         setPage(page - 1);
@@ -67,6 +70,7 @@ function Product() {
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         keyword: searchkey,
         category: category,
+        subCategory: subCategory,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
       };
@@ -98,9 +102,9 @@ function Product() {
     allSubAdmin();
   }, [filterData, page, sort]);
 
-  // useEffect(() => {
-  //   getCategories();
-  // }, []);
+  useEffect(() => {
+    getCategories();
+  }, []);
 
   const handleReset = () => {
     setSearchTerm("");
@@ -110,6 +114,7 @@ function Product() {
       startDate: "",
       endDate: "",
       category: "",
+      subCategory: "",
       isReset: true,
       isFilter: false,
     });
@@ -137,20 +142,35 @@ function Product() {
     });
   };
 
-  // const getCategories = async () => {
-  //   try {
-  //     const res = await apiGet(apiPath.categoryList);
-  //     if (res?.data?.success) {
-  //       setOptions(
-  //         res.data.results.map((item) => {
-  //           return { label: item.name, value: item._id };
-  //         })
-  //       );
-  //     }
-  //   } catch (error) {
-  //     console.log("error>>", error.message);
-  //   }
-  // };
+  const getCategories = async () => {
+    try {
+      const res = await apiGet(apiPath.categoryList);
+      if (res?.data?.success) {
+        setOptions(
+          res.data.results.map((item) => {
+            return { label: item.name, value: item._id };
+          })
+        );
+      }
+    } catch (error) {
+      console.log("error>>", error.message);
+    }
+  };
+
+  const getSubCategories = async () => {
+    try {
+      const res = await apiGet(apiPath.subCategoryList+'/'+selectedCategory?.value);
+      if (res?.data?.success) {
+        setOptionsSub(
+          res.data.results.map((item) => {
+            return { label: item.name, value: item._id };
+          })
+        );
+      }
+    } catch (error) {
+      console.log("error>>", error.message);
+    }
+  };
 
   useEffect(() => {
     if (!isInitialized) {
@@ -190,7 +210,7 @@ function Product() {
                       placeholder={t("SEARCH_BY_PRODUCT_NAME")}
                       setSearchTerm={setSearchTerm}
                       inputClass={
-                        "block w-[400px] p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        "block w-[220px] p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                       }
                     />
                   </div>
@@ -212,16 +232,43 @@ function Product() {
                       <option value="active">{t("O_ACTIVE")}</option>
                       <option value="inactive">{t("O_INACTIVE")}</option>
                     </select>
-                    {/* <ReactSelect
+                    <ReactSelect
                       name="category"
                       className="relative w-full ml-3 group "
                       // placeholder={<>{t("SELECT_CATEGORY")}</>}
                       options={options}
                       onChange={(e) => {
-                        setSelectedCategory(e);
+                        setSelectedCategory(e)
                         setFilterData({
                           ...filterData,
                           category: e.value,
+                        });
+                      }}
+                      styles={{
+                        control: (baseStyles, state) => ({
+                          ...baseStyles,
+                          // backgroundColor: state.isFocused
+                          //   ? "white"
+                          //   : "#E5E7EB",
+                          // height: "3.40rem",
+                          width: "200px",
+                          height: "8px",
+                          borderRadius:"0.5rem",
+                          borderWidth:"2px"
+                        }),
+                      }}
+                      value={selectedCategory}
+                    /> 
+                    <ReactSelect
+                      name="subCategory"
+                      className="relative w-full ml-3 group "
+                      // placeholder={<>{t("SELECT_CATEGORY")}</>}
+                      options={options}
+                      onChange={(e) => {
+                        setSelectedSubCategory(e);
+                        setFilterData({
+                          ...filterData,
+                          subCategory: e.value,
                         });
                       }}
                       styles={{
@@ -237,8 +284,8 @@ function Product() {
                           borderWidth: "2px",
                         }),
                       }}
-                      value={selectedCategory}
-                    /> */}
+                      value={selectedSubCategory}
+                    />
                   </div>
                   <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
