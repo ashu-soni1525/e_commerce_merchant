@@ -901,5 +901,6 @@
     "PRODUCT_MANAGER":"Product manager",
     "ADD_PRODUCT":"Add product",
     "SELECT_SUB_CATEGORY":"Select sub category",
-    "CATEGORY_IMAGE":"Category image"
+    "CATEGORY_IMAGE":"Category image",
+    "CATEGORY":"Category"
 }

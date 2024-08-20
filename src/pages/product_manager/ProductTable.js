@@ -51,13 +51,17 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
               <th scope="col" className="py-3 px-6">
                 {t("S.NO")}
               </th>
-              <OTableHead sort={sort} name={"SUPPLIER_NAME"} fieldName={"name"} setSort={setSort} />
-              
-              <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} />
-              <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} />
-              <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} />
-              <OTableHead sort={sort} name={"SALES_COMMISSION"} fieldName={"adminCommission"} setSort={setSort} />
-              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />
+              <th scope="col" className="py-3 px-6">
+                {t("PRODUCT_IMAGE")}
+              </th>
+              <OTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"fullName"} setSort={setSort} />
+              <th scope="col" className="py-3 px-6">
+                {t("CATEGORY")}
+              </th>
+              <th scope="col" className="py-3 px-6">
+                {t("SUB_CATEGORY")}
+              </th> 
+              <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} /> 
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
                 <th scope="col" className="text-center py-3 px-6 ">
                   {t("O_STATUS")}
@@ -76,16 +80,18 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
+                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(item=>(
+                    <img src={item} className="ml-3 h-24 w-24" />
+                  ))}</td>
                   <td className="py-2 px-3 border-r">{item?.fullName}</td>
-                  <td className="py-2 px-3 border-r">{item?.countryCode + "-" + item?.mobile}</td>
-                  <td className="py-2 px-3 border-r">{item?.email}</td>
+                  <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
+                  <td className="py-2 px-3 border-r">{item?.subCategoryDetails?.name}</td>
                   <td
                     className="py-2 px-3 border-r hover:underline cursor-pointer" 
                   >
                     <Rating name="read-only" value={item?.rating} precision={0.5} readOnly /> 
-                  </td>
-                  <td className="py-2 px-3 border-r">{item?.adminCommission}</td>
-                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
+                  </td> 
+                  {/* <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td> */}
                   {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
                     <td className="py-2 px-3 border-r text-center">
                       <label className="inline-flex relative items-center cursor-pointer" title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
