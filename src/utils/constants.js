@@ -35,13 +35,13 @@ export const months = [
 export const validationRules = {
   email: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
 
-  password: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+  password: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,16}$/,
   passwordMessage:
-    "Password must contain uppercase and lowercase characters, numbers, special character and must be minimum 8 character long.",
+    "Password must contain uppercase and lowercase characters, numbers, special character and must be minimum 8 and maximum 16 characters long.",
   confirmPasswordMessage:
-    "Confirm password must contain uppercase and lowercase characters, numbers, special character and must be minimum 8 character long.",
+    "Confirm password must contain uppercase and lowercase characters, numbers, special character and must be minimum 8 and maximum 16 characters long.",
   newPasswordMessage:
-    "New password must contain uppercase and lowercase characters, numbers, special character and must be minimum 8 character long.",
+    "New password must contain uppercase and lowercase characters, numbers, special character and must be minimum 8 and maximum 16 characters long.",
   characters: /^[a-zA-Z_ ]*$/,
   charactersMessage: "Only alphabets are allowed.",
   numbers: /^[0-9]*$/,

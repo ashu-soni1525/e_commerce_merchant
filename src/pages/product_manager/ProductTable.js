@@ -26,7 +26,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
       const payload = {
         status: item?.status === "inactive" ? "active" : "inactive",
       };
-      const path = `${apiPath.supplierStatus}/${item?._id}`;
+      const path = `${apiPath.productStatus}/${item?._id}`;
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
@@ -56,6 +56,9 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
               </th>
               <OTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"fullName"} setSort={setSort} />
               <th scope="col" className="py-3 px-6">
+                {t("PRODUCT_ID")}
+              </th>
+              <th scope="col" className="py-3 px-6">
                 {t("CATEGORY")}
               </th>
               <th scope="col" className="py-3 px-6">
@@ -75,19 +78,21 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
           <tbody>
             {country?.map((item, i) => (
               <>
-                <tr key={i} className="bg-white border-b cursor-pointer dark:bg-gray-800 dark:border-gray-700" onClick={() => handleAccordionOnOff(i)}>
+                <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                   {" "}
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
-                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(item=>(
+                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(({value})=>value).map(item=>(
                     <img src={item} className="ml-3 h-24 w-24" />
                   ))}</td>
                   <td className="py-2 px-3 border-r">{item?.fullName}</td>
+                  <td className="py-2 px-3 border-r">{item?.productId}</td>
                   <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
                   <td className="py-2 px-3 border-r">{item?.subCategoryDetails?.name}</td>
                   <td
                     className="py-2 px-3 border-r hover:underline cursor-pointer" 
+                    onClick={() => handleAccordionOnOff(i)}
                   >
                     <Rating name="read-only" value={item?.rating} precision={0.5} readOnly /> 
                   </td> 
