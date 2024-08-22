@@ -107,7 +107,7 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                     {i + 1 + 10 * (page - 1)}
                   </th>  
                    
-                  <td className="py-2 px-3 border-r flex justify-center"><img src={item?.file} className='h-20 w-20 rounded-full' alt="category"/></td>
+                  <td className="py-2 px-3 border-r flex justify-center"><img src={item?.file || '/images/user.png'} className='h-20 w-20 rounded-full' alt="category"/></td>
                   <td className='py-2 px-4 border-r'>{startCase(item?.categoryType)}</td> 
                   <td className='py-2 px-4 border-r'>{item?.name}</td>  
                   {(user?.permission?.[12]?.add ||
