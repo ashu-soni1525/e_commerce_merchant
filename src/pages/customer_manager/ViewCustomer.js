@@ -16,6 +16,7 @@ import { startCase } from "lodash";
 import { FaCircleArrowLeft } from "react-icons/fa6";
 import { BiSolidFileExport, BiReset } from "react-icons/bi";
 import SupplierInfoModal from "./SupplierInfoModal";
+import OImage from "components/reusable/OImage";
 
 function ViewCustomer() {
   const { t } = useTranslation();
@@ -194,7 +195,7 @@ function ViewCustomer() {
                   {getTableData(selectedUser?.fullName)}
                   {/* {getTableData(selectedUser?.profilePic)} */}
                   <td className={`py-2 px-4 border-r border dark:border-[#ffffff38] flex justify-center`}>
-                    <img className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic} alt="user" />
+                    <OImage className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic || '/images/user.png'} alt="user" />
                   </td>
                   {getTableData(`${selectedUser?.countryCode}-${selectedUser?.mobile}` || "N/A")}
                   {getTableData(selectedUser?.email || "N/A")}
