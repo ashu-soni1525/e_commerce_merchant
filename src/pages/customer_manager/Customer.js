@@ -56,6 +56,7 @@ function Customer() {
         keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        timezone:new Date().getTimezoneOffset()
       };
 
       const path = apiPath.customer;
@@ -74,7 +75,7 @@ function Customer() {
         page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
-        totalItems: resultStatus ? response.totalDocsCount : null,
+        totalItems: resultStatus ? response.totalDocs : null,
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
