@@ -56,6 +56,7 @@ function Customer() {
         keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        timezone:new Date().getTimezoneOffset()
       };
 
       const path = apiPath.customer;
