@@ -306,8 +306,142 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       type="textarea"
                       autoFocus
                       disable={type === "view"}
-                      register={register("address", {
-                        required: t("PLEASE_ENTER_ADDRESS"),
+                      register={register("firstName", {
+                        required: t("PLEASE_ENTER_FIRST_NAME"),
+                      })}
+                      errors={errors}
+                    />
+                  </div>
+                  <div className="px-2 mb-2">
+                    <OInputField
+                      name="lastName"
+                      inputLabel={
+                        <>
+                          {t("O_LAST_NAME")}
+                          <span className="text-red-500">*</span>
+                        </>
+                      }
+                      type="text"
+                      autoFocus
+                      wrapperClassName={"relative z-0 w-full group"}
+                      disable={type === "view"}
+                      register={register("lastName", {
+                        required: t("PLEASE_ENTER_LAST_NAME"),
+                      })}
+                      errors={errors}
+                    />
+                  </div>
+                  <div className="px-2 mb-2">
+                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                      {t("SELECT_COUNTRY")}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <Controller
+                      name="country"
+                      control={control}
+                      rules={{
+                        required: t("PLEASE_SELECT_COUNTRY"),
+                        onChange: (e) => {
+                          setValue("countryCode", countries.find((item) => item._id === e.target.value.value).countryCode);
+                        },
+                      }}
+                      render={({ field }) => (
+                        <Select
+                          {...field}
+                          className="relative  w-full group"
+                          isDisabled={type === "view"}
+                          placeholder={
+                            <>
+                              {t("SELECT_COUNTRY")}
+                              <span className="text-red-500">*</span>
+                            </>
+                          }
+                          styles={{
+                            control: (baseStyles, state) => ({
+                              ...baseStyles,
+                              // backgroundColor: state.isFocused
+                              //   ? "white"
+                              //   : "#E5E7EB",
+                              // height: "3.40rem",
+                              // width: "200px",
+                              height: "8px",
+                              borderRadius: "0.5rem",
+                              borderWidth: "2px",
+                            }),
+                          }}
+                          options={options}
+                        />
+                      )}
+                    />
+                    <ErrorMessage message={errors?.country?.message} />
+                  </div>
+                  <div className="px-2">
+                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                      {t("MOBILE_NUMBER")}
+                      <span className="text-red-500">*</span>
+                    </label>
+
+                    <OMobileNo disabled={!!!watch("countryCode") || type === "view"} control={control} errors={errors} setValue={setValue} countryCode={watch("countryCode")} isCountryCodeEditable={false} />
+                  </div>
+                  <div className="px-2 mb-2">
+                    <OInputField
+                      name="email"
+                      inputLabel={
+                        <>
+                          {t("EMAIL_ID")}
+                          <span className="text-red-500">*</span>
+                        </>
+                      }
+                      type="text"
+                      autoFocus
+                      wrapperClassName={"relative z-0 w-full group"}
+                      disable={type === "view"}
+                      register={register("email", formValidation.email)}
+                      errors={errors}
+                    />
+                  </div>
+                  <div className="px-2">
+                    <OInputField
+                      name="zipCode"
+                      inputLabel={
+                        <>
+                          {t("ZIPCODE")}
+                          <span className="text-red-500">*</span>
+                        </>
+                      }
+                      type="text"
+                      autoFocus
+                      wrapperClassName={"relative z-0 w-full group"}
+                      disable={type === "view"}
+                      register={register("zipCode", {
+                        required: t("PLEASE_ENTER_ZIPCODE"),
+                        // validate: (value) => { 
+                        //   const gbRegex = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
+                        //   const niRegex = /^BT\d{1,2} \d[A-Z]{2}$/i;
+                        //   const ieRegex = /^[A-Za-z]\d{2} [A-Za-z]\d{2}$/; 
+
+                        //   return gbRegex.test(value) || niRegex.test(value) || ieRegex.test(value) || t("INVALID_ZIP_CODE");
+                        // }
+                      })}
+                      errors={errors}
+                    />
+                  </div>
+                  <div className="px-2">
+                    <OInputField
+                      name="adminCommission"
+                      inputLabel={
+                        <>
+                          {t("COMMISSION")}
+                          <span className="text-red-500">*</span>
+                        </>
+                      }
+                      type="number"
+                      autoFocus
+                      wrapperClassName={"relative z-0 w-full group"}
+                      disable={type === "view"}
+                      register={register("adminCommission", {
+                        required: t("PLEASE_ENTER_COMMISSION"),
+                        validate:(value) => (value < 100 && value > 0) || t("COMMISSION_SHOULD_BE_BETWEEN_0_AND_100")
                       })}
                       errors={errors}
                     />

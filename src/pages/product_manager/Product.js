@@ -75,7 +75,7 @@ function Product() {
         sortType: sort.sortType,
       };
 
-      const path = apiPath.supplier;
+      const path = apiPath.product;
 
       const result = await apiGet(path, payload);
       const response = result?.data?.results;
@@ -155,11 +155,11 @@ function Product() {
     } catch (error) {
       console.log("error>>", error.message);
     }
-  };
-
-  const getSubCategories = async () => {
+  }; 
+  
+  const getSubCategories = async (id) => {
     try {
-      const res = await apiGet(apiPath.subCategoryList+'/'+selectedCategory?.value);
+      const res = await apiGet(apiPath.subCategoryList+'/'+id);
       if (res?.data?.success) {
         setOptionsSub(
           res.data.results.map((item) => {
@@ -243,6 +243,7 @@ function Product() {
                           ...filterData,
                           category: e.value,
                         });
+                        getSubCategories(e.value);
                       }}
                       styles={{
                         control: (baseStyles, state) => ({
@@ -263,7 +264,7 @@ function Product() {
                       name="subCategory"
                       className="relative w-full ml-3 group "
                       // placeholder={<>{t("SELECT_CATEGORY")}</>}
-                      options={options}
+                      options={optionsSub}
                       onChange={(e) => {
                         setSelectedSubCategory(e);
                         setFilterData({

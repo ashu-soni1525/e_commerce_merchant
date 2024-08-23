@@ -10,6 +10,10 @@ input[type=number] {
   -moz-appearance: textfield;
 }
 
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+
 
 .flatpickr-months .flatpickr-month {background-color: #4a24c2 !important }
 .flatpickr-current-month .flatpickr-monthDropdown-months{background-color: #4a24c2 !important}
