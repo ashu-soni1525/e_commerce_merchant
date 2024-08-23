@@ -176,7 +176,7 @@ function NotificationManager() {
                     <option value="">{t("ALL")}</option>
                     <option value="user">{t("USER")}</option>
                     <option value="supplier">{t("SUPPLIER")}</option>
-                  </select>
+                  </select> 
                   <button
                     type='button'
                     onClick={handleReset}

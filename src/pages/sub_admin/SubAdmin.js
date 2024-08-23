@@ -43,7 +43,7 @@ function SubAdmin() {
     isFilter: false
   })
   const [sort, setSort] = useState({
-    sortBy: 'createdAt',
+    sortKey: 'createdAt',
     sortType: 'desc'
   })
 
@@ -58,7 +58,7 @@ function SubAdmin() {
         startDate: startDate ? dayjs(startDate).format('YYYY-MM-DD') : null,
         endDate: endDate ? dayjs(endDate).format('YYYY-MM-DD') : null,
         keyword:  helpers.normalizeSpaces(searchKey)||null,
-        sortBy: sort.sortBy,
+        sortKey: sort.sortKey,
         sortType: sort.sortType
       }
 
@@ -187,7 +187,7 @@ function SubAdmin() {
               <div className='col-span-2 flex flex-wrap  items-center'>
                 <div className='flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0'>
                   <div className='relative flex items-center mb-3'>
-                    <OSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} placeholder={t('EMAIL_USERNAME_MOBILE_NUMBER')} />
+                    <OSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} placeholder={t('EMAIL_USERNAME_MOBILE_NUMBER')} inputClass='block w-full p-2 outline-none text-sm text-gray-900 2xl:min-w-[350px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500'/>
                   </div>
 
                   <ODateRangePicker

@@ -33,6 +33,10 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
               <OSubadminTableHead sort={sort} fieldName="adminId" setSort={setSort} name="O_ID" />
               <OSubadminTableHead name="FULL_NAME" fieldName="name" sort={sort} setSort={setSort} />
               <OSubadminTableHead name="O_EMAIL_ID" sort={sort} setSort={setSort} fieldName="email" />
+              <OSubadminTableHead name="COUNTRY_CODE" sort={sort} setSort={setSort} fieldName="countryCode" />
+              <th scope="col" className="py-3 px-6">
+                {t("MOBILE_NUMBER")}
+              </th>
               <th scope="col" className="py-3 px-6 text-center">
                 {t("ROLE_ASSIGNED")}
               </th>
@@ -63,6 +67,14 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900 font-bold">
                   {item?.email||'N/A'}
                 </td> 
+
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">
+                  {"+"+item?.countryCode||'N/A'}
+                </td> 
+
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">
+                  {item?.mobile || 'N/A'}
+                </td>
 
                 <td
                   className="py-2 px-4 border-r dark:border-[#ffffff38] hover:underline cursor-pointer font-bold text-slate-600 text-center"

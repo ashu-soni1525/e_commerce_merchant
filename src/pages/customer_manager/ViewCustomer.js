@@ -27,7 +27,7 @@ function ViewCustomer() {
   const [showSupllier, setShowSupllier] = useState(false);
   const [selectedUser, setSelecetdUser] = useState({});
   const [pageSize, setPageSize] = useState(10);
-  const [isDelete] = useState(false);  
+  const [isDelete] = useState(false);
   const [orders, setOrders] = useState([]);
   const [page, setPage] = useState(1);
   const [filterData, setFilterData] = useState({
@@ -73,7 +73,7 @@ function ViewCustomer() {
         sortBy: sort.sortBy,
         sortType: sort.sortType,
       };
- 
+
       const path = apiPath.orders;
       const result = await apiGet(path, payloadData);
       const response = result?.data?.results;
@@ -121,16 +121,16 @@ function ViewCustomer() {
     setPageSize(10);
   };
 
-  useEffect(() => { 
-      getOrderList()
-  }, [filterData, page, sort, pageSize])
+  useEffect(() => {
+    getOrderList();
+  }, [filterData, page, sort, pageSize]);
 
   // get all offer list end
 
   const handlePageClick = (event) => {
     const newPage = event.selected + 1;
     setPage(newPage);
-  }; 
+  };
 
   const handleDateChange = (start, end) => {
     setPage(1);
@@ -142,21 +142,19 @@ function ViewCustomer() {
     });
   };
 
-//   useEffect(() => {
-//       const timeoutId = setTimeout(() => {
-//         setPage(1);
-//         setFilterData({
-//           ...filterData, 
-//           searchKey: searchTerm,
-//           isFilter: true,
-//         });
-//       }, 500)
-//       return () => {
-//           clearTimeout(timeoutId)
-//       }
-//   }, [searchTerm])
-
- 
+  //   useEffect(() => {
+  //       const timeoutId = setTimeout(() => {
+  //         setPage(1);
+  //         setFilterData({
+  //           ...filterData,
+  //           searchKey: searchTerm,
+  //           isFilter: true,
+  //         });
+  //       }, 500)
+  //       return () => {
+  //           clearTimeout(timeoutId)
+  //       }
+  //   }, [searchTerm])
 
   const getTableData = (details, inputClass, onClick) => {
     return (
@@ -184,6 +182,7 @@ function ViewCustomer() {
                 <tr>
                   {getTableHeader("NAME_OF_THE_USER")}
                   {getTableHeader("PROFILE_PIC")}
+                  {getTableHeader("COUNTRY_CODE")}
                   {getTableHeader("PHONE_NUMBER")}
                   {getTableHeader("EMAIL_ID")}
                   {getTableHeader("REGISTERED_ON")}
@@ -195,12 +194,13 @@ function ViewCustomer() {
                   {getTableData(selectedUser?.fullName)}
                   {/* {getTableData(selectedUser?.profilePic)} */}
                   <td className={`py-2 px-4 border-r border dark:border-[#ffffff38] flex justify-center`}>
-                    <OImage className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic || '/images/user.png'} alt="user" />
+                    <OImage className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic || "/images/user.png"} alt="user" />
                   </td>
-                  {getTableData(`${selectedUser?.countryCode}-${selectedUser?.mobile}` || "N/A")}
+                  {getTableData("+" + selectedUser?.countryCode || "N/A")}
+                  {getTableData(selectedUser?.mobile || "N/A")}
                   {getTableData(selectedUser?.email || "N/A")}
                   {getTableData(helpers?.getDateAndTime(selectedUser?.createdAt))}
-                  {getTableData(selectedUser?.supplier ? t("O_SUPPLIER") : t("OWN"), "hover:underline cursor-pointer", () => setShowSupllier(!showSupllier))}
+                  {getTableData(selectedUser?.supplier ? t("O_SUPPLIER") : t("OWN"), selectedUser?.supplier && "hover:underline cursor-pointer", () => selectedUser?.supplier && setShowSupllier(!showSupllier))}
                 </tr>
               </tbody>
             </table>
@@ -225,7 +225,7 @@ function ViewCustomer() {
               // editViewBanner={editViewBanner}
               page={page}
               setSort={setSort}
-              sort={sort} 
+              sort={sort}
               pageSize={pageSize}
             />
             <div className="flex justify-between">

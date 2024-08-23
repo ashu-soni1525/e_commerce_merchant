@@ -329,7 +329,7 @@ const SubAdd = () => {
                       style={{ borderRadius: '20px' }}
                       country={countryCode}
                       enableSearch
-                      onlyCountries={['in']}
+                      onlyCountries={['ie', 'gb', 'in']}
                       countryCodeEditable={false}
                       disabled={item?.type === 'view'}
                     />
