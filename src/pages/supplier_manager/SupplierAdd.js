@@ -31,7 +31,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const formValidation = FormValidation();
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
-    data.mobile = data.mobile.slice(data.countryCode.length) 
+    data.mobile = isEmpty(selectedItem) ? data.mobile.slice(data.countryCode.length) : data.mobile.slice(selectedItem?.countryCode.length)
     try {
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.supplier + "/" + selectedItem?._id, { ...data, country: data?.country?.value }) : await apiPost(apiPath.supplier, { ...data, country: data?.country?.value });
       if (res.data.success) {
@@ -70,7 +70,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
       setValue("firstName", selectedItem?.firstName);
       setValue("lastName", selectedItem?.lastName);
       setValue("isWithInTheSystem", String(selectedItem?.isWithInTheSystem));
-      setValue("mobile", selectedItem?.countryCode+selectedItem?.mobile);
+      setValue("mobile", selectedItem?.countryCode+selectedItem?.mobile); 
       setValue("email", selectedItem?.email);
       setValue("zipCode", selectedItem?.zipCode);
       setValue("adminCommission", selectedItem?.adminCommission);
@@ -225,7 +225,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         <span className="text-red-500">*</span>
                       </label>
 
-                      <OMobileNo disabled={!!!watch("countryCode") || type === "view"} control={control} errors={errors} setValue={setValue} countryCode={watch("countryCode")} isCountryCodeEditable={false} />
+                      <OMobileNo disabled={!!!watch("country") || type === "view"} control={control} errors={errors} setValue={setValue} countryCode={watch("countryCode")} isCountryCodeEditable={false} />
                     </div>
                     <div className="px-2 mb-2">
                       <OInputField
