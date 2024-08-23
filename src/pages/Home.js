@@ -273,17 +273,17 @@ function Home() {
           </div>
         </div>
         <div className="sale_report grid pt-10 3xl:grid-cols-4 gap-y-10 gap-4 gap-x-10 2xl:grid-cols-4 sm:grid-cols-2 mb-7 ">
-          {/* <Link to="/users"> */}
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <FaUserTie />
-            </span>
-          </div>
-          {/* </Link> */}
+          <Link to="/customer-manager">
+            <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
+              <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
+                <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
+                <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</span>
+              </h3>
+              <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
+                <FaUserTie />
+              </span>
+            </div>
+          </Link>
           <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
             <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
               <OCountUp value={dashboardDetails?.totalNumberOfCustomersBySupplier} />
@@ -294,27 +294,30 @@ function Home() {
               <FaUserTie />
             </span>
           </div>
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              <OCountUp value={dashboardDetails?.totalNumberOfSuppliers} />
+          <Link to="/supplier-manager">
+            <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
+              <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
+                <OCountUp value={dashboardDetails?.totalNumberOfSuppliers} />
 
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_SUPPLIERS")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <FaUserTie />
-            </span>
-          </div>
+                <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_SUPPLIERS")}</span>
+              </h3>
+              <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
+                <FaUserTie />
+              </span>
+            </div>
+          </Link>
+          <Link to="/sub-admin-manager">
+            <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
+              <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
+                <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
 
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
-
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NO_OF_SUBADMIN")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <FaUserTie />
-            </span>
-          </div>
+                <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NO_OF_SUBADMIN")}</span>
+              </h3>
+              <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
+                <FaUserTie />
+              </span>
+            </div>
+          </Link>
           <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
             <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
               {helpers.formattedAmount(dashboardDetails?.totalEarnings)}

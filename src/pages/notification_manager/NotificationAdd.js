@@ -105,7 +105,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
       const path = apiPath.searchUsers;
       const result = await apiGet(path, payload);
       if (result?.data?.success) {
-        const formattedOption = result?.data?.results?.map((res) => { return ({ label: `${res?.name + ',' + '(' + res?.email + ')'}`, value: res?._id }) })
+        const formattedOption = result?.data?.results?.map((res) => { return ({ label: `${res?.name} (${res?.email}) (${res?.role})`, value: res?._id }) })
         setUsersSuggestion(formattedOption)
 
       }
@@ -157,6 +157,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                       wrapperClassName=""
                       name="title"
                       placeholder={t('ENTER_TITLE')}
+                      maxLength={200}
                       inputLabel={
                         <>
                           {t("O_TITLE")}
@@ -166,7 +167,21 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                       type="text"
                       autoFocus
                       disable={type === "view"}
-                      register={register("title", formValidation.title)}
+                      register={register("title", {
+                        required: t("PLEASE_ENTER_TITLE"),
+                        minLength: {
+                          value: 2,
+                          message: "Title should contains at least 2 characters.",
+                        },
+                        maxLength: {
+                          value: 200,
+                          message: "Title should not exceed 200 characters.",
+                        },
+                        validate: {
+                          whiteSpace: (value) =>
+                            value.trim() ? true : t("WHITE_SPACES_NOT_ALLOWED"),
+                        },
+                      })}
                       errors={errors}
                     />
                   </div>
@@ -182,6 +197,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                         </>
                       }
                       type="textarea"
+                      maxLength={300}
                       disabled={type === "view"}
                       register={register(
                         "description",

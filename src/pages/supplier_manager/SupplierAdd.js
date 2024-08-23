@@ -31,7 +31,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const formValidation = FormValidation();
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
-    data.countryCode = "+" + data.countryCode;
+    data.mobile = data.mobile.slice(data.countryCode.length) 
     try {
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.supplier + "/" + selectedItem?._id, { ...data, country: data?.country?.value }) : await apiPost(apiPath.supplier, { ...data, country: data?.country?.value });
       if (res.data.success) {
@@ -148,6 +148,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         }
                         type="text"
                         autoFocus
+                        maxLength={50}
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("firstName", {
@@ -166,7 +167,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                           </>
                         }
                         type="text"
-                        autoFocus
+                        maxLength={50}
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("lastName", {
@@ -236,8 +237,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                             <span className="text-red-500">*</span>
                           </>
                         }
-                        type="text"
-                        autoFocus
+                        type="text" 
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("email", formValidation.email)}
@@ -253,8 +253,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                             <span className="text-red-500">*</span>
                           </>
                         }
-                        type="text"
-                        autoFocus
+                        type="text" 
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("zipCode", {
@@ -281,8 +280,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                             <span className="text-red-500">*</span>
                           </>
                         }
-                        type="number"
-                        autoFocus
+                        type="number" 
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("adminCommission", {
@@ -303,175 +301,40 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                           <span className="text-red-500">*</span>
                         </>
                       }
-                      type="textarea"
-                      autoFocus
+                      type="textarea" 
                       disable={type === "view"}
-                      register={register("firstName", {
-                        required: t("PLEASE_ENTER_FIRST_NAME"),
-                      })}
-                      errors={errors}
-                    />
-                  </div>
-                  <div className="px-2 mb-2">
-                    <OInputField
-                      name="lastName"
-                      inputLabel={
-                        <>
-                          {t("O_LAST_NAME")}
-                          <span className="text-red-500">*</span>
-                        </>
-                      }
-                      type="text"
-                      autoFocus
-                      wrapperClassName={"relative z-0 w-full group"}
-                      disable={type === "view"}
-                      register={register("lastName", {
-                        required: t("PLEASE_ENTER_LAST_NAME"),
-                      })}
-                      errors={errors}
-                    />
-                  </div>
-                  <div className="px-2 mb-2">
-                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                      {t("SELECT_COUNTRY")}
-                      <span className="text-red-500">*</span>
-                    </label>
-                    <Controller
-                      name="country"
-                      control={control}
-                      rules={{
-                        required: t("PLEASE_SELECT_COUNTRY"),
-                        onChange: (e) => {
-                          setValue("countryCode", countries.find((item) => item._id === e.target.value.value).countryCode);
-                        },
-                      }}
-                      render={({ field }) => (
-                        <Select
-                          {...field}
-                          className="relative  w-full group"
-                          isDisabled={type === "view"}
-                          placeholder={
-                            <>
-                              {t("SELECT_COUNTRY")}
-                              <span className="text-red-500">*</span>
-                            </>
-                          }
-                          styles={{
-                            control: (baseStyles, state) => ({
-                              ...baseStyles,
-                              // backgroundColor: state.isFocused
-                              //   ? "white"
-                              //   : "#E5E7EB",
-                              // height: "3.40rem",
-                              // width: "200px",
-                              height: "8px",
-                              borderRadius: "0.5rem",
-                              borderWidth: "2px",
-                            }),
-                          }}
-                          options={options}
-                        />
-                      )}
-                    />
-                    <ErrorMessage message={errors?.country?.message} />
-                  </div>
-                  <div className="px-2">
-                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                      {t("MOBILE_NUMBER")}
-                      <span className="text-red-500">*</span>
-                    </label>
-
-                    <OMobileNo disabled={!!!watch("countryCode") || type === "view"} control={control} errors={errors} setValue={setValue} countryCode={watch("countryCode")} isCountryCodeEditable={false} />
-                  </div>
-                  <div className="px-2 mb-2">
-                    <OInputField
-                      name="email"
-                      inputLabel={
-                        <>
-                          {t("EMAIL_ID")}
-                          <span className="text-red-500">*</span>
-                        </>
-                      }
-                      type="text"
-                      autoFocus
-                      wrapperClassName={"relative z-0 w-full group"}
-                      disable={type === "view"}
-                      register={register("email", formValidation.email)}
-                      errors={errors}
-                    />
-                  </div>
-                  <div className="px-2">
-                    <OInputField
-                      name="zipCode"
-                      inputLabel={
-                        <>
-                          {t("ZIPCODE")}
-                          <span className="text-red-500">*</span>
-                        </>
-                      }
-                      type="text"
-                      autoFocus
-                      wrapperClassName={"relative z-0 w-full group"}
-                      disable={type === "view"}
-                      register={register("zipCode", {
-                        required: t("PLEASE_ENTER_ZIPCODE"),
-                        // validate: (value) => { 
-                        //   const gbRegex = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
-                        //   const niRegex = /^BT\d{1,2} \d[A-Z]{2}$/i;
-                        //   const ieRegex = /^[A-Za-z]\d{2} [A-Za-z]\d{2}$/; 
-
-                        //   return gbRegex.test(value) || niRegex.test(value) || ieRegex.test(value) || t("INVALID_ZIP_CODE");
-                        // }
-                      })}
-                      errors={errors}
-                    />
-                  </div>
-                  <div className="px-2">
-                    <OInputField
-                      name="adminCommission"
-                      inputLabel={
-                        <>
-                          {t("COMMISSION")}
-                          <span className="text-red-500">*</span>
-                        </>
-                      }
-                      type="number"
-                      autoFocus
-                      wrapperClassName={"relative z-0 w-full group"}
-                      disable={type === "view"}
-                      register={register("adminCommission", {
-                        required: t("PLEASE_ENTER_COMMISSION"),
-                        validate:(value) => (value < 100 && value > 0) || t("COMMISSION_SHOULD_BE_BETWEEN_0_AND_100")
+                      register={register("address", {
+                        required: t("PLEASE_ENTER_ADDRESS"),
                       })}
                       errors={errors}
                     />
                   </div>
                 </div>
+                <div className="dark:bg-LightBlue flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
+                  <button
+                    className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                    type="button"
+                    title={t("O_BACK")}
+                    onClick={() => {
+                      handleCategory(false);
+                      setSelectedItem({});
+                    }}
+                  >
+                    {t("O_BACK")}
+                  </button>
+                  {addMerchantLoading ? (
+                    <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                      <div className="loading-spinner"></div>
+                    </div>
+                  ) : (
+                    type !== "view" && (
+                      <button title={t("O_SUBMIT")} className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150" type="submit">
+                        {t("O_SUBMIT")}
+                      </button>
+                    )
+                  )}
+                </div>
               </form>
-              <div className="dark:bg-LightBlue flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
-                <button
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
-                  type="button"
-                  title={t("O_BACK")}
-                  onClick={() => {
-                    handleCategory(false);
-                    setSelectedItem({});
-                  }}
-                >
-                  {t("O_BACK")}
-                </button>
-                {addMerchantLoading ? (
-                  <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
-                    <div className="loading-spinner"></div>
-                  </div>
-                ) : (
-                  type !== "view" && (
-                    <button title={t("O_SUBMIT")} className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150" type="submit">
-                      {t("O_SUBMIT")}
-                    </button>
-                  )
-                )}
-              </div>
             </div>
           </div>
         </div>
