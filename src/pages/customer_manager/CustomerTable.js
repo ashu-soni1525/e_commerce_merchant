@@ -46,6 +46,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               {t('S.NO')}
               </th>  
               <OTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"fullName"} setSort={setSort} /> 
+              <OTableHead sort={sort} name={"COUNTRY_CODE"} fieldName={"countryCode"} setSort={setSort} /> 
               <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} /> 
               <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} /> 
               <OTableHead sort={sort} name={"NO_OF_ORDERS"} fieldName={"orders"} setSort={setSort} /> 
@@ -53,7 +54,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               {t('ADDED_BY')}
               </th>  
               <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} /> 
-              {(user?.permission?.[12]?.add ||
+              {(manager?.add ||
                 user?.permission?.length === 0) && (
                   <th scope='col' className='text-center py-3 px-3 '>
                     {t('O_STATUS')}
@@ -78,7 +79,8 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   </th>  
                    
                   <td className='py-2 px-3 border-r'>{item?.fullName}</td>  
-                  <td className='py-2 px-3 border-r'>{item?.countryCode}-{item?.mobile}</td> 
+                  <td className='py-2 px-3 border-r'>{"+"+item?.countryCode}</td>  
+                  <td className='py-2 px-3 border-r'>{item?.mobile}</td> 
                   <td className='py-2 px-3 border-r'>{item?.email}</td>  
                   <td className='py-2 px-3 border-r'>{item?.orders}</td>  
                   <td className='py-2 px-3 border-r'>{item?.supplier ? t("O_SUPPLIER") : t("OWN")}</td>  

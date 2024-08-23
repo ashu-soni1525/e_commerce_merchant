@@ -80,7 +80,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                 {t('CATEGORY_NAME')}
               </th>  
               <OTableHead sort={sort} name={"SUB_CATEGORY_NAME"} fieldName={"name"} setSort={setSort} /> 
-              {(user?.permission?.[12]?.add ||
+              {(manager?.add ||
                 user?.permission?.length === 0) && (
                   <th scope='col' className='text-center py-3 px-6 '>
                     {t('O_STATUS')}
@@ -105,7 +105,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                   </th>  
                   <td className='py-2 px-6 border-r'>{item?.categoryDetails?.name}</td> 
                   <td className='py-2 px-6 border-r'>{item?.name}</td>  
-                  {(user?.permission?.[12]?.add ||
+                  {(manager?.add ||
                     user?.permission?.length === 0) && (
                       <td className='py-2 px-6 border-r text-center'>
                         <label

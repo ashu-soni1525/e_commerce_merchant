@@ -7,9 +7,8 @@ import ErrorMessage from "../ErrorMessage";
 import { useTranslation } from "react-i18next";
 
 const countryMapping = {
-  '44': 'gb',   // United Kingdom
-  '353': 'ie',  // Ireland
-  // Add more mappings as needed
+  '44': 'gb',  
+  '353': 'ie',  
 };
 
 function OMobileNo({ control, disabled, errors, setValue, countryCode, isCountryCodeEditable }) {
