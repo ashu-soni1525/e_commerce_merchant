@@ -9,7 +9,7 @@ const generateManager = (manager, options = {}) => ({
 });
 
 const Permission = [
-  generateManager("dashboard", { shownAdd: true, shownAll: true }),
+  // generateManager("dashboard", { shownAdd: true, shownAll: true }),
   // generateManager("user_manager", { shownAdd: true, shownAll: true }),
   generateManager("subAdmin_manager", { shownAdd: true, shownAll: true }),
   // generateManager("offer_manager", { shownAdd: true, shownAll: true }), 
@@ -26,7 +26,7 @@ const Permission = [
   generateManager("sub-category-manager", { shownAdd: true, shownAll: true }),
   generateManager("customer-manager", { shownAdd: true, shownAll: true }),
   generateManager("supplier-manager", { shownAdd: true, shownAll: true }),
-  generateManager("product-manager", { shownAdd: true, shownAll: true }),
+  // generateManager("product-manager", { shownAdd: true, shownAll: true }),
 
 ];
 

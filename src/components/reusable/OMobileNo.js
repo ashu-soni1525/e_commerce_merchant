@@ -82,7 +82,7 @@ function OMobileNo({ control, disabled, errors, setValue, countryCode, isCountry
             }}
             style={{ borderRadius: "75px" }}
             country={countryMapping[countryCode]||"ie"}
-            enableSearch
+            enableSearch={false}
             countryCodeEditable={isCountryCodeEditable}
             disabled={disabled}
           />

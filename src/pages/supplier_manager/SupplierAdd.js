@@ -69,10 +69,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     if (!isEmpty(selectedItem)) {
       setValue("firstName", selectedItem?.firstName);
       setValue("lastName", selectedItem?.lastName);
-      setValue("countryCode", selectedItem?.countryCode);
       setValue("isWithInTheSystem", String(selectedItem?.isWithInTheSystem));
+      setValue("mobile", selectedItem?.countryCode+selectedItem?.mobile);
       setValue("email", selectedItem?.email);
-      setValue("mobile", selectedItem?.mobile);
       setValue("zipCode", selectedItem?.zipCode);
       setValue("adminCommission", selectedItem?.adminCommission);
       setValue("address", selectedItem?.address);
@@ -86,7 +85,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
         options.find((item) => item.value === selectedItem?.country)
       );
     }
-  }, [options]);
+  }, [options]); 
 
   return (
     <div>
