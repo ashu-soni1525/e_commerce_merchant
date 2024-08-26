@@ -53,7 +53,7 @@ const EditStaticContent = () => {
           notification.error(result?.data.message);
         }
       } else {
-        notification.error("Please enter description");
+        notification.error(t("DESCRIPTION_IS_REQUIRED"));
       }
     } catch (error) {
       console.error("error in get all users list==>>>>", error);

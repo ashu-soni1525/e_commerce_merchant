@@ -15,6 +15,7 @@ import { FaEdit } from 'react-icons/fa'
 import helpers from 'utils/helpers'
 import { startCase } from 'lodash'
 import { IoCaretBackCircleOutline } from 'react-icons/io5'
+import ErrorMessage from 'components/ErrorMessage'
 
 export default function AddEditEmail() {
   const { t } = useTranslation()
@@ -78,6 +79,13 @@ export default function AddEditEmail() {
           name={name}
           control={controlField}
           defaultValue={defaultValue}
+          rules={{
+            required:t("CONTENT_IS_REQUIRED"),
+            validate: (value) => {
+              const strippedContent = value.replace(/<[^>]*>?/gm, '').trim(); // Remove HTML tags and trim whitespace
+            return strippedContent.length > 0 || t("CONTENT_IS_REQUIRED");
+            }
+          }}
           render={({ field }) => (
             <>
               <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>
@@ -107,6 +115,7 @@ export default function AddEditEmail() {
                 {...field}
                 readOnly={readOnly}
               />
+              <ErrorMessage message={errors?.[name]?.message} />
             </>
           )}
         />
