@@ -908,5 +908,7 @@
     "UPLOAD_PRODUCT_IMAGES":"Upload product images (upto 3)",
     "PRODUCT_ID":"Product ID",
     "PLEASE_SELECT_PDF_FILE":"Please select a PDF file.",
-    "ONLY_PDF_FILES_ARE_ALLOWED":"Only PDF files are allowed."
+    "ONLY_PDF_FILES_ARE_ALLOWED":"Only PDF files are allowed.",
+    "CONTENT_IS_REQUIRED":"Content is required.",
+    "DESCRIPTION_IS_REQUIRED":"Description is required."
 }

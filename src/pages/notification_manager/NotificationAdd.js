@@ -88,7 +88,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
       setValue("title", item?.title)
       setValue("description", item?.description)
       setAvailableFor(item?.sendTo)
-      setSelectedUsers(item?.user)
+      setSelectedUsers({label: item?.userData?.firstName +" "+ item?.userData?.lastName, value: ""})
     }
     return () => {
       clearTimeout(timeoutId);
