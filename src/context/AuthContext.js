@@ -52,7 +52,7 @@ export const AuthProvider = ({ children }) => {
       text.split('').map(textToChars).map(applySaltToChar).map(byteHex).join('')
   }
   const myCipher = cipher('mySecretSalt')
-  const loginUser = async (body,setLoginError) => {
+  const loginUser = async (body) => {
     document.getElementById('loader').classList.remove('hidden')
     const { status, data } = await apiPost(
       apiPath.loginUser,
@@ -84,10 +84,10 @@ export const AuthProvider = ({ children }) => {
           notification.success(data?.message)
 
         }
-        setLoginError(false)
+        // setLoginError(false)
       } else {
         notification.error(data.message)
-        setLoginError(true)
+        // setLoginError(true)
       }
     }
     document.getElementById('loader').classList.add('hidden')
