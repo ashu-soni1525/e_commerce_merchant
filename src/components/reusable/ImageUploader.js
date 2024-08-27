@@ -13,8 +13,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
     const fileArray = Array.from(files); 
     fileArray.forEach((file, fileIndex) => {
       if (file && file.type.startsWith("image/")) {
-        preassignUrlApi(file.type, file.name);
-        const reader = new FileReader();
+        preassignUrlApi(file.type, file.name); 
         setImageSrc((prev) => {
           const newImages = [...prev];
           const firstDefaultIndex = newImages.findIndex((item) => item.value === defaultImage); 
@@ -43,10 +42,10 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
     setFiles((prev) => [...prev, ...Array.from(e.target.files)]);
   };
 
-  const preassignUrlApi = async (type, name) => {
+  const preassignUrlApi = async (typee, name) => {
     try {
       const payloadPre = {
-        contentType: type,
+        contentType: typee,
         folder: "product",
       };
       const path = apiPath.generatePreSignUrl;
@@ -85,13 +84,8 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
     }); 
   };
 
-  // useEffect(() => {
-  //   handleFileChange(files);
-  // }, [files]); 
-
   useEffect(() => {     
-    if (!isEmpty(images) && !isDirty) {
-      // images.map((image) => {
+    if (!isEmpty(images) && !isDirty) { 
         setImageSrc((prev) => {
           const newImages = [...prev];
           images.forEach((image) => {
@@ -101,13 +95,12 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
             }
           });
           return newImages;
-        });
-      // });
-      setKey((prev) => {
+        }); 
+      setKey(() => {
         const keyArr = images.map((obj) => {
           const index = obj.value.indexOf("amazonaws.com/");
           return {
-            ...obj, // Keep the key and other properties unchanged
+            ...obj,
             value: index !== -1 ? obj.value.substring(index + "amazonaws.com/".length) : obj.value,
           };
         });

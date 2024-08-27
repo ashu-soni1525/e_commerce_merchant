@@ -43,7 +43,7 @@ function Category () {
     sortType: 'desc'
   }) 
 
-  const allSubAdmin = async data => {
+  const getAllCategory = async data => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData
 
@@ -93,7 +93,7 @@ function Category () {
   } 
 
   useEffect(() => {
-    allSubAdmin()
+    getAllCategory()
   }, [filterData, page, sort])
 
   const handleReset = () => {
@@ -226,7 +226,7 @@ function Category () {
             </form>
             <CategoryTable
               country={category} 
-              allSubAdmin={allSubAdmin}
+              getAllCategory={getAllCategory}
               page={page}
               setSort={setSort}
               sort={sort}
@@ -249,7 +249,7 @@ function Category () {
       </div>
             {
               addShowModal && <CategoryAdd 
-              allCountry={allSubAdmin}
+              allCountry={getAllCategory}
               handleCategory={setADDShowModal}
               selectedItem={selectedItem}
               setSelectedItem={setSelectedItem}

@@ -11,7 +11,7 @@ import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 
-const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -25,40 +25,12 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        allSubAdmin({ statusChange: 1 });
+        getAllCategory({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
     }
-  };
-
-  const tableColumns = (label, key) => (
-    <th
-      scope="col"
-      className="py-3 px-6 cursor-pointer"
-      onClick={() => {
-        if (sort.sortKey === key && sort.sortType === "asc") {
-          setSort({
-            sortKey: key,
-            sortType: "desc",
-          });
-        } else {
-          setSort({
-            sortKey: key,
-            sortType: "asc",
-          });
-        }
-      }}
-    >
-      <div className="justify-start flex ">
-        <span>{label} </span>
-        <span>
-          {sort.sortKey === key && sort.sortType === "asc" && <BsArrowUpShort className="w-4 h-4" />}
-          {sort.sortKey === key && sort.sortType === "desc" && <BsArrowUpShort className="rotate-180 w-4 h-4" />}
-        </span>
-      </div>
-    </th>
-  );
+  }; 
 
   return (
     <div className="p-3">
@@ -75,13 +47,10 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               <th scope="col" className="py-3 text-left px-6 ">
                 {t("CLASSIFICATION_OF_CATGORY")}
               </th>
-              <OTableHead sort={sort} name={"CATEGORY_NAME"} fieldName={"name"} setSort={setSort} />
-              {/* {(manager?.add ||
-                user?.permission?.length === 0) && ( */}
+              <OTableHead sort={sort} name={"CATEGORY_NAME"} fieldName={"name"} setSort={setSort} /> 
               <th scope="col" className="text-center py-3 px-6 ">
                 {t("O_STATUS")}
-              </th>
-              {/* )} */}
+              </th> 
               <th scope="col" className="py-3 px-6 text-center">
                 {t("O_ACTION")}
               </th>
