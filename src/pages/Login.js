@@ -46,7 +46,7 @@ function Login() {
       window?.localStorage.removeItem("email");
       window?.localStorage.removeItem("password");
     }   
-    await loginUser(data, setLoginError);
+    await loginUser(data);
 
 
   };
