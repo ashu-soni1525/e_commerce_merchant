@@ -127,34 +127,36 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white text-center">
+                          <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900 dark:text-white text-center">
                             {i + 1 + pageSize * (paginationObj?.page - 1)}
                           </th>
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">{helpers.orOperator(startCase(item?.title), "N/A")}</td>
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">{helpers.getDateAndTime(item?.createdAt)}</td>
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">{helpers.getDateAndTime(item?.updatedAt)}</td>
-                          {/* {(manager?.add || user?.role === "admin") && ( */}
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
-                            <label className={`inline-flex relative items-center cursor-pointer ${(!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                            <label
+                              className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length === 0), "opacity-50 cursor-not-allowed", "")}`}
+                              title={helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}
+                            >
                               <input
                                 type="checkbox"
                                 className="sr-only peer"
                                 checked={item?.status === "active"}
-                                disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0}
-                                onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                                disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length === 0)}
+                                onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked , "active" , "inactive")} "${item.name}"?`, item, handelStatusChange)}
                               />
                               <div
                                 className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                                  (!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                                  helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
                                 }`}
                               />
                             </label>
                           </td>
-                          {/* )} */}
                           <td className="py-2 px-4 border-l">
                             <div className="">
                               <ul className="flex justify-center">
-                                {(manager?.view || user?.role === "admin") && (
+                                {helpers.andOperator(
+                                  manager?.view || user?.role === "admin",
                                   <li onClick={() => handelEdit(item, "view")} className="px-2 py-2  hover:text-gradientTo">
                                     <button title={t("FAQS_EDIT_FAQS")}>
                                       <AiFillEye className="w-5 h-5 text-slate-600" />
@@ -169,25 +171,6 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                                     </button>
                                   </li>
                                 )}
-
-                                {/* {helpers.andOperator((manager?.delete || user?.role === "admin"), (
-                                  <li
-                                    onClick={(e) =>
-                                      helpers.alertFunction(
-                                        `Are you sure want to delete '${item.title}'?`,
-                                        item,
-                                        handelDelete,
-                                        true
-                                      )
-                                    }
-                                    className="px-2 py-2 hover:bg-white hover:text-gradientTo"
-                                  >
-                                    <button title={t("DELETE_FAQS")}>
-
-                                      <AiFillDelete className="w-5 h-5 text-red-600" />{" "}
-                                    </button>
-                                  </li>
-                                ))} */}
                               </ul>
                             </div>
                           </td>
@@ -196,7 +179,7 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                     </Draggable>
                   ))}
 
-                  {isEmpty(FAQs) && (
+                  {helpers.andOperator(isEmpty(FAQs) , 
                     <tr className="bg-white text-center border-b dark:bg-gray-800 dark:border-gray-700">
                       <td className="py-2 px-4 border-r dark:border-[#ffffff38]" colSpan={7}>
                         {t("O_NO_RECORD_FOUND")}
