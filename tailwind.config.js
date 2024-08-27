@@ -11,10 +11,10 @@ module.exports = {
     },
     extend: {
       colors: {
-        DarkBlue: "#631bd1", // Buttons Hover
-        gradientTo: "#4a24c2", //  Buttons
-        gradpurple: "#4a24c2", // Sidebar Gradiant
-        gradientFrom: "#000", // Sidebar Gradiant
+        DarkBlue: "rgba(240, 126, 0, 0.95)", // Buttons Hover
+        gradientTo: "#F07E00", //  Buttons
+        gradpurple: "#F07E00", // Sidebar Gradiant
+        gradientFrom: "#ee3532", // Sidebar Gradiant
         sideBarNavColor: "#ffffff",
         sideBarNavActiveColor: "#ffffff",
       },

@@ -14,6 +14,7 @@ import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
+import helpers from "utils/helpers";
 
 const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -212,7 +213,10 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       wrapperClassName={"relative z-0 mb-2 w-full group"}
                       disable={type==="view"}
                       register={register("name", {
-                        required: t("CATEGORY_NAME_IS_REQUIRED"),
+                        required: t("CATEGORY_NAME_IS_REQUIRED"), 
+                        onChange: ({target:{value}})=> {
+                          setValue("name", value.trim()) 
+                        }, 
                       })}
                       errors={errors}
                     />

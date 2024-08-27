@@ -152,6 +152,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         disable={type === "view"}
                         register={register("firstName", {
                           required: t("PLEASE_ENTER_FIRST_NAME"),
+                          onChange: ({target:{value}})=> {
+                            setValue("firstName", value.trim()) 
+                          }, 
                         })}
                         errors={errors}
                       />
@@ -171,6 +174,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         disable={type === "view"}
                         register={register("lastName", {
                           required: t("PLEASE_ENTER_LAST_NAME"),
+                          onChange: ({target:{value}})=> {
+                            setValue("lastName", value.trim()) 
+                          }, 
                         })}
                         errors={errors}
                       />
@@ -257,6 +263,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         disable={type === "view"}
                         register={register("zipCode", {
                           required: t("PLEASE_ENTER_ZIPCODE"),
+                          onChange: ({target:{value}})=> {
+                            setValue("zipCode", value.trim()) 
+                          }, 
                           validate: (value) => {
                             // const gbRegex = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
                             // const niRegex = /^BT\d{1,2} \d[A-Z]{2}$/i;
@@ -304,6 +313,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       disable={type === "view"}
                       register={register("address", {
                         required: t("PLEASE_ENTER_ADDRESS"),
+                        onChange: ({target:{value}})=> {
+                          setValue("address", value.trim()) 
+                        }, 
                       })}
                       errors={errors}
                     />

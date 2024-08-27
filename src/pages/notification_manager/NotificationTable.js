@@ -36,7 +36,7 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
                 <td className="py-2 px-6 border-r text-center">{startCase(item?.description) || "N/A"}</td>
                 <td className="py-2 px-6 border-r w-60 text-center">
                   {helpers.ternaryCondition(item?.sendTo == "all", "All Users", startCase(item?.sendTo)) || "N/A"}{" "}
-                  {item?.sendTo !== "all" && !isEmpty(item?.userData) && <span className="font-bold text-slate-600">({startCase(item?.userData?.firstName || "N/A") + " " + startCase(item?.userData?.lastName) || ""})</span>}
+                  {item?.sendTo !== "all" && !isEmpty(item?.userData) && <span className="font-bold text-slate-600">{"("+startCase(item?.userData?.firstName || "N/A") + " " + startCase(item?.userData?.lastName)+")"+ ` (${item?.userData?.userType})` || ""}</span>}
                 </td>
                 <td className="py-2 px-4 border-l">
                   <div className="">
