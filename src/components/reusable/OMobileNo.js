@@ -20,6 +20,7 @@ function OMobileNo({ control, disabled, errors, setValue, countryCode, isCountry
     if (!phoneNumber) {
       return "Please enter a valid mobile number.";
     }
+    if(fullNumber.slice(countryCode.length+1).length > 15 || fullNumber.slice(countryCode.length+1).length < 7) return "Please enter a mobile number between 7 and 15 chracters." 
     if (!isValidPhoneNumber(fullNumber)) {
       return "Invalid phone number.";
     }

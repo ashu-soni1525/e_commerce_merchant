@@ -94,6 +94,10 @@ const Settings = () => {
 
     payButtonValidity: {
       required: { value: true, message: t("PLEASE_ENTER_MAXIMUM_WITHDRAWAL_AMOUNT_TO_BANK") },
+      maxLength:{
+        value: 3,
+        message: "Please enter number between 0 and 1000 (excluding extreme limits)."
+      },
       validate: (value) =>{
         if(value < 0 ) return t("Entered number should be greater than 0.")
         },
@@ -245,7 +249,7 @@ const Settings = () => {
                         <div className="flex gap-4">
             <ReusableInputField label={t("VAT")} id="vat" register={register} errors={errors} manager={manager} validationRules={validationFields?.vat} />
 
-            <ReusableInputField label={t("PAY_BUTTON_VALIDITY")} id="payButtonValidity" register={register} errors={errors} manager={manager} validationRules={validationFields?.payButtonValidity} />
+            <ReusableInputField label={t("PAY_BUTTON_VALIDITY")} id="payButtonValidity" register={register} errors={errors} manager={manager} validationRules={validationFields?.payButtonValidity} maxLength={3}/>
 
             <ReusableInputField type={"email"} label={t("ADMIN_EMAIL_ID")} id="adminEmail" register={register} manager={manager} errors={errors} validationRules={formValidation?.email} /> 
             </div>
@@ -278,9 +282,9 @@ const Settings = () => {
 
 export default Settings;
 
-const ReusableInputField = ({ label, id, register, errors, validationRules, manager, type }) => (
+const ReusableInputField = ({ label, id, register, errors, validationRules, manager, type, maxLength}) => (
   <div className="relative z-0 mb-6 w-full group">
-    <OInputField type={type || "number"} wrapperClassName="relative z-0  w-full group" maxLength={40} labelType={true} disable={manager?.add === false} inputLabel={<>{label}</>} id={id} register={register(id, validationRules)} placeholder=" " />
+    <OInputField type={type || "number"} wrapperClassName="relative z-0  w-full group" maxLength={maxLength} labelType={true} disable={manager?.add === false} inputLabel={<>{label}</>} id={id} register={register(id, validationRules)} placeholder=" " />
     <ErrorMessage message={errors?.[id]?.message} />
   </div>
 );

@@ -140,6 +140,9 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
                       disable={type==="view"}
                       register={register("name", {
                         required: t("SUB_CATEGORY_NAME_IS_REQUIRED"),
+                        onChange: ({target:{value}})=> {
+                          setValue("name", value.trim()) 
+                        }, 
                       })}
                       errors={errors}
                     />
@@ -154,11 +157,14 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
                         </>
                       }
                       type="text"
-                      autoFocus
+                      
                       wrapperClassName={"relative z-0 w-full group"}
                       disable={type==="view"}
                       register={register("unit", {
                         required: t("ABREVIATION_UNIT_IS_REQUIRED"),
+                        onChange: ({target:{value}})=> {
+                          setValue("unit", value.trim()) 
+                        }, 
                       })}
                       errors={errors}
                     />

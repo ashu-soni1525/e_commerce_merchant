@@ -157,7 +157,7 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                       wrapperClassName=""
                       name="title"
                       placeholder={t('ENTER_TITLE')}
-                      maxLength={200}
+                      maxLength={50}
                       inputLabel={
                         <>
                           {t("O_TITLE")}
@@ -174,8 +174,8 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                           message: "Title should contains at least 2 characters.",
                         },
                         maxLength: {
-                          value: 200,
-                          message: "Title should not exceed 200 characters.",
+                          value: 50,
+                          message: "Title should not exceed 50 characters.",
                         },
                         validate: {
                           whiteSpace: (value) =>

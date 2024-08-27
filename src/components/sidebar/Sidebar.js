@@ -122,16 +122,13 @@ const Sidebar = () => {
         <Link
           to='/dashboard'
           onClick={() => updatePageName('Dashboard')}
-          className={`px-2 py-8 w-full text-center flex justify-center ${sidebarStatus === 'open' ? 'showToggle' : ''}`}
+          className={` w-full text-center flex justify-center ${sidebarStatus === 'open' ? 'showToggle' : ''}`}
         >
-          {/* <img
-            src={logoImage}
+          <img
+            src={"/images/quotes-for-it-sidebar-logo.svg"}
             className='inline max-w-[187px]'
             alt=''
-          /> */}
-          <h1 className="text-center text-[40px] font-bold dark:text-white">
-          Quotes for it
-            </h1>
+          /> 
         </Link>
         <div className='profile text-center'>
           <small className='block text-sm'>Welcome</small>

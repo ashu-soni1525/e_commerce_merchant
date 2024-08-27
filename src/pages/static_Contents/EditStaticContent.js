@@ -44,6 +44,8 @@ const EditStaticContent = () => {
     try {
       setLoading(true)
       if (content !== "<p><br></p>") {
+        const strippedContent = content.replace(/<[^>]*>?/gm, '').trim(); 
+        if(strippedContent.length > 0) return  notification.error(t("DESCRIPTION_IS_REQUIRED"));
         const path = apiPath.getStaticContent + "/" + location?.state?._id;
         const result = await apiPut(path, {...data, content:content});
         if (result.data.success) {
@@ -100,8 +102,7 @@ const EditStaticContent = () => {
                       </>
                     }
                     type="text"
-                    disable
-                    autoFocus
+                    disable 
                     register={register("title", formValidation.title)}
                     errors={errors}
                   />
@@ -115,6 +116,7 @@ const EditStaticContent = () => {
                       </>
                     }
                     type="text"
+                    autoFocus
                     register={register("metaTitle", formValidation().metaTitle)}
                     errors={errors}
                   />

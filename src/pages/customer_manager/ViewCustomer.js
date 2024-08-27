@@ -196,7 +196,7 @@ function ViewCustomer() {
                   <td className={`py-2 px-4 border-r border dark:border-[#ffffff38] flex justify-center`}>
                     <OImage className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic || "/images/user.png"} alt="user" />
                   </td>
-                  {getTableData("+" + selectedUser?.countryCode || "N/A")}
+                  {getTableData("+" + (selectedUser?.countryCode ? selectedUser?.countryCode : "N/A"))}
                   {getTableData(selectedUser?.mobile || "N/A")}
                   {getTableData(selectedUser?.email || "N/A")}
                   {getTableData(helpers?.getDateAndTime(selectedUser?.createdAt))}
