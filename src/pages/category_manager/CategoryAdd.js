@@ -1,20 +1,17 @@
 import ErrorMessage from "components/ErrorMessage";
 import useToastContext from "hooks/useToastContext";
-import React, { useContext, useEffect, useRef, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { apiGet, apiPost, apiPut } from "../../utils/apiFetch";
+import React, { useEffect, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
-import OInputField from "components/reusable/OInputField";
-import Select from "react-select";
+import OInputField from "components/reusable/OInputField"; 
 import { isEmpty } from "lodash";
-import AuthContext from "context/AuthContext";
 import { Dialog, DialogContent, DialogContentText, Slider } from "@mui/material";
 import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
-import axios from "axios";
-import helpers from "utils/helpers";
+import axios from "axios"; 
 
 const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -32,8 +29,7 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState(null);
   const [key, setKey] = useState("");
-  const [url, setURL] = useState("");
-  const { updateProfile, user, updatePageName } = useContext(AuthContext);
+  const [url, setURL] = useState(""); 
   const [addMerchantLoading, setAddMerchantLoading] = useState(false); 
 
   let editor = "";
@@ -96,11 +92,10 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     }
     }; 
 
-  const handleFileChange = (e) => {
-    const url = URL.createObjectURL(e.target.files[0]);
+  const handleFileChange = (e) => { 
     setPicture({
       ...picture,
-      img: url,
+      img: URL.createObjectURL(e.target.files[0]),
       cropperOpen: true,
       imageName: e.target.files[0].name,
       type: e.target.files[0].type, 

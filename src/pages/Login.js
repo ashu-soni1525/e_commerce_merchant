@@ -36,13 +36,7 @@ function Login() {
         password: window?.localStorage.getItem("password"),
       });
     }
-  }, []);
-
-  const [isLoginError, setLoginError] = useState(false)
-  useEffect(() => {
-    if (isLoginError) { 
-    }
-  }, [isLoginError])
+  }, []); 
   // login function start
   const onSubmit = async (data) => { 
     if (rememberMe) {
@@ -51,8 +45,7 @@ function Login() {
     } else {
       window?.localStorage.removeItem("email");
       window?.localStorage.removeItem("password");
-    }  
-    setLoginError(false)
+    }   
     await loginUser(data, setLoginError);
 
 

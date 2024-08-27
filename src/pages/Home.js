@@ -111,23 +111,8 @@ function Home() {
     endDate: "",
     isReset: false,
     isFilter: false,
-  });
-  const getDefaultDateDisableState = () => ({
-    first: {
-      day: false,
-      week: false,
-      month: false,
-      year: false,
-    },
-    second: {
-      day: false,
-      week: false,
-      month: false,
-      year: false,
-    },
-  });
-
-  const [dateDisableState, setDateDisableState] = useState(getDefaultDateDisableState());
+  }); 
+ 
   const notification = useToastContext();
 
   const manager = user?.permission?.find((e) => e.manager === "dashboard") ?? {};

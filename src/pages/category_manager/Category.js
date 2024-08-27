@@ -16,7 +16,7 @@ function Category () {
   const { user } = useContext(AuthContext)
   const [addShowModal, setADDShowModal] = useState(false)
   const manager = user?.permission?.find(e => e.manager === 'category-manager') ?? {}
-  const [category, setCategory] = useState([])
+  const [categories, setCategory] = useState([])
   const [page, setPage] = useState(1)
   const [pageSize] = useState(10) 
   const [isDelete, setIsDelete] = useState(false)
@@ -48,8 +48,8 @@ function Category () {
       const { category, startDate, endDate, searchkey, isFilter } = filterData
 
       if (
-        (data?.deletePage && category?.length >= 1) ||
-        (isFilter && category && data?.statusChange && category?.length >= 1)
+        (data?.deletePage && categories?.length >= 1) ||
+        (isFilter && categories && data?.statusChange && categories?.length >= 1)
       ) {
         setPage(page - 1)
         setIsDelete(true)
@@ -225,7 +225,7 @@ function Category () {
               </div>
             </form>
             <CategoryTable
-              country={category} 
+              country={categories} 
               getAllCategory={getAllCategory}
               page={page}
               setSort={setSort}
