@@ -17,6 +17,8 @@ import DialogContentText from "@mui/material/DialogContentText";
 import apiPath from "utils/apiPath";
 import { apiPost } from "utils/apiFetch";
 import axios from "axios";
+import ErrorMessage from "components/ErrorMessage";
+import helpers from "utils/helpers";
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -24,6 +26,8 @@ const Profile = () => {
     register,
     handleSubmit,
     reset,
+    setError,
+    clearErrors,
     watch,
     formState: { errors, isDirty, dirtyFields },
   } = useForm({ mode: "onChange", shouldFocusError: true, defaultValues: {} });
@@ -33,11 +37,12 @@ const Profile = () => {
   const [url, setURL] = useState("");
   const [updateProfileLoading, setUpdateProfileLoading] = useState(false);
   const { updateProfile, user, updatePageName } = useContext(AuthContext);
+  const FormValidation = formValidation();
   const profilePicRef = useRef();
 
   useEffect(() => {
     reset({
-      fullName: user.fullName, 
+      fullName: user.fullName,
       email: user.email,
       profilePic: user.profilePic,
     });
@@ -49,7 +54,7 @@ const Profile = () => {
     img: null,
     zoom: 2,
     croppedImg: user?.profilePic,
-    type: "png"
+    type: "png",
   });
 
   const handleSlider = (event, value) => {
@@ -71,7 +76,7 @@ const Profile = () => {
     editor = ed;
   };
 
-  const handleSave =async (e) => {
+  const handleSave = async (e) => {
     if (setEditorRef) {
       const canvasScaled = editor.getImageScaledToCanvas();
       const croppedImg = canvasScaled.toDataURL();
@@ -81,67 +86,75 @@ const Profile = () => {
         cropperOpen: false,
         croppedImg,
       });
-      setOpen(false);  
-      if(croppedImg){
+      setOpen(false);
+      if (croppedImg) {
         try {
           const payloadPre = {
             contentType: picture?.type,
-            folder: "admin"
-          }
-          const path = apiPath.generatePreSignUrl
-          const result = await apiPost(path, payloadPre)
+            folder: "admin",
+          };
+          const path = apiPath.generatePreSignUrl;
+          const result = await apiPost(path, payloadPre);
           if (result?.data?.success) {
             // setPlayerImgPath({ data: result?.data?.results, file: croppedImg })
-            console.log("datataaa",result?.data);
-            setKey(result?.data.results.key)
-            setURL(result?.data.results.url)
+            console.log("datataaa", result?.data);
+            setKey(result?.data.results.key);
+            setURL(result?.data.results.url);
           }
-          
         } catch (error) {
-          console.error('error in get player limit edit list==>>>>', error.message)
+          console.error("error in get player limit edit list==>>>>", error.message);
         }
       }
     }
-    }; 
+  };
 
   const handleFileChange = (e) => {
-    const url = URL.createObjectURL(e.target.files[0]);
+    clearErrors();
+    const file = e.target.files[0];
+    if (file?.size > 5 * 1024 * 1024) {
+      setError("file", {
+        type: "manual",
+        message: "Please select image with size less than 5MB.",
+      });
+      return;
+    }
+    const url = URL.createObjectURL(file);
     setPicture({
       ...picture,
       img: url,
       cropperOpen: true,
-      imageName: e.target.files[0].name,
-      type: e.target.files[0].type, 
+      imageName: file.name,
+      type: file.type,
     });
     setOpen(true);
-    setFile(e.target.files[0])
-  }; 
+    setFile(file);
+  };
 
   const handleSubmitForm = async (data) => {
     try {
-      setUpdateProfileLoading(true); 
+      setUpdateProfileLoading(true);
       const imageReader = new FileReader();
-    if (picture?.croppedImg && file) {
-      imageReader.readAsArrayBuffer(file);
-      imageReader.onloadend = async () => {
-        const binaryData = imageReader.result;
-        const resp = await axios.put(url, binaryData, {
-          headers: {
-            "Content-Type": "application/octet-stream",
-          },
-        });
-        if (resp?.status === 200) {
-          updateProfile({...data, profilePic: key});
-        }
-      };
-    }
-    updateProfile({...data, profilePic: undefined});
+      if (picture?.croppedImg && file) {
+        imageReader.readAsArrayBuffer(file);
+        imageReader.onloadend = async () => {
+          const binaryData = imageReader.result;
+          const resp = await axios.put(url, binaryData, {
+            headers: {
+              "Content-Type": "application/octet-stream",
+            },
+          });
+          if (resp?.status === 200) {
+            updateProfile({ ...data, profilePic: key });
+          }
+        };
+      }
+      updateProfile({ ...data, profilePic: undefined });
     } catch (err) {
       console.error("err:", err);
     } finally {
       setUpdateProfileLoading(false);
     }
-  };  
+  };
 
   useEffect(() => {
     updatePageName(t("EDIT_PROFILE"));
@@ -158,7 +171,7 @@ const Profile = () => {
         <form onSubmit={handleSubmit(handleSubmitForm)} method="post">
           <div className="grid lg:grid-cols-3 sm:grid-cols-2">
             <div>
-              <div className="py-4 px-4 md:px-8">
+              <div className="py-2 px-4 md:px-8">
                 <div className="relative w-24 h-24 ">
                   <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-28">{t("PROFILE_PICTURE")}</label>
                   <input type="file" accept="image/png, image/jpg, image/jpeg" name="profilePic" ref={profilePicRef} onChange={handleFileChange} className="hidden" />
@@ -175,6 +188,9 @@ const Profile = () => {
                     }}
                     onClick={() => profilePicRef?.current?.click()}
                   />
+                  <span className="whitespace-nowrap">
+                    <ErrorMessage message={errors?.file?.message} />
+                  </span>
                 </div>
               </div>
             </div>
@@ -191,13 +207,13 @@ const Profile = () => {
                     </>
                   }
                   type="text"
-                  autoFocus 
+                  autoFocus
                   // onInput={(e) => preventMaxInput(e, 15)}
-                  register={register("fullName", formValidation.subAdminName)}
+                  register={register("fullName", FormValidation.subAdminName)}
                   errors={errors}
                 />
               </div>
-            </div> 
+            </div>
             <div className="py-4 px-4 md:px-8">
               <div className="relative">
                 <OInputField
@@ -217,7 +233,7 @@ const Profile = () => {
                   maxLength={50}
                   autoComplete="off"
                   onInput={(e) => preventMaxInput(e, 50)}
-                  register={register("email", formValidation.email)}
+                  register={register("email", FormValidation.email)}
                   errors={errors}
                 />
               </div>
@@ -233,6 +249,9 @@ const Profile = () => {
             ) : (
               <OButton disabled={!isDirty && picture.croppedImg == null} label="Submit" type="submit" loading={updateProfileLoading} title={t("O_SUBMIT")} />
             )}
+          </div>
+          <div className="m-6">
+            <span>Last Updated at: {helpers.getDateAndTime(user?.updatedAt)}</span>
           </div>
         </form>
       </div>
