@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { apiGet, apiPut } from "../../utils/apiFetch";
+import { apiGet } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import Table from "./Table";
 import dayjs from "dayjs";

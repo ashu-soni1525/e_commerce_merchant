@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { apiPut, apiDelete, apiPost } from "../../utils/apiFetch";
+import { apiPut, apiPost } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import { isEmpty, startCase } from "lodash";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";

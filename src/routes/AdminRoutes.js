@@ -23,8 +23,7 @@ import Category from 'pages/category_manager/Category'
 import SubCategory from 'pages/sub_category_manager/SubCategory'
 import Customer from 'pages/customer_manager/Customer'
 import ViewCustomer from 'pages/customer_manager/ViewCustomer'
-import Supplier from 'pages/supplier_manager/Supplier' 
-import Rating from 'pages/rating_supplier/Rating'
+import Supplier from 'pages/supplier_manager/Supplier'  
 import Product from 'pages/product_manager/Product'
 
 const UseChange = ({ data }) => {

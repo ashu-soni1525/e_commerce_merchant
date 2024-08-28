@@ -5,7 +5,7 @@ import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
 import { useTranslation } from "react-i18next"; 
 import AuthContext from "context/AuthContext";
-import { isEmpty, startCase } from "lodash";
+import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead"; 
 import RatingManager from "pages/rating_supplier/Rating";
@@ -79,8 +79,8 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
-                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(({value})=>value).map(item=>(
-                    <img src={item} className="ml-3 h-24 w-24" />
+                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(({value})=>value).map(image=>(
+                    <img src={image} className="ml-3 h-24 w-24" />
                   ))}</td>
                   <td className="py-2 px-3 border-r">{item?.fullName}</td>
                   <td className="py-2 px-3 border-r">{item?.productId}</td>

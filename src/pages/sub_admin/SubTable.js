@@ -5,8 +5,8 @@ import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import { useNavigate } from "react-router-dom";
 import helpers from "../../utils/helpers";
-import OSubadminTableHead from "../../components/reusable/OTableHead";
-import dayjs from "dayjs";
+import OSubadminTableHead from "../../components/reusable/OTableHead"; 
+
 const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, pageSize }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();

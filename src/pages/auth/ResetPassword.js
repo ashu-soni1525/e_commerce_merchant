@@ -9,8 +9,7 @@ import useToastContext from "hooks/useToastContext";
 import OButton from "components/reusable/OButton";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { validationRules } from "utils/constants";
-import { useTranslation } from "react-i18next";
-import logoImage from "../../assets/images/logo-color.svg";
+import { useTranslation } from "react-i18next"; 
 
 function ResetPassword() {
   const { t } = useTranslation();

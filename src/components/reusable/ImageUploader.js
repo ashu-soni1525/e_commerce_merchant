@@ -97,14 +97,13 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
           return newImages;
         }); 
       setKey(() => {
-        const keyArr = images.map((obj) => {
+        return images.map((obj) => {
           const index = obj.value.indexOf("amazonaws.com/");
           return {
             ...obj,
             value: index !== -1 ? obj.value.substring(index + "amazonaws.com/".length) : obj.value,
           };
-        });
-        return keyArr;
+        }); 
       });
       setIsDirty(true)
     }

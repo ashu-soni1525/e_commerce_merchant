@@ -6,8 +6,7 @@ import Pagination from "../Pagination";
 import dayjs from "dayjs";
 import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
 import { useTranslation } from "react-i18next"; 
-import PageSizeList from "components/PageSizeList"; 
-// import AddEditOffer from './AddEditOffer'
+import PageSizeList from "components/PageSizeList";  
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import helpers from "utils/helpers"; 
 import { FaCircleArrowLeft } from "react-icons/fa6";
@@ -168,8 +167,7 @@ function ViewCustomer() {
               </thead>
               <tbody>
                 <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                  {getTableData(selectedUser?.fullName)}
-                  {/* {getTableData(selectedUser?.profilePic)} */}
+                  {getTableData(selectedUser?.fullName)} 
                   <td className={`py-2 px-4 border-r border dark:border-[#ffffff38] flex justify-center`}>
                     <OImage className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic || "/images/user.png"} alt="user" />
                   </td>

@@ -1,19 +1,16 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, {useEffect, useState } from 'react'
 import { apiGet } from '../../utils/apiFetch' 
 import Pagination from '../Pagination'
 import dayjs from 'dayjs'
 import ODateRangePicker from 'components/shared/datePicker/ODateRangePicker'
-import { useTranslation } from 'react-i18next'
-import AuthContext from 'context/AuthContext'   
+import { useTranslation } from 'react-i18next'  
 import apiPath from 'utils/apiPath' 
 import { BiReset } from 'react-icons/bi'
 import RatingTable from './RatingTable' 
 
 function Rating ({state, rating}) {
-  const { t } = useTranslation() 
-  const { user } = useContext(AuthContext)  
-  const manager = user?.permission?.find(e => e.manager === 'category-manager') ?? {}
-  const [category, setCategory] = useState([])
+  const { t } = useTranslation()    
+  const [ratings, setRating] = useState([])
   const [page, setPage] = useState(1)
   const [pageSize] = useState(10) 
   const [isDelete, setIsDelete] = useState(false)
@@ -38,13 +35,13 @@ function Rating ({state, rating}) {
     sortType: 'desc'
   }) 
 
-  const allSubAdmin = async data => {
+  const getRating = async data => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData
 
       if (
-        (data?.deletePage && category?.length >= 1) ||
-        (isFilter && category && data?.statusChange && category?.length >= 1)
+        (data?.deletePage && ratings?.length >= 1) ||
+        (isFilter && ratings && data?.statusChange && ratings?.length >= 1)
       ) {
         setPage(page - 1)
         setIsDelete(true)
@@ -69,7 +66,7 @@ function Rating ({state, rating}) {
       const result = await apiGet(path, payload)
       const response = result?.data?.results
       const resultStatus = result?.data?.success 
-      setCategory(response?.docs)
+      setRating(response?.docs)
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
@@ -88,7 +85,7 @@ function Rating ({state, rating}) {
   } 
 
   useEffect(() => {
-    allSubAdmin()
+    getRating()
   }, [filterData, page, sort, state])
 
   const handleReset = () => {
@@ -171,13 +168,10 @@ function Rating ({state, rating}) {
               </div>
             </form>
             <RatingTable
-              country={category} 
-              allSubAdmin={allSubAdmin}
+              rating={ratings}  
               page={page}
               setSort={setSort}
-              sort={sort}
-              setPage={setPage}  
-              manager={manager}
+              sort={sort} 
             />
             {paginationObj?.totalItems ? (
               <Pagination

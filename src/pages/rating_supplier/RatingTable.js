@@ -1,10 +1,10 @@
 import React from 'react' 
 import { useTranslation } from 'react-i18next' 
-import { isEmpty, startCase } from 'lodash'
+import { isEmpty } from 'lodash'
 import helpers from '../../utils/helpers' 
 import OTableHead from 'components/reusable/OTableHead'
 
-const RatingTable = ({ country, page, sort, setSort}) => {
+const RatingTable = ({ rating, page, sort, setSort}) => {
   const { t } = useTranslation()  
  
 
@@ -27,7 +27,7 @@ const RatingTable = ({ country, page, sort, setSort}) => {
           </thead>
           <tbody>
             {
-              country?.map((item, i) => (
+              rating?.map((item, i) => (
                 <tr
                   key={i}
                   className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'
@@ -45,7 +45,7 @@ const RatingTable = ({ country, page, sort, setSort}) => {
                   <td className='py-2 px-4 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>   
                 </tr>
               ))}
-            {isEmpty(country) ? (
+            {isEmpty(rating) ? (
               <tr className='bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700'>
                 <td className='py-4 px-6' colSpan={12}>
                   {t('O_NO_RECORD_FOUND')}

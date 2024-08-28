@@ -7,12 +7,23 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import Select from "react-select";
-import { isEmpty } from "lodash"; 
-import FormValidation from "utils/formValidation";  
+import { isEmpty } from "lodash";  
 import axios from "axios"; 
 import ImageUploader from "components/reusable/ImageUploader";
 import { FaDownload } from "react-icons/fa";
 import helpers from "utils/helpers";
+
+const selectStyles = (baseStyles)=>({
+  ...baseStyles,
+  // backgroundColor: state.isFocused
+  //   ? "white"
+  //   : "#E5E7EB",
+  // height: "3.40rem",
+  // width: "200px",
+  height: "8px",
+  borderRadius: "0.5rem",
+  borderWidth: "2px",
+})
 
 const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation(); 
@@ -46,8 +57,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
   const [files, setFiles] = useState([]);
   const [url, setURL] = useState([]);
   const [urlPdf, setPdfURL] = useState("");
-  const [subOptions, setSubOptions] = useState([]);
-  const formValidation = FormValidation();
+  const [subOptions, setSubOptions] = useState([]); 
 
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
@@ -297,17 +307,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                             </>
                           }
                           styles={{
-                            control: (baseStyles, state) => ({
-                              ...baseStyles,
-                              // backgroundColor: state.isFocused
-                              //   ? "white"
-                              //   : "#E5E7EB",
-                              // height: "3.40rem",
-                              // width: "200px",
-                              height: "8px",
-                              borderRadius: "0.5rem",
-                              borderWidth: "2px",
-                            }),
+                            control: (baseStyles, state) => selectStyles(baseStyles),
                           }}
                           options={options}
                         />
@@ -338,17 +338,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                             </>
                           }
                           styles={{
-                            control: (baseStyles, state) => ({
-                              ...baseStyles,
-                              // backgroundColor: state.isFocused
-                              //   ? "white"
-                              //   : "#E5E7EB",
-                              // height: "3.40rem",
-                              // width: "200px",
-                              height: "8px",
-                              borderRadius: "0.5rem",
-                              borderWidth: "2px",
-                            }),
+                            control: (baseStyles, state) => selectStyles(baseStyles),
                           }}
                           options={subOptions}
                         />
