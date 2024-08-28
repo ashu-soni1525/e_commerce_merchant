@@ -1,6 +1,5 @@
 import React, { useContext, useRef, useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import FormData from "form-data";
+import { useForm } from "react-hook-form"; 
 import AuthContext from "context/AuthContext";
 import OButton from "components/reusable/OButton";
 import { AiFillCamera } from "react-icons/ai";
@@ -29,7 +28,7 @@ const Profile = () => {
     setError,
     clearErrors,
     watch,
-    formState: { errors, isDirty, dirtyFields },
+    formState: { errors, isDirty },
   } = useForm({ mode: "onChange", shouldFocusError: true, defaultValues: {} });
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState(null);
@@ -110,24 +109,24 @@ const Profile = () => {
 
   const handleFileChange = (e) => {
     clearErrors();
-    const file = e.target.files[0];
-    if (file?.size > 5 * 1024 * 1024) {
+    const inputFile = e.target.files[0];
+    if (inputFile?.size > 5 * 1024 * 1024) {
       setError("file", {
         type: "manual",
         message: "Please select image with size less than 5MB.",
       });
       return;
-    }
-    const url = URL.createObjectURL(file);
+    } 
+
     setPicture({
       ...picture,
-      img: url,
+      img: URL.createObjectURL(inputFile),
       cropperOpen: true,
-      imageName: file.name,
-      type: file.type,
+      imageName: inputFile.name,
+      type: inputFile.type,
     });
     setOpen(true);
-    setFile(file);
+    setFile(inputFile);
   };
 
   const handleSubmitForm = async (data) => {

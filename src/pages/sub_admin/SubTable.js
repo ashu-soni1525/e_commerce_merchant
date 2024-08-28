@@ -21,6 +21,11 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
     return prmissionAssigned?.filter((pManager) => pManager.view)?.length;
   };
 
+  const navigatTo = (item, type) =>
+    navigate("/sub-admin-manager/view", {
+      state: { item, type: type },
+    });
+
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
@@ -56,39 +61,20 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
                   {i + 1 + pageSize * (page - 1)}
                 </th>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-                  {startCase(item?.adminId) || 'N/A'}
-                </td>
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{startCase(item?.adminId) || "N/A"}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-                  {startCase(item?.firstName + " " + item?.lastName)}
-                </td>
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{startCase(item?.firstName + " " + item?.lastName)}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900 font-bold">
-                  {item?.email||'N/A'}
-                </td> 
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900 font-bold">{item?.email || "N/A"}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">
-                  {"+"+item?.countryCode||'N/A'}
-                </td> 
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">{"+" + item?.countryCode || "N/A"}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">
-                  {item?.mobile || 'N/A'}
-                </td>
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">{item?.mobile || "N/A"}</td>
 
-                <td
-                  className="py-2 px-4 border-r dark:border-[#ffffff38] hover:underline cursor-pointer font-bold text-slate-600 text-center"
-                  onClick={() =>
-                    navigate("/sub-admin-manager/view", {
-                      state: { item, type: "view" },
-                    })
-                  }
-                >
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] hover:underline cursor-pointer font-bold text-slate-600 text-center" onClick={() => navigatTo(item, "view")}>
                   {getRoleAssigned(item)}
                 </td>
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-                  { helpers.getDateAndTime(item?.createdAt)||'N/A'}
-                </td> 
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{helpers.getDateAndTime(item?.createdAt) || "N/A"}</td>
                 {(manager?.add || manager?.edit || user?.role === "admin") && (
                   <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
                     <label className="inline-flex relative items-center cursor-pointer" title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}>
@@ -100,27 +86,13 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
                 <td className="py-2 px-4 border-l">
                   <div className="">
                     <ul className="flex justify-center">
-                      <li
-                        onClick={() =>
-                          navigate("/sub-admin-manager/view", {
-                            state: { item, type: "view" },
-                          })
-                        }
-                        className="px-2 py-2 hover:text-gradientTo"
-                      >
+                      <li onClick={() => navigatTo(item, "view")} className="px-2 py-2 hover:text-gradientTo">
                         <a title={t("O_VIEW")}>
                           <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
                         </a>
                       </li>
                       {(manager?.add || user?.role === "admin") && (
-                        <li
-                          onClick={() =>
-                            navigate("/sub-admin-manager/edit", {
-                              state: { item, type: "edit" },
-                            })
-                          }
-                          className="px-2 py-2 hover:text-gradientTo"
-                        >
+                        <li onClick={() => navigatTo(item, "edit")} className="px-2 py-2 hover:text-gradientTo">
                           <a title={t("O_EDIT")}>
                             <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
                           </a>

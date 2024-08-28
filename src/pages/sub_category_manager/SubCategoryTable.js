@@ -1,11 +1,9 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext } from "react";
 import { apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
-import dayjs from "dayjs";
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
-import { BsArrowUpShort } from "react-icons/bs";
 import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
@@ -32,34 +30,6 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
     }
   };
 
-  const tableColumns = (label, key) => (
-    <th
-      scope="col"
-      className="py-3 px-6 cursor-pointer"
-      onClick={() => {
-        if (sort.sortKey === key && sort.sortType === "asc") {
-          setSort({
-            sortKey: key,
-            sortType: "desc",
-          });
-        } else {
-          setSort({
-            sortKey: key,
-            sortType: "asc",
-          });
-        }
-      }}
-    >
-      <div className="justify-start flex ">
-        <span>{label} </span>
-        <span>
-          {sort.sortKey === key && sort.sortType === "asc" && <BsArrowUpShort className="w-4 h-4" />}
-          {sort.sortKey === key && sort.sortType === "desc" && <BsArrowUpShort className="rotate-180 w-4 h-4" />}
-        </span>
-      </div>
-    </th>
-  );
-
   return (
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
@@ -74,12 +44,9 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
               </th>
               <OTableHead sort={sort} name={"SUB_CATEGORY_NAME"} fieldName={"name"} setSort={setSort} />
               <OTableHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
-              {/* {(manager?.add ||
-                user?.permission?.length === 0) && ( */}
               <th scope="col" className="text-center py-3 px-3 ">
                 {t("O_STATUS")}
               </th>
-              {/* )} */}
               <th scope="col" className="py-3 px-3 text-center">
                 {t("O_ACTION")}
               </th>
@@ -95,25 +62,22 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                 <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
                 <td className="py-2 px-3 border-r">{item?.name}</td>
                 <td className="py-2 px-3 border-r">{helpers.getFormattedDate(item?.createdAt)}</td>
-                {/* {(manager?.add ||
-                    user?.permission?.length === 0) && ( */}
                 <td className="py-2 px-3 border-r text-center">
-                  <label className={`inline-flex relative items-center cursor-pointer ${(!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                  <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
                       type="checkbox"
                       className="sr-only peer"
                       checked={item?.status === "active"}
-                      disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0}
+                      disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
                       onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
                     />
                     <div
                       className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                        (!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                        (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                       }`}
                     />
                   </label>
                 </td>
-                {/* )} */}
                 <td className="py-2 px-3 border-l">
                   <div className="">
                     <ul className="flex justify-center">

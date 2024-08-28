@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import { AiFillEdit } from "react-icons/ai";
 import OEmailTableHead from "../../components/reusable/OTableHead";
 
-const Table = ({ emailTemplate, page, manager, sort, setSort }) => {
+const Table = ({ emailTemplate, page=1, manager, sort, setSort }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
 

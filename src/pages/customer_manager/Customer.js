@@ -13,18 +13,14 @@ import helpers from "utils/helpers";
 
 function Customer() {
   const { t } = useTranslation();
-  const { user } = useContext(AuthContext);
-  const [addShowModal, setADDShowModal] = useState(false);
+  const { user } = useContext(AuthContext); 
   const manager = user?.permission?.find((e) => e.manager === "customer-manager") ?? {};
   const [customer, setCustomer] = useState([]);
   const [page, setPage] = useState(1);
-  const [pageSize] = useState(10);
-  const [isDelete, setIsDelete] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedItem, setSelectedItem] = useState({});
+  const [pageSize] = useState(10); 
+  const [searchTerm, setSearchTerm] = useState(""); 
   const [isInitialized, setIsInitialized] = useState(false);
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-  const [type, setType] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(""); 
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -63,8 +59,7 @@ function Customer() {
 
       const result = await apiGet(path, payload);
       const response = result?.data?.results;
-      const resultStatus = result?.data?.success;
-      if (resultStatus) setSelectedItem({});
+      const resultStatus = result?.data?.success; 
       if(task === "listing"){
         setCustomer(response?.docs);
       }else{
@@ -198,20 +193,11 @@ function Customer() {
                 </label>
               </div>
             </form>
-            <CustomerTable country={customer} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
-            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            <CustomerTable country={customer} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} manager={manager} />
+            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} /> : null}
           </div>
         </div>
-      </div>
-      {/* {
-              addShowModal && <CategoryAdd 
-              allCountry={allSubAdmin}
-              handleCategory={setADDShowModal}
-              selectedItem={selectedItem}
-              setSelectedItem={setSelectedItem}
-              type={type}
-              />
-            }  */}
+      </div> 
     </div>
   );
 }

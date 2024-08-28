@@ -1,44 +1,34 @@
 import ErrorMessage from "components/ErrorMessage";
 import useToastContext from "hooks/useToastContext";
-import React, { useContext, useEffect, useRef, useState } from "react";
-import { Controller, get, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { apiGet, apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import Select from "react-select";
-import { isEmpty } from "lodash";
-import OMobileNo from "components/reusable/OMobileNo";
-import FormValidation from "utils/formValidation";
-import { AiFillCamera } from "react-icons/ai";
-import OImage from "components/reusable/OImage";
-import AuthContext from "context/AuthContext";
-import { Dialog, DialogContent, DialogContentText, Grid, Slider } from "@mui/material";
-import AvatarEditor from "react-avatar-editor";
-import axios from "axios";
-import SubCategory from "pages/sub_category_manager/SubCategory";
+import { isEmpty } from "lodash"; 
+import FormValidation from "utils/formValidation";  
+import axios from "axios"; 
 import ImageUploader from "components/reusable/ImageUploader";
 import { FaDownload } from "react-icons/fa";
 import helpers from "utils/helpers";
 
 const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
-  const { t } = useTranslation();
-  const fileInputRef = useRef();
-  const { user } = useContext(AuthContext);
+  const { t } = useTranslation(); 
   const {
     register,
     handleSubmit,
     setValue,
     watch,
-    setError,
-    clearErrors,
+    setError, 
     control,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
-  });
-  const profilePicRef = useRef();
+  }); 
+
   const notification = useToastContext();
   const [picture, setPicture] = useState({
     cropperOpen: false,
@@ -86,46 +76,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
     } finally {
       setAddMerchantLoading(false);
     }
-  };
-
-  // const handleFileChange = (e) => {
-  //   setPicture({
-  //     cropperOpen: false,
-  //     img: null,
-  //     isDirty: false,
-  //     croppedImg: [],
-  //     type: [],
-  //     name: [],
-  //     files: [],
-  //   });
-  //   console.log("eeeeeeee", e);
-  //   const files = Array.from(e);
-  //   if (files.length > 3) {
-  //     return setError("images", {
-  //       type: "manual",
-  //       message: "Please select maximum 3 images.",
-  //     });
-  //   } else {
-  //     console.log("eeee", files.length);
-  //     clearErrors("images");
-  //     setPicture({
-  //       ...picture,
-  //       croppedImg: files.map((file) => URL.createObjectURL(file)),
-  //       imageName: files.map((file) => file.name),
-  //       type: files.map((file) => file.type),
-  //       files,
-  //       isDirty: true,
-  //     });
-  //     // setFile(e[0]);
-  //     files.forEach((file) => {
-  //       preassignUrlApi(file.type, file.name);
-  //     });
-  //   }
-  //   // Clear the input value to allow re-selecting the same file
-  //   if (fileInputRef.current) {
-  //     fileInputRef.current.value = "";
-  //   }
-  // };
+  }; 
 
   const getCategories = async () => {
     try {
@@ -157,10 +108,10 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
     }
   };
 
-  const preassignUrlApi = async (type, name) => {
+  const preassignUrlApi = async (types) => {
     try {
       const payloadPre = {
-        contentType: type,
+        contentType: types,
         folder: "product",
       };
       const path = apiPath.generatePreSignUrl;
@@ -452,8 +403,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                 </div>
                 <div className="mt-3">
                   <OInputField
-                    name="description"
-                    // maxLength={200}
+                    name="description" 
                     inputLabel={
                       <>
                         {t("DESCRIPTION")}
@@ -508,27 +458,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
             </div>
           </div>
         </div>
-      </div>
-      {/* <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                <AvatarEditor ref={setEditorRef} image={picture.img} width={200} height={200} border={50} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.isDirty} sc className="m-auto mb-4" />
-                <Slider aria-label="raceSlider" value={picture.isDirty} min={1} max={10} step={0.1} onChange={handleSlider} />
-                <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b ">
-                  <button className="text-black bg-[#E1E1E1] font-normal   px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
-                    {t("CANCEL")}
-                  </button>
-                  <button className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150" type="submit" onClick={handleSave}>
-                    {t("O_SAVE")}
-                  </button>
-                </div>
-              </div>
-            )}
-          </DialogContentText>
-        </DialogContent>
-      </Dialog> */}
+      </div> 
       <div className="opacity-25 fixed inset-0 z-40 bg-black" />
     </div>
   );

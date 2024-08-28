@@ -1,16 +1,13 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import dayjs from "dayjs";
+import apiPath from "utils/apiPath"; 
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next";
-import { BsArrowUpShort } from "react-icons/bs";
+import { useTranslation } from "react-i18next"; 
 import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead";
-import { useNavigate } from "react-router-dom";
+import OTableHead from "components/reusable/OTableHead"; 
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
@@ -18,8 +15,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
-  const notification = useToastContext();
-  const navigate = useNavigate();
+  const notification = useToastContext(); 
 
   const handelStatusChange = async (item) => {
     try {

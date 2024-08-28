@@ -7,8 +7,7 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import OSearch from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
-import { BiReset } from "react-icons/bi";
-import ReactSelect from "react-select";
+import { BiReset } from "react-icons/bi"; 
 import SupplierTable from "./SupplierTable";
 import SupplierAdd from "./SupplierAdd";
 
@@ -21,10 +20,8 @@ function Supplier() {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [isDelete, setIsDelete] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [options, setOptions] = useState([]);
-  const [selectedItem, setSelectedItem] = useState({});
-  const [selectedCategory, setSelectedCategory] = useState({ label: t("SELECT_CATEGORY"), value: "" });
+  const [searchTerm, setSearchTerm] = useState(""); 
+  const [selectedItem, setSelectedItem] = useState({}); 
   const [isInitialized, setIsInitialized] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
@@ -96,11 +93,7 @@ function Supplier() {
 
   useEffect(() => {
     allSubAdmin();
-  }, [filterData, page, sort]);
-
-  // useEffect(() => {
-  //   getCategories();
-  // }, []);
+  }, [filterData, page, sort]); 
 
   const handleReset = () => {
     setSearchTerm("");
@@ -112,8 +105,7 @@ function Supplier() {
       category: "",
       isReset: true,
       isFilter: false,
-    });
-    setSelectedCategory({ label: t("SELECT_CATEGORY"), value: "" });
+    }); 
     setPage(1);
   };
 
@@ -135,22 +127,7 @@ function Supplier() {
       status: e.target.value,
       isFilter: true,
     });
-  };
-
-  // const getCategories = async () => {
-  //   try {
-  //     const res = await apiGet(apiPath.categoryList);
-  //     if (res?.data?.success) {
-  //       setOptions(
-  //         res.data.results.map((item) => {
-  //           return { label: item.name, value: item._id };
-  //         })
-  //       );
-  //     }
-  //   } catch (error) {
-  //     console.log("error>>", error.message);
-  //   }
-  // };
+  }; 
 
   useEffect(() => {
     if (!isInitialized) {
@@ -211,34 +188,7 @@ function Supplier() {
                       </option>
                       <option value="active">{t("O_ACTIVE")}</option>
                       <option value="inactive">{t("O_INACTIVE")}</option>
-                    </select>
-                    {/* <ReactSelect
-                      name="category"
-                      className="relative w-full ml-3 group "
-                      // placeholder={<>{t("SELECT_CATEGORY")}</>}
-                      options={options}
-                      onChange={(e) => {
-                        setSelectedCategory(e);
-                        setFilterData({
-                          ...filterData,
-                          category: e.value,
-                        });
-                      }}
-                      styles={{
-                        control: (baseStyles, state) => ({
-                          ...baseStyles,
-                          // backgroundColor: state.isFocused
-                          //   ? "white"
-                          //   : "#E5E7EB",
-                          // height: "3.40rem",
-                          width: "200px",
-                          height: "8px",
-                          borderRadius: "0.5rem",
-                          borderWidth: "2px",
-                        }),
-                      }}
-                      value={selectedCategory}
-                    /> */}
+                    </select> 
                   </div>
                   <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}

@@ -1,52 +1,8 @@
-import ErrorMessage from "components/ErrorMessage";
-import useToastContext from "hooks/useToastContext";
-import React, { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { apiGet, apiPost, apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import { useTranslation } from "react-i18next";
-import OInputField from "components/reusable/OInputField";
-import Select from "react-select";
-import { isEmpty } from "lodash";
+import React from "react"; 
+import { useTranslation } from "react-i18next"; 
 
 const SupplierInfoModal = ({ allCountry, handleCategory, selectedItem, type }) => {
-  const { t } = useTranslation();
-  const {
-    register,
-    handleSubmit,
-    setValue, 
-    formState: { errors },
-  } = useForm({
-    mode: "onChange",
-    shouldFocusError: true,
-  });
-  const notification = useToastContext();
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false); 
-
-  // const onSubmit = async (data) => {
-  //   setAddMerchantLoading(true);
-  //   try {
-  //     const res = !isEmpty(selectedItem) ? await apiPut(apiPath.category + "/" + selectedItem?._id, { ...data }) : await apiPost(apiPath.category, { ...data });
-  //     if (res.data.success) {
-  //       handleCategory(false);
-  //       notification.success(res?.data?.message);
-  //       allCountry();
-  //     } else {
-  //       notification.error(res?.data?.message);
-  //     }
-  //   } catch (err) {
-  //     console.error("err:", err);
-  //   } finally {
-  //     setAddMerchantLoading(false);
-  //   }
-  // }; 
-
-  // useEffect(() => {
-  //   if (!isEmpty(selectedItem)) {
-  //     setValue("name", selectedItem?.name);
-  //     setValue("categoryType", selectedItem?.categoryType);
-  //   } 
-  // }, []);
+  const { t } = useTranslation(); 
 
   return (
     <div>

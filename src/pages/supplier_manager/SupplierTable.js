@@ -1,16 +1,13 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import dayjs from "dayjs";
+import apiPath from "utils/apiPath"; 
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next";
-import { BsArrowUpShort } from "react-icons/bs";
+import { useTranslation } from "react-i18next"; 
 import AuthContext from "context/AuthContext";
-import { isEmpty, startCase } from "lodash";
+import { isEmpty} from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead";
-import { useNavigate } from "react-router-dom";
+import OTableHead from "components/reusable/OTableHead"; 
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
@@ -18,8 +15,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
-  const notification = useToastContext();
-  const navigate = useNavigate();
+  const notification = useToastContext(); 
 
   const handelStatusChange = async (item) => {
     try {
@@ -87,17 +83,17 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                   {/* {(manager?.add || user?.permission?.length === 0) && ( */}
                   <td className="py-2 px-3 border-r text-center">
-                    <label className={`inline-flex relative items-center cursor-pointer ${(!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                    <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                       <input
                         type="checkbox"
                         className="sr-only peer"
                         checked={item?.status === "active"}
-                        disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0}
+                        disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
                         onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
                       />
                       <div
                         className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                          (!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                          (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                         }`}
                       />
                     </label>
@@ -143,7 +139,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                 {helpers.andOperator(
                   activeIndex === i,
                   <tr>
-                    <td colSpan={9}>
+                    <td colSpan={10}>
                       <RatingManager state={item?._id} rating={"rating"} />
                     </td>
                   </tr>

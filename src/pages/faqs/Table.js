@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { apiPut, apiDelete, apiPost } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import { isEmpty, startCase } from "lodash";
-import { AiFillEdit, AiFillDelete, AiFillEye } from "react-icons/ai";
+import { AiFillEdit, AiFillEye } from "react-icons/ai";
 import AuthContext from "context/AuthContext";
 import { useTranslation } from "react-i18next";
 import useToastContext from "hooks/useToastContext";
@@ -35,21 +35,7 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
   };
   // change status of faq function end
 
-  // delete faq function start
-
-  const handelDelete = async (item) => {
-    try {
-      const path = apiPath.getFAQs + "/" + item?._id;
-      const result = await apiDelete(path);
-      if (result?.status === 200) {
-        notification.success(result?.data.message);
-        getAllFAQ({ deletePage: 1 });
-      }
-    } catch (error) {
-      console.error("error in get all FAQs list==>>>>", error.message);
-    }
-  };
-  // delete faq function end
+  // delete faq function start 
 
   const sequenceSort = async (payload) => {
     const sequence = payload?.map((element) => {
@@ -108,10 +94,8 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                 </th>
                 <OFaqTableHead sort={sort} setSort={setSort} name="FAQS_TITLE" fieldName="title" classTd={"justify-center "} />
                 <OFaqTableHead sort={sort} setSort={setSort} name="O_CREATED_AT" fieldName="createdAt" classTd={"justify-center"} />
-                <OFaqTableHead sort={sort} setSort={setSort} name="O_UPDATED_AT" fieldName="updatedAt" classTd={"justify-center"} />
-                {/* {(manager?.add || user?.role === "admin") && ( */}
-                <OFaqTableHead sort={sort} setSort={setSort} name="O_STATUS" fieldName="status" classTd={"justify-center"} />
-                {/* )} */}
+                <OFaqTableHead sort={sort} setSort={setSort} name="O_UPDATED_AT" fieldName="updatedAt" classTd={"justify-center"} /> 
+                <OFaqTableHead sort={sort} setSort={setSort} name="O_STATUS" fieldName="status" classTd={"justify-center"} /> 
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("O_ACTION")}
                 </th>
@@ -135,19 +119,19 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">{helpers.getDateAndTime(item?.updatedAt)}</td>
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
                             <label
-                              className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length === 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}
                             >
                               <input
                                 type="checkbox"
                                 className="sr-only peer"
                                 checked={item?.status === "active"}
-                                disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length === 0)}
+                                disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)}
                                 onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked , "active" , "inactive")} "${item.name}"?`, item, handelStatusChange)}
                               />
                               <div
                                 className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                                  helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                                  helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
                                 }`}
                               />
                             </label>
