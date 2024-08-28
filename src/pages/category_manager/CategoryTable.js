@@ -76,27 +76,27 @@ const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDSho
                       checked={item?.status === "active"}
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 peer-focus:ring-blue-300 rounded-full peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                      className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
                         (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                       }`}
                     />
                   </label>
                 </td> 
-                <td className="py-2 px-4 border-l">
+                <td className="py-2 border-l px-4">
                   <div className="">
                     <ul className="flex justify-center">
                       {(manager?.add || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
-                            setSelectedItem(item);
                             setType("edit");
+                            setSelectedItem(item);
                             setADDShowModal(true);
                           }}
-                          className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                          className="px-4 py-2 dark:hover:bg-transparent "
                         >
                           <a>
                             {" "}
-                            <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
+                            <AiFillEdit className="w-5 h-5 text-slate-600 cursor-pointer " />
                           </a>
                         </li>
                       )}
@@ -111,7 +111,7 @@ const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDSho
                         >
                           <a>
                             {" "}
-                            <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
+                            <AiFillEye className="cursor-pointer text-slate-600 w-5 h-5" />
                           </a>
                         </li>
                       )}
@@ -121,8 +121,8 @@ const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDSho
               </tr>
             ))}
             {isEmpty(country) ? (
-              <tr className="bg-white border-b w-full dark:bg-gray-800 dark:border-gray-700 text-center">
-                <td className="py-4 px-6" colSpan={12}>
+              <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center  border-b w-full ">
+                <td colSpan={12} className="py-4 px-6" >
                   {t("O_NO_RECORD_FOUND")}
                 </td>
               </tr>

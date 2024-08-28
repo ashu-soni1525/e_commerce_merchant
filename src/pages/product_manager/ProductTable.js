@@ -107,11 +107,11 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                         {(manager?.add || user.permission?.length === 0) && (
                           <li
                             onClick={() => {
-                              setADDShowModal(true);
                               setSelectedItem(item);
                               setType("edit");
+                              setADDShowModal(true);
                             }}
-                            className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                            className="px-2 py-2 hover:bg-white dark:hover:bg-transparent hover:text-LightBlue "
                           >
                             <a>
                               {" "}
@@ -122,15 +122,15 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                         {(manager?.view || user.permission?.length === 0) && (
                           <li
                             onClick={() => {
-                              setADDShowModal(true);
                               setSelectedItem(item);
+                              setADDShowModal(true);
                               setType("view");
                             }}
                             className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
                           >
                             <a>
                               {" "}
-                              <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
+                              <AiFillEye className="text-slate-600 cursor-pointer w-5 h-5 " />
                             </a>
                           </li>
                         )}

@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import { isEmpty} from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead"; 
+import OSupplierTableHead from "components/reusable/OTableHead"; 
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
@@ -47,13 +47,13 @@ const SupplierTable = ({ supplier, getSupplier, page, sort, setSort, setADDShowM
               <th scope="col" className="py-3 px-6">
                 {t("S.NO")}
               </th>
-              <OTableHead sort={sort} name={"SUPPLIER_NAME"} fieldName={"name"} setSort={setSort} />
-              <OTableHead sort={sort} name={"COUNTRY_CODE"} fieldName={"countryCode"} setSort={setSort} />
-              <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} />
-              <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} />
-              <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} />
-              <OTableHead sort={sort} name={"SALES_COMMISSION"} fieldName={"adminCommission"} setSort={setSort} />
-              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"SUPPLIER_NAME"} fieldName={"name"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"COUNTRY_CODE"} fieldName={"countryCode"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"SALES_COMMISSION"} fieldName={"adminCommission"} setSort={setSort} />
+              <OSupplierTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />
               {/* {(manager?.add || user?.permission?.length === 0) && ( */}
               <th scope="col" className="text-center py-3 px-6 ">
                 {t("O_STATUS")}

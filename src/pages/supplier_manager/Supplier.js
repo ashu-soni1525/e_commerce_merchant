@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import OSearch from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
-import { BiReset } from "react-icons/bi"; 
+import { BiReset } from "react-icons/bi";
 import SupplierTable from "./SupplierTable";
 import SupplierAdd from "./SupplierAdd";
 
@@ -20,8 +20,8 @@ function Supplier() {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [isDelete, setIsDelete] = useState(false);
-  const [searchTerm, setSearchTerm] = useState(""); 
-  const [selectedItem, setSelectedItem] = useState({});  
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedItem, setSelectedItem] = useState({});
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -91,7 +91,7 @@ function Supplier() {
 
   useEffect(() => {
     getSupplier();
-  }, [filterData, page, sort]); 
+  }, [filterData, page, sort]);
 
   const handleReset = () => {
     setSearchTerm("");
@@ -103,7 +103,7 @@ function Supplier() {
       category: "",
       isReset: true,
       isFilter: false,
-    }); 
+    });
     setPage(1);
   };
 
@@ -125,7 +125,7 @@ function Supplier() {
       isFilter: true,
       status: e.target.value,
     });
-  };  
+  };
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -135,7 +135,7 @@ function Supplier() {
         searchkey: searchTerm ? searchTerm.trim() : "",
         isFilter: searchTerm ? true : false,
       });
-      setPage(1); 
+      setPage(1);
     }, 500);
     return () => {
       clearTimeout(timeoutId);
@@ -178,7 +178,7 @@ function Supplier() {
                       </option>
                       <option value="active">{t("O_ACTIVE")}</option>
                       <option value="inactive">{t("O_INACTIVE")}</option>
-                    </select> 
+                    </select>
                   </div>
                   <button onClick={handleReset} title={t("O_RESET")} type="button" className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
@@ -193,13 +193,13 @@ function Supplier() {
                 <div className="flex">
                   {(manager?.add || user.permission?.length === 0) && (
                     <button
-                      title={t("ADD_SUPPLIER")}
-                      type="button"
-                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");
                       }}
+                      title={t("ADD_SUPPLIER")}
+                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      type="button"
                     >
                       + {t("ADD_SUPPLIER")}
                     </button>

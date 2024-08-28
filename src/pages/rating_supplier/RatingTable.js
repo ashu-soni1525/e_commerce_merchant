@@ -2,7 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next' 
 import { isEmpty } from 'lodash'
 import helpers from '../../utils/helpers' 
-import OTableHead from 'components/reusable/OTableHead'
+import ORatingTableHead from 'components/reusable/OTableHead'
 
 const RatingTable = ({ rating, page, sort, setSort}) => {
   const { t } = useTranslation()  
@@ -18,11 +18,11 @@ const RatingTable = ({ rating, page, sort, setSort}) => {
               <th scope='col' className='py-3 px-6'>
               {t('S.NO')}
               </th>  
-              <OTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CUSTOMER_ID"} fieldName={"userId"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"RATING_IN_STARS"} fieldName={"rating"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CUSTOMER_Review"} fieldName={"description"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />  
+              <ORatingTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"name"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"CUSTOMER_ID"} fieldName={"userId"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"RATING_IN_STARS"} fieldName={"rating"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"CUSTOMER_Review"} fieldName={"description"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />  
             </tr>
           </thead>
           <tbody>
