@@ -11,7 +11,7 @@ import OTableHead from "components/reusable/OTableHead";
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
-const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
@@ -26,7 +26,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        allSubAdmin({ statusChange: 1 });
+        getProducts({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -72,7 +72,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
             </tr>
           </thead>
           <tbody>
-            {country?.map((item, i) => (
+            {products?.map((item, i) => (
               <>
                 <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                   {" "}
@@ -142,7 +142,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
               </>
             ))}
 
-            {isEmpty(country) ? (
+            {isEmpty(products) ? (
               <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}
