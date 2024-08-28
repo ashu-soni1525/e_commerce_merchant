@@ -48,6 +48,7 @@ function ForgotPassword() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
+            
             <img src="/images/quotes-for-it-login-logo.svg" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
             />
             <h1 className="text-center text-[40px] font-bold mb-6 dark:text-white">
