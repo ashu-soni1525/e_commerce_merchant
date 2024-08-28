@@ -65,14 +65,14 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                 <td className="py-2 px-3 border-r text-center">
                   <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
-                      type="checkbox"
-                      className="sr-only peer"
+                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
                       checked={item?.status === "active"}
                       disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
-                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                      type="checkbox"
+                      className="sr-only peer"
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                      className={`w-10 h-5 bg-gray-200 rounded-full  peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 peer peer-focus:ring-0 after:rounded-full after:h-4 after:w-4 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-['']  after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border  after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
                         (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                       }`}
                     />
@@ -84,9 +84,9 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                       {(manager?.add || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
-                            setSelectedItem(item);
-                            setType("edit");
                             setADDShowModal(true);
+                            setType("edit");
+                            setSelectedItem(item);
                           }}
                           className="px-2 hover:text-LightBlue py-2 hover:bg-white dark:hover:bg-transparent"
                         >
@@ -99,9 +99,9 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                       {(manager?.view || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
-                            setType("view");
-                            setSelectedItem(item);
                             setADDShowModal(true);
+                            setSelectedItem(item);
+                            setType("view");
                           }}
                           className="px-2 dark:hover:bg-transparent py-2 hover:bg-white hover:text-LightBlue "
                         >

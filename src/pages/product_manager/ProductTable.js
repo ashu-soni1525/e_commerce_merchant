@@ -44,29 +44,29 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
         <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
           <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
             <tr>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("S.NO")}
               </th>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("PRODUCT_IMAGE")}
               </th>
               <OTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"fullName"} setSort={setSort} />
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("PRODUCT_ID")}
               </th>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3 ">
                 {t("CATEGORY")}
               </th>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("SUB_CATEGORY")}
               </th> 
               <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} /> 
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
-                <th scope="col" className="text-center py-3 px-6 ">
+                <th scope="col" className="text-center px-6 py-3 ">
                   {t("O_STATUS")}
                 </th>
               )}
-              <th scope="col" className="py-3 px-6 text-center">
+              <th scope="col" className="px-6 py-3 text-center">
                 {t("O_ACTION")}
               </th>
             </tr>
@@ -115,7 +115,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                           >
                             <a>
                               {" "}
-                              <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
+                              <AiFillEdit className="text-slate-600 w-5 h-5 cursor-pointer  " />
                             </a>
                           </li>
                         )}

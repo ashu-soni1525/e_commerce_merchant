@@ -89,14 +89,14 @@ const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDSho
                         <li
                           onClick={() => {
                             setType("edit");
-                            setSelectedItem(item);
                             setADDShowModal(true);
+                            setSelectedItem(item);
                           }}
                           className="px-4 py-2 dark:hover:bg-transparent "
                         >
                           <a>
                             {" "}
-                            <AiFillEdit className="w-5 h-5 text-slate-600 cursor-pointer " />
+                            <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
                           </a>
                         </li>
                       )}
@@ -111,7 +111,7 @@ const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDSho
                         >
                           <a>
                             {" "}
-                            <AiFillEye className="cursor-pointer text-slate-600 w-5 h-5" />
+                            <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer"/>
                           </a>
                         </li>
                       )}
