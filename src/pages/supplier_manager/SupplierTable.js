@@ -11,7 +11,7 @@ import OTableHead from "components/reusable/OTableHead";
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
-const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const SupplierTable = ({ supplier, getSupplier, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
@@ -26,7 +26,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        allSubAdmin({ statusChange: 1 });
+        getSupplier({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -65,7 +65,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
             </tr>
           </thead>
           <tbody>
-            {country?.map((item, i) => (
+            {supplier?.map((item, i) => (
               <>
                 <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                   {" "}
@@ -80,8 +80,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                     <Rating name="read-only" value={item?.rating} precision={0.5} readOnly />
                   </td>
                   <td className="py-2 px-3 border-r">{item?.adminCommission}</td>
-                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
-                  {/* {(manager?.add || user?.permission?.length === 0) && ( */}
+                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td> 
                   <td className="py-2 px-3 border-r text-center">
                     <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                       <input
@@ -147,7 +146,7 @@ const SupplierTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               </>
             ))}
 
-            {isEmpty(country) ? (
+            {isEmpty(supplier) ? (
               <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}

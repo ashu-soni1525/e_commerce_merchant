@@ -21,9 +21,7 @@ function Supplier() {
   const [pageSize] = useState(10);
   const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState(""); 
-  const [selectedItem, setSelectedItem] = useState({}); 
-  const [isInitialized, setIsInitialized] = useState(false);
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [selectedItem, setSelectedItem] = useState({});  
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -44,7 +42,7 @@ function Supplier() {
     sortType: "desc",
   });
 
-  const allSubAdmin = async (data) => {
+  const getSupplier = async (data) => {
     try {
       const { status, category, startDate, endDate, searchkey, isFilter } = filterData;
 
@@ -71,16 +69,16 @@ function Supplier() {
       const path = apiPath.supplier;
 
       const result = await apiGet(path, payload);
-      const response = result?.data?.results;
       const resultStatus = result?.data?.success;
+      const response = result?.data?.results;
       if (resultStatus) setSelectedItem({});
       setSupplier(response?.docs);
       setPaginationObj({
         ...paginationObj,
+        totalItems: resultStatus ? response.totalDocs : null,
         page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
-        totalItems: resultStatus ? response.totalDocs : null,
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -92,7 +90,7 @@ function Supplier() {
   };
 
   useEffect(() => {
-    allSubAdmin();
+    getSupplier();
   }, [filterData, page, sort]); 
 
   const handleReset = () => {
@@ -124,28 +122,20 @@ function Supplier() {
     setFilterData({
       ...filterData,
       isReset: false,
-      status: e.target.value,
       isFilter: true,
+      status: e.target.value,
     });
-  }; 
-
-  useEffect(() => {
-    if (!isInitialized) {
-      setIsInitialized(true);
-    } else if (searchTerm || !filterData?.isReset) {
-      setFilterData({
-        ...filterData,
-        isReset: false,
-        searchkey: debouncedSearchTerm ? debouncedSearchTerm : "",
-        isFilter: debouncedSearchTerm ? true : false,
-      });
-      setPage(1);
-    }
-  }, [debouncedSearchTerm]);
+  };  
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      setDebouncedSearchTerm(searchTerm.trim());
+      setFilterData({
+        ...filterData,
+        isReset: false,
+        searchkey: searchTerm ? searchTerm.trim() : "",
+        isFilter: searchTerm ? true : false,
+      });
+      setPage(1); 
     }, 500);
     return () => {
       clearTimeout(timeoutId);
@@ -164,24 +154,24 @@ function Supplier() {
                   <div className="relative flex items-center mb-3">
                     <OSearch
                       searchTerm={searchTerm}
-                      placeholder={t("SEARCH_BY_SUPPLIER_NAME")}
-                      setSearchTerm={setSearchTerm}
                       inputClass={
                         "block w-[400px] p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                       }
+                      placeholder={t("SEARCH_BY_SUPPLIER_NAME")}
+                      setSearchTerm={setSearchTerm}
                     />
                   </div>
-                  <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
+                  <ODateRangePicker isReset={filterData?.isReset} handleDateChange={handleDateChange} setIsReset={setFilterData} />
 
                   <div className="flex items-center  ml-3 mb-3">
                     <select
                       id=""
+                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       type="text "
                       name="category"
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      value={filterData?.category}
                       placeholder=" "
                       onChange={(e) => statusPage(e)}
-                      value={filterData?.category}
                     >
                       <option defaultValue value="">
                         {t("O_ALL")}
@@ -190,7 +180,7 @@ function Supplier() {
                       <option value="inactive">{t("O_INACTIVE")}</option>
                     </select> 
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button onClick={handleReset} title={t("O_RESET")} type="button" className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                 </div>
@@ -217,12 +207,12 @@ function Supplier() {
                 </div>
               </div>
             </form>
-            <SupplierTable country={supplier} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
+            <SupplierTable supplier={supplier} getSupplier={getSupplier} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
-      {addShowModal && <SupplierAdd allCountry={allSubAdmin} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <SupplierAdd getSupplier={getSupplier} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 
-const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -23,7 +23,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        allSubAdmin({ statusChange: 1 });
+        getSubCategory({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -53,7 +53,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
             </tr>
           </thead>
           <tbody>
-            {country?.map((item, i) => (
+            {subCategory?.map((item, i) => (
               <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 {" "}
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
@@ -116,7 +116,7 @@ const SubCategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDSho
                 </td>
               </tr>
             ))}
-            {isEmpty(country) ? (
+            {isEmpty(subCategory) ? (
               <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}

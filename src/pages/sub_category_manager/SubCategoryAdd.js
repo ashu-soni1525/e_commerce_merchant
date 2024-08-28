@@ -9,7 +9,7 @@ import OInputField from "components/reusable/OInputField";
 import Select from "react-select";
 import { isEmpty } from "lodash"; 
 
-const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
+const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const {
     register,
@@ -32,7 +32,7 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
-        allCountry();
+        getSubCategory();
       } else {
         notification.error(res?.data?.message);
       }
