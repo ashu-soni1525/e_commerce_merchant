@@ -78,17 +78,17 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                     />
                   </label>
                 </td>
-                <td className="py-2 px-3 border-l">
+                <td className="py-2 border-l px-3">
                   <div className="">
-                    <ul className="flex justify-center">
+                    <ul className="justify-center flex">
                       {(manager?.add || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
-                            setADDShowModal(true);
                             setSelectedItem(item);
                             setType("edit");
+                            setADDShowModal(true);
                           }}
-                          className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                          className="px-2 hover:text-LightBlue py-2 hover:bg-white dark:hover:bg-transparent"
                         >
                           <a>
                             {" "}
@@ -99,11 +99,11 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                       {(manager?.view || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
-                            setADDShowModal(true);
-                            setSelectedItem(item);
                             setType("view");
+                            setSelectedItem(item);
+                            setADDShowModal(true);
                           }}
-                          className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                          className="px-2 dark:hover:bg-transparent py-2 hover:bg-white hover:text-LightBlue "
                         >
                           <a>
                             {" "}
@@ -117,7 +117,7 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
               </tr>
             ))}
             {isEmpty(subCategory) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 w-full text-center">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

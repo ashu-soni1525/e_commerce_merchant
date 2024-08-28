@@ -179,15 +179,13 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       id="categoryType"
                       className="block p-2 w-full text-sm bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       name="categoryType"
-                      disabled={type === "view"}
-                      placeholder=" "
                       {...register("categoryType", {
                         required: t("CLASSIFICATION_IS_REQUIRED"),
                       })}
+                      disabled={type === "view"}
+                      placeholder=" "
                     >
-                      <option defaultValue value="">
-                        {t("SELECT_CLASSIFICATION")}
-                      </option>
+                      <option value="">{t("SELECT_CLASSIFICATION")}</option>
                       <option value="hire">{t("HIRING")}</option>
                       <option value="buy">{t("BUYING")}</option>
                     </select>
@@ -196,22 +194,22 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                   <div className="px-2">
                     <OInputField
                       name="name"
+                      disable={type === "view"}
                       inputLabel={
                         <>
                           {t("CATEGORY_NAME")}
                           <span className="text-red-500">*</span>
                         </>
                       }
-                      autoFocus
-                      type="text"
-                      disable={type === "view"}
                       wrapperClassName={"relative z-0 mb-2 w-full group"}
+                      type="text"
                       register={register("name", {
                         required: t("CATEGORY_NAME_IS_REQUIRED"),
                         onChange: ({ target: { value } }) => {
                           setValue("name", value.trim());
                         },
                       })}
+                      autoFocus
                       errors={errors}
                     />
                   </div>
@@ -219,8 +217,8 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative w-24 h-24 ">
                         <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-28">{t("CATEGORY_IMAGE")}</label>
-                        <input disabled={type === "view"} type="file" accept="image/png, image/jpg, image/jpeg" name="profilePic" ref={profilePicRef} onChange={handleFileChange} className="hidden" />
-                        <OImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"}  style={{ borderRadius: "50%" }} />
+                        <input type="file" accept="image/png, image/jpg, image/jpeg" disabled={type === "view"} name="profilePic" ref={profilePicRef} onChange={handleFileChange} className="hidden" />
+                        <OImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
                         <AiFillCamera
                           className=" bg-gray-100  absolute w-4 rounded-xl cursor-pointer"
                           onClick={() => profilePicRef?.current?.click()}

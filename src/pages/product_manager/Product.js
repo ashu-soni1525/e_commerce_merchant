@@ -189,11 +189,11 @@ function Product() {
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800">
+          <div className="bg-white border rounded-lg dark:bg-slate-800 border-[#E9EDF9]">
             {/* filter section */}
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
+            <form className="border-b 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between border-b-[#E3E3E3] ">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
+                <div className="flex lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
                     <OSearch
                       searchTerm={searchTerm}

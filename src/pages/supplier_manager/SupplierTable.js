@@ -98,32 +98,32 @@ const SupplierTable = ({ supplier, getSupplier, page, sort, setSort, setADDShowM
                     </label>
                   </td>
                   {/* )} */}
-                  <td className="py-2 px-3 border-l">
+                  <td className="py-2 border-l px-3">
                     <div className="">
                       <ul className="flex justify-center">
                         {(manager?.add || user.permission?.length === 0) && (
                           <li
                             onClick={() => {
-                              setADDShowModal(true);
                               setSelectedItem(item);
                               setType("edit");
+                              setADDShowModal(true);
                             }}
-                            className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                            className="px-2 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
                           >
                             <a>
                               {" "}
-                              <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
+                              <AiFillEdit className="cursor-pointer w-5 text-slate-600 h-5 " />
                             </a>
                           </li>
                         )}
                         {(manager?.view || user.permission?.length === 0) && (
                           <li
                             onClick={() => {
-                              setADDShowModal(true);
                               setSelectedItem(item);
                               setType("view");
+                              setADDShowModal(true);
                             }}
-                            className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                            className="px-2 hover:text-LightBlue py-2 hover:bg-white dark:hover:bg-transparent"
                           >
                             <a>
                               {" "}
@@ -139,7 +139,7 @@ const SupplierTable = ({ supplier, getSupplier, page, sort, setSort, setADDShowM
                   activeIndex === i,
                   <tr>
                     <td colSpan={10}>
-                      <RatingManager state={item?._id} rating={"rating"} />
+                      <RatingManager rating={"rating"} state={item?._id} />
                     </td>
                   </tr>
                 )}
