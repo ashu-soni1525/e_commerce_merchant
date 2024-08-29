@@ -347,7 +347,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                     <ErrorMessage message={errors?.category?.message} />
                   </div>
                   <div className="px-2">
-                    <div className="py-4 px-4 md:px-8">
+                    <div className="py-4 ">
                       <ImageUploader type={type} title="UPLOAD_PRODUCT_IMAGES" images={selectedItem?.images} setKey={setKey} setURL={setURL} setFiles={setFiles} files={files} checkFiles={checkFiles} />
                     </div>
                     <ErrorMessage message={errors?.images?.message} />

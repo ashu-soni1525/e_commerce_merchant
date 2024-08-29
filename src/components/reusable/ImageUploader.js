@@ -124,12 +124,12 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
             onDragLeave={(e) => e.currentTarget.classList.remove("border-blue-500")}
             onDrop={handleDrop}
           >
-            <p className="text-gray-500 text-center">{t("DRAG_AND_DROP_IMAGE")}</p>
+            <p className="px-2 text-gray-500 text-center">{t("DRAG_AND_DROP_IMAGE")}</p>
             <input id="fileInput" type="file" className="hidden" multiple accept="image/*" disabled={type === "view"} onChange={handleChange} />
           </div>
         </div>
       )}
-      <div className="flex space-x-4">
+      <div className="flex justify-between">
         {imageSrc?.map(({ value }) => value).length > 0 &&
           imageSrc
             ?.map(({ value }) => value)
