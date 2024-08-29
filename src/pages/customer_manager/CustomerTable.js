@@ -1,18 +1,16 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import dayjs from "dayjs";
+import apiPath from "utils/apiPath"; 
 import useToastContext from "hooks/useToastContext";
-import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next";
-import { BsArrowUpShort } from "react-icons/bs";
+import { AiFillEye } from "react-icons/ai";
+import { useTranslation } from "react-i18next"; 
 import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 import { useNavigate } from "react-router-dom";
 
-const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -76,20 +74,19 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                 <td className="py-2 px-3 border-r">{item?.email}</td>
                 <td className="py-2 px-3 border-r">{item?.orders}</td>
                 <td className="py-2 px-3 border-r">{item?.supplier ? t("O_SUPPLIER") : t("OWN")}</td>
-                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
-                {/* {(manager?.add || user?.permission?.length === 0) && ( */}
-                <td className="py-2 px-3 border-r text-center">
-                  <label className={`inline-flex relative items-center cursor-pointer ${(!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td> 
+                <td className="py-2 px-3 text-center border-r ">
+                  <label className={`items-center cursor-pointer inline-flex relative ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
-                      type="checkbox"
                       className="sr-only peer"
+                      disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
                       checked={item?.status === "active"}
-                      disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0}
                       onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                      type="checkbox"
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                        (!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                      className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                        (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                       }`}
                     />
                   </label>

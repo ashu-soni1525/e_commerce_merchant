@@ -1,17 +1,15 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import dayjs from "dayjs";
+import apiPath from "utils/apiPath"; 
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next";
-import { BsArrowUpShort } from "react-icons/bs";
+import { useTranslation } from "react-i18next"; 
 import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 
-const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -25,40 +23,12 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        allSubAdmin({ statusChange: 1 });
+        getAllCategory({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
     }
-  };
-
-  const tableColumns = (label, key) => (
-    <th
-      scope="col"
-      className="py-3 px-6 cursor-pointer"
-      onClick={() => {
-        if (sort.sortKey === key && sort.sortType === "asc") {
-          setSort({
-            sortKey: key,
-            sortType: "desc",
-          });
-        } else {
-          setSort({
-            sortKey: key,
-            sortType: "asc",
-          });
-        }
-      }}
-    >
-      <div className="justify-start flex ">
-        <span>{label} </span>
-        <span>
-          {sort.sortKey === key && sort.sortType === "asc" && <BsArrowUpShort className="w-4 h-4" />}
-          {sort.sortKey === key && sort.sortType === "desc" && <BsArrowUpShort className="rotate-180 w-4 h-4" />}
-        </span>
-      </div>
-    </th>
-  );
+  }; 
 
   return (
     <div className="p-3">
@@ -75,13 +45,10 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               <th scope="col" className="py-3 text-left px-6 ">
                 {t("CLASSIFICATION_OF_CATGORY")}
               </th>
-              <OTableHead sort={sort} name={"CATEGORY_NAME"} fieldName={"name"} setSort={setSort} />
-              {/* {(manager?.add ||
-                user?.permission?.length === 0) && ( */}
+              <OTableHead sort={sort} name={"CATEGORY_NAME"} fieldName={"name"} setSort={setSort} /> 
               <th scope="col" className="text-center py-3 px-6 ">
                 {t("O_STATUS")}
-              </th>
-              {/* )} */}
+              </th> 
               <th scope="col" className="py-3 px-6 text-center">
                 {t("O_ACTION")}
               </th>
@@ -98,56 +65,53 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
                   <img src={item?.file || "/images/user.png"} className="h-20 w-20 rounded-full" alt="category" />
                 </td>
                 <td className="py-2 px-4 border-r">{startCase(item?.categoryType)}</td>
-                <td className="py-2 px-4 border-r">{item?.name}</td>
-                {/* {(manager?.add ||
-                    user?.permission?.length === 0) && ( */}
+                <td className="py-2 px-4 border-r">{item?.name}</td> 
                 <td className="py-2 px-4 border-r text-center">
-                  <label className={`inline-flex relative items-center cursor-pointer ${(!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                  <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
                       type="checkbox"
+                      disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length == 0}
                       className="sr-only peer"
-                      checked={item?.status === "active"}
-                      disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0}
                       onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                      checked={item?.status === "active"}
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                        (!isEmpty(manager) ? !manager?.add : !user?.permission?.length === 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                      className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                        (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                       }`}
                     />
                   </label>
-                </td>
-                {/* )} */}
-                <td className="py-2 px-4 border-l">
+                </td> 
+                <td className="py-2 border-l px-4">
                   <div className="">
                     <ul className="flex justify-center">
                       {(manager?.add || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
+                            setType("edit");
                             setADDShowModal(true);
                             setSelectedItem(item);
-                            setType("edit");
                           }}
-                          className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                          className="px-4 py-2 dark:hover:bg-transparent "
                         >
                           <a>
                             {" "}
-                            <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
+                            <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
                           </a>
                         </li>
                       )}
                       {(manager?.view || user.permission?.length === 0) && (
                         <li
                           onClick={() => {
-                            setADDShowModal(true);
-                            setSelectedItem(item);
                             setType("view");
+                            setSelectedItem(item);
+                            setADDShowModal(true);
                           }}
                           className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
                         >
                           <a>
                             {" "}
-                            <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
+                            <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer"/>
                           </a>
                         </li>
                       )}
@@ -157,8 +121,8 @@ const CategoryTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMo
               </tr>
             ))}
             {isEmpty(country) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
-                <td className="py-4 px-6" colSpan={12}>
+              <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center  border-b w-full ">
+                <td colSpan={12} className="py-4 px-6" >
                   {t("O_NO_RECORD_FOUND")}
                 </td>
               </tr>

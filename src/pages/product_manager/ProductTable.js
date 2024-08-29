@@ -1,25 +1,21 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import dayjs from "dayjs";
+import apiPath from "utils/apiPath"; 
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next";
-import { BsArrowUpShort } from "react-icons/bs";
+import { useTranslation } from "react-i18next"; 
 import AuthContext from "context/AuthContext";
-import { isEmpty, startCase } from "lodash";
+import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead";
-import { useNavigate } from "react-router-dom";
+import OTableHead from "components/reusable/OTableHead"; 
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
-const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
-  const notification = useToastContext();
-  const navigate = useNavigate();
+  const notification = useToastContext(); 
 
   const handelStatusChange = async (item) => {
     try {
@@ -30,7 +26,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        allSubAdmin({ statusChange: 1 });
+        getProducts({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -48,43 +44,43 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
         <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
           <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
             <tr>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("S.NO")}
               </th>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("PRODUCT_IMAGE")}
               </th>
               <OTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"fullName"} setSort={setSort} />
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("PRODUCT_ID")}
               </th>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3 ">
                 {t("CATEGORY")}
               </th>
-              <th scope="col" className="py-3 px-6">
+              <th scope="col" className="px-6 py-3">
                 {t("SUB_CATEGORY")}
               </th> 
               <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} /> 
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
-                <th scope="col" className="text-center py-3 px-6 ">
+                <th scope="col" className="text-center px-6 py-3 ">
                   {t("O_STATUS")}
                 </th>
               )}
-              <th scope="col" className="py-3 px-6 text-center">
+              <th scope="col" className="px-6 py-3 text-center">
                 {t("O_ACTION")}
               </th>
             </tr>
           </thead>
           <tbody>
-            {country?.map((item, i) => (
+            {products?.map((item, i) => (
               <>
                 <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                   {" "}
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
-                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(({value})=>value).map(item=>(
-                    <img src={item} className="ml-3 h-24 w-24" />
+                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(({value})=>value).map(image=>(
+                    <img src={image} className="ml-3 h-24 w-24" />
                   ))}</td>
                   <td className="py-2 px-3 border-r">{item?.fullName}</td>
                   <td className="py-2 px-3 border-r">{item?.productId}</td>
@@ -111,30 +107,30 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
                         {(manager?.add || user.permission?.length === 0) && (
                           <li
                             onClick={() => {
-                              setADDShowModal(true);
                               setSelectedItem(item);
                               setType("edit");
+                              setADDShowModal(true);
                             }}
-                            className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                            className="px-2 py-2 hover:bg-white dark:hover:bg-transparent hover:text-LightBlue "
                           >
                             <a>
                               {" "}
-                              <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
+                              <AiFillEdit className="text-slate-600 w-5 h-5 cursor-pointer  " />
                             </a>
                           </li>
                         )}
                         {(manager?.view || user.permission?.length === 0) && (
                           <li
                             onClick={() => {
-                              setADDShowModal(true);
                               setSelectedItem(item);
+                              setADDShowModal(true);
                               setType("view");
                             }}
                             className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
                           >
                             <a>
                               {" "}
-                              <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
+                              <AiFillEye className="text-slate-600 cursor-pointer w-5 h-5 " />
                             </a>
                           </li>
                         )}
@@ -146,7 +142,7 @@ const ProductTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowMod
               </>
             ))}
 
-            {isEmpty(country) ? (
+            {isEmpty(products) ? (
               <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}

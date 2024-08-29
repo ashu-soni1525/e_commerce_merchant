@@ -1,18 +1,15 @@
 import React, { useContext, useEffect, useState } from "react";
-import { apiGet, apiPut } from "../../utils/apiFetch";
+import { apiGet } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import Table from "./Table";
 import dayjs from "dayjs";
-import AuthContext from "context/AuthContext";
-import useToastContext from "hooks/useToastContext";
-function EmailTemplate() {
-  const notification = useToastContext();
+import AuthContext from "context/AuthContext"; 
+
+function EmailTemplate() { 
   const { user } = useContext(AuthContext);
   const manager =
     user?.permission?.find((e) => e.manager === "email_manager") ?? {};
-  const [emailTemplate, setEmailTemplate] = useState([]);
-  const [page, setPage] = useState(1);
-  const [pageSize] = useState(10);
+  const [emailTemplate, setEmailTemplate] = useState([]);  
   const [filterData] = useState({
     category: "",
     searchkey: "",
@@ -32,8 +29,8 @@ function EmailTemplate() {
       const { category, startDate, endDate, searchkey } = filterData;
 
       const payload = {
-        page: emailTemplate?.nextPage === null ? page - 1 : page,
-        pageSize,
+        page: 1,
+        pageSize: 10,
         status: category,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
@@ -55,11 +52,7 @@ function EmailTemplate() {
 
   useEffect(() => {
     allEmailTemplate();
-  }, [filterData, page, sort]);
-
-  // get all email template function end
-
-  // change status of email template end
+  }, [filterData, sort]); 
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-slate-900">
@@ -68,8 +61,7 @@ function EmailTemplate() {
            
             <Table
               emailTemplate={emailTemplate}
-              allEmailTemplate={allEmailTemplate}
-              page={page}
+              allEmailTemplate={allEmailTemplate} 
               setSort={setSort}
               sort={sort}
               manager={manager} 

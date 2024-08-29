@@ -9,7 +9,7 @@ import OInputField from "components/reusable/OInputField";
 import Select from "react-select";
 import { isEmpty } from "lodash"; 
 
-const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
+const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const {
     register,
@@ -32,7 +32,7 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
-        allCountry();
+        getSubCategory();
       } else {
         notification.error(res?.data?.message);
       }
@@ -136,8 +136,8 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
                       }
                       type="text"
                       autoFocus
-                      wrapperClassName={"relative z-0 w-full group"}
                       disable={type==="view"}
+                      wrapperClassName={"relative z-0 w-full group"}
                       register={register("name", {
                         required: t("SUB_CATEGORY_NAME_IS_REQUIRED"),
                         onChange: ({target:{value}})=> {
@@ -149,7 +149,6 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
                   </div>
                   <div className="px-2">
                     <OInputField
-                      name="unit"
                       inputLabel={
                         <>
                           {t("ABREVIATION_UNIT")}
@@ -158,8 +157,9 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
                       }
                       type="text"
                       
-                      wrapperClassName={"relative z-0 w-full group"}
                       disable={type==="view"}
+                      wrapperClassName={"relative z-0 w-full group"}
+                      name="unit"
                       register={register("unit", {
                         required: t("ABREVIATION_UNIT_IS_REQUIRED"),
                         onChange: ({target:{value}})=> {
@@ -171,11 +171,11 @@ const SubCategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedI
                   </div>
                 </div>
               </div>
-              <div className="dark:bg-LightBlue flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
+              <div className="justify-center p-6 border-t border-solid dark:bg-LightBlue flex items-center border-slate-200 rounded-b">
                 <button
+                  title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
-                  title={t("O_BACK")}
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});

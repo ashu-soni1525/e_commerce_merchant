@@ -8,7 +8,7 @@ import { Link, NavLink } from "react-router-dom";
 import OStaticTableHead from "../../components/reusable/OTableHead";
 import helpers from "utils/helpers";
 
-const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, handelStatusChange, manager }) => {
+const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const { updatePageName } = useContext(AuthContext);

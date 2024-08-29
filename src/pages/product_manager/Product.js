@@ -17,7 +17,7 @@ function Product() {
   const { user } = useContext(AuthContext);
   const [addShowModal, setADDShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "product-manager") ?? {};
-  const [supplier, setSupplier] = useState([]);
+  const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [isDelete, setIsDelete] = useState(false);
@@ -26,9 +26,7 @@ function Product() {
   const [optionsSub, setOptionsSub] = useState([]);
   const [selectedItem, setSelectedItem] = useState({});
   const [selectedCategory, setSelectedCategory] = useState({ label: t("SELECT_CATEGORY"), value: "" });
-  const [selectedSubCategory, setSelectedSubCategory] = useState({ label: t("SELECT_SUB_CATEGORY"), value: "" });
-  const [isInitialized, setIsInitialized] = useState(false);
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [selectedSubCategory, setSelectedSubCategory] = useState({ label: t("SELECT_SUB_CATEGORY"), value: "" }); 
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -50,7 +48,7 @@ function Product() {
     sortType: "desc",
   });
 
-  const allSubAdmin = async (data) => {
+  const getProducts = async (data) => {
     try {
       const { status, category, startDate, endDate, searchkey, isFilter, subCategory } = filterData;
 
@@ -78,16 +76,16 @@ function Product() {
       const path = apiPath.product;
 
       const result = await apiGet(path, payload);
-      const response = result?.data?.results;
       const resultStatus = result?.data?.success;
+      const response = result?.data?.results;
       if (resultStatus) setSelectedItem({});
-      setSupplier(response?.docs);
+      setProducts(response?.docs);
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
-        perPageItem: resultStatus ? response?.docs.length : null,
         totalItems: resultStatus ? response.totalDocs : null,
+        perPageItem: resultStatus ? response?.docs.length : null,
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -99,12 +97,48 @@ function Product() {
   };
 
   useEffect(() => {
-    allSubAdmin();
+    getProducts();
   }, [filterData, page, sort]);
 
   useEffect(() => {
     getCategories();
   }, []);
+
+  const handleDateChange = (start, end) => {
+    setPage(1);
+    setFilterData({
+      ...filterData,
+      isReset: false,
+      startDate: start,
+      endDate: end,
+      isFilter: true,
+    });
+  };
+  
+  const statusPage = (e) => {
+    setPage(1);
+    setFilterData({
+      ...filterData,
+      isReset: false,
+      status: e.target.value,
+      isFilter: true,
+    });
+  };
+  
+  const getSubCategories = async (id) => {
+    try {
+      const res = await apiGet(apiPath.subCategoryList+'/'+id);
+      if (res?.data?.success) {
+        setOptionsSub(
+          res.data.results.map((item) => {
+            return { label: item.name, value: item._id };
+          })
+        );
+      }
+    } catch (error) {
+      console.log("error>>", error.message);
+    }
+  };   
 
   const handleReset = () => {
     setSearchTerm("");
@@ -122,25 +156,20 @@ function Product() {
     setPage(1);
   };
 
-  const handleDateChange = (start, end) => {
-    setPage(1);
-    setFilterData({
-      ...filterData,
-      isReset: false,
-      startDate: start,
-      endDate: end,
-      isFilter: true,
-    });
-  };
-  const statusPage = (e) => {
-    setPage(1);
-    setFilterData({
-      ...filterData,
-      isReset: false,
-      status: e.target.value,
-      isFilter: true,
-    });
-  };
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setFilterData({
+        ...filterData,
+        isReset: false,
+        searchkey: searchTerm ? searchTerm.trim() : "",
+        isFilter: searchTerm ? true : false,
+      });
+      setPage(1); 
+    }, 500);
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [searchTerm]);
 
   const getCategories = async () => {
     try {
@@ -156,54 +185,15 @@ function Product() {
       console.log("error>>", error.message);
     }
   }; 
-  
-  const getSubCategories = async (id) => {
-    try {
-      const res = await apiGet(apiPath.subCategoryList+'/'+id);
-      if (res?.data?.success) {
-        setOptionsSub(
-          res.data.results.map((item) => {
-            return { label: item.name, value: item._id };
-          })
-        );
-      }
-    } catch (error) {
-      console.log("error>>", error.message);
-    }
-  };
-
-  useEffect(() => {
-    if (!isInitialized) {
-      setIsInitialized(true);
-    } else if (searchTerm || !filterData?.isReset) {
-      setFilterData({
-        ...filterData,
-        isReset: false,
-        searchkey: debouncedSearchTerm ? debouncedSearchTerm : "",
-        isFilter: debouncedSearchTerm ? true : false,
-      });
-      setPage(1);
-    }
-  }, [debouncedSearchTerm]);
-
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setDebouncedSearchTerm(searchTerm.trim());
-    }, 500);
-    return () => {
-      clearTimeout(timeoutId);
-    };
-  }, [searchTerm]);
-
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800">
+          <div className="bg-white border rounded-lg dark:bg-slate-800 border-[#E9EDF9]">
             {/* filter section */}
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
+            <form className="border-b 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between border-b-[#E3E3E3] ">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
+                <div className="flex lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
                     <OSearch
                       searchTerm={searchTerm}
@@ -315,12 +305,12 @@ function Product() {
                 </div>
               </div>
             </form>
-            <ProductTable country={supplier} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
+            <ProductTable products={products} getProducts={getProducts} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
-      {addShowModal && <ProductAdd allCountry={allSubAdmin} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <ProductAdd getProducts={getProducts} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
     </div>
   );
 }

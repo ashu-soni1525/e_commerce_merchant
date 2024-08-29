@@ -24,15 +24,13 @@ function SubCategory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [options, setOptions] = useState([]);
   const [selectedItem, setSelectedItem] = useState({});
-  const [selectedCategory, setSelectedCategory] = useState({label:t("SELECT_CATEGORY"), value:""});
-  const [isInitialized, setIsInitialized] = useState(false);
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-  const [type, setType] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState({label:t("SELECT_CATEGORY"), value:""}); 
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
     pageRangeDisplayed: 10,
   });
+  const [type, setType] = useState("");
   const [filterData, setFilterData] = useState({
     status: "",
     searchkey: "",
@@ -47,7 +45,7 @@ function SubCategory() {
     sortType: "desc",
   });
 
-  const allSubAdmin = async (data) => {
+  const getSubCategory = async (data) => {
     try {
       const { status, category, startDate, endDate, searchkey, isFilter } = filterData;
 
@@ -63,27 +61,27 @@ function SubCategory() {
         page,
         pageSize: pageSize,
         status: status,
-        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
+        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         keyword: searchkey,
-        category: category,
         sortKey: sort.sortKey,
+        category: category,
         sortType: sort.sortType,
       };
 
       const path = apiPath.subCategory;
 
       const result = await apiGet(path, payload);
-      const response = result?.data?.results;
       const resultStatus = result?.data?.success;
+      const response = result?.data?.results;
       if (resultStatus) setSelectedItem({});
       setSubCategory(response?.docs);
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
-        perPageItem: resultStatus ? response?.docs.length : null,
         totalItems: resultStatus ? response.totalDocs : null,
+        perPageItem: resultStatus ? response?.docs.length : null,
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -92,15 +90,7 @@ function SubCategory() {
   const handlePageClick = (event) => {
     const newPage = event.selected + 1;
     setPage(newPage);
-  };
-
-  useEffect(() => {
-    allSubAdmin();
-  }, [filterData, page, sort]);
-
-  useEffect(() => {
-    getCategories();
-  }, []);
+  };  
 
   const handleReset = () => {
     setSearchTerm("");
@@ -150,37 +140,36 @@ function SubCategory() {
     } catch (error) {
       console.log("error>>", error.message);
     }
-  };
-
-  useEffect(() => {
-    if (!isInitialized) {
-      setIsInitialized(true);
-    } else if (searchTerm || !filterData?.isReset) {
-      setFilterData({
-        ...filterData,
-        isReset: false,
-        searchkey: debouncedSearchTerm ? debouncedSearchTerm : "",
-        isFilter: debouncedSearchTerm ? true : false,
-      });
-      setPage(1);
-    }
-  }, [debouncedSearchTerm]);
+  }; 
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      setDebouncedSearchTerm(searchTerm.trim());
+      setFilterData({
+        ...filterData,
+        isReset: false,
+        searchkey: searchTerm ? searchTerm.trim() : "",
+        isFilter: searchTerm ? true : false,
+      });
+      setPage(1); 
     }, 500);
     return () => {
       clearTimeout(timeoutId);
     };
   }, [searchTerm]);
 
+  useEffect(() => {
+    getSubCategory();
+  }, [filterData, page, sort]);
+
+  useEffect(() => {
+    getCategories();
+  }, []);
+
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800">
-            {/* filter section */}
+          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800"> 
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
                 <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
@@ -196,8 +185,8 @@ function SubCategory() {
                       name="category"
                       className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       placeholder=" "
-                      onChange={(e) => statusPage(e)}
                       value={filterData?.category}
+                      onChange={(e) => statusPage(e)}
                     >
                       <option defaultValue value="">
                         {t("O_ALL")}
@@ -207,9 +196,9 @@ function SubCategory() {
                     </select> 
                     <ReactSelect
                       name="category"
+                      options={options}
                       className="relative w-full ml-3 group "
                       // placeholder={<>{t("SELECT_CATEGORY")}</>}
-                      options={options}
                       onChange={(e) => {
                         setSelectedCategory(e)
                         setFilterData({
@@ -225,9 +214,9 @@ function SubCategory() {
                           //   : "#E5E7EB",
                           // height: "3.40rem",
                           width: "200px",
+                          borderWidth:"2px",
                           height: "8px",
-                          borderRadius:"0.5rem",
-                          borderWidth:"2px"
+                          borderRadius:"0.5rem"
                         }),
                       }}
                       value={selectedCategory}
@@ -246,13 +235,13 @@ function SubCategory() {
                 <div className="flex">
                   {(manager?.add || user.permission?.length === 0) && (
                     <button
-                      title={t("ADD_CATEGORY")}
-                      type="button"
-                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
-                      onClick={() => {
-                        setADDShowModal(true);
-                        setType("add");
-                      }}
+                    className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                    type="button"
+                    onClick={() => {
+                      setADDShowModal(true);
+                      setType("add");
+                    }}
+                    title={t("ADD_SUB_CATEGORY")}
                     >
                       + {t("ADD_SUB_CATEGORY")}
                     </button>
@@ -260,12 +249,12 @@ function SubCategory() {
                 </div>
               </div>
             </form>
-            <SubCategoryTable country={subCategory} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
+            <SubCategoryTable subCategory={subCategory} getSubCategory={getSubCategory} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
-      {addShowModal && <SubCategoryAdd allCountry={allSubAdmin} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <SubCategoryAdd getSubCategory={getSubCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
     </div>
   );
 }

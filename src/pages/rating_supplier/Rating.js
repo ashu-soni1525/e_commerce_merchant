@@ -1,31 +1,22 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, {useEffect, useState } from 'react'
 import { apiGet } from '../../utils/apiFetch' 
 import Pagination from '../Pagination'
 import dayjs from 'dayjs'
 import ODateRangePicker from 'components/shared/datePicker/ODateRangePicker'
-import { useTranslation } from 'react-i18next'
-import AuthContext from 'context/AuthContext' 
-import OSearch from 'components/reusable/OSearch'  
+import { useTranslation } from 'react-i18next'  
 import apiPath from 'utils/apiPath' 
 import { BiReset } from 'react-icons/bi'
-import RatingTable from './RatingTable'
-import { useLocation } from 'react-router-dom'
+import RatingTable from './RatingTable' 
 
 function Rating ({state, rating}) {
-  const { t } = useTranslation() 
-  const { user } = useContext(AuthContext)
-  const [addShowModal, setADDShowModal] = useState(false)
-  // const {state} = useLocation();
-  const manager = user?.permission?.find(e => e.manager === 'category-manager') ?? {}
-  const [category, setCategory] = useState([])
+  const { t } = useTranslation()    
+  const [ratings, setRating] = useState([])
   const [page, setPage] = useState(1)
   const [pageSize] = useState(10) 
   const [isDelete, setIsDelete] = useState(false)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedItem, setSelectedItem] = useState({})
+  const [searchTerm, setSearchTerm] = useState('') 
   const [isInitialized, setIsInitialized] = useState(false)
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('')
-  const [type, setType] = useState('')
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('') 
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -44,13 +35,13 @@ function Rating ({state, rating}) {
     sortType: 'desc'
   }) 
 
-  const allSubAdmin = async data => {
+  const getRating = async data => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData
 
       if (
-        (data?.deletePage && category?.length >= 1) ||
-        (isFilter && category && data?.statusChange && category?.length >= 1)
+        (data?.deletePage && ratings?.length >= 1) ||
+        (isFilter && ratings && data?.statusChange && ratings?.length >= 1)
       ) {
         setPage(page - 1)
         setIsDelete(true)
@@ -74,9 +65,8 @@ function Rating ({state, rating}) {
       
       const result = await apiGet(path, payload)
       const response = result?.data?.results
-      const resultStatus = result?.data?.success
-      if(resultStatus) setSelectedItem({})
-      setCategory(response?.docs)
+      const resultStatus = result?.data?.success 
+      setRating(response?.docs)
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
@@ -95,7 +85,7 @@ function Rating ({state, rating}) {
   } 
 
   useEffect(() => {
-    allSubAdmin()
+    getRating()
   }, [filterData, page, sort, state])
 
   const handleReset = () => {
@@ -120,16 +110,7 @@ function Rating ({state, rating}) {
       endDate: end,
       isFilter: true
     })
-  }
-  const statusPage = e => {
-    setPage(1)
-    setFilterData({
-      ...filterData,
-      isReset: false,
-      category: e.target.value,
-      isFilter: true
-    })
-  }
+  } 
   useEffect(() => {
     if (!isInitialized) {
       setIsInitialized(true)
@@ -157,40 +138,15 @@ function Rating ({state, rating}) {
     <div>
       <div className='bg-[#F9F9F9] dark:bg-LightBlue'>
         <div className='px-3 py-4'>
-          <div className='bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800'>
-            {/* filter section */}
+          <div className='bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800'> 
             <form className='border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between'>
               <div className='col-span-2 flex flex-wrap  items-center'>
-                <div className='flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0'>
-                {/* <div className='relative flex items-center mb-3'>
-                    <OSearch
-                      searchTerm={searchTerm}
-                      placeholder={t("SEARCH_BY_CATEGORY_NAME")}
-                      setSearchTerm={setSearchTerm}
-                    />
-                  </div> */}
+                <div className='flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0'> 
                   <ODateRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
                     setIsReset={setFilterData}
-                  />
-                  {/* <div className='flex items-center  ml-3 mb-3'>
-                    <select
-                      id=''
-                      type='text '
-                      name='category'
-                      className='block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600'
-                      placeholder=' '
-                      onChange={e => statusPage(e)}
-                      value={filterData?.category}
-                    >
-                      <option defaultValue value=''>
-                        {t('O_ALL')}
-                      </option>
-                      <option value='active'>{t('O_ACTIVE')}</option>
-                      <option value='inactive'>{t('O_INACTIVE')}</option>
-                    </select>
-                  </div> */}
+                  /> 
                   <button
                     title={t('O_RESET')}
                     type='button'
@@ -212,16 +168,10 @@ function Rating ({state, rating}) {
               </div>
             </form>
             <RatingTable
-              country={category} 
-              allSubAdmin={allSubAdmin}
+              rating={ratings}  
               page={page}
               setSort={setSort}
-              sort={sort}
-              setPage={setPage}
-              setADDShowModal={setADDShowModal}
-              setSelectedItem={setSelectedItem}
-              setType={setType}
-              manager={manager}
+              sort={sort} 
             />
             {paginationObj?.totalItems ? (
               <Pagination
@@ -233,16 +183,7 @@ function Rating ({state, rating}) {
             ) : null}
           </div>
         </div>
-      </div>
-            {/* {
-              addShowModal && <CategoryAdd 
-              allCountry={allSubAdmin}
-              handleCategory={setADDShowModal}
-              selectedItem={selectedItem}
-              setSelectedItem={setSelectedItem}
-              type={type}
-              />
-            }  */}
+      </div> 
     </div>
   )
 }

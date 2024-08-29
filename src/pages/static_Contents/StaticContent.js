@@ -1,45 +1,26 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { apiGet, apiPut } from '../../utils/apiFetch'
-import apiPath from '../../utils/apiPath'
-import dayjs from 'dayjs'
+import apiPath from '../../utils/apiPath' 
 import StaticContentView from './StaticContentView'
 import StaticContentList from './StaticContentList'
 import AuthContext from 'context/AuthContext'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Buffer } from 'buffer'
-import OSearchStatic from 'components/reusable/OSearch'
-import helpers from 'utils/helpers'
-import useToastContext from 'hooks/useToastContext'
-import { BiReset } from 'react-icons/bi'
+import { Buffer } from 'buffer' 
+import useToastContext from 'hooks/useToastContext' 
 
 const StaticContent = () => {
   const notification = useToastContext()
   const { user, updatePageName } = useContext(AuthContext)
-  const navigate = useNavigate()
-  const ternaryCondition = (condition, first, second) => {
-    return condition ? first : second
-  }
+  const navigate = useNavigate() 
   const manager =
     user?.permission?.find(e => e.manager === 'static_page_management') ?? {}
-  const { t } = useTranslation()
-  const [page, setPage] = useState(1)
+  const { t } = useTranslation() 
 
   const [countryList, setCountryList] = useState([])
   const [countryEdit, setCountryEdit] = useState(false)
   const [currentItem, setCurrentItem] = useState('')
-  const [countryView, setCountryView] = useState(false)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('')
-  const [isInitialized, setIsInitialized] = useState(false)
-  const [filterData, setFilterData] = useState({
-    status: '',
-    searchkey: '',
-    startDate: '',
-    endDate: '',
-    isReset: false,
-    isFilter: false
-  })
+  const [countryView, setCountryView] = useState(false) 
   const [sort, setSort] = useState({
     sortBy: 'updatedAt',
     sortType: 'desc'
@@ -55,11 +36,7 @@ const StaticContent = () => {
 
     const newData = { ...item, content: newContent }
     navigate('/static-content/edit', { state: newData })
-  }
-  // edit content navigation function end
-
-
-  // view content function start
+  } 
 
   const handleView = item => {
     setCurrentItem(item)
@@ -94,12 +71,7 @@ const StaticContent = () => {
 
   const andOperator = (condition, text) => {
     return condition && text
-  }
-
-
-
-  //  status change start
-
+  } 
 
   const handelStatusChangeStatic = async details => {
     try {
@@ -124,7 +96,7 @@ const StaticContent = () => {
           <StaticContentList
             countryList={countryList}
             getStaticContent={getStaticContent}
-            page={page}
+            page={1}
             handleEdit={handleEdit}
             handleView={handleView}
             currentItem={currentItem}

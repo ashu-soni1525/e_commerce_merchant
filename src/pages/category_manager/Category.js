@@ -16,7 +16,7 @@ function Category () {
   const { user } = useContext(AuthContext)
   const [addShowModal, setADDShowModal] = useState(false)
   const manager = user?.permission?.find(e => e.manager === 'category-manager') ?? {}
-  const [category, setCategory] = useState([])
+  const [categories, setCategory] = useState([])
   const [page, setPage] = useState(1)
   const [pageSize] = useState(10) 
   const [isDelete, setIsDelete] = useState(false)
@@ -43,13 +43,13 @@ function Category () {
     sortType: 'desc'
   }) 
 
-  const allSubAdmin = async data => {
+  const getAllCategory = async data => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData
 
       if (
-        (data?.deletePage && category?.length >= 1) ||
-        (isFilter && category && data?.statusChange && category?.length >= 1)
+        (data?.deletePage && categories?.length >= 1) ||
+        (isFilter && categories && data?.statusChange && categories?.length >= 1)
       ) {
         setPage(page - 1)
         setIsDelete(true)
@@ -93,7 +93,7 @@ function Category () {
   } 
 
   useEffect(() => {
-    allSubAdmin()
+    getAllCategory()
   }, [filterData, page, sort])
 
   const handleReset = () => {
@@ -225,8 +225,8 @@ function Category () {
               </div>
             </form>
             <CategoryTable
-              country={category} 
-              allSubAdmin={allSubAdmin}
+              country={categories} 
+              getAllCategory={getAllCategory}
               page={page}
               setSort={setSort}
               sort={sort}
@@ -249,7 +249,7 @@ function Category () {
       </div>
             {
               addShowModal && <CategoryAdd 
-              allCountry={allSubAdmin}
+              allCountry={getAllCategory}
               handleCategory={setADDShowModal}
               selectedItem={selectedItem}
               setSelectedItem={setSelectedItem}

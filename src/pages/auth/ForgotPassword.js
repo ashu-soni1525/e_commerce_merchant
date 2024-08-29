@@ -8,8 +8,7 @@ import useToastContext from "hooks/useToastContext";
 import OButton from "components/reusable/OButton";
 import { validationRules } from "utils/constants";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import logoImage from "../../assets/images/login-logo.png";
+import { useTranslation } from "react-i18next"; 
 function ForgotPassword() {
   const { t } = useTranslation();
   const notification = useToastContext();
@@ -49,9 +48,9 @@ function ForgotPassword() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src="/images/quotes-for-it-login-logo.svg" alt="logoImage" className="m-auto py-2 max-w-[267px]" 
-            // style={{ filter: ` brightness(1) invert(1)` }} 
-            />  
+            
+            <img src="/images/quotes-for-it-login-logo.svg" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
+            />
             <h1 className="text-center text-[40px] font-bold mb-6 dark:text-white">
               {t("FORGOT_PASSWORD")}
             </h1>

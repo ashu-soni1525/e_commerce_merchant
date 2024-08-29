@@ -8,7 +8,7 @@ import { useState } from "react";
 const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSize, getAllNotifications }) => {
   const { t } = useTranslation();
   const [viewModal, setViewModal] = useState(false);
-  const [item, setItem] = useState({});
+  const [selectedItem, setSelectedItem] = useState({});
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
@@ -44,7 +44,7 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
                       <li
                         onClick={() => {
                           setViewModal(true);
-                          setItem(item);
+                          setSelectedItem(item);
                         }}
                         className="px-2 py-2 hover:text-gradientTo"
                       >
@@ -67,7 +67,7 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
           </tbody>
         </table>
       </div>
-      {viewModal && <NotificationAdd getAllNotifications={getAllNotifications} handleCategory={() => setViewModal(!viewModal)} type={"view"} item={item} />}
+      {viewModal && <NotificationAdd getAllNotifications={getAllNotifications} handleCategory={() => setViewModal(!viewModal)} type={"view"} item={selectedItem} />}
     </div>
   );
 };

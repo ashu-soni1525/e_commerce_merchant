@@ -1,36 +1,11 @@
-import React, { useContext, useEffect } from 'react'
-import { apiPut } from '../../utils/apiFetch'
-import apiPath from 'utils/apiPath'
-import dayjs from 'dayjs'
-import useToastContext from 'hooks/useToastContext'
-import { AiFillEdit, AiFillEye } from 'react-icons/ai'
-import { useTranslation } from 'react-i18next'
-import { BsArrowUpShort } from 'react-icons/bs'
-import AuthContext from 'context/AuthContext'
-import { isEmpty, startCase } from 'lodash'
+import React from 'react' 
+import { useTranslation } from 'react-i18next' 
+import { isEmpty } from 'lodash'
 import helpers from '../../utils/helpers' 
-import OTableHead from 'components/reusable/OTableHead'
+import ORatingTableHead from 'components/reusable/OTableHead'
 
-const RatingTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
-  const { t } = useTranslation() 
-  const { user } = useContext(AuthContext)
-  const notification = useToastContext()
-
-  // const handelStatusChange = async item => {
-  //   try {
-  //     const payload = {
-  //       status: item?.status === 'inactive' ? 'active' : 'inactive'
-  //     }
-  //     const path = `${apiPath.categoryStatus}/${item?._id}`
-  //     const result = await apiPut(path, payload)
-  //     if (result?.status === 200) {
-  //       notification.success(result.data.message)
-  //       allSubAdmin({ statusChange: 1 })
-  //     }
-  //   } catch (error) {
-  //     console.error('error in get all sub admin list==>>>>', error.message)
-  //   }
-  // }
+const RatingTable = ({ rating, page, sort, setSort}) => {
+  const { t } = useTranslation()  
  
 
 
@@ -43,26 +18,16 @@ const RatingTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModa
               <th scope='col' className='py-3 px-6'>
               {t('S.NO')}
               </th>  
-              <OTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"name"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CUSTOMER_ID"} fieldName={"userId"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"RATING_IN_STARS"} fieldName={"rating"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CUSTOMER_Review"} fieldName={"description"} setSort={setSort} /> 
-              <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} /> 
-
-              {/* {(user?.permission?.[12]?.add ||
-                user?.permission?.length === 0) && (
-                  <th scope='col' className='text-center py-3 px-6 '>
-                    {t('O_STATUS')}
-                  </th>
-                )}
-              <th scope='col' className='py-3 px-6 text-center'>
-                {t('O_ACTION')}
-              </th> */}
+              <ORatingTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"name"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"CUSTOMER_ID"} fieldName={"userId"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"RATING_IN_STARS"} fieldName={"rating"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"CUSTOMER_Review"} fieldName={"description"} setSort={setSort} /> 
+              <ORatingTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />  
             </tr>
           </thead>
           <tbody>
             {
-              country?.map((item, i) => (
+              rating?.map((item, i) => (
                 <tr
                   key={i}
                   className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'
@@ -77,73 +42,10 @@ const RatingTable = ({ country, allSubAdmin, page, sort, setSort, setADDShowModa
                   <td className='py-2 px-4 border-r'>{item?.userId}</td>  
                   <td className='py-2 px-4 border-r'>{item?.rating}</td>  
                   <td className='py-2 px-4 border-r'>{item?.description}</td>  
-                  <td className='py-2 px-4 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>  
-                  {/* {(user?.permission?.[12]?.add ||
-                    user?.permission?.length === 0) && (
-                      <td className='py-2 px-4 border-r text-center'>
-                        <label
-                          className='inline-flex relative items-center cursor-pointer'
-                          title={`${item?.status === 'active' ? 'Active' : 'Inactive'
-                            }`}
-                        >
-                          <input
-                            type='checkbox'
-                            className='sr-only peer'
-                            checked={item?.status === 'active'}
-                            onChange={e =>
-                              helpers.alertFunction(
-                                `Are you sure you want to ${e.target.checked ? 'active' : 'inactive'
-                                } "${item.name}" sub admin?`,
-                                item,
-                                handelStatusChange
-                              )
-                            }
-                          />
-                          <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo" />
-                        </label>
-                      </td>
-                    )} */}
-                  {/* <td className='py-2 px-4 border-l'>
-                    <div className=''>
-                      <ul className='flex justify-center'>
-                        {(manager?.add ||
-                          user.permission?.length === 0) && (
-                            <li
-                              onClick={()=>{
-                                setADDShowModal(true)
-                                setSelectedItem(item)
-                                setType("edit")
-                              }}
-                              className='px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
-                            >
-                              <a >
-                                {' '}
-                                <AiFillEdit className='cursor-pointer w-5 h-5 text-slate-600' />
-                              </a>
-                            </li>
-                          )}
-                          {(manager?.view ||
-                          user.permission?.length === 0) && (
-                            <li
-                              onClick={()=>{
-                                setADDShowModal(true)
-                                setSelectedItem(item)
-                                setType("view")
-                              }}
-                              className='px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent'
-                            >
-                              <a >
-                                {' '}
-                                <AiFillEye className='cursor-pointer w-5 h-5 text-slate-600' />
-                              </a>
-                            </li>
-                          )}
-                      </ul>
-                    </div>
-                  </td> */}
+                  <td className='py-2 px-4 border-r'>{helpers.getFormattedDate(item?.createdAt)}</td>   
                 </tr>
               ))}
-            {isEmpty(country) ? (
+            {isEmpty(rating) ? (
               <tr className='bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700'>
                 <td className='py-4 px-6' colSpan={12}>
                   {t('O_NO_RECORD_FOUND')}

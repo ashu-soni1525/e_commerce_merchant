@@ -266,12 +266,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                           onChange: ({target:{value}})=> {
                             setValue("zipCode", value.trim()) 
                           }, 
-                          validate: (value) => {
-                            // const gbRegex = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
-                            // const niRegex = /^BT\d{1,2} \d[A-Z]{2}$/i;
-                            // const ieRegex = /^[A-Za-z]\d{2} [A-Za-z]\d{2}$/;
-
-                            // return gbRegex.test(value) || niRegex.test(value) || ieRegex.test(value) || t("INVALID_ZIP_CODE");
+                          validate: (value) => { 
                             return /^[a-zA-Z0-9]+$/.test(value) || t("INVALID_ZIP_CODE");
                           },
                         })}

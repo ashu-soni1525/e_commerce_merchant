@@ -6,18 +6,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { validationRules } from "utils/constants";
 import AuthContext from "../context/AuthContext";
 import Loader from "../layout/Loader";
-import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
-import Captcha from '../components/reusable/captcha/Captcha'
-import { useTranslation } from "react-i18next";
-// import logoImage from "../assets/images/login-logo.png";
+import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai"; 
+import { useTranslation } from "react-i18next"; 
 import FormValidation from "utils/formValidation";
 function Login() {
   const { t } = useTranslation();
-  const [icon, setIcon] = useState(true);
-  const [captchaInput, setCaptchaInput] = useState("");
-  const [generatedCaptcha, setGeneratedCaptcha] = useState("");
-  const [message, setMessage] = useState("");
-  const [messageClass, setMessageClass] = useState("");
+  const [icon, setIcon] = useState(true);  
   const navigate = useNavigate();
   const { loginUser, user } = useContext(AuthContext);
   const {
@@ -42,40 +36,17 @@ function Login() {
         password: window?.localStorage.getItem("password"),
       });
     }
-  }, []);
-
-  const [isLoginError, setLoginError] = useState(false)
-  useEffect(() => {
-    if (isLoginError) {
-      setMessage("");
-      setCaptchaInput('')
-    }
-  }, [isLoginError])
+  }, []); 
   // login function start
-  const onSubmit = async (data) => {
-    // if (!captchaInput) {
-    //   setMessage("Please enter CAPTCHA value");
-    //   setMessageClass("text-red-600");
-    //   return;
-    // }
-    // if (captchaInput !== generatedCaptcha) {
-    //   setMessage("CAPTCHA validation failed");
-    //   setMessageClass("text-red-600");
-    //   return;
-    // }
-
-
+  const onSubmit = async (data) => { 
     if (rememberMe) {
       window?.localStorage.setItem("email", data.email);
       window?.localStorage.setItem("password", data.password);
     } else {
       window?.localStorage.removeItem("email");
       window?.localStorage.removeItem("password");
-    }
-    setMessage("CAPTCHA validation successful!");
-    setMessageClass("text-green-600");
-    setLoginError(false)
-    await loginUser(data, setLoginError);
+    }   
+    await loginUser(data);
 
 
   };
@@ -113,8 +84,7 @@ function Login() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src="/images/quotes-for-it-login-logo.svg" alt="logoImage" className="m-auto py-2 max-w-[267px]" 
-            // style={{ filter: ` brightness(1) invert(1)` }} 
+            <img src="/images/quotes-for-it-login-logo.svg" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
             /> 
             <h1 className="text-center text-[40px] font-bold dark:text-white">
               {t("LOGIN_LETS_START")}!
@@ -185,30 +155,7 @@ function Login() {
                 </span>
               )}
               <ErrorMessage message={errors?.password?.message} />
-            </div>
-
-            {/* <div className="flex justify-between">
-              <div>
-                <input
-                  type="text"
-                  name='captcha'
-                  id='captcha'
-                  placeholder='Enter CAPTCHA:'
-                  className="dark:text-white block py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-black dark:border-[#DFDFDF]  focus:outline-none focus:ring-0  peer"
-                  value={captchaInput}
-                  style={{ height: '45px' }}
-                  onChange={(e) => setCaptchaInput(e.target.value)}
-                />
-              </div>
-              <div className="mt-2">
-                <Captcha onChange={setGeneratedCaptcha} isLoginError={isLoginError}/>
-              </div>
-            </div> */}
-            {/* <div className="mb-3">
-              {message && (
-                <p className={`text-sm ${messageClass}`}>{message}.</p>
-              )}
-            </div> */}
+            </div> 
             <div className="flex items-start mb-8">
               <div className="flex items-center h-5">
                 <div>

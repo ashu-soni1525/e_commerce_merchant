@@ -9,8 +9,7 @@ import pathObj from "utils/apiPath";
 import earning from "assets/images/earning.jpg";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import Chart from "react-apexcharts";
-// import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, TimeScale } from "chart.js";
+import Chart from "react-apexcharts"; 
 import AuthContext from "context/AuthContext";
 import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
 import OCountUp from "components/OCountUp";
@@ -18,10 +17,7 @@ import helpers from "utils/helpers";
 import useToastContext from "hooks/useToastContext";
 import { Link } from "react-router-dom";
 import { startCase } from "lodash";
-import { months } from "utils/constants";
-import OInputField from "components/reusable/OInputField";
-
-// ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, TimeScale);
+import { months } from "utils/constants"; 
 
 export const lineGraphOptions = {
   responsive: true,
@@ -115,23 +111,8 @@ function Home() {
     endDate: "",
     isReset: false,
     isFilter: false,
-  });
-  const getDefaultDateDisableState = () => ({
-    first: {
-      day: false,
-      week: false,
-      month: false,
-      year: false,
-    },
-    second: {
-      day: false,
-      week: false,
-      month: false,
-      year: false,
-    },
-  });
-
-  const [dateDisableState, setDateDisableState] = useState(getDefaultDateDisableState());
+  }); 
+ 
   const notification = useToastContext();
 
   const manager = user?.permission?.find((e) => e.manager === "dashboard") ?? {};
@@ -215,31 +196,7 @@ function Home() {
     } catch (error) {
       console.error("error:", error);
     }
-  };
-
-  const checkIfButtonShouldBeDisabled = (start, end, type) => {
-    const dateDifference = dayjs(end).diff(start, "day");
-    const updatedDateDisableState = { ...dateDisableState };
-
-    if (dateDifference >= 1 && dateDifference <= 31) {
-      updatedDateDisableState[type].year = true;
-      updatedDateDisableState[type].month = true;
-    }
-
-    if (dateDifference > 366) {
-      updatedDateDisableState[type].month = true;
-      updatedDateDisableState[type].day = true;
-      updatedDateDisableState[type].week = true;
-    }
-
-    if (dateDifference > 31 && dateDifference <= 366) {
-      updatedDateDisableState[type].day = true;
-      updatedDateDisableState[type].week = true;
-      updatedDateDisableState[type].year = true;
-    }
-
-    setDateDisableState(updatedDateDisableState);
-  };
+  }; 
 
   const handleReset = () => {
     setSelectedMonth("");
