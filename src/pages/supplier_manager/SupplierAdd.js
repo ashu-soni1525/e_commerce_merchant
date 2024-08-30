@@ -95,6 +95,10 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
     }
   }, [options]);
 
+  const tabCss = ({ selected }) =>
+    `w-full py-1 text-sm leading-5 font-medium rounded-lg focus:outline-none 
+${selected ? "bg-gradientTo text-white shadow" : "text-gray-500 hover:bg-gray-100"} 
+${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
   return (
     <div>
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
@@ -119,26 +123,7 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
               <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
                 <div className="relative p-6 flex-auto dark:bg-gray-800">
                   
-                  <div className="grid grid-cols-3 gap-x-2">
-                    {/* <div className="relative px-2 mb-2">
-                      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                        <span className="inline-block transform scale-150">
-                          <input disabled={type === "view"} type="radio" value={"true"} {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })} />
-                        </span>
-                        <span className="ml-3">{t("SUPPLIER_WITHIN")}</span>
-                      </label>
-                      <div className="absolute top-[75%] left-[50%] h-50 w-50 whitespace-nowrap">
-                        <ErrorMessage message={errors?.isWithInTheSystem?.message} />
-                      </div>
-                    </div> */}
-                    {/* <div className="px-2 mb-2">
-                      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                        <span className="inline-block transform scale-150">
-                          <input disabled={type === "view"} type="radio" value={"false"} {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })} />
-                        </span>
-                        <span className="ml-3">{t("SUPPLIER_NOT_WITHIN")}</span>
-                      </label>
-                    </div> */}
+                  <div className="grid grid-cols-3 gap-x-2"> 
                     <div className="px-2 mb-5">
                     <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                     {t("SELECT_SUPPLIER_TYPE")}
@@ -153,11 +138,7 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
                         <Tab.List className={`flex space-x-1 shadow-lg rounded-xl bg-gray-200 ${type === "view" ? "opacity-50 cursor-not-allowed" : ""}`}>
                           <Tab
                             disabled={type === "view"}
-                            className={({ selected }) =>
-                              `w-full py-1 text-sm leading-5 font-medium rounded-lg focus:outline-none 
-          ${selected ? "bg-gradientTo text-white shadow" : "text-gray-500 hover:bg-gray-100"} 
-          ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
-                            }
+                            className={tabCss}
                             value="true"
                             {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}
                           >
@@ -165,11 +146,7 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
                           </Tab>
                           <Tab
                             disabled={type === "view"}
-                            className={({ selected }) =>
-                              `w-full py-1 text-sm leading-5 font-medium rounded-lg focus:outline-none 
-          ${selected ? "bg-gradientTo text-white shadow" : "text-gray-500 hover:bg-gray-100"} 
-          ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
-                            }
+                            className={tabCss}
                             value="false"
                             {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}
                           >
