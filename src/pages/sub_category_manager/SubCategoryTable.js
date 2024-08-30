@@ -61,7 +61,7 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                 </th>
                 <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
                 <td className="py-2 px-3 border-r">{item?.name}</td>
-                <td className="py-2 px-3 border-r">{helpers.getFormattedDate(item?.createdAt)}</td>
+                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                 <td className="py-2 px-3 border-r text-center">
                   <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input

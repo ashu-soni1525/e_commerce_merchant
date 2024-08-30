@@ -98,19 +98,19 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     }
   };
 
-  const submitImage = (file, url) => {
-    const fileReader = new FileReader();
-    if (file) {
-      fileReader.readAsArrayBuffer(file);
-      fileReader.onloadend = async () => {
-        const binaryData = fileReader.result;
+  const submitImage = (files, url) => {
+    const filesReader = new FileReader();
+    if (files) {
+      filesReader.readAsArrayBuffer(files);
+      filesReader.onloadend = async () => {
+        const binaryData = filesReader.result;
         const resp = await axios.put(url, binaryData, {
           headers: {
             "Content-Type": "application/octet-stream",
           },
         });
         if (resp?.status !== 200) {
-          return notification.error("file upload error");
+          return notification.error("files upload error");
         }
       };
     }

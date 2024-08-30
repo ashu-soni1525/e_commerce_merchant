@@ -10,8 +10,9 @@ import Select from "react-select";
 import { isEmpty } from "lodash";
 import OMobileNo from "components/reusable/OMobileNo";
 import FormValidation from "utils/formValidation";
+import { Tab } from "@headlessui/react";
 
-const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
+const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const {
     register,
@@ -23,21 +24,27 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
+    defaultValues:{
+      isWithInTheSystem: String(selectedItem?.isWithInTheSystem) || "true",
+      countryCode: selectedItem?.countryCode
+    }
   });
   const notification = useToastContext();
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
   const [options, setOptions] = useState([]);
   const [countries, setCountries] = useState([]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const formValidation = FormValidation();
+
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
-    data.mobile = isEmpty(selectedItem) ? data.mobile.slice(data.countryCode.length) : data.mobile.slice(selectedItem?.countryCode.length)
+    data.mobile = isEmpty(selectedItem) ? data.mobile.slice(data.countryCode.length) : data.mobile.slice(selectedItem?.countryCode.length);
     try {
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.supplier + "/" + selectedItem?._id, { ...data, country: data?.country?.value }) : await apiPost(apiPath.supplier, { ...data, country: data?.country?.value });
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
-        allCountry();
+        getSupplier();
       } else {
         notification.error(res?.data?.message);
       }
@@ -68,15 +75,16 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     getCountries();
     if (!isEmpty(selectedItem)) {
       setValue("firstName", selectedItem?.firstName);
-      setValue("lastName", selectedItem?.lastName);
-      setValue("isWithInTheSystem", String(selectedItem?.isWithInTheSystem));
-      setValue("mobile", selectedItem?.countryCode+selectedItem?.mobile); 
+      setValue("lastName", selectedItem?.lastName); 
+      const index = watch("isWithInTheSystem") === "true" ? 0 : 1;
+      setSelectedIndex(index);
+      setValue("mobile", selectedItem?.countryCode + selectedItem?.mobile);
       setValue("email", selectedItem?.email);
       setValue("zipCode", selectedItem?.zipCode);
       setValue("adminCommission", selectedItem?.adminCommission);
       setValue("address", selectedItem?.address);
     }
-  }, []);
+  }, []);  
 
   useEffect(() => {
     if (!isEmpty(options) && !isEmpty(selectedItem)) {
@@ -85,12 +93,16 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
         options.find((item) => item.value === selectedItem?.country)
       );
     }
-  }, [options]); 
+  }, [options]);
 
+  const tabCss = ({ selected }) =>
+    `w-full py-1 text-sm leading-5 font-medium rounded-lg focus:outline-none 
+${selected ? "bg-gradientTo text-white shadow" : "text-gray-500 hover:bg-gray-100"} 
+${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
   return (
     <div>
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-        <div className="relative my-6 mx-auto max-w-lg w-[90%]">
+        <div className="relative my-6 mx-auto max-w-5xl w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
               <div className="dark:bg-LightBlue dark:text-white flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
@@ -110,32 +122,50 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
               </div>
               <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
                 <div className="relative p-6 flex-auto dark:bg-gray-800">
-                  <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                  
+                  <div className="grid grid-cols-3 gap-x-2"> 
+                    <div className="px-2 mb-5">
+                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                     {t("SELECT_SUPPLIER_TYPE")}
                     <span className="text-red-500">*</span>
                   </label>
-                  <div className="grid grid-cols-2 gap-x-2">
-                    <div className="relative px-2 mb-2">
-                      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                        <span className="inline-block transform scale-150">
-                          <input disabled={type === "view"} type="radio" value={"true"} {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })} />
-                        </span>
-                        <br />
-                        {t("SUPPLIER_WITHIN")}
-                      </label>
-                      <div className="absolute top-[75%] left-[50%] h-50 w-50 whitespace-nowrap">
-                        <ErrorMessage message={errors?.isWithInTheSystem?.message} />
-                      </div>
+                      <Tab.Group selectedIndex={selectedIndex} onChange={
+                        (val)=>{
+                        setValue("isWithInTheSystem", val == 0 ? "true" : "false")
+                        setSelectedIndex(val)
+                        }} 
+                        >
+                        <Tab.List className={`flex space-x-1 shadow-lg rounded-xl bg-gray-200 ${type === "view" ? "opacity-50 cursor-not-allowed" : ""}`}>
+                          <Tab
+                            disabled={type === "view"}
+                            className={tabCss}
+                            value="true"
+                            {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}
+                          >
+                            {t("SUPPLIER_WITHIN")}
+                          </Tab>
+                          <Tab
+                            disabled={type === "view"}
+                            className={tabCss}
+                            value="false"
+                            {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}
+                          >
+                            {t("SUPPLIER_NOT_WITHIN")}
+                          </Tab>
+                        </Tab.List>
+
+                        <Tab.Panels>
+                          <Tab.Panel>
+                            <div className="relative">
+                              <div className="absolute top-2 left-0 w-full">
+                                <ErrorMessage message={errors?.isWithInTheSystem?.message} />
+                              </div>
+                            </div>
+                          </Tab.Panel> 
+                        </Tab.Panels>
+                      </Tab.Group>
                     </div>
-                    <div className="px-2 mb-2">
-                      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                        <span className="inline-block transform scale-150">
-                          <input disabled={type === "view"} type="radio" value={"false"} {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })} />
-                        </span>
-                        <br />
-                        {t("SUPPLIER_NOT_WITHIN")}
-                      </label>
-                    </div>
+
                     <div className="px-2 mb-2">
                       <OInputField
                         name="firstName"
@@ -152,9 +182,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         disable={type === "view"}
                         register={register("firstName", {
                           required: t("PLEASE_ENTER_FIRST_NAME"),
-                          onChange: ({target:{value}})=> {
-                            setValue("firstName", value.trim()) 
-                          }, 
+                          onChange: ({ target: { value } }) => {
+                            setValue("firstName", value.trim());
+                          },
                         })}
                         errors={errors}
                       />
@@ -174,9 +204,9 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         disable={type === "view"}
                         register={register("lastName", {
                           required: t("PLEASE_ENTER_LAST_NAME"),
-                          onChange: ({target:{value}})=> {
-                            setValue("lastName", value.trim()) 
-                          }, 
+                          onChange: ({ target: { value } }) => {
+                            setValue("lastName", value.trim());
+                          },
                         })}
                         errors={errors}
                       />
@@ -242,7 +272,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                             <span className="text-red-500">*</span>
                           </>
                         }
-                        type="text" 
+                        type="text"
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("email", formValidation.email)}
@@ -258,15 +288,15 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                             <span className="text-red-500">*</span>
                           </>
                         }
-                        type="text" 
+                        type="text"
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("zipCode", {
                           required: t("PLEASE_ENTER_ZIPCODE"),
-                          onChange: ({target:{value}})=> {
-                            setValue("zipCode", value.trim()) 
-                          }, 
-                          validate: (value) => { 
+                          onChange: ({ target: { value } }) => {
+                            setValue("zipCode", value.trim());
+                          },
+                          validate: (value) => {
                             return /^[a-zA-Z0-9]+$/.test(value) || t("INVALID_ZIP_CODE");
                           },
                         })}
@@ -283,7 +313,7 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                             <span className="text-red-500">*</span>
                           </>
                         }
-                        type="number" 
+                        type="number"
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("adminCommission", {
@@ -297,20 +327,21 @@ const SupplierAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                   <div className="mt-3">
                     <OInputField
                       name="address"
-                      // maxLength={200}
+                      maxLength={100}
                       inputLabel={
                         <>
                           {t("ADDRESS")}
                           <span className="text-red-500">*</span>
                         </>
                       }
-                      type="textarea" 
+                      type="textarea"
                       disable={type === "view"}
                       register={register("address", {
                         required: t("PLEASE_ENTER_ADDRESS"),
-                        onChange: ({target:{value}})=> {
-                          setValue("address", value.trim()) 
-                        }, 
+                        minLength: {
+                          value:2,
+                          message:"Address should"
+                        }
                       })}
                       errors={errors}
                     />
