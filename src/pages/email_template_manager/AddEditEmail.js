@@ -6,7 +6,7 @@ import useToastContext from 'hooks/useToastContext'
 import { useTranslation } from 'react-i18next'
 import OInputField from 'components/reusable/OInputField'
 import { preventMaxInput } from 'utils/validations'
-import formValidation from '../../utils/formValidation'
+import FormValidation from '../../utils/formValidation'
 import OButton from 'components/reusable/OButton'
 import { Link } from 'react-router-dom'
 import ReactQuill from 'react-quill'
@@ -21,6 +21,7 @@ export default function AddEditEmail() {
   const { t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
+  const formValidation = FormValidation()
   const editItem = location?.state?.item
   const type = location?.state?.type
   const notification = useToastContext()
@@ -178,8 +179,7 @@ export default function AddEditEmail() {
                   </>
                 }
                 type='text'
-                maxLength={500}
-                onInput={e => preventMaxInput(e, 500)}
+                maxLength={500} 
                 register={register('subject', formValidation.subject)}
                 errors={errors}
                 disable={type === 'view'}
