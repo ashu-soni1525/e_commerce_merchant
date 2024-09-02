@@ -163,12 +163,12 @@ const helpers = {
   //   xhr.send();
   // },
 
-  downloadFile: (link) => {
+  downloadFile: (link, target) => {
     if (!link) {
       window?.alert("Invalid URL");
       return;
-    }
-
+    } 
+    
     const parts = link.split("/");
     const filename = parts[parts.length - 1];
 
@@ -183,6 +183,7 @@ const helpers = {
 
         a.href = url;
         a.download = filename;
+        a.target = target ? target : null
 
         // Append the anchor element to the body
         document.body.appendChild(a);

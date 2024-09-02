@@ -878,7 +878,7 @@
     "PRODUCT_SUB_CATEGORY": "Product sub category",
     "PRODUCT_CATEGORY": "Producet category",
     "PRODUCT_NAME": "Product name",
-    "PRODUCT_IMAGE":"Product image",
+    "PRODUCT_IMAGE":"Product image(s)",
     "SUPPLIER_INFORMATION":"Supplier information",
     "SUPPLIER_MANAGER":"Supplier manager",
     "RATING":"Rating",
@@ -902,6 +902,7 @@
     "ADD_PRODUCT":"Add product",
     "EDIT_PRODUCT":"Edit product",
     "VIEW_PRODUCT":"View product",
+    "VIEW_PRODUCT_IMAGES":"View product images",
     "SELECT_SUB_CATEGORY":"Select sub category",
     "CATEGORY_IMAGE":"Category image",
     "CATEGORY":"Category",
@@ -910,5 +911,6 @@
     "PLEASE_SELECT_PDF_FILE":"Please select a PDF file.",
     "ONLY_PDF_FILES_ARE_ALLOWED":"Only PDF files are allowed.",
     "CONTENT_IS_REQUIRED":"Content is required.",
-    "DESCRIPTION_IS_REQUIRED":"Description is required."
+    "DESCRIPTION_IS_REQUIRED":"Description is required.",
+    "UPLOAD_PDF_FILE":"Upload PDF File"
 }

@@ -137,7 +137,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
               <>
                 <div className="mt-4 relative">
                   <OImage loading="lazy" src={image} alt="Image Preview" className="w-24 h-24 rounded-lg" />
-                  {(type !== "view") && (
+                  {(type !== "view" && image !== "/images/user.png") && (
                     <button className="absolute top-0 right-0 bg-white rounded-full p-1 shadow-md hover:bg-gray-100" onClick={() => removeImage(index)}>
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-6">
                         <path

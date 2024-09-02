@@ -11,11 +11,13 @@ import { BiReset } from "react-icons/bi";
 import ReactSelect from "react-select"; 
 import ProductAdd from "./ProductAdd";
 import ProductTable from "./ProductTable";
+import ProductImageModal from "./ProductImageModal";
 
 function Product() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [addShowModal, setADDShowModal] = useState(false);
+  const [imageShowModal, setImageShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "product-manager") ?? {};
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
@@ -153,6 +155,7 @@ function Product() {
       isFilter: false,
     });
     setSelectedCategory({ label: t("SELECT_CATEGORY"), value: "" });
+    setSelectedSubCategory({ label: t("SELECT_SUB_CATEGORY"), value: "" });
     setPage(1);
   };
 
@@ -305,12 +308,13 @@ function Product() {
                 </div>
               </div>
             </form>
-            <ProductTable products={products} getProducts={getProducts} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
+            <ProductTable products={products} setImageShowModal={setImageShowModal} getProducts={getProducts} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
       {addShowModal && <ProductAdd getProducts={getProducts} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {imageShowModal && <ProductImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal}/>}
     </div>
   );
 }
