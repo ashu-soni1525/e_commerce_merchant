@@ -27,9 +27,7 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const profilePicRef = useRef();
   const notification = useToastContext();
   const [open, setOpen] = useState(false);
-  const [file, setFile] = useState(null);
-  const [key, setKey] = useState("");
-  const [url, setURL] = useState("");
+  const [file, setFile] = useState(null);  
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
 
   let editor = "";
@@ -41,7 +39,6 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     type: "png",
   });
 
-  
   const handleCancel = () => {
     setPicture({
       ...picture,
@@ -52,14 +49,13 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const setEditorRef = (ed) => {
     editor = ed;
   };
-  
+
   const handleSlider = (event, value) => {
     setPicture({
       ...picture,
       zoom: value,
     });
   };
-
 
   const handleFileChange = (e) => {
     setPicture({
@@ -83,46 +79,59 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
         croppedImg,
       });
       setOpen(false);
-      if (croppedImg) {
-        try {
-          const payloadPre = {
-            contentType: picture?.type,
-            folder: "category",
-          };
-          const path = apiPath.generatePreSignUrl;
-          const result = await apiPost(path, payloadPre);
-          if (result?.data?.success) {
-            console.log("datataaa", result?.data);
-            setKey(result?.data.results.key);
-            setURL(result?.data.results.url);
-          }
+    }
+  };
+
+  const preassignUrlApi = async (types) => {
+    try {
+      const payloadPre = {
+        contentType: types,
+        folder: "category",
+      };
+      const path = apiPath.generatePreSignUrl;
+      const result = await apiPost(path, payloadPre);
+      if (result?.data?.success) { 
+        return {key:result?.data.results.key,url: result?.data.results.url};
+      }
+    } catch (error) {
+      console.error("error in get player limit edit list==>>>>", error.message);
+    }
+  };
+
+  const submitImage = (files, url) => {
+    const filesReader = new FileReader();
+    if (files) {
+      filesReader.readAsArrayBuffer(files);
+      filesReader.onloadend = async () => {
+        const binaryData = filesReader.result;
+        const resp = await axios.put(url, binaryData, {
+          headers: {
+            "Content-Type": "application/octet-stream",
+          },
+        });
+        if (resp?.status !== 200) {
+          return notification.error("files upload error");
+        }
+      };
+    }
+  }; 
+
+  const onSubmit = async (data) => {
+    setAddMerchantLoading(true);
+    let keys = ''
+    if (file && picture?.croppedImg) { 
+      if (picture?.croppedImg && file) { 
+      try {  
+          const {key, url} =await preassignUrlApi(picture?.type)           
+          submitImage(file, url) 
+          keys=key
         } catch (error) {
           console.error("error in get player limit edit list==>>>>", error.message);
         }
       }
     }
-  };
-
-
-  const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
-    try {
-      const imageReader = new FileReader();
-      if (picture?.croppedImg && file) {
-        imageReader.readAsArrayBuffer(file);
-        imageReader.onloadend = async () => {
-          const binaryData = imageReader.result;
-          const resp = await axios.put(url, binaryData, {
-            headers: {
-              "Content-Type": "application/octet-stream",
-            },
-          });
-          if (resp?.status !== 200) {
-            return notification.error("Image upload error");
-          }
-        };
-      }
-      const res = !isEmpty(selectedItem) ? await apiPut(apiPath.category + "/" + selectedItem?._id, { ...data, file: key || undefined }) : await apiPost(apiPath.category, { ...data, file: key || undefined });
+    try {       
+      const res = !isEmpty(selectedItem) ? await apiPut(apiPath.category + "/" + selectedItem?._id, { ...data, file: keys || undefined }) : await apiPost(apiPath.category, { ...data, file: keys || undefined });
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
@@ -276,8 +285,8 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
               <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                <AvatarEditor ref={setEditorRef} height={200} border={50} image={picture.img} width={200}  color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
-                <Slider aria-label="raceSlider" min={1} max={10} value={picture.zoom}  step={0.1} onChange={handleSlider} />
+                <AvatarEditor ref={setEditorRef} height={200} border={50} image={picture.img} width={200} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
+                <Slider aria-label="raceSlider" min={1} max={10} value={picture.zoom} step={0.1} onChange={handleSlider} />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
                   <button className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
                     {t("CANCEL")}

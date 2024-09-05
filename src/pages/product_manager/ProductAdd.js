@@ -7,13 +7,13 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import Select from "react-select";
-import { isEmpty } from "lodash";  
-import axios from "axios"; 
+import { isEmpty } from "lodash";
+import axios from "axios";
 import ImageUploader from "components/reusable/ImageUploader";
 import { FaDownload } from "react-icons/fa";
 import helpers from "utils/helpers";
 
-const selectStyles = (baseStyles)=>({
+const selectStyles = (baseStyles) => ({
   ...baseStyles,
   // backgroundColor: state.isFocused
   //   ? "white"
@@ -23,22 +23,22 @@ const selectStyles = (baseStyles)=>({
   height: "8px",
   borderRadius: "0.5rem",
   borderWidth: "2px",
-})
+});
 
 const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
     setValue,
     watch,
-    setError, 
+    setError,
     control,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
-  }); 
+  });
 
   const notification = useToastContext();
   const [picture, setPicture] = useState({
@@ -57,14 +57,16 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
   const [files, setFiles] = useState([]);
   const [url, setURL] = useState([]);
   const [urlPdf, setPdfURL] = useState("");
-  const [subOptions, setSubOptions] = useState([]); 
+  const [subOptions, setSubOptions] = useState([]);
+  const [apiFile, setApiFile] = useState(true);
 
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
     files?.forEach((file, index) => {
       submitImage(file, index);
     });
-    submitPdf(data?.file[0]);
+
+    !apiFile && submitPdf(data?.file[0]);
     try {
       let payload = {
         ...data,
@@ -86,7 +88,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
     } finally {
       setAddMerchantLoading(false);
     }
-  }; 
+  };
 
   const getCategories = async () => {
     try {
@@ -347,53 +349,84 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                     <ErrorMessage message={errors?.category?.message} />
                   </div>
                   <div className="px-2">
-                    <div className="py-4 px-4 md:px-8">
+                    <div className="py-4 ">
                       <ImageUploader type={type} title="UPLOAD_PRODUCT_IMAGES" images={selectedItem?.images} setKey={setKey} setURL={setURL} setFiles={setFiles} files={files} checkFiles={checkFiles} />
                     </div>
                     <ErrorMessage message={errors?.images?.message} />
                   </div>
-                  <div className="mt-3 flex justify-center items-center">
-                    <div className="px-2">
+                  <div className="flex justify-center mt-10">
+                    <div className="px-2 relative">
                       {type !== "view" && (
                         <>
                           <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white" htmlFor="file">
-                            Upload File
+                            {t("UPLOAD_PDF_FILE")}
                           </label>
-                          <input
-                            id="file"
-                            type="file"
-                            name="file"
-                            accept="application/pdf"
-                            disabled={type === "view"}
-                            className={`block h-auto w-full text-sm text-gray-900 border ${errors.file ? "border-red-500" : "border-gray-300"} rounded-lg cursor-pointer bg-gray-50 focus:outline-none`}
-                            {...register("file", {
-                              required: t("PLEASE_SELECT_PDF_FILE"),
-                              validate: {
-                                isPDF: (value) => {
-                                  const file = value[0];
-                                  return (file && file.type === "application/pdf") || t("ONLY_PDF_FILES_ARE_ALLOWED");
-                                },
-                              },
-                              onChange: (e) => {
-                                console.log("File selected:", e.target.files);
-                                preassignUrlApi(e.target.files[0].type);
-                              },
-                            })}
-                          />
+                          <div className="relative">
+                            <div className="bg-gray-200 py-4 px-24 rounded-lg cursor-pointer flex justify-center items-center relative" onClick={() => document.getElementById("file").click()}>
+                              <input
+                                id="file"
+                                type="file"
+                                name="file"
+                                accept="application/pdf"
+                                disabled={type === "view"}
+                                className="hidden"
+                                {...register("file", {
+                                  required: !apiFile && t("PLEASE_SELECT_PDF_FILE"),
+                                  validate: {
+                                    isPDF: (value) => {
+                                      if (typeof value === "string" && value.startsWith(process.env.AWS_MEDIA_URL)) {
+                                        return true;
+                                      }
+                                      const file = value[0];
+                                      return (file && file.type === "application/pdf") || t("ONLY_PDF_FILES_ARE_ALLOWED");
+                                    },
+                                  },
+                                  onChange: (e) => { 
+                                    setApiFile(false);
+                                    preassignUrlApi(e.target.files[0].type);
+                                  },
+                                })}
+                              />
+
+                              <div className="relative">
+                                <FaDownload className="text-gray-500 h-6 w-6" />
+                              </div>
+
+                              <div className="text-gray-700 mt-2">{watch("file") && (typeof watch("file") === "string" ? watch("file").split("/").pop() : watch("file")[0]?.name)}</div>
+                              {isEmpty(watch("file")) && <p className="text-gray-500">Click to upload PDF file</p>}
+                            </div>
+                          </div>
                         </>
-                      )} 
-                      {!isEmpty(watch("file")) && !isEmpty(selectedItem) && (
-                          <button onClick={helpers.downloadFile(selectedItem?.file)} className="mt-3">
-                            <FaDownload className="h-16 w-16" />
-                          </button>
-                      )} 
+                      )}
+                      {type !== "view" && !isEmpty(watch("file")) && (
+                        <button className="absolute top-[160px] left-[70px] bg-white rounded-full p-1 shadow-md hover:bg-gray-100" onClick={() => setValue("file", undefined)} type="button">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                            <path
+                              fillRule="evenodd"
+                              d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                        </button>
+                      )}
+                      {!isEmpty(watch("file")) && (
+                        <button
+                          onClick={() => {
+                            if (apiFile) return helpers.downloadFile(watch("file"), "_blank");
+                            return helpers.downloadFile(URL.createObjectURL(watch("file")[0]));
+                          }}
+                          className="mt-20 relative"
+                        >
+                          <FaDownload className="h-16 w-16" />
+                        </button>
+                      )}
                       <ErrorMessage message={errors?.file?.message} />
                     </div>
                   </div>
                 </div>
                 <div className="mt-3">
                   <OInputField
-                    name="description" 
+                    name="description"
                     inputLabel={
                       <>
                         {t("DESCRIPTION")}
@@ -448,7 +481,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
             </div>
           </div>
         </div>
-      </div> 
+      </div>
       <div className="opacity-25 fixed inset-0 z-40 bg-black" />
     </div>
   );

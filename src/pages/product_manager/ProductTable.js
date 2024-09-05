@@ -10,8 +10,9 @@ import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead"; 
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
+import OImage from "components/reusable/OImage";
 
-const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowModal, setImageShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
@@ -44,29 +45,29 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
         <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
           <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
             <tr>
-              <th scope="col" className="px-6 py-3">
+              <th scope="col" className="px-3 py-3">
                 {t("S.NO")}
               </th>
-              <th scope="col" className="px-6 py-3">
+              <th scope="col" className="px-3 py-3 text-center">
                 {t("PRODUCT_IMAGE")}
               </th>
               <OTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"fullName"} setSort={setSort} />
-              <th scope="col" className="px-6 py-3">
+              <th scope="col" className="px-3 py-3">
                 {t("PRODUCT_ID")}
               </th>
-              <th scope="col" className="px-6 py-3 ">
+              <th scope="col" className="px-3 py-3 ">
                 {t("CATEGORY")}
               </th>
-              <th scope="col" className="px-6 py-3">
+              <th scope="col" className="px-3 py-3">
                 {t("SUB_CATEGORY")}
               </th> 
               <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} /> 
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
-                <th scope="col" className="text-center px-6 py-3 ">
+                <th scope="col" className="text-center px-3 py-3 ">
                   {t("O_STATUS")}
                 </th>
               )}
-              <th scope="col" className="px-6 py-3 text-center">
+              <th scope="col" className="px-3 py-3 text-center">
                 {t("O_ACTION")}
               </th>
             </tr>
@@ -79,9 +80,12 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
-                  <td className="py-2 px-3 border-r flex justify-start">{item?.images?.map(({value})=>value).map(image=>(
-                    <img src={image} className="ml-3 h-24 w-24" />
-                  ))}</td>
+                  <td className="py-2 px-3 border-r flex justify-center cursor-pointer " onClick={()=>{
+                    setSelectedItem(item)
+                    setImageShowModal(true)
+                  }}>
+                    <OImage src="/images/view-manager.png" className="h-12 w-12" />
+                  </td>
                   <td className="py-2 px-3 border-r">{item?.fullName}</td>
                   <td className="py-2 px-3 border-r">{item?.productId}</td>
                   <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
