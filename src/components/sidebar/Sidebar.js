@@ -172,12 +172,12 @@ const Sidebar = () => {
             label="SUPPLIER_MANAGER"
             imgSrc={supplier}
           />
-          <SidebarNavItem
+          {/* <SidebarNavItem
             permission="product-manager"
             path="/product-manager"
             label="PRODUCT_MANAGER"
             imgSrc={Product}
-          />
+          /> */}
           <SidebarNavItem
             permission="email_manager"
             path="/email-manager"
