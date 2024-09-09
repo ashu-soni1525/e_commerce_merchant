@@ -110,7 +110,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
   }, [images]);  
   
   return (
-    <div className="w-full max-w-lg mx-auto mt-3 p-3 bg-white rounded-lg">
+    <div className="w-full max-w-lg mx-auto mt-3 bg-white rounded-lg">
       {type !== "view" && (
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">{t(title)}</label>

@@ -25,7 +25,7 @@ const selectStyles = (baseStyles) => ({
   borderWidth: "2px",
 });
 
-const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
+const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const {
     register,
@@ -79,7 +79,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
-        allCountry();
+        getProducts();
       } else {
         notification.error(res?.data?.message);
       }
@@ -191,7 +191,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
     if (!isEmpty(selectedItem)) {
       setValue("categoryType", selectedItem?.categoryType);
       setValue("fullName", selectedItem?.fullName);
-      setValue("file", selectedItem?.file);
+      downloadFileAndSaveInState(selectedItem?.file);
       setValue("description", selectedItem?.description);
       setPicture({
         ...picture,
@@ -199,6 +199,25 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
       });
     }
   }, []);
+
+  const downloadFileAndSaveInState = async (fileUrl) => {
+    try {
+      // Fetch the file from the AWS URL
+      const response = await fetch(fileUrl);
+      const blob = await response.blob();
+      const file = new File([blob], Date.now(), {
+        type: "application/pdf", // Use the Blob type
+      });
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+
+      // Return the FileList from the DataTransfer object
+      return setValue("file", dataTransfer.files);
+    } catch (err) {
+      console.log("err=>", err.message);
+    }
+  };
+  console.log("watch(file)==>", watch("file"));
 
   useEffect(() => {
     if (!isEmpty(options) && !isEmpty(selectedItem)) {
@@ -250,7 +269,7 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                     <select
                       id="categoryType"
                       name="categoryType"
-                      className="block p-2 w-full text-sm bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-3 w-full text-sm bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       placeholder=" "
                       disabled={type === "view"}
                       {...register("categoryType", {
@@ -362,26 +381,23 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                             {t("UPLOAD_PDF_FILE")}
                           </label>
                           <div className="relative">
-                            <div className="bg-gray-200 py-4 px-24 rounded-lg cursor-pointer flex justify-center items-center relative" onClick={() => document.getElementById("file").click()}>
+                            <div className="bg-gray-200 py-4 px-24 rounded-lg cursor-pointer flex justify-center items-center  gap-x-1 relative" onClick={() => document.getElementById("file").click()}>
                               <input
                                 id="file"
                                 type="file"
                                 name="file"
                                 accept="application/pdf"
                                 disabled={type === "view"}
-                                className="hidden"
+                                className="hidden absolute"
                                 {...register("file", {
                                   required: !apiFile && t("PLEASE_SELECT_PDF_FILE"),
                                   validate: {
                                     isPDF: (value) => {
-                                      if (typeof value === "string" && value.startsWith(process.env.AWS_MEDIA_URL)) {
-                                        return true;
-                                      }
-                                      const file = value[0];
+                                      const file = value?.[0];
                                       return (file && file.type === "application/pdf") || t("ONLY_PDF_FILES_ARE_ALLOWED");
                                     },
                                   },
-                                  onChange: (e) => { 
+                                  onChange: (e) => {
                                     setApiFile(false);
                                     preassignUrlApi(e.target.files[0].type);
                                   },
@@ -392,14 +408,21 @@ const ProductAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem,
                                 <FaDownload className="text-gray-500 h-6 w-6" />
                               </div>
 
-                              <div className="text-gray-700 mt-2">{watch("file") && (typeof watch("file") === "string" ? watch("file").split("/").pop() : watch("file")[0]?.name)}</div>
+                              {!isEmpty(watch("file")) && <div className="text-gray-700 mt-2 w-36 overflow-hidden text-ellipsis whitespace-nowrap "><p>{watch("file") && (typeof watch("file") === "string" ? watch("file").split("/").pop() : watch("file")[0]?.name)}</p></div>}
                               {isEmpty(watch("file")) && <p className="text-gray-500">Click to upload PDF file</p>}
                             </div>
                           </div>
                         </>
                       )}
                       {type !== "view" && !isEmpty(watch("file")) && (
-                        <button className="absolute top-[160px] left-[70px] bg-white rounded-full p-1 shadow-md hover:bg-gray-100" onClick={() => setValue("file", undefined)} type="button">
+                        <button
+                          className="absolute top-[160px] left-[70px] bg-white rounded-full p-1 shadow-md hover:bg-gray-100"
+                          onClick={() => {
+                            setApiFile(!apiFile);
+                            setValue("file", undefined);
+                          }}
+                          type="button"
+                        >
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
                             <path
                               fillRule="evenodd"
