@@ -65,7 +65,7 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                 <td className="py-2 px-3 border-r text-center">
                   <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
-                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange, null, !e.target.checked &&"Note: This will inactive this sub-category, and they will not be shown in dropdown lists for corresponding product add/edit scenarios.")}
                       checked={item?.status === "active"}
                       disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
                       type="checkbox"
