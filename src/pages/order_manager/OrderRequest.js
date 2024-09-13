@@ -9,17 +9,13 @@ import OSearch from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
 import { BiReset } from "react-icons/bi";
 import ReactSelect from "react-select";
-// import ProductAdd from "./ProductAdd";
-// import ProductImageModal from "./ProductImageModal";
 import Table from "./Table";
 
 function OrderRequest() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
-  const [addShowModal, setADDShowModal] = useState(false);
-  const [imageShowModal, setImageShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "product-manager") ?? {};
-  const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [isDelete, setIsDelete] = useState(false);
@@ -54,7 +50,7 @@ function OrderRequest() {
   const [countryData, setCountryData] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState({ label: t("SELECT_COUNTRY"), value: "" });
 
-  const getProducts = async (data) => {
+  const getOrders = async (data) => {
     try {
       const { status, category, startDate, endDate, searchkey, isFilter, subCategory, country } = filterData;
 
@@ -80,13 +76,13 @@ function OrderRequest() {
         sortType: sort.sortType,
       };
 
-      const path = apiPath.product;
+      const path = apiPath.orderRequest;
 
       const result = await apiGet(path, payload);
       const resultStatus = result?.data?.success;
       const response = result?.data?.results;
       if (resultStatus) setSelectedItem({});
-      setProducts(response?.docs);
+      setOrders(response?.docs);
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
@@ -95,7 +91,7 @@ function OrderRequest() {
         perPageItem: resultStatus ? response?.docs.length : null,
       });
     } catch (error) {
-      console.error("error in get all sub admin list==>>>>", error.message);
+      console.error("error in get all order list==>>>>", error.message);
     }
   };
   const handlePageClick = (event) => {
@@ -104,7 +100,7 @@ function OrderRequest() {
   };
 
   useEffect(() => {
-    getProducts();
+    getOrders();
   }, [filterData, page, sort]);
 
   useEffect(() => {
@@ -227,7 +223,7 @@ function OrderRequest() {
                       placeholder={t("SEARCH_BY_ORDER_NAME")}
                       setSearchTerm={setSearchTerm}
                       inputClass={
-                        "block w-[220px] p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        "block w-[290px] p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                       }
                     />
                   </div>
@@ -332,25 +328,11 @@ function OrderRequest() {
                 </label>
               </div>
             </form>
-            <Table
-              products={products}
-              setImageShowModal={setImageShowModal}
-              getProducts={getProducts}
-              page={page}
-              setSort={setSort}
-              sort={sort}
-              setPage={setPage}
-              setADDShowModal={setADDShowModal}
-              setSelectedItem={setSelectedItem}
-              setType={setType}
-              manager={manager}
-            />
+            <Table orders={orders} getOrders={getOrders} page={page} setSort={setSort} sort={sort} setPage={setPage} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
-      {/* {addShowModal && <ProductAdd getProducts={getProducts} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />} */}
-      {/* {imageShowModal && <ProductImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />} */}
     </div>
   );
 }

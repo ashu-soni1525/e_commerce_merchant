@@ -115,7 +115,7 @@ const Sidebar = () => {
           <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
           <SidebarNavItem permission="supplier-manager" path="/supplier-manager" label="SUPPLIER_MANAGER" imgSrc={supplier} />
           <SidebarNavItem permission="product-manager" path="/product-manager" label="PRODUCT_MANAGER" imgSrc={Product} />
-          {/* <SidebarNavItem permission="order-manager" path="/order-manager" label="ORDER_REQUEST_MANAGER" imgSrc={Product} /> */}
+          <SidebarNavItem permission="order-manager" path="/order-manager" label="ORDER_REQUEST_MANAGER" imgSrc={Product} />
           <SidebarNavItem permission="email_manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
           <SidebarNavItem permission="notification_manager" path="/notification_manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
           <SidebarNavItem permission="static_page_management" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
