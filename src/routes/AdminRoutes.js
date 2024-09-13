@@ -1,229 +1,268 @@
-import Home from 'pages/Home'
-import SharedLayout from 'utils/SharedLayout'
-import { useTranslation } from 'react-i18next'
-import SubAdmin from 'pages/sub_admin/SubAdmin'
-import SubAdd from 'pages/sub_admin/SubAdd' 
-import StaticContent from 'pages/static_Contents/StaticContent'
-import AddStaticContent from 'pages/static_Contents/AddStaticContent'
-import EditStaticContent from 'pages/static_Contents/EditStaticContent'
-import StaticContentView from 'pages/static_Contents/StaticContentView'
-import NotificationManager from 'pages/notification_manager/NotificationManager'
-import Profile from 'pages/profile/Profile'
-import ChangePassword from 'pages/auth/ChangePassword'
-import Sidebar from 'components/sidebar/Sidebar'
-import BellNotifications from 'pages/notification_manager/BellNotifications'
-import Faq from 'pages/faqs/FAQ'
-import EmailTemplate from 'pages/email_template_manager/EmailTemplate'
-import AddEditEmail from 'pages/email_template_manager/AddEditEmail'
-import Settings from 'pages/settings/Settings'
-import Login from 'pages/Login' 
-import NotificationAdd from 'pages/notification_manager/NotificationAdd'
-import AuthorizationRoute from 'utils/AuthorizationRoute' 
-import Category from 'pages/category_manager/Category'
-import SubCategory from 'pages/sub_category_manager/SubCategory'
-import Customer from 'pages/customer_manager/Customer'
-import ViewCustomer from 'pages/customer_manager/ViewCustomer'
-import Supplier from 'pages/supplier_manager/Supplier'  
-import Product from 'pages/product_manager/Product'
+import Home from "pages/Home";
+import SharedLayout from "utils/SharedLayout";
+import { useTranslation } from "react-i18next";
+import SubAdmin from "pages/sub_admin/SubAdmin";
+import SubAdd from "pages/sub_admin/SubAdd";
+import StaticContent from "pages/static_Contents/StaticContent";
+import AddStaticContent from "pages/static_Contents/AddStaticContent";
+import EditStaticContent from "pages/static_Contents/EditStaticContent";
+import StaticContentView from "pages/static_Contents/StaticContentView";
+import NotificationManager from "pages/notification_manager/NotificationManager";
+import Profile from "pages/profile/Profile";
+import ChangePassword from "pages/auth/ChangePassword";
+import Sidebar from "components/sidebar/Sidebar";
+import BellNotifications from "pages/notification_manager/BellNotifications";
+import Faq from "pages/faqs/FAQ";
+import EmailTemplate from "pages/email_template_manager/EmailTemplate";
+import AddEditEmail from "pages/email_template_manager/AddEditEmail";
+import Settings from "pages/settings/Settings";
+import Login from "pages/Login";
+import NotificationAdd from "pages/notification_manager/NotificationAdd";
+import AuthorizationRoute from "utils/AuthorizationRoute";
+import Category from "pages/category_manager/Category";
+import SubCategory from "pages/sub_category_manager/SubCategory";
+import Customer from "pages/customer_manager/Customer";
+import ViewCustomer from "pages/customer_manager/ViewCustomer";
+import Supplier from "pages/supplier_manager/Supplier";
+import Product from "pages/product_manager/Product";
+import OrderRequest from "pages/order_manager/OrderRequest";
 
 const UseChange = ({ data }) => {
-  const { t } = useTranslation()
-  return t(data)
-}
+  const { t } = useTranslation();
+  return t(data);
+};
 
 const AdminRoutes = {
   // All common routes
-  path: '/',
+  path: "/",
   element: <SharedLayout type={<Sidebar />} />,
   children: [
     {
-      path: '/dashboard',
+      path: "/dashboard",
       element: <Home />,
-      name: (
-          <UseChange data='NAV_DASHBOARD' />
-      )
+      name: <UseChange data="NAV_DASHBOARD" />,
     },
     {
-      path: '/login',
-      element: <Login />
+      path: "/login",
+      element: <Login />,
     },
     {
-      path: '/sub-admin-manager',
+      path: "/sub-admin-manager",
       element: <SubAdmin />,
-      name: (
-          <UseChange data='SUB_ADMIN_MANAGERS' />
-      )
-    }, 
-    
-    {
-      path: '/sub-admin-manager/add',
-      element:<AuthorizationRoute><SubAdd /></AuthorizationRoute>,
-      name: (
-          <UseChange data='SUB_ADMIN_MANAGERS' />
-      )
+      name: <UseChange data="SUB_ADMIN_MANAGERS" />,
     },
 
     {
-      path: '/sub-admin-manager/view',
-      element:<AuthorizationRoute><SubAdd /></AuthorizationRoute>,
-      name: (
-          <UseChange data='SUB_ADMIN_MANAGERS' />
-      )
-    },
-    {
-      path: '/category-manager',
-      element:<AuthorizationRoute><Category /></AuthorizationRoute>,
-      name: (
-          <UseChange data='CATEGORY_MANAGER' />
-      )
-    },
-    {
-      path: '/sub-category-manager',
-      element:<AuthorizationRoute><SubCategory /></AuthorizationRoute>,
-      name: (
-          <UseChange data='SUB_CATEGORY_MANAGER' />
-      )
-    },
-    {
-      path: '/customer-manager',
-      element:<AuthorizationRoute><Customer /></AuthorizationRoute>,
-      name: (
-          <UseChange data='CUSTOMER_MANAGER' />
-      )
-    },
-    {
-      path: '/customer-manager/view',
-      element:<AuthorizationRoute><ViewCustomer /></AuthorizationRoute>,
-      name: (
-          <UseChange data='VIEW_CUSTOMER' />
-      )
-    },
-    {
-      path: '/supplier-manager',
-      element:<AuthorizationRoute><Supplier /></AuthorizationRoute>,
-      name: (
-          <UseChange data='SUPPLIER_MANAGER' />
-      )
-    },
-    {
-      path: '/product-manager',
-      element:<AuthorizationRoute><Product /></AuthorizationRoute>,
-      name: (
-          <UseChange data='PRODUCT_MANAGER' />
-      )
+      path: "/sub-admin-manager/add",
+      element: (
+        <AuthorizationRoute>
+          <SubAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUB_ADMIN_MANAGERS" />,
     },
 
     {
-      path: '/sub-admin-manager/edit',
-      element:<AuthorizationRoute><SubAdd /></AuthorizationRoute>,
-      name: (
-          <UseChange data='SUB_ADMIN_MANAGERS' />
-      )
+      path: "/sub-admin-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <SubAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUB_ADMIN_MANAGERS" />,
+    },
+    {
+      path: "/category-manager",
+      element: (
+        <AuthorizationRoute>
+          <Category />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="CATEGORY_MANAGER" />,
+    },
+    {
+      path: "/sub-category-manager",
+      element: (
+        <AuthorizationRoute>
+          <SubCategory />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUB_CATEGORY_MANAGER" />,
+    },
+    {
+      path: "/customer-manager",
+      element: (
+        <AuthorizationRoute>
+          <Customer />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="CUSTOMER_MANAGER" />,
+    },
+    {
+      path: "/customer-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewCustomer />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="VIEW_CUSTOMER" />,
+    },
+    {
+      path: "/supplier-manager",
+      element: (
+        <AuthorizationRoute>
+          <Supplier />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUPPLIER_MANAGER" />,
+    },
+    {
+      path: "/product-manager",
+      element: (
+        <AuthorizationRoute>
+          <Product />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_MANAGER" />,
+    },
+    {
+      path: "/order-manager",
+      element: (
+        <AuthorizationRoute>
+          <OrderRequest />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="ORDER_REQUEST_MANAGER" />,
     },
 
     {
-      path: '/email-manager',
-      element: <AuthorizationRoute><EmailTemplate /></AuthorizationRoute>,
-      name: (
-          <UseChange data='EMAIL_MANAGER' />
-      )
-    },
-    {
-      path: '/email-manager/edit',
-      element:<AuthorizationRoute><AddEditEmail /></AuthorizationRoute>,
-      name: (
-          <UseChange data='EMAIL_MANAGER' />
-      )
+      path: "/sub-admin-manager/edit",
+      element: (
+        <AuthorizationRoute>
+          <SubAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUB_ADMIN_MANAGERS" />,
     },
 
     {
-      path: '/static-content',
-      element: <AuthorizationRoute><StaticContent /></AuthorizationRoute>,
-      name: (
-          <UseChange data='NAV_STATIC_CONTENTS' />
-      )
+      path: "/email-manager",
+      element: (
+        <AuthorizationRoute>
+          <EmailTemplate />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="EMAIL_MANAGER" />,
     },
     {
-      path: '/static-content/add',
-      element: <AuthorizationRoute><AddStaticContent /></AuthorizationRoute>,
-      name: (
-          <UseChange data='NAV_STATIC_CONTENTS' />
-      )
-    },
-    {
-      path: '/static-content/edit',
-      element: <AuthorizationRoute><EditStaticContent /></AuthorizationRoute>,
-      name: (
-          <UseChange data='NAV_STATIC_CONTENTS' />
-      )
-    },
-    {
-      path: '/static-content/view',
-      element: <AuthorizationRoute><StaticContentView /></AuthorizationRoute>,
-      name: (
-          <UseChange data='NAV_STATIC_CONTENTS' />
-      )
+      path: "/email-manager/edit",
+      element: (
+        <AuthorizationRoute>
+          <AddEditEmail />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="EMAIL_MANAGER" />,
     },
 
     {
-      path: '/notification_manager',
-      element:<AuthorizationRoute> <NotificationManager /></AuthorizationRoute>,
-      name: (
-          <UseChange data='NOTIFICATION_MANAGER' />
-      )
+      path: "/static-content",
+      element: (
+        <AuthorizationRoute>
+          <StaticContent />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="NAV_STATIC_CONTENTS" />,
+    },
+    {
+      path: "/static-content/add",
+      element: (
+        <AuthorizationRoute>
+          <AddStaticContent />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="NAV_STATIC_CONTENTS" />,
+    },
+    {
+      path: "/static-content/edit",
+      element: (
+        <AuthorizationRoute>
+          <EditStaticContent />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="NAV_STATIC_CONTENTS" />,
+    },
+    {
+      path: "/static-content/view",
+      element: (
+        <AuthorizationRoute>
+          <StaticContentView />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="NAV_STATIC_CONTENTS" />,
     },
 
     {
-      path: '/notification_manager/add',
-      element:<AuthorizationRoute> <NotificationAdd /></AuthorizationRoute>,
-      name: (
-          <UseChange data='NOTIFICATION_MANAGER' />
-      )
-    },
-    {
-      path: '/faqs',
-      element: <AuthorizationRoute><Faq /></AuthorizationRoute>,
-      name: (
-          <UseChange data='FAQS' />
-      )
-    },
-    {
-      path: '/setting',
-      element:<AuthorizationRoute> <Settings /></AuthorizationRoute>,
-      name: (
-          <UseChange data='SETTINGS' />
-      )
+      path: "/notification_manager",
+      element: (
+        <AuthorizationRoute>
+          {" "}
+          <NotificationManager />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="NOTIFICATION_MANAGER" />,
     },
 
     {
-      path: '/profile',
+      path: "/notification_manager/add",
+      element: (
+        <AuthorizationRoute>
+          {" "}
+          <NotificationAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="NOTIFICATION_MANAGER" />,
+    },
+    {
+      path: "/faqs",
+      element: (
+        <AuthorizationRoute>
+          <Faq />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="FAQS" />,
+    },
+    {
+      path: "/setting",
+      element: (
+        <AuthorizationRoute>
+          {" "}
+          <Settings />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SETTINGS" />,
+    },
+
+    {
+      path: "/profile",
       element: <Profile />,
-      name: (
-          <UseChange data='NAV_EARNING_MANAGER' />
-      )
+      name: <UseChange data="NAV_EARNING_MANAGER" />,
     },
     {
-      path: '/change-password',
+      path: "/change-password",
       element: <ChangePassword />,
-      name: (
-          <UseChange data='NAV_EARNING_MANAGER' />
-      )
+      name: <UseChange data="NAV_EARNING_MANAGER" />,
     },
     {
-      path: '/notification-list',
+      path: "/notification-list",
       element: <BellNotifications />,
-      name: (
-          <UseChange data='O_NOTIFICATION' />
-      )
+      name: <UseChange data="O_NOTIFICATION" />,
     },
     {
-      path: '/',
+      path: "/",
       element: <Home />,
-      name: (
-          <UseChange data='NAV_DASHBOARD' />
-      )
-    }
-  ]
-}
+      name: <UseChange data="NAV_DASHBOARD" />,
+    },
+  ],
+};
 
-export default AdminRoutes
+export default AdminRoutes;
