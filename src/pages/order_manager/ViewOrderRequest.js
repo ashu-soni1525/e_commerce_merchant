@@ -131,26 +131,19 @@ const ViewOrderRequest = () => {
             <div className="flex flex-row">
               <div className="relative flex-1">
                 <h2 className="text-xl font-bold mb-4">Track progress:</h2>
-                <div className="absolute "></div>
-                <div className="ml-8 space-y-4 relative before:w-[1px] before:h-full before:bg-slate-300 before:absolute before:top before:left-[3px]">
-                  {item?.item?.trackProgress?.map((progress, index) =>
-                    Object.entries(progress).map(([key, value]) => (
-                      <div className="flex items-center relative z-10" key={key}>
-                        <div className={`${value?.status ? "bg-green-500" : "bg-gray-300"} rounded-full w-6 h-6 flex items-center justify-center`}>
-                          {value?.status && (
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
-                          )}
-                        </div>
-                        <div className="ml-4">
-                          <p className={`font-bold ${value?.status ? "text-green-500" : "text-gray-500"}`}>{key.replace(/([A-Z])/g, " $1").trim()}</p>
-                          <p className="text-gray-500 text-sm">{value?.description}</p>
-                          {value?.createdAt && <p className="text-gray-400 text-sm">{helpers.getDateAndTime(value?.createdAt)}</p>}
-                        </div>
+                <div className="ml-8  relative">
+                  {item?.item?.trackProgress?.map((progress, index) => (
+                    <div key={index} className={`py-2 relative after:content-[''] after:h-[40px] after:w-[2px]   after:absolute after:left-[7px] after:top-[20px] last:after:hidden ${progress.status ? "after:bg-green-500" : "after:bg-gray-300"}`}>
+                      <div className="flex relative items-center z-10" key={progress.key}>
+                        <div className={`${progress.status ? "bg-green-500" : "bg-gray-300"} rounded-full w-4 h-4`}></div>
+
+                        <p className={`font-bold ml-4 capitalize ${progress.status ? "text-green-500" : "text-gray-300"}`}>
+                          {progress.key.replace(/([A-Z])/g, " $1").trim()}
+                          {progress.status && progress.createdAt && <>, {helpers.getDateAndTime(progress.createdAt)}</>}
+                        </p>
                       </div>
-                    ))
-                  )}
+                    </div>
+                  ))}
                 </div>
               </div>
 

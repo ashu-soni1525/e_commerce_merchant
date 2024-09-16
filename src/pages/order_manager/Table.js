@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
+import OOrderTableHead from "components/reusable/OTableHead";
 import { useNavigate } from "react-router-dom";
 
 const Table = ({ orders, getOrders, page, sort, setSort, setADDShowModal, setImageShowModal, setSelectedItem, setType, manager }) => {
@@ -40,21 +41,11 @@ const Table = ({ orders, getOrders, page, sort, setSort, setADDShowModal, setIma
               <th scope="col" className="px-3 py-3">
                 {t("S.NO")}
               </th>
-              <th scope="col" className="px-3 py-3">
-                {t("CUSTOMER_NAME")}
-              </th>
-              <th scope="col" className="px-3 py-3">
-                {t("PRODUCT_NAME")}
-              </th>
-              <th scope="col" className="px-3 py-3 ">
-                {t("CATEGORY")}
-              </th>
-              <th scope="col" className="px-3 py-3">
-                {t("PRODUCT_PRICE_IN_TOTAL")}
-              </th>
-              <th scope="col" className="px-3 py-3">
-                {t("DISCOUNT")}
-              </th>
+              <OOrderTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"customerName"} setSort={setSort} />
+              <OOrderTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"productName"} setSort={setSort} />
+              <OOrderTableHead sort={sort} name={"CATEGORY"} fieldName={"categoryName"} setSort={setSort} />
+              <OOrderTableHead sort={sort} name={"PRODUCT_PRICE_IN_TOTAL"} fieldName={"totalProductPrice"} setSort={setSort} />
+              <OOrderTableHead sort={sort} name={"DISCOUNT"} fieldName={"discount"} setSort={setSort} />
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
                 <th scope="col" className="text-center px-3 py-3 ">
                   {t("O_STATUS")}
