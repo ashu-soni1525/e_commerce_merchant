@@ -225,7 +225,10 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       errors={errors}
                     />
                   </div>
-                  <div className="px-2 pb-3">
+                  <div className="px-2 pb-3 py-2">
+                    <label htmlFor="classification" className="block mb-1 text-sm font-medium text-gray-900 dark:text-white">
+                      {t("BACKGROUND_COLOR")}
+                    </label>
                     <ColorButton editColor={selectedItem?.color} viewType={type === "view"} color={color} setColor={setColor} />
                   </div>
                   <div className="flex justify-center">
