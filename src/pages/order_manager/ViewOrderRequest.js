@@ -133,11 +133,11 @@ const ViewOrderRequest = () => {
                 <h2 className="text-xl font-bold mb-4">Track progress:</h2>
                 <div className="ml-8  relative">
                   {item?.item?.trackProgress?.map((progress, index) => (
-                    <div key={index} className={`py-2 relative after:content-[''] after:h-[40px] after:w-[2px]   after:absolute after:left-[7px] after:top-[20px] last:after:hidden ${progress.status ? "after:bg-green-500" : "after:bg-gray-300"}`}>
+                    <div key={index} className={`py-2 relative after:content-[''] after:h-[40px] after:w-[2px] after:absolute after:left-[3px] after:top-[20px] last:after:hidden ${progress.status ? "after:bg-green-500" : "after:bg-gray-300"}`}>
                       <div className="flex relative items-center z-10" key={progress.key}>
-                        <div className={`${progress.status ? "bg-green-500" : "bg-gray-300"} rounded-full w-4 h-4`}></div>
+                        <div className={`${progress.status ? "bg-green-500" : "bg-gray-300"} rounded-full w-2 h-2`}></div>
 
-                        <p className={`font-bold ml-4 capitalize ${progress.status ? "text-green-500" : "text-gray-300"}`}>
+                        <p className={`ml-4 capitalize ${progress.status ? "text-green-500" : "text-gray-300"}`}>
                           {progress.key.replace(/([A-Z])/g, " $1").trim()}
                           {progress.status && progress.createdAt && <>, {helpers.getDateAndTime(progress.createdAt)}</>}
                         </p>

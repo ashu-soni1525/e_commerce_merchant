@@ -216,7 +216,7 @@ function OrderRequest() {
             {/* filter section */}
             <form className="border-b 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between border-b-[#E3E3E3] ">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex lg:pt-0 pt-3 flex-wrap  items-center mb-2 2xl:mb-0">
+                <div className="flex gap-2 lg:pt-0 pt-3 flex-wrap justify-start items-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
                     <OSearch
                       searchTerm={searchTerm}
@@ -229,12 +229,12 @@ function OrderRequest() {
                   </div>
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
 
-                  <div className="flex items-center  ml-3 mb-3">
+                  <div className=" mb-3">
                     <select
                       id=""
                       type="text "
                       name="category"
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-2 text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                       placeholder=" "
                       onChange={(e) => statusPage(e)}
                       value={filterData?.category}
@@ -248,9 +248,11 @@ function OrderRequest() {
                       <option value="inactive">{t("OUT_FOR_DELIVERY")}</option>
                       <option value="inactive">{t("DELIVERED")}</option>
                     </select>
+                  </div>
+                  <div className="mb-3">
                     <ReactSelect
                       name="category"
-                      className="relative w-full ml-3 group "
+                      className="relative   group "
                       options={options}
                       onChange={(e) => {
                         setSelectedCategory(e);
@@ -271,9 +273,11 @@ function OrderRequest() {
                       }}
                       value={selectedCategory}
                     />
+                  </div>
+                  <div className="mb-3">
                     <ReactSelect
                       name="subCategory"
-                      className="relative w-full ml-3 group "
+                      className="relative   group "
                       options={optionsSub}
                       onChange={(e) => {
                         setSelectedSubCategory(e);
@@ -293,10 +297,12 @@ function OrderRequest() {
                       }}
                       value={selectedSubCategory}
                     />
+                  </div>
+                  <div className="mb-3">
                     <ReactSelect
                       name="country"
                       options={countryData}
-                      className="relative w-full ml-3 group "
+                      className="relative   group "
                       onChange={(e) => {
                         setSelectedCountry(e);
                         setFilterData({
@@ -316,7 +322,7 @@ function OrderRequest() {
                       value={selectedCountry}
                     />
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2  mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                 </div>
