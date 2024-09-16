@@ -19,8 +19,6 @@ body {
   background-size: cover;
 }
 
-
-
 /* header a:hover img {
   background: url("../images/google-play-hover.svg") no-repeat;
 } */
@@ -52,7 +50,7 @@ body {
 .sidebar nav a:hover img,
 .sidebar nav button:hover img {
   /* filter: brightness(0) saturate(100%) invert(26%) sepia(62%) saturate(6496%) hue-rotate(248deg) brightness(98%) contrast(110%); */
-  filter:invert(34%) sepia(9%) saturate(4869%) hue-rotate(195deg) brightness(64%) contrast(95%);
+  filter: invert(34%) sepia(9%) saturate(4869%) hue-rotate(195deg) brightness(64%) contrast(95%);
 }
 
 input:-webkit-autofill,
@@ -69,13 +67,11 @@ select:-webkit-autofill:focus {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-
 .not-found {
   display: flex;
   text-align: center;
   justify-content: center;
 }
-
 
 .react-date-picker {
   padding: 0;
@@ -93,9 +89,12 @@ select:-webkit-autofill:focus {
 }
 
 .react-date-picker__button svg {
-  opacity: .3;
+  opacity: 0.3;
 }
 
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
 
 @keyframes spinner {
   0% {
@@ -120,7 +119,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
-button:hover{
+button:hover {
   opacity: 0.8;
 }
 /* .password_view {
@@ -152,28 +151,27 @@ button:hover{
   transform: translateY(-50%);
 } */
 
-
 .react-quill.custom-editor-height {
   height: 300px; /* Adjust the height as per your requirement */
 }
 
-.outer-boarder{
+.outer-boarder {
   /* border-r dark:border-[#ffffff38]adius: 7px; */
   border: 1px solid #a7a7a7;
   margin: 30px;
 }
-.headerForm{
+.headerForm {
   width: 100%;
   height: 50px;
   /* background: #2f2f31; */
   display: flex;
   justify-content: center;
   align-items: center;
-  color:#ffffff;
+  color: #ffffff;
   /* border-r dark:border-[#ffffff38]adius: 7px 7px 0 0; */
 }
 
-.viewDetailLabel{
+.viewDetailLabel {
   font-size: 1.2rem;
   font-weight: 400;
   color: #222222;
@@ -185,35 +183,35 @@ span.flatpickr-weekday {
 }
 
 .flatpickr-current-month .flatpickr-monthDropdown-months {
-  background-color:  #4a24c2 !important;
+  background-color: #4a24c2 !important;
 }
 .flatpickr-months .flatpickr-month {
-  background-color:  #4a24c2 !important;
+  background-color: #4a24c2 !important;
 }
 .flatpickr-weekdays {
-  background-color:  #4a24c2 !important;
+  background-color: #4a24c2 !important;
 }
 
 div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
   background-color: #6e85a5 !important;
 }
 
-.pagination-active{
+.pagination-active {
   background-color: #9ebfed !important;
 }
 
-.sidebarHide{
+.sidebarHide {
   display: none;
 }
 
-.quill{
+.quill {
   background-color: #fff;
 }
 
 /* width */
 ::-webkit-scrollbar {
   width: 2px;
-  height:10px;
+  height: 10px;
 }
 
 /* Track */
@@ -231,8 +229,8 @@ div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
   background: #ddd;
 }
 
-.rti--input{
-  width: 100%!important;
+.rti--input {
+  width: 100% !important;
 }
 
 .qr-code-container {
@@ -265,19 +263,16 @@ div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
   100% {
     transform: rotate(360deg);
   }
-  
 }
 
-@media(max-width:991px)
-{
+@media (max-width: 991px) {
   .showToggle {
     padding-top: 65px;
+  }
+  .showToggleMenu svg {
+    color: #fff;
+  }
 }
-.showToggleMenu svg {
-  color: #fff;
-}
-}
-
 
 .transition-max-height {
   transition: max-height 0.5s ease-in-out;

@@ -49,6 +49,7 @@
     "react-icons": "^4.7.1",
     "react-paginate": "^8.1.4",
     "react-phone-input-2": "^2.15.1",
+    "react-pick-color": "^2.0.0",
     "react-quill": "^2.0.0",
     "react-router-dom": "^6.4.3",
     "react-scripts": "5.0.1",

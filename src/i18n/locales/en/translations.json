@@ -918,5 +918,11 @@
   "ORDER_CONFIRMED": "Order confirmed",
   "IN_PROGRESS": "In progress",
   "SHIPPED": "Shipped",
-  "OUT_FOR_DELIVERY": "Out for delivery"
+  "OUT_FOR_DELIVERY": "Out for delivery",
+  "DELIVERED": "Delivered",
+  "PRODUCT_PRICE_IN_TOTAL": "Product price in total",
+  "DISCOUNT": "Discount (if any)",
+  "DESCRIPTION_OF_REVIEW": "Description of review",
+  "COLOR_PICKER": "Color picker",
+  "BACKGROUND_COLOR": "Background color"
 }

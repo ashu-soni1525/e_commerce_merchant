@@ -26,6 +26,7 @@ import ViewCustomer from "pages/customer_manager/ViewCustomer";
 import Supplier from "pages/supplier_manager/Supplier";
 import Product from "pages/product_manager/Product";
 import OrderRequest from "pages/order_manager/OrderRequest";
+import ViewOrderRequest from "pages/order_manager/ViewOrderRequest";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -130,6 +131,15 @@ const AdminRoutes = {
       element: (
         <AuthorizationRoute>
           <OrderRequest />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="ORDER_REQUEST_MANAGER" />,
+    },
+    {
+      path: "/order-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewOrderRequest />
         </AuthorizationRoute>
       ),
       name: <UseChange data="ORDER_REQUEST_MANAGER" />,

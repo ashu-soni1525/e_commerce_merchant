@@ -12,6 +12,7 @@ import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
+import ColorButton from "./ColorButton";
 
 const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -27,8 +28,9 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   const profilePicRef = useRef();
   const notification = useToastContext();
   const [open, setOpen] = useState(false);
-  const [file, setFile] = useState(null);  
+  const [file, setFile] = useState(null);
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [color, setColor] = useState(selectedItem?.colorCode || "#03af69");
 
   let editor = "";
   const [picture, setPicture] = useState({
@@ -90,8 +92,8 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
       };
       const path = apiPath.generatePreSignUrl;
       const result = await apiPost(path, payloadPre);
-      if (result?.data?.success) { 
-        return {key:result?.data.results.key,url: result?.data.results.url};
+      if (result?.data?.success) {
+        return { key: result?.data.results.key, url: result?.data.results.url };
       }
     } catch (error) {
       console.error("error in get player limit edit list==>>>>", error.message);
@@ -114,24 +116,24 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
         }
       };
     }
-  }; 
+  };
 
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
-    let keys = ''
-    if (file && picture?.croppedImg) { 
-      if (picture?.croppedImg && file) { 
-      try {  
-          const {key, url} =await preassignUrlApi(picture?.type)           
-          submitImage(file, url) 
-          keys=key
+    let keys = "";
+    if (file && picture?.croppedImg) {
+      if (picture?.croppedImg && file) {
+        try {
+          const { key, url } = await preassignUrlApi(picture?.type);
+          submitImage(file, url);
+          keys = key;
         } catch (error) {
           console.error("error in get player limit edit list==>>>>", error.message);
         }
       }
     }
-    try {       
-      const res = !isEmpty(selectedItem) ? await apiPut(apiPath.category + "/" + selectedItem?._id, { ...data, file: keys || undefined }) : await apiPost(apiPath.category, { ...data, file: keys || undefined });
+    try {
+      const res = !isEmpty(selectedItem) ? await apiPut(apiPath.category + "/" + selectedItem?._id, { ...data, colorCode: color, file: keys || undefined }) : await apiPost(apiPath.category, { ...data, colorCode: color, file: keys || undefined });
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
@@ -223,6 +225,12 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       errors={errors}
                     />
                   </div>
+                  <div className="px-2 pb-3 py-2">
+                    <label htmlFor="classification" className="block mb-1 text-sm font-medium text-gray-900 dark:text-white">
+                      {t("BACKGROUND_COLOR")}
+                    </label>
+                    <ColorButton editColor={selectedItem?.color} viewType={type === "view"} color={color} setColor={setColor} />
+                  </div>
                   <div className="flex justify-center">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative w-24 h-24 ">
@@ -291,7 +299,11 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                   <button className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
                     {t("CANCEL")}
                   </button>
-                  <button className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150" type="submit" onClick={handleSave}>
+                  <button
+                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    type="submit"
+                    onClick={handleSave}
+                  >
                     {t("O_SAVE")}
                   </button>
                 </div>
