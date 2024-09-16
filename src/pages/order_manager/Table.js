@@ -1,7 +1,4 @@
-import React, { useContext, useState } from "react";
-import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath";
-import useToastContext from "hooks/useToastContext";
+import React, { useContext } from "react";
 import { AiFillEye } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
@@ -9,28 +6,12 @@ import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
 import OOrderTableHead from "components/reusable/OTableHead";
 import { useNavigate } from "react-router-dom";
+import OTableHead from "components/reusable/OTableHead";
 
-const Table = ({ orders, getOrders, page, sort, setSort, setADDShowModal, setImageShowModal, setSelectedItem, setType, manager }) => {
+const Table = ({ orders, page, sort, setSort, manager }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
-  const notification = useToastContext();
-
-  const handelStatusChange = async (item) => {
-    try {
-      const payload = {
-        status: item?.status === "inactive" ? "active" : "inactive",
-      };
-      const path = `${apiPath.productStatus}/${item?._id}`;
-      const result = await apiPut(path, payload);
-      if (result?.status === 200) {
-        notification.success(result.data.message);
-        getOrders({ statusChange: 1 });
-      }
-    } catch (error) {
-      console.error("error in get all sub admin list==>>>>", error.message);
-    }
-  };
 
   return (
     <div className="p-3">
@@ -43,9 +24,11 @@ const Table = ({ orders, getOrders, page, sort, setSort, setADDShowModal, setIma
               </th>
               <OOrderTableHead sort={sort} name={"CUSTOMER_NAME"} fieldName={"customerName"} setSort={setSort} />
               <OOrderTableHead sort={sort} name={"PRODUCT_NAME"} fieldName={"productName"} setSort={setSort} />
-              <OOrderTableHead sort={sort} name={"CATEGORY"} fieldName={"categoryName"} setSort={setSort} />
+              <OOrderTableHead sort={sort} name={"CATEGORY"} fieldName={"categoryDetails?.name"} setSort={setSort} />
+              <OOrderTableHead sort={sort} name={"SUB_CATEGORY"} fieldName={"subCategoryDetails?.name"} setSort={setSort} />
               <OOrderTableHead sort={sort} name={"PRODUCT_PRICE_IN_TOTAL"} fieldName={"totalProductPrice"} setSort={setSort} />
               <OOrderTableHead sort={sort} name={"DISCOUNT"} fieldName={"discount"} setSort={setSort} />
+              <OTableHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
                 <th scope="col" className="text-center px-3 py-3 ">
                   {t("O_STATUS")}
@@ -65,9 +48,11 @@ const Table = ({ orders, getOrders, page, sort, setSort, setADDShowModal, setIma
                 </th>
                 <td className="py-2 px-3 border-r">{item?.customerName}</td>
                 <td className="py-2 px-3 border-r">{item?.productName}</td>
-                <td className="py-2 px-3 border-r">{item?.categoryName}</td>
+                <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
+                <td className="py-2 px-3 border-r">{item?.subCategoryDetails?.name}</td>
                 <td className="py-2 px-3 border-r">{item?.totalProductPrice}</td>
                 <td className="py-2 px-3 border-r">{item?.discount}</td>
+                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                 <td className="py-2 px-3 border-r text-center">{startCase(item?.status)}</td>
                 <td className="py-2 px-3 border-l">
                   <div className="">

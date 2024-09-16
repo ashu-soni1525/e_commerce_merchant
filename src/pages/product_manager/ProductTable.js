@@ -1,13 +1,13 @@
 import React, { useContext, useState } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath"; 
+import apiPath from "utils/apiPath";
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next"; 
+import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead"; 
+import OTableHead from "components/reusable/OTableHead";
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 import OImage from "components/reusable/OImage";
@@ -16,7 +16,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
-  const notification = useToastContext(); 
+  const notification = useToastContext();
 
   const handelStatusChange = async (item) => {
     try {
@@ -35,8 +35,8 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
   };
 
   const handleAccordionOnOff = (i) => {
-    if(activeIndex !== i) return setActiveIndex(i);
-    return setActiveIndex(null)
+    if (activeIndex !== i) return setActiveIndex(i);
+    return setActiveIndex(null);
   };
 
   return (
@@ -60,8 +60,9 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
               </th>
               <th scope="col" className="px-3 py-3">
                 {t("SUB_CATEGORY")}
-              </th> 
-              <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} /> 
+              </th>
+              <OTableHead sort={sort} name={"RATING"} fieldName={"rating"} setSort={setSort} />
+              <OTableHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
               {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
                 <th scope="col" className="text-center px-3 py-3 ">
                   {t("O_STATUS")}
@@ -80,27 +81,32 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
-                  <td className="py-2 px-3 border-r flex justify-center cursor-pointer " onClick={()=>{
-                    setSelectedItem(item)
-                    setImageShowModal(true)
-                  }}>
+                  <td
+                    className="py-2 px-3 border-r flex justify-center cursor-pointer "
+                    onClick={() => {
+                      setSelectedItem(item);
+                      setImageShowModal(true);
+                    }}
+                  >
                     <OImage src="/images/view-manager.png" className="h-12 w-12" />
                   </td>
                   <td className="py-2 px-3 border-r">{item?.fullName}</td>
                   <td className="py-2 px-3 border-r">{item?.productId}</td>
                   <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
                   <td className="py-2 px-3 border-r">{item?.subCategoryDetails?.name}</td>
-                  <td
-                    className="py-2 px-3 border-r hover:underline cursor-pointer" 
-                    onClick={() => handleAccordionOnOff(i)}
-                  >
-                    <Rating name="read-only" value={item?.rating} precision={0.5} readOnly /> 
-                  </td> 
-                  {/* <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td> */}
+                  <td className="py-2 px-3 border-r hover:underline cursor-pointer" onClick={() => handleAccordionOnOff(i)}>
+                    <Rating name="read-only" value={item?.rating} precision={0.5} readOnly />
+                  </td>
+                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                   {(user?.permission?.[12]?.add || user?.permission?.length === 0) && (
                     <td className="py-2 px-3 border-r text-center">
                       <label className="inline-flex relative items-center cursor-pointer" title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
-                        <input type="checkbox" className="sr-only peer" checked={item?.status === "active"} onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"`, item, handelStatusChange)} />
+                        <input
+                          type="checkbox"
+                          className="sr-only peer"
+                          checked={item?.status === "active"}
+                          onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"`, item, handelStatusChange)}
+                        />
                         <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo" />
                       </label>
                     </td>
@@ -142,7 +148,14 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                     </div>
                   </td>
                 </tr>
-                {helpers.andOperator(activeIndex === i, <tr><td colSpan={9}><RatingManager state={item?._id} rating={"productRating"} /></td></tr>)}
+                {helpers.andOperator(
+                  activeIndex === i,
+                  <tr>
+                    <td colSpan={9}>
+                      <RatingManager state={item?._id} rating={"productRating"} />
+                    </td>
+                  </tr>
+                )}
               </>
             ))}
 
