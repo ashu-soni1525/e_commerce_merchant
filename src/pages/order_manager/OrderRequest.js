@@ -10,6 +10,7 @@ import apiPath from "utils/apiPath";
 import { BiReset } from "react-icons/bi";
 import ReactSelect from "react-select";
 import Table from "./Table";
+import helpers from "utils/helpers";
 
 function OrderRequest() {
   const { t } = useTranslation();
@@ -23,9 +24,11 @@ function OrderRequest() {
   const [options, setOptions] = useState([]);
   const [optionsSub, setOptionsSub] = useState([]);
   const [selectedItem, setSelectedItem] = useState({});
+  console.log("selectedItem", selectedItem);
   const [selectedCategory, setSelectedCategory] = useState({ label: t("SELECT_CATEGORY"), value: "" });
   const [selectedSubCategory, setSelectedSubCategory] = useState({ label: t("SELECT_SUB_CATEGORY"), value: "" });
   const [type, setType] = useState("");
+  console.log("type", type);
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -85,10 +88,10 @@ function OrderRequest() {
       setOrders(response?.docs);
       setPaginationObj({
         ...paginationObj,
-        page: resultStatus ? response.page : null,
-        pageCount: resultStatus ? response.totalPages : null,
-        totalItems: resultStatus ? response.totalDocs : null,
-        perPageItem: resultStatus ? response?.docs.length : null,
+        page: helpers.ternaryCondition(resultStatus, response.page, null),
+        pageCount: helpers.ternaryCondition(resultStatus, response.totalPages, null),
+        totalItems: helpers.ternaryCondition(resultStatus, response.totalDocs, null),
+        perPageItem: helpers.ternaryCondition(resultStatus, response?.docs.length, null),
       });
     } catch (error) {
       console.error("error in get all order list==>>>>", error.message);
@@ -158,6 +161,7 @@ function OrderRequest() {
     });
     setSelectedCategory({ label: t("SELECT_CATEGORY"), value: "" });
     setSelectedSubCategory({ label: t("SELECT_SUB_CATEGORY"), value: "" });
+    setSelectedCountry({ label: t("SELECT_COUNTRY"), value: "" });
     setPage(1);
   };
 
@@ -335,7 +339,7 @@ function OrderRequest() {
               </div>
             </form>
             <Table orders={orders} getOrders={getOrders} page={page} setSort={setSort} sort={sort} setPage={setPage} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
-            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            {helpers.ternaryCondition(paginationObj?.totalItems, <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} />, null)}
           </div>
         </div>
       </div>
