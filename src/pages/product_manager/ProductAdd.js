@@ -298,6 +298,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                       disable={type === "view"}
                       register={register("fullName", {
                         required: t("PLEASE_ENTER_FULL_NAME"),
+                        validate: (val) => helpers.CheckOnlySpace(val),
                       })}
                       errors={errors}
                     />
@@ -408,7 +409,11 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                                 <FaDownload className="text-gray-500 h-6 w-6" />
                               </div>
 
-                              {!isEmpty(watch("file")) && <div className="text-gray-700 mt-2 w-36 overflow-hidden text-ellipsis whitespace-nowrap "><p>{watch("file") && (typeof watch("file") === "string" ? watch("file").split("/").pop() : watch("file")[0]?.name)}</p></div>}
+                              {!isEmpty(watch("file")) && (
+                                <div className="text-gray-700 mt-2 w-36 overflow-hidden text-ellipsis whitespace-nowrap ">
+                                  <p>{watch("file") && (typeof watch("file") === "string" ? watch("file").split("/").pop() : watch("file")[0]?.name)}</p>
+                                </div>
+                              )}
                               {isEmpty(watch("file")) && <p className="text-gray-500">Click to upload PDF file</p>}
                             </div>
                           </div>
@@ -460,6 +465,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                     disable={type === "view"}
                     register={register("description", {
                       required: t("PLEASE_ENTER_DESCRIPTION"),
+                      validate: (val) => helpers.CheckOnlySpace(val), 
                     })}
                     errors={errors}
                   />

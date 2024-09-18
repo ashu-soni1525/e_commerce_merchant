@@ -302,6 +302,12 @@ const helpers = {
   },
   normalizeSpaces: (str) => {
     return str?.replace(/\s+/g, ' ')?.trim();
+  },
+  CheckOnlySpace : (value,message) =>{
+    if (value?.length > 0 && value?.trim().length == 0) {
+      return message ?? "This field cannot be only spaces"
+    }
+    return true
   }
 
 };

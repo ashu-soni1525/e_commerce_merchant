@@ -12,6 +12,14 @@ import ReactSelect from "react-select";
 import Table from "./Table";
 import helpers from "utils/helpers";
 
+const selectStyles = (baseStyles) => ({
+  ...baseStyles,
+  width: "200px",
+  height: "8px",
+  borderRadius: "0.5rem",
+  borderWidth: "2px",
+});
+
 function OrderRequest() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
@@ -267,13 +275,7 @@ function OrderRequest() {
                         getSubCategories(e.value);
                       }}
                       styles={{
-                        control: (baseStyles, state) => ({
-                          ...baseStyles,
-                          width: "200px",
-                          height: "8px",
-                          borderRadius: "0.5rem",
-                          borderWidth: "2px",
-                        }),
+                        control: (baseStyles, state) => selectStyles(baseStyles),
                       }}
                       value={selectedCategory}
                     />
@@ -291,13 +293,7 @@ function OrderRequest() {
                         });
                       }}
                       styles={{
-                        control: (baseStyles, state) => ({
-                          ...baseStyles,
-                          width: "200px",
-                          height: "8px",
-                          borderRadius: "0.5rem",
-                          borderWidth: "2px",
-                        }),
+                        control: (baseStyles, state) => selectStyles(baseStyles),
                       }}
                       value={selectedSubCategory}
                     />
