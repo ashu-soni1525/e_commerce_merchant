@@ -7,14 +7,15 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import Select from "react-select";
-import { isEmpty } from "lodash"; 
+import { isEmpty } from "lodash";
+import helpers from "utils/helpers";
 
 const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const {
     register,
     handleSubmit,
-    setValue, 
+    setValue,
     control,
     formState: { errors },
   } = useForm({
@@ -22,8 +23,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     shouldFocusError: true,
   });
   const notification = useToastContext();
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false); 
-  const [options, setOptions] = useState([])
+  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [options, setOptions] = useState([]);
 
   const onSubmit = async (data) => {
     setAddMerchantLoading(true);
@@ -41,26 +42,29 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     } finally {
       setAddMerchantLoading(false);
     }
-  }; 
+  };
 
   const getCategories = async () => {
     try {
-      const res = await apiGet (apiPath.categoryList)
-      if(res?.data?.success){
-        setOptions(res.data.results.map((item)=>{return{label:item.name, value:item._id}}))
+      const res = await apiGet(apiPath.categoryList);
+      if (res?.data?.success) {
+        setOptions(
+          res.data.results.map((item) => {
+            return { label: item.name, value: item._id };
+          })
+        );
       }
     } catch (error) {
       console.log("error>>", error.message);
-      
     }
-  }
+  };
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
       setValue("name", selectedItem?.name);
-      setValue("category", {label: selectedItem?.categoryDetails?.name, value: selectedItem?.categoryDetails?._id});
-      setValue("unit",selectedItem?.unit)
-    } 
+      setValue("category", { label: selectedItem?.categoryDetails?.name, value: selectedItem?.categoryDetails?._id });
+      setValue("unit", selectedItem?.unit);
+    }
     getCategories();
   }, []);
 
@@ -71,8 +75,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
               <div className="dark:bg-LightBlue dark:text-white flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                {type !== "view"&& <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
-                {type === "view"&& <h3 className="text-xl font-semibold">{ t("VIEW_SUB_CATEGORY") }</h3>}
+                {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
+                {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY")}</h3>}
                 <button
                   className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
@@ -86,15 +90,18 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                 </button>
               </div>
               <div className="relative p-6 flex-auto dark:bg-gray-800">
-                <div className=""> 
+                <div className="">
                   <div className="px-2 mb-2">
-                  <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{t("SELECT_CATEGORY")}<span className="text-red-500">*</span></label> 
+                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                      {t("SELECT_CATEGORY")}
+                      <span className="text-red-500">*</span>
+                    </label>
                     <Controller
                       name="category"
                       control={control}
                       rules={{
-                        required: t("CATEGORY_IS_REQUIRED"), 
-                      }} 
+                        required: t("CATEGORY_IS_REQUIRED"),
+                      }}
                       render={({ field }) => (
                         <Select
                           {...field}
@@ -115,15 +122,15 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                               // height: "3.40rem",
                               // width: "200px",
                               height: "8px",
-                              borderRadius:"0.5rem",
-                              borderWidth:"2px"
+                              borderRadius: "0.5rem",
+                              borderWidth: "2px",
                             }),
                           }}
                           options={options}
                         />
                       )}
                     />
-                    <ErrorMessage message={errors?.category?.message} /> 
+                    <ErrorMessage message={errors?.category?.message} />
                   </div>
                   <div className="px-2 mb-2">
                     <OInputField
@@ -136,13 +143,11 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                       }
                       type="text"
                       autoFocus
-                      disable={type==="view"}
+                      disable={type === "view"}
                       wrapperClassName={"relative z-0 w-full group"}
                       register={register("name", {
                         required: t("SUB_CATEGORY_NAME_IS_REQUIRED"),
-                        onChange: ({target:{value}})=> {
-                          setValue("name", value.trim()) 
-                        }, 
+                        validate: (val) => helpers.CheckOnlySpace(val),
                       })}
                       errors={errors}
                     />
@@ -156,15 +161,13 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                         </>
                       }
                       type="text"
-                      
-                      disable={type==="view"}
+                      disable={type === "view"}
                       wrapperClassName={"relative z-0 w-full group"}
                       name="unit"
                       register={register("unit", {
                         required: t("ABREVIATION_UNIT_IS_REQUIRED"),
-                        onChange: ({target:{value}})=> {
-                          setValue("unit", value.trim()) 
-                        }, 
+                        validate:(val)=>helpers.CheckOnlySpace(val)
+
                       })}
                       errors={errors}
                     />
@@ -187,15 +190,17 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
-                ) : (type !== "view" && 
-                  <button
-                    title={t("O_SUBMIT")}
-                    className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                    type="submit"
-                    onClick={handleSubmit(onSubmit)}
-                  >
-                    {t("O_SUBMIT")}
-                  </button>
+                ) : (
+                  type !== "view" && (
+                    <button
+                      title={t("O_SUBMIT")}
+                      className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                      type="submit"
+                      onClick={handleSubmit(onSubmit)}
+                    >
+                      {t("O_SUBMIT")}
+                    </button>
+                  )
                 )}
               </div>
             </div>

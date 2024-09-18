@@ -11,6 +11,7 @@ import { isEmpty } from "lodash";
 import OMobileNo from "components/reusable/OMobileNo";
 import FormValidation from "utils/formValidation";
 import { Tab } from "@headlessui/react";
+import helpers from "utils/helpers";
 
 const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -172,9 +173,8 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`;
                         disable={type === "view"}
                         register={register("firstName", {
                           required: t("PLEASE_ENTER_FIRST_NAME"),
-                          onChange: ({ target: { value } }) => {
-                            setValue("firstName", value.trim());
-                          },
+                          validate:(val)=>helpers.CheckOnlySpace(val)
+
                         })}
                         errors={errors}
                       />
@@ -194,9 +194,8 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`;
                         disable={type === "view"}
                         register={register("lastName", {
                           required: t("PLEASE_ENTER_LAST_NAME"),
-                          onChange: ({ target: { value } }) => {
-                            setValue("lastName", value.trim());
-                          },
+                          validate:(val)=>helpers.CheckOnlySpace(val)
+
                         })}
                         errors={errors}
                       />
@@ -282,11 +281,9 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`;
                         wrapperClassName={"relative z-0 w-full group"}
                         disable={type === "view"}
                         register={register("zipCode", {
-                          required: t("PLEASE_ENTER_ZIPCODE"),
-                          onChange: ({ target: { value } }) => {
-                            setValue("zipCode", value.trim());
-                          },
+                          required: t("PLEASE_ENTER_ZIPCODE"), 
                           validate: (value) => {
+                            if (typeof helpers.CheckOnlySpace(value) === "string") return helpers.CheckOnlySpace(value)
                             return /^[a-zA-Z0-9]+$/.test(value) || t("INVALID_ZIP_CODE");
                           },
                         })}
@@ -328,10 +325,12 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`;
                       disable={type === "view"}
                       register={register("address", {
                         required: t("PLEASE_ENTER_ADDRESS"),
+                        validate:(val)=>helpers.CheckOnlySpace(val),
                         minLength: {
-                          value: 2,
-                          message: "Address should",
+                          value:2,
+                          message:"Address should contain atleast 2 characters."
                         },
+
                       })}
                       errors={errors}
                     />
