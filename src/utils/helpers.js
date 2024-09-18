@@ -121,12 +121,12 @@ const helpers = {
     }
   },
 
-  alertFunction: (title, item, changeFunction, deleteIcon) => {
+  alertFunction: (title, item, changeFunction, deleteIcon, note) => {
     MySwal.fire({
       // title: <h3>{title}</h3>,
       html: (
         <>
-          <strong className="dark:text-white">{title}</strong>
+          <div><strong className="">{title}</strong>{note &&<><br/><p className="text-sm text-red-500 ">{note}</p></>}</div>,
         </>
       ),
       icon: deleteIcon ? "error" : "warning",

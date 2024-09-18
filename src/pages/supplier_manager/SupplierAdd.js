@@ -24,10 +24,10 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
-    defaultValues:{
-      isWithInTheSystem: String(selectedItem?.isWithInTheSystem) || "true",
-      countryCode: selectedItem?.countryCode
-    }
+    defaultValues: {
+      isWithInTheSystem: String(selectedItem?.isWithInTheSystem || "true"),
+      countryCode: selectedItem?.countryCode,
+    },
   });
   const notification = useToastContext();
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
@@ -75,7 +75,7 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
     getCountries();
     if (!isEmpty(selectedItem)) {
       setValue("firstName", selectedItem?.firstName);
-      setValue("lastName", selectedItem?.lastName); 
+      setValue("lastName", selectedItem?.lastName);
       const index = watch("isWithInTheSystem") === "true" ? 0 : 1;
       setSelectedIndex(index);
       setValue("mobile", selectedItem?.countryCode + selectedItem?.mobile);
@@ -84,7 +84,7 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
       setValue("adminCommission", selectedItem?.adminCommission);
       setValue("address", selectedItem?.address);
     }
-  }, []);  
+  }, []);
 
   useEffect(() => {
     if (!isEmpty(options) && !isEmpty(selectedItem)) {
@@ -96,9 +96,9 @@ const SupplierAdd = ({ getSupplier, handleCategory, selectedItem, setSelectedIte
   }, [options]);
 
   const tabCss = ({ selected }) =>
-    `w-full py-1 text-sm leading-5 font-medium rounded-lg focus:outline-none 
-${selected ? "bg-gradientTo text-white shadow" : "text-gray-500 hover:bg-gray-100"} 
-${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
+    `w-full py-1 text-sm leading-5 font-medium rounded-lg focus:outline-none
+${selected ? "bg-gradientTo text-white shadow" : "text-gray-500 hover:bg-gray-100"}
+${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`;
   return (
     <div>
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
@@ -122,34 +122,24 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
               </div>
               <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
                 <div className="relative p-6 flex-auto dark:bg-gray-800">
-                  
-                  <div className="grid grid-cols-3 gap-x-2"> 
+                  <div className="grid grid-cols-3 gap-x-2">
                     <div className="px-2 mb-5">
-                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                    {t("SELECT_SUPPLIER_TYPE")}
-                    <span className="text-red-500">*</span>
-                  </label>
-                      <Tab.Group selectedIndex={selectedIndex} onChange={
-                        (val)=>{
-                        setValue("isWithInTheSystem", val == 0 ? "true" : "false")
-                        setSelectedIndex(val)
-                        }} 
-                        >
+                      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                        {t("SELECT_SUPPLIER_TYPE")}
+                        <span className="text-red-500">*</span>
+                      </label>
+                      <Tab.Group
+                        selectedIndex={selectedIndex}
+                        onChange={(val) => {
+                          setValue("isWithInTheSystem", val == 0 ? "ture" : "false");
+                          setSelectedIndex(val);
+                        }}
+                      >
                         <Tab.List className={`flex space-x-1 shadow-lg rounded-xl bg-gray-200 ${type === "view" ? "opacity-50 cursor-not-allowed" : ""}`}>
-                          <Tab
-                            disabled={type === "view"}
-                            className={tabCss}
-                            value="true"
-                            {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}
-                          >
+                          <Tab disabled={type === "view"} className={tabCss} value="true" {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}>
                             {t("SUPPLIER_WITHIN")}
                           </Tab>
-                          <Tab
-                            disabled={type === "view"}
-                            className={tabCss}
-                            value="false"
-                            {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}
-                          >
+                          <Tab disabled={type === "view"} className={tabCss} value="false" {...register("isWithInTheSystem", { required: t("PLEASE_SELECT_SUPPLIER_CLASSIFICATION") })}>
                             {t("SUPPLIER_NOT_WITHIN")}
                           </Tab>
                         </Tab.List>
@@ -161,7 +151,7 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
                                 <ErrorMessage message={errors?.isWithInTheSystem?.message} />
                               </div>
                             </div>
-                          </Tab.Panel> 
+                          </Tab.Panel>
                         </Tab.Panels>
                       </Tab.Group>
                     </div>
@@ -339,9 +329,9 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
                       register={register("address", {
                         required: t("PLEASE_ENTER_ADDRESS"),
                         minLength: {
-                          value:2,
-                          message:"Address should"
-                        }
+                          value: 2,
+                          message: "Address should",
+                        },
                       })}
                       errors={errors}
                     />
@@ -365,7 +355,11 @@ ${type === "view" ? "text-gray-400 hover:bg-gray-200" : "text-gray-700"}`
                     </div>
                   ) : (
                     type !== "view" && (
-                      <button title={t("O_SUBMIT")} className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150" type="submit">
+                      <button
+                        title={t("O_SUBMIT")}
+                        className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                        type="submit"
+                      >
                         {t("O_SUBMIT")}
                       </button>
                     )

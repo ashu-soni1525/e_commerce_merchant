@@ -169,7 +169,7 @@ function Supplier() {
                       className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       type="text "
                       name="category"
-                      value={filterData?.category}
+                      value={filterData?.status}
                       placeholder=" "
                       onChange={(e) => statusPage(e)}
                     >

@@ -8,7 +8,7 @@ import AuthContext from "context/AuthContext";
 import OSearch from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
 import { BiReset } from "react-icons/bi";
-import ReactSelect from "react-select"; 
+import ReactSelect from "react-select";
 import ProductAdd from "./ProductAdd";
 import ProductTable from "./ProductTable";
 import ProductImageModal from "./ProductImageModal";
@@ -28,7 +28,7 @@ function Product() {
   const [optionsSub, setOptionsSub] = useState([]);
   const [selectedItem, setSelectedItem] = useState({});
   const [selectedCategory, setSelectedCategory] = useState({ label: t("SELECT_CATEGORY"), value: "" });
-  const [selectedSubCategory, setSelectedSubCategory] = useState({ label: t("SELECT_SUB_CATEGORY"), value: "" }); 
+  const [selectedSubCategory, setSelectedSubCategory] = useState({ label: t("SELECT_SUB_CATEGORY"), value: "" });
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -116,20 +116,14 @@ function Product() {
       isFilter: true,
     });
   };
-  
-  const statusPage = (e) => {
+  const adminStatusPage = (e) => {
     setPage(1);
-    setFilterData({
-      ...filterData,
-      isReset: false,
-      status: e.target.value,
-      isFilter: true,
-    });
+    setFilterData({ ...filterData, status: e.target.value, isFilter: true });
   };
-  
+
   const getSubCategories = async (id) => {
     try {
-      const res = await apiGet(apiPath.subCategoryList+'/'+id);
+      const res = await apiGet(apiPath.subCategoryList + "/" + id);
       if (res?.data?.success) {
         setOptionsSub(
           res.data.results.map((item) => {
@@ -140,7 +134,7 @@ function Product() {
     } catch (error) {
       console.log("error>>", error.message);
     }
-  };   
+  };
 
   const handleReset = () => {
     setSearchTerm("");
@@ -167,7 +161,7 @@ function Product() {
         searchkey: searchTerm ? searchTerm.trim() : "",
         isFilter: searchTerm ? true : false,
       });
-      setPage(1); 
+      setPage(1);
     }, 500);
     return () => {
       clearTimeout(timeoutId);
@@ -187,7 +181,7 @@ function Product() {
     } catch (error) {
       console.log("error>>", error.message);
     }
-  }; 
+  };
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
@@ -211,13 +205,13 @@ function Product() {
 
                   <div className="flex items-center  ml-3 mb-3">
                     <select
-                      id=""
-                      type="text "
-                      name="category"
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      id="status"
+                      type=" password"
+                      name="floating_password"
+                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                       placeholder=" "
-                      onChange={(e) => statusPage(e)}
-                      value={filterData?.category}
+                      value={filterData?.status}
+                      onChange={(e) => adminStatusPage(e)}
                     >
                       <option defaultValue value="">
                         {t("O_ALL")}
@@ -231,7 +225,7 @@ function Product() {
                       // placeholder={<>{t("SELECT_CATEGORY")}</>}
                       options={options}
                       onChange={(e) => {
-                        setSelectedCategory(e)
+                        setSelectedCategory(e);
                         setFilterData({
                           ...filterData,
                           category: e.value,
@@ -247,12 +241,12 @@ function Product() {
                           // height: "3.40rem",
                           width: "200px",
                           height: "8px",
-                          borderRadius:"0.5rem",
-                          borderWidth:"2px"
+                          borderRadius: "0.5rem",
+                          borderWidth: "2px",
                         }),
                       }}
                       value={selectedCategory}
-                    /> 
+                    />
                     <ReactSelect
                       name="subCategory"
                       className="relative w-full ml-3 group "
@@ -308,13 +302,25 @@ function Product() {
                 </div>
               </div>
             </form>
-            <ProductTable products={products} setImageShowModal={setImageShowModal} getProducts={getProducts} page={page} setSort={setSort} sort={sort} setPage={setPage} setADDShowModal={setADDShowModal} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
+            <ProductTable
+              products={products}
+              setImageShowModal={setImageShowModal}
+              getProducts={getProducts}
+              page={page}
+              setSort={setSort}
+              sort={sort}
+              setPage={setPage}
+              setADDShowModal={setADDShowModal}
+              setSelectedItem={setSelectedItem}
+              setType={setType}
+              manager={manager}
+            />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
       {addShowModal && <ProductAdd getProducts={getProducts} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
-      {imageShowModal && <ProductImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal}/>}
+      {imageShowModal && <ProductImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
     </div>
   );
 }

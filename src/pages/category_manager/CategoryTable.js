@@ -72,7 +72,7 @@ const CategoryTable = ({ country, getAllCategory, page, sort, setSort, setADDSho
                       type="checkbox"
                       disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length == 0}
                       className="sr-only peer"
-                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange, null,!e.target.checked && "Note: This will also inactive all subcategories associated with this category, and they will not be shown in dropdown lists for corresponding add/edit scenarios for sub-categories and products." )}
                       checked={item?.status === "active"}
                     />
                     <div
