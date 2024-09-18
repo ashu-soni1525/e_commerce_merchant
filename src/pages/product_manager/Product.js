@@ -13,6 +13,14 @@ import ProductAdd from "./ProductAdd";
 import ProductTable from "./ProductTable";
 import ProductImageModal from "./ProductImageModal";
 
+const selectStyles = (baseStyles) => ({
+  ...baseStyles,
+  width: "200px",
+  height: "8px",
+  borderRadius: "0.5rem",
+  borderWidth: "2px",
+});
+
 function Product() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
@@ -233,17 +241,7 @@ function Product() {
                         getSubCategories(e.value);
                       }}
                       styles={{
-                        control: (baseStyles, state) => ({
-                          ...baseStyles,
-                          // backgroundColor: state.isFocused
-                          //   ? "white"
-                          //   : "#E5E7EB",
-                          // height: "3.40rem",
-                          width: "200px",
-                          height: "8px",
-                          borderRadius: "0.5rem",
-                          borderWidth: "2px",
-                        }),
+                        control: (baseStyles, state) => selectStyles(baseStyles),
                       }}
                       value={selectedCategory}
                     />
@@ -260,17 +258,7 @@ function Product() {
                         });
                       }}
                       styles={{
-                        control: (baseStyles, state) => ({
-                          ...baseStyles,
-                          // backgroundColor: state.isFocused
-                          //   ? "white"
-                          //   : "#E5E7EB",
-                          // height: "3.40rem",
-                          width: "200px",
-                          height: "8px",
-                          borderRadius: "0.5rem",
-                          borderWidth: "2px",
-                        }),
+                        control: (baseStyles, state) => selectStyles(baseStyles),
                       }}
                       value={selectedSubCategory}
                     />
