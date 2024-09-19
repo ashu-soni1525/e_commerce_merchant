@@ -21,6 +21,8 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     register,
     handleSubmit,
     setValue,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm({
     mode: "onChange",
@@ -70,6 +72,7 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     });
     setOpen(true);
     setFile(e.target.files[0]);
+    clearErrors("file");
   };
   const handleSave = async (e) => {
     if (setEditorRef) {
@@ -208,6 +211,7 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                     <OInputField
                       name="name"
                       disable={type === "view"}
+                      maxLength={15}
                       inputLabel={
                         <>
                           {t("CATEGORY_NAME")}
@@ -217,8 +221,16 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       wrapperClassName={"relative z-0 mb-2 w-full group"}
                       type="text"
                       register={register("name", {
-                        required: t("CATEGORY_NAME_IS_REQUIRED"), 
-                        validate:(val)=>helpers.CheckOnlySpace(val)
+                        required: t("CATEGORY_NAME_IS_REQUIRED"),
+                        minLength: {
+                          value: 2,
+                          message: t("MINIMUM_LENGTH_MUST_BE_2"),
+                        },
+                        maxLength: {
+                          value: 15,
+                          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+                        },
+                        validate: (val) => helpers.CheckOnlySpace(val),
                       })}
                       autoFocus
                       errors={errors}
@@ -230,7 +242,7 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                     </label>
                     <ColorButton editColor={selectedItem?.color} viewType={type === "view"} color={color} setColor={setColor} />
                   </div>
-                  <div className="flex justify-center">
+                  <div className="flex justify-center mb-5">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative w-24 h-24 ">
                         <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-28">{t("CATEGORY_IMAGE")}</label>
@@ -250,6 +262,9 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                         />
                       </div>
                     </div>
+                  </div>
+                  <div className="text-center">
+                    <ErrorMessage message={errors?.file?.message} />
                   </div>
                 </div>
               </div>
@@ -275,12 +290,21 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                       title={t("O_SUBMIT")}
                       className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
-                      onClick={handleSubmit(onSubmit)}
+                      onClick={handleSubmit(onSubmit, () => {
+                        if (isEmpty(picture?.croppedImg)) {
+                          return setError("file", {
+                            type: "png",
+                            message: "Please select category image.",
+                          });
+                        }
+                      })}
                     >
                       {t("O_SUBMIT")}
                     </button>
                   )
                 )}
+
+                {console.log("dfdff", errors)}
               </div>
             </div>
           </div>

@@ -924,5 +924,7 @@
   "DISCOUNT": "Discount (if any)",
   "DESCRIPTION_OF_REVIEW": "Description of review",
   "COLOR_PICKER": "Color picker",
-  "BACKGROUND_COLOR": "Background color"
+  "BACKGROUND_COLOR": "Background color",
+  "VIEW_CATEGORY_IMAGES": "View category Images",
+  "MAXIMUM_LENGTH_MUST_BE_15": "MAximum length must be 15."
 }
