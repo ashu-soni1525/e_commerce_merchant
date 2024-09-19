@@ -1,13 +1,13 @@
 import React, { useContext, useState } from "react";
 import { apiPut } from "../../utils/apiFetch";
-import apiPath from "utils/apiPath"; 
+import apiPath from "utils/apiPath";
 import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { useTranslation } from "react-i18next"; 
+import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import { isEmpty} from "lodash";
+import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
-import OSupplierTableHead from "components/reusable/OTableHead"; 
+import OSupplierTableHead from "components/reusable/OTableHead";
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 
@@ -15,7 +15,7 @@ const SupplierTable = ({ supplier, getSupplier, page, sort, setSort, setADDShowM
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [activeIndex, setActiveIndex] = useState(null);
-  const notification = useToastContext(); 
+  const notification = useToastContext();
 
   const handelStatusChange = async (item) => {
     try {
@@ -80,19 +80,22 @@ const SupplierTable = ({ supplier, getSupplier, page, sort, setSort, setADDShowM
                     <Rating name="read-only" value={item?.rating} precision={0.5} readOnly />
                   </td>
                   <td className="py-2 px-3 border-r">{item?.adminCommission}</td>
-                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td> 
+                  <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                   <td className="py-2 px-3 border-r text-center">
-                    <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                    <label
+                      className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "opacity-50 cursor-not-allowed" : ""}`}
+                      title={`${item?.status === "active" ? "Active" : "Inactive"}`}
+                    >
                       <input
                         type="checkbox"
                         className="sr-only peer"
                         checked={item?.status === "active"}
-                        disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
-                        onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange)}
+                        disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)}
+                        onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"?`, item, handelStatusChange)}
                       />
                       <div
                         className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                          (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
+                          helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
                         }`}
                       />
                     </label>

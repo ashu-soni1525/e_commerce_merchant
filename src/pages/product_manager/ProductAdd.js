@@ -465,7 +465,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                     disable={type === "view"}
                     register={register("description", {
                       required: t("PLEASE_ENTER_DESCRIPTION"),
-                      validate: (val) => helpers.CheckOnlySpace(val), 
+                      validate: (val) => helpers.CheckOnlySpace(val),
                     })}
                     errors={errors}
                   />
