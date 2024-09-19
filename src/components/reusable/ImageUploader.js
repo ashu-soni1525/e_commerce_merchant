@@ -4,21 +4,21 @@ import { isEmpty } from "lodash";
 import OImage from "./OImage";
 import apiPath from "utils/apiPath";
 import { apiPost } from "utils/apiFetch";
-export default function ImageUploader({ defaultImage = "/images/user.png", title, images, type, setURL, setKey, setFiles, checkFiles }) {
+export default function ImageUploader({ defaultImage = "/images/user.png", title, images, type, setURL, setKey, setFiles, checkFiles, setValue, clearErrors, register }) {
   let defaultImageObject = { key: "", value: defaultImage };
-  const [imageSrc, setImageSrc] = useState([defaultImageObject, defaultImageObject, defaultImageObject]); 
-  const [isDirty, setIsDirty] = useState(false)
+  const [imageSrc, setImageSrc] = useState([defaultImageObject, defaultImageObject, defaultImageObject]);
+  const [isDirty, setIsDirty] = useState(false);
 
-  const handleFile = (files) => { 
-    const fileArray = Array.from(files); 
+  const handleFile = (files) => {
+    const fileArray = Array.from(files);
     fileArray.forEach((file, fileIndex) => {
       if (file && file.type.startsWith("image/")) {
-        preassignUrlApi(file.type, file.name); 
+        preassignUrlApi(file.type, file.name);
         setImageSrc((prev) => {
           const newImages = [...prev];
-          const firstDefaultIndex = newImages.findIndex((item) => item.value === defaultImage); 
+          const firstDefaultIndex = newImages.findIndex((item) => item.value === defaultImage);
 
-          if (firstDefaultIndex !== -1) { 
+          if (firstDefaultIndex !== -1) {
             newImages[firstDefaultIndex] = { key: file.name, value: URL.createObjectURL(file) };
           }
           return [...newImages];
@@ -30,16 +30,18 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
   const handleDrop = (e) => {
     e.preventDefault();
     const file = e.dataTransfer.files;
-    if (checkFiles(file)) return; 
+    if (checkFiles(file)) return;
     handleFile(file);
   };
 
   const handleChange = (e) => {
-    const file = e.target.files; 
+    const file = e.target.files;
     if (checkFiles(file)) return;
 
     handleFile(file);
     setFiles((prev) => [...prev, ...Array.from(e.target.files)]);
+    setValue("images", e.target.files);
+    clearErrors("images");
   };
 
   const preassignUrlApi = async (typee, name) => {
@@ -50,7 +52,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
       };
       const path = apiPath.generatePreSignUrl;
       const result = await apiPost(path, payloadPre);
-      if (result?.data?.success) { 
+      if (result?.data?.success) {
         setKey((prev) => {
           const updatedKey = [...prev, { key: name, value: result?.data.results.key }];
           return updatedKey.slice(-3);
@@ -59,7 +61,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
         setURL((prev) => {
           const updatedURL = [...prev, { key: name, value: result?.data.results.url }];
           return updatedURL.slice(-3);
-        }); 
+        });
       }
     } catch (error) {
       console.error("error in get player limit edit list==>>>>", error.message);
@@ -72,7 +74,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
       const newImages = [...prev];
       newImages[index] = defaultImageObject;
       return newImages;
-    }); 
+    });
 
     setKey((prev) => [...prev].filter((item) => item.key !== nameToBeDeleted));
     setURL((prev) => [...prev].filter((item) => item.key !== nameToBeDeleted));
@@ -81,21 +83,21 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
       const newFiles = [...prev];
       newFiles.splice(index, 1);
       return newFiles;
-    }); 
+    });
   };
 
-  useEffect(() => {     
-    if (!isEmpty(images) && !isDirty) { 
-        setImageSrc((prev) => {
-          const newImages = [...prev];
-          images.forEach((image) => {
-            const firstDefaultIndex = newImages.findIndex((item) => item.value == defaultImage);
-            if (firstDefaultIndex !== -1 && firstDefaultIndex < images.length && !isDirty) {
-              newImages[firstDefaultIndex] = image;
-            }
-          });
-          return newImages;
-        }); 
+  useEffect(() => {
+    if (!isEmpty(images) && !isDirty) {
+      setImageSrc((prev) => {
+        const newImages = [...prev];
+        images.forEach((image) => {
+          const firstDefaultIndex = newImages.findIndex((item) => item.value == defaultImage);
+          if (firstDefaultIndex !== -1 && firstDefaultIndex < images.length && !isDirty) {
+            newImages[firstDefaultIndex] = image;
+          }
+        });
+        return newImages;
+      });
       setKey(() => {
         return images.map((obj) => {
           const index = obj.value.indexOf("amazonaws.com/");
@@ -103,12 +105,12 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
             ...obj,
             value: index !== -1 ? obj.value.substring(index + "amazonaws.com/".length) : obj.value,
           };
-        }); 
+        });
       });
-      setIsDirty(true)
+      setIsDirty(true);
     }
-  }, [images]);  
-  
+  }, [images]);
+
   return (
     <div className="w-full max-w-lg mx-auto mt-3 bg-white rounded-lg">
       {type !== "view" && (
@@ -125,7 +127,18 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
             onDrop={handleDrop}
           >
             <p className="px-2 text-gray-500 text-center">{t("DRAG_AND_DROP_IMAGE")}</p>
-            <input id="fileInput" type="file" className="hidden" multiple accept="image/*" disabled={type === "view"} onChange={handleChange} />
+            <input
+              id="fileInput"
+              type="file"
+              className="hidden"
+              multiple
+              accept="image/*"
+              disabled={type === "view"}
+              register={register("images", {
+                required: "Please select image (s).",
+              })}
+              onChange={(e) => handleChange(e)}
+            />
           </div>
         </div>
       )}
@@ -137,7 +150,7 @@ export default function ImageUploader({ defaultImage = "/images/user.png", title
               <>
                 <div className="mt-4 relative">
                   <OImage loading="lazy" src={image} alt="Image Preview" className="w-24 h-24 rounded-lg" />
-                  {(type !== "view" && image !== "/images/user.png") && (
+                  {type !== "view" && image !== "/images/user.png" && (
                     <button className="absolute top-0 right-0 bg-white rounded-full p-1 shadow-md hover:bg-gray-100" onClick={() => removeImage(index)}>
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-6">
                         <path
