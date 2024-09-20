@@ -5,7 +5,7 @@ import useToastContext from "hooks/useToastContext";
 import { AiFillEye } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import { isEmpty, startCase } from "lodash";
+import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 import { useNavigate } from "react-router-dom";
@@ -50,12 +50,9 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
                 {t("ADDED_BY")}
               </th>
               <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />
-              {/* {(manager?.add ||
-                user?.permission?.length === 0) && ( */}
               <th scope="col" className="text-center py-3 px-3 ">
                 {t("O_STATUS")}
               </th>
-              {/* )} */}
               <th scope="col" className="py-3 px-3 text-center">
                 {t("O_ACTION")}
               </th>
@@ -63,36 +60,40 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
           </thead>
           <tbody>
             {country?.map((item, i) => (
-              <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={i} className={item?.isDeleted === true ? "font-medium bg-white border-b dark:bg-gray-800 dark:border-gray-700 remove-data" : "bg-white border-b dark:bg-gray-800 dark:border-gray-700"}>
                 {" "}
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>
                 <td className="py-2 px-3 border-r">{item?.fullName}</td>
-                <td className="py-2 px-3 border-r">{"+" + item?.countryCode}</td>
+                <td className="py-2 px-3 border-r">{item?.countryCode ? "+" + item?.countryCode : "N/A"}</td>
                 <td className="py-2 px-3 border-r">{item?.mobile}</td>
                 <td className="py-2 px-3 border-r">{item?.email}</td>
                 <td className="py-2 px-3 border-r">{item?.orders}</td>
                 <td className="py-2 px-3 border-r">{item?.supplier ? t("O_SUPPLIER") : t("OWN")}</td>
                 <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                 <td className="py-2 px-3 text-center border-r ">
-                  <label
-                    className={`items-center cursor-pointer inline-flex relative ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "opacity-50 cursor-not-allowed" : ""}`}
-                    title={`${item?.status === "active" ? "Active" : "Inactive"}`}
-                  >
-                    <input
-                      className="sr-only peer"
-                      disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)}
-                      checked={item?.status === "active"}
-                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"?`, item, handelStatusChange)}
-                      type="checkbox"
-                    />
-                    <div
-                      className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                        helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
-                      }`}
-                    />
-                  </label>
+                  {item?.isDeleted === true ? (
+                    <span className="">Deleted</span>
+                  ) : (
+                    <label
+                      className={`items-center cursor-pointer inline-flex relative ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "opacity-50 cursor-not-allowed" : ""}`}
+                      title={`${item?.status === "active" ? "Active" : "Inactive"}`}
+                    >
+                      <input
+                        className="sr-only peer"
+                        disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)}
+                        checked={item?.status === "active"}
+                        onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"?`, item, handelStatusChange)}
+                        type="checkbox"
+                      />
+                      <div
+                        className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                          helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                        }`}
+                      />
+                    </label>
+                  )}
                 </td>
                 {/* )} */}
                 <td className="py-2 px-6 border-l">
