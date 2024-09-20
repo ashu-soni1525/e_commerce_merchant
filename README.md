@@ -11,6 +11,6 @@ Start the development server:
 npm start
 
 
-Build the production-ready
+Build the production-ready-
 
 npm run build
