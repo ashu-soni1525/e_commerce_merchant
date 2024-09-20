@@ -15,11 +15,6 @@ import helpers from "utils/helpers";
 
 const selectStyles = (baseStyles) => ({
   ...baseStyles,
-  // backgroundColor: state.isFocused
-  //   ? "white"
-  //   : "#E5E7EB",
-  // height: "3.40rem",
-  // width: "200px",
   height: "8px",
   borderRadius: "0.5rem",
   borderWidth: "2px",
@@ -33,6 +28,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
     setValue,
     watch,
     setError,
+    clearErrors,
     control,
     formState: { errors },
   } = useForm({
@@ -61,7 +57,13 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
   const [apiFile, setApiFile] = useState(true);
 
   const onSubmit = async (data) => {
+    if (isEmpty(key)) {
+      setError("images", { message: "Please select image (s)." });
+      return;
+    }
+
     setAddMerchantLoading(true);
+
     files?.forEach((file, index) => {
       submitImage(file, index);
     });
@@ -186,12 +188,24 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
     }
   };
 
+  const getFiles = async () => {
+    if (selectedItem?.file) {
+      const pdf = await downloadFileAndSaveInState(selectedItem?.file);
+      setValue("file", pdf);
+    }
+    if (selectedItem?.images) {
+      const images = await downloadFileAndSaveInState(selectedItem?.images);
+      setValue("images", images);
+    }
+    return;
+  };
+
   useEffect(() => {
     getCategories();
     if (!isEmpty(selectedItem)) {
       setValue("categoryType", selectedItem?.categoryType);
       setValue("fullName", selectedItem?.fullName);
-      downloadFileAndSaveInState(selectedItem?.file);
+      getFiles();
       setValue("description", selectedItem?.description);
       setPicture({
         ...picture,
@@ -199,7 +213,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
       });
     }
   }, []);
-
+  console.log("watch()", watch());
   const downloadFileAndSaveInState = async (fileUrl) => {
     try {
       // Fetch the file from the AWS URL
@@ -212,12 +226,11 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
       dataTransfer.items.add(file);
 
       // Return the FileList from the DataTransfer object
-      return setValue("file", dataTransfer.files);
+      return dataTransfer.files;
     } catch (err) {
       console.log("err=>", err.message);
     }
   };
-  console.log("watch(file)==>", watch("file"));
 
   useEffect(() => {
     if (!isEmpty(options) && !isEmpty(selectedItem)) {
@@ -370,7 +383,19 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                   </div>
                   <div className="px-2">
                     <div className="py-4 ">
-                      <ImageUploader type={type} title="UPLOAD_PRODUCT_IMAGES" images={selectedItem?.images} setKey={setKey} setURL={setURL} setFiles={setFiles} files={files} checkFiles={checkFiles} />
+                      <ImageUploader
+                        type={type}
+                        title="UPLOAD_PRODUCT_IMAGES"
+                        register={register}
+                        setValue={setValue}
+                        clearErrors={clearErrors}
+                        images={selectedItem?.images}
+                        setKey={setKey}
+                        setURL={setURL}
+                        setFiles={setFiles}
+                        files={files}
+                        checkFiles={checkFiles}
+                      />
                     </div>
                     <ErrorMessage message={errors?.images?.message} />
                   </div>
@@ -395,7 +420,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                                   validate: {
                                     isPDF: (value) => {
                                       const file = value?.[0];
-                                      return (file && file.type === "application/pdf") || t("ONLY_PDF_FILES_ARE_ALLOWED");
+                                      if (file && file.type !== "application/pdf") return t("ONLY_PDF_FILES_ARE_ALLOWED");
                                     },
                                   },
                                   onChange: (e) => {
@@ -440,7 +465,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                       {!isEmpty(watch("file")) && (
                         <button
                           onClick={() => {
-                            if (apiFile) return helpers.downloadFile(watch("file"), "_blank");
+                            if (apiFile) return helpers.downloadFile(URL.createObjectURL(watch("file")[0]), "_blank");
                             return helpers.downloadFile(URL.createObjectURL(watch("file")[0]));
                           }}
                           className="mt-20 relative"
@@ -493,14 +518,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                       title={t("O_SUBMIT")}
                       className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
-                      onClick={handleSubmit(onSubmit, () => {
-                        if (isEmpty(picture?.croppedImg)) {
-                          return setError("images", {
-                            type: "manual",
-                            message: "Please select image(s).",
-                          });
-                        }
-                      })}
+                      onClick={handleSubmit(onSubmit)}
                     >
                       {t("O_SUBMIT")}
                     </button>

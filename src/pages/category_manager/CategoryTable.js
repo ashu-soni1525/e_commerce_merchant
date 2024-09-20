@@ -108,13 +108,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                           <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
-                          <td
-                            className="py-2 px-3 border-r"
-                            onClick={() => {
-                              setSelectedItem(item);
-                              setImageShowModal(true);
-                            }}
-                          >
+                          <td className="py-2 px-3 border-r">
                             <div className="flex items-center justify-center">
                               <figure className="border rounded-lg w-[70px] h-[70px] overflow-hidden mr-3">
                                 <img
@@ -125,6 +119,10 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                   className="aspect-square rounded-md object-cover w-full h-full"
                                   onError={(e) => {
                                     e.target.src = "/images/no-image.jpg";
+                                  }}
+                                  onClick={() => {
+                                    setSelectedItem(item);
+                                    setImageShowModal(true);
                                   }}
                                 />
                               </figure>

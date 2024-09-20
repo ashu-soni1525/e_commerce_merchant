@@ -63,6 +63,20 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
   };
 
   const handleFileChange = (e) => {
+    const fileInner = e.target.files[0];
+
+    if (!fileInner) return;
+
+    const validTypes = ["image/png", "image/jpg", "image/jpeg"];
+    if (!validTypes.includes(fileInner.type)) {
+      notification.error(t("PLEASE_UPDATE_VALID_IMAGE"));
+      return;
+    }
+    const maxSize = 2 * 1024 * 1030;
+    if (fileInner.size > maxSize) {
+      notification.error(t("FILE_SIZE_SHOULD_2MB"));
+      return;
+    }
     setPicture({
       ...picture,
       img: URL.createObjectURL(e.target.files[0]),
@@ -303,8 +317,6 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                     </button>
                   )
                 )}
-
-                {console.log("dfdff", errors)}
               </div>
             </div>
           </div>
