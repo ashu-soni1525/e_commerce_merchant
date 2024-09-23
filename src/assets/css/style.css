@@ -178,18 +178,23 @@ button:hover {
 }
 
 span.flatpickr-weekday {
-  background-color: #4a24c2 !important;
+  background-color: #f07e00 !important;
   color: #ffffff !important;
 }
 
 .flatpickr-current-month .flatpickr-monthDropdown-months {
-  background-color: #4a24c2 !important;
+  background-color: #f07e00 !important;
 }
 .flatpickr-months .flatpickr-month {
-  background-color: #4a24c2 !important;
+  background-color: #f07e00 !important;
 }
 .flatpickr-weekdays {
-  background-color: #4a24c2 !important;
+  background-color: #f07e00 !important;
+}
+
+.flatpickr-day.selected {
+  background-color: #f07e00 !important;
+  border: #f07e00;
 }
 
 div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {

@@ -928,5 +928,6 @@
   "VIEW_CATEGORY_IMAGES": "View category Images",
   "MAXIMUM_LENGTH_MUST_BE_15": "MAximum length must be 15.",
   "FILE_SIZE_SHOULD_2MB": "File size should be 2 Mb.",
-  "PLEASE_UPDATE_VALID_IMAGE": "Only jpeg, png, jpg formats are allowed."
+  "PLEASE_UPDATE_VALID_IMAGE": "Only jpeg, png, jpg formats are allowed.",
+  "DELETED": "Deleted"
 }

@@ -12,6 +12,8 @@ import axios from "axios";
 import ImageUploader from "components/reusable/ImageUploader";
 import { FaDownload } from "react-icons/fa";
 import helpers from "utils/helpers";
+import { preventMaxInput } from "utils/validations";
+import FormValidation from "utils/formValidation";
 
 const selectStyles = (baseStyles) => ({
   ...baseStyles,
@@ -35,7 +37,7 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
     mode: "onChange",
     shouldFocusError: true,
   });
-
+  const formValidation = FormValidation();
   const notification = useToastContext();
   const [picture, setPicture] = useState({
     cropperOpen: false,
@@ -488,10 +490,8 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
                     }
                     type="textarea"
                     disable={type === "view"}
-                    register={register("description", {
-                      required: t("PLEASE_ENTER_DESCRIPTION"),
-                      validate: (val) => helpers.CheckOnlySpace(val),
-                    })}
+                    onInput={(e) => preventMaxInput(e, 100)}
+                    register={register("description", formValidation.descriptionProduct)}
                     errors={errors}
                   />
                 </div>

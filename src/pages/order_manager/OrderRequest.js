@@ -23,7 +23,7 @@ const selectStyles = (baseStyles) => ({
 function OrderRequest() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
-  const manager = user?.permission?.find((e) => e.manager === "product-manager") ?? {};
+  const manager = user?.permission?.find((e) => e.manager === "order-manager") ?? {};
   const [orders, setOrders] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
