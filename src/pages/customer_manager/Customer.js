@@ -13,14 +13,14 @@ import helpers from "utils/helpers";
 
 function Customer() {
   const { t } = useTranslation();
-  const { user } = useContext(AuthContext); 
+  const { user } = useContext(AuthContext);
   const manager = user?.permission?.find((e) => e.manager === "customer-manager") ?? {};
   const [customer, setCustomer] = useState([]);
   const [page, setPage] = useState(1);
-  const [pageSize] = useState(10); 
-  const [searchTerm, setSearchTerm] = useState(""); 
+  const [pageSize] = useState(10);
+  const [searchTerm, setSearchTerm] = useState("");
   const [isInitialized, setIsInitialized] = useState(false);
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(""); 
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -41,7 +41,7 @@ function Customer() {
 
   const allSubAdmin = async (task = "listing") => {
     try {
-      const { category, startDate, endDate, searchkey } = filterData; 
+      const { category, startDate, endDate, searchkey } = filterData;
 
       const payload = {
         page,
@@ -52,18 +52,18 @@ function Customer() {
         keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
-        timezone:new Date().getTimezoneOffset()
+        timezone: new Date().getTimezoneOffset(),
       };
 
       const path = apiPath.customer;
 
       const result = await apiGet(path, payload);
       const response = result?.data?.results;
-      const resultStatus = result?.data?.success; 
-      if(task === "listing"){
+      const resultStatus = result?.data?.success;
+      if (task === "listing") {
         setCustomer(response?.docs);
-      }else{
-        helpers.downloadFile(response?.csvFilePath)
+      } else {
+        helpers.downloadFile(response?.csvFilePath);
       }
       setPaginationObj({
         ...paginationObj,
@@ -175,12 +175,18 @@ function Customer() {
                       </option>
                       <option value="active">{t("O_ACTIVE")}</option>
                       <option value="inactive">{t("O_INACTIVE")}</option>
+                      <option value="deleted">{t("DELETED")}</option>
                     </select>
                   </div>
                   <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
-                  <button type="button" title={t("EXPORT_CSV")} className="bg-gradientTo text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto " onClick={()=>allSubAdmin("export")}>
+                  <button
+                    type="button"
+                    title={t("EXPORT_CSV")}
+                    className="bg-gradientTo text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto "
+                    onClick={() => allSubAdmin("export")}
+                  >
                     <BiSolidFileExport size={18} />
                     {t("EXPORT_CSV")}
                   </button>
@@ -197,7 +203,7 @@ function Customer() {
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} /> : null}
           </div>
         </div>
-      </div> 
+      </div>
     </div>
   );
 }
