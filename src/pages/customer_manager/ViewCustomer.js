@@ -5,10 +5,10 @@ import OfferAppliedTable from "./OrderTable";
 import Pagination from "../Pagination";
 import dayjs from "dayjs";
 import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
-import { useTranslation } from "react-i18next"; 
-import PageSizeList from "components/PageSizeList";  
+import { useTranslation } from "react-i18next";
+import PageSizeList from "components/PageSizeList";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import helpers from "utils/helpers"; 
+import helpers from "utils/helpers";
 import { FaCircleArrowLeft } from "react-icons/fa6";
 import { BiReset } from "react-icons/bi";
 import SupplierInfoModal from "./SupplierInfoModal";
@@ -17,7 +17,7 @@ import OImage from "components/reusable/OImage";
 function ViewCustomer() {
   const { t } = useTranslation();
   const router = useNavigate();
-  const { state } = useLocation(); 
+  const { state } = useLocation();
   const [showSupllier, setShowSupllier] = useState(false);
   const [selectedUser, setSelecetdUser] = useState({});
   const [pageSize, setPageSize] = useState(10);
@@ -36,7 +36,7 @@ function ViewCustomer() {
     page: 1,
     pageCount: 1,
     pageRangeDisplayed: 10,
-  });  
+  });
   const [sort, setSort] = useState({
     sortBy: "createdAt",
     sortType: "desc",
@@ -107,7 +107,7 @@ function ViewCustomer() {
       isReset: true,
       isFilter: false,
     });
-    setPage(1); 
+    setPage(1);
     setPageSize(10);
   };
 
@@ -130,7 +130,7 @@ function ViewCustomer() {
       endDate: end,
       isFilter: true,
     });
-  }; 
+  };
 
   const getTableData = (details, inputClass, onClick) => {
     return (
@@ -167,7 +167,7 @@ function ViewCustomer() {
               </thead>
               <tbody>
                 <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                  {getTableData(selectedUser?.fullName)} 
+                  {getTableData(selectedUser?.fullName)}
                   <td className={`py-2 px-4 border-r border dark:border-[#ffffff38] flex justify-center`}>
                     <OImage className="h-20 w-20 border rounded-full" src={selectedUser?.profilePic || "/images/user.png"} alt="user" />
                   </td>
@@ -175,7 +175,7 @@ function ViewCustomer() {
                   {getTableData(selectedUser?.mobile || "N/A")}
                   {getTableData(selectedUser?.email || "N/A")}
                   {getTableData(helpers?.getDateAndTime(selectedUser?.createdAt))}
-                  {getTableData(selectedUser?.supplier ? t("O_SUPPLIER") : t("OWN"), selectedUser?.supplier && "hover:underline cursor-pointer", () => selectedUser?.supplier && setShowSupllier(!showSupllier))}
+                  {getTableData(selectedUser?.supplier ? t("O_SUPPLIER") : t("OWN"), selectedUser?.supplier && "cursor-pointer", () => selectedUser?.supplier && setShowSupllier(!showSupllier))}
                 </tr>
               </tbody>
             </table>
@@ -183,7 +183,7 @@ function ViewCustomer() {
           <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]">
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0"> 
+                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
                   <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo flex gap-2 text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} />
@@ -192,13 +192,7 @@ function ViewCustomer() {
                 </div>
               </div>
             </form>
-            <OfferAppliedTable
-              offerUsers={orders?.docs} 
-              page={page}
-              setSort={setSort}
-              sort={sort}
-              pageSize={pageSize}
-            />
+            <OfferAppliedTable offerUsers={orders?.docs} page={page} setSort={setSort} sort={sort} pageSize={pageSize} />
             <div className="flex justify-between">
               <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
               {viewPaginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={viewPaginationObj} isDelete={isDelete} page={page} /> : null}

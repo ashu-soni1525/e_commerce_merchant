@@ -254,26 +254,32 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
                     <label htmlFor="classification" className="block mb-1 text-sm font-medium text-gray-900 dark:text-white">
                       {t("BACKGROUND_COLOR")}
                     </label>
+
                     <ColorButton editColor={selectedItem?.color} viewType={type === "view"} color={color} setColor={setColor} />
                   </div>
-                  <div className="flex justify-center mb-5">
+                  <div className="flex justify-center mb-0">
                     <div className="md:px-8 py-4 px-4">
-                      <div className="relative w-24 h-24 ">
-                        <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-28">{t("CATEGORY_IMAGE")}</label>
-                        <input type="file" accept="image/png, image/jpg, image/jpeg" disabled={type === "view"} name="profilePic" ref={profilePicRef} onChange={handleFileChange} className="hidden" />
-                        <OImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
-                        <AiFillCamera
-                          className=" bg-gray-100  absolute w-4 rounded-xl cursor-pointer"
-                          onClick={() => profilePicRef?.current?.click()}
-                          style={{
-                            width: "1.5rem",
-                            height: "1.5rem",
-                            padding: "1px",
-                            bottom: "-23px",
-                            background: "",
-                            right: 0,
-                          }}
-                        />
+                      <div className="relative ">
+                        <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-auto">
+                          {t("CATEGORY_IMAGE")} <span className="text-red-500">*</span>
+                        </label>
+
+                        <div className="relative">
+                          <input type="file" accept="image/png, image/jpg, image/jpeg" disabled={type === "view"} name="profilePic" ref={profilePicRef} onChange={handleFileChange} className="hidden" />
+                          <OImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
+                          <AiFillCamera
+                            className=" bg-gray-100  absolute w-4 rounded-xl cursor-pointer"
+                            onClick={() => profilePicRef?.current?.click()}
+                            style={{
+                              width: "1.5rem",
+                              height: "1.5rem",
+                              padding: "1px",
+                              bottom: "0px",
+                              background: "",
+                              right: "24px",
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
