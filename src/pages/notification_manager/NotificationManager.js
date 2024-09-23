@@ -134,8 +134,8 @@ function NotificationManager() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-slate-900 p-4">
-        <div className="p-5 dark:bg-slate-800 rounded-md ">
+      <div className="bg-[#F9F9F9] dark:bg-slate-900">
+        <div className="px-3 py-4">
           <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-gray-800 dark:mt-4">
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3">
               <div className="col-span-2 flex flex-wrap  items-center">
@@ -170,7 +170,12 @@ function NotificationManager() {
                 </label>
                 <div className="flex">
                   {(manager?.add || user?.role === "admin") && (
-                    <button title={t("SEND_NOTIFICATION")} type="button" className="bg-gradientTo flex text-sm px-6 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap" onClick={() => handleCategory()}>
+                    <button
+                      title={t("SEND_NOTIFICATION")}
+                      type="button"
+                      className="bg-gradientTo flex text-sm px-6 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap"
+                      onClick={() => handleCategory()}
+                    >
                       <IoIosAdd size={18} />
                       {t("SEND_NOTIFICATION")}
                     </button>

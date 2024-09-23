@@ -33,20 +33,20 @@ const EditStaticContent = () => {
   const [loading, setLoading] = useState(false);
   const { updatePageName } = useContext(AuthContext);
 
-  const modules = {
-    toolbar: [
-      [{ size: [] }],
-      [{ font: [] }],
-      [{ align: ["right", "center", "justify"] }],
-      [{ header: [1, 2, 3, 4, 5, 6, false] }],
-      ["bold", "italic", "underline", "strike", "blockquote"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      [{ color: ["red", "#785412"] }],
-      [{ background: ["red", "#785412"] }],
-    ],
-  };
-  const formats = ["header", "bold", "italic", "underline", "strike", "blockquote", "list", "bullet", "link", "color", "image", "background", "align", "size", "font"];
+  // const modules = {
+  //   toolbar: [
+  //     [{ size: [] }],
+  //     [{ font: [] }],
+  //     [{ align: ["right", "center", "justify"] }],
+  //     [{ header: [1, 2, 3, 4, 5, 6, false] }],
+  //     ["bold", "italic", "underline", "strike", "blockquote"],
+  //     [{ list: "ordered" }, { list: "bullet" }],
+  //     ["link", "image"],
+  //     [{ color: ["red", "#785412"] }],
+  //     [{ background: ["red", "#785412"] }],
+  //   ],
+  // };
+  // const formats = ["header", "bold", "italic", "underline", "strike", "blockquote", "list", "bullet", "link", "color", "align", "size", "font"];
 
   // edit static content function start
   const onSubmit = async (data) => {
@@ -159,7 +159,7 @@ const EditStaticContent = () => {
 
                   <div className="max-h-[540px] overflow-y-auto">
                     <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{t("DESCRIPTION")}</label>
-                    <ReactQuill theme="snow" modules={modules} formats={formats} value={content} onChange={handleProcedureContentChange} placeholder="Description" />
+                    <ReactQuill theme="snow" value={content} onChange={handleProcedureContentChange} placeholder="Description" />
                   </div>
                 </div>
               </div>
