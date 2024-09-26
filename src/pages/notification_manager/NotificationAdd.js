@@ -227,25 +227,6 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                           {t("ALL_USERS")}
                         </label>
                       </div>
-
-                      <div className="flex items-center w-[200px]">
-                      <label
-                          htmlFor="default-checkbox2"
-                          className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
-                        >
-                        <input
-                          id="default-checkbox2"
-                          type="radio"
-                          checked={availableFor === "supplier"}
-                          disabled={type === "view"}
-                          name="default-radio"
-                          onChange={() => {setAvailableFor("supplier");setSelectedUsers('')}}
-                          className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
-                        />
-                        
-                          {t("ALL_SUPPLIERS")}
-                        </label>
-                      </div>
                       <div className="flex items-center w-[200px]">
                       <label
                           htmlFor="default-checkbox1"

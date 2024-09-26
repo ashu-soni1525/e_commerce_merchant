@@ -70,7 +70,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
                 <td className="py-2 px-3 border-r">{item?.mobile}</td>
                 <td className="py-2 px-3 border-r">{item?.email}</td>
                 <td className="py-2 px-3 border-r">{item?.orders}</td>
-                <td className="py-2 px-3 border-r">{item?.supplier ? t("O_SUPPLIER") : t("OWN")}</td>
+                <td className="py-2 px-3 border-r">{t("OWN")}</td>
                 <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                 <td className="py-2 px-3 text-center border-r ">
                   {item?.isDeleted === true ? (

@@ -23,10 +23,7 @@ import Category from "pages/category_manager/Category";
 import SubCategory from "pages/sub_category_manager/SubCategory";
 import Customer from "pages/customer_manager/Customer";
 import ViewCustomer from "pages/customer_manager/ViewCustomer";
-import Supplier from "pages/supplier_manager/Supplier";
 import Product from "pages/product_manager/Product";
-import OrderRequest from "pages/order_manager/OrderRequest";
-import ViewOrderRequest from "pages/order_manager/ViewOrderRequest";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -107,16 +104,7 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="VIEW_CUSTOMER" />,
-    },
-    {
-      path: "/supplier-manager",
-      element: (
-        <AuthorizationRoute>
-          <Supplier />
-        </AuthorizationRoute>
-      ),
-      name: <UseChange data="SUPPLIER_MANAGER" />,
-    },
+    },    
     {
       path: "/product-manager",
       element: (
@@ -126,25 +114,6 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_MANAGER" />,
     },
-    {
-      path: "/order-manager",
-      element: (
-        <AuthorizationRoute>
-          <OrderRequest />
-        </AuthorizationRoute>
-      ),
-      name: <UseChange data="ORDER_REQUEST_MANAGER" />,
-    },
-    {
-      path: "/order-manager/view",
-      element: (
-        <AuthorizationRoute>
-          <ViewOrderRequest />
-        </AuthorizationRoute>
-      ),
-      name: <UseChange data="ORDER_REQUEST_MANAGER" />,
-    },
-
     {
       path: "/sub-admin-manager/edit",
       element: (

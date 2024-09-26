@@ -6,7 +6,6 @@ import SubAdmin from "../../assets/images/sub-admin-manager.svg";
 import Category from "../../assets/images/icons8-categories-100.png";
 import subCategory from "../../assets/images/icons8-folder-tree-64.png";
 import customer from "../../assets/images/icons8-consumer-50.png";
-import supplier from "../../assets/images/icons8-provider-50.png";
 import Product from "../../assets/images/icons8-management-100.png";
 import notificationManager from "../../assets/images/Notification-manager.svg";
 import manageStaticContents from "../../assets/images/manage-static-contents.svg";
@@ -100,7 +99,7 @@ const Sidebar = () => {
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
       <div className="text-sideBarNavColor">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
-          <img src={"/images/quotes-for-it-sidebar-logo.svg"} className="inline max-w-[187px]" alt="" />
+          <img src={"/images/octal.svg"} className="inline max-w-[187px]" alt="" />
         </Link>
         <div className="profile text-center">
           <small className="block text-sm">Welcome</small>
@@ -113,9 +112,7 @@ const Sidebar = () => {
           <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
           <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
           <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
-          <SidebarNavItem permission="supplier-manager" path="/supplier-manager" label="SUPPLIER_MANAGER" imgSrc={supplier} />
           <SidebarNavItem permission="product-manager" path="/product-manager" label="PRODUCT_MANAGER" imgSrc={Product} />
-          <SidebarNavItem permission="order-manager" path="/order-manager" label="ORDER_REQUEST_MANAGER" imgSrc={Product} />
           <SidebarNavItem permission="email_manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
           <SidebarNavItem permission="notification_manager" path="/notification_manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
           <SidebarNavItem permission="static_page_management" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />

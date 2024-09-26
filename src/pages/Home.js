@@ -188,8 +188,7 @@ function Home() {
       if (result?.data?.success) {
         setUserRegistrationGraph((prevData) => setChartDataForType(prevData, result?.data?.results.userRegistrationGraph.xAxis, result?.data?.results.userRegistrationGraph.yAxis, t("USER_REGISTRATION")));
         setEarningsInEUR((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInEuroGraph.xAxis, result?.data?.results.earningsInEuroGraph.yAxis, t("EARNINGS_IN_EUR")));
-        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, t("EARNINGS_IN_GBP")));
-        setOrderManager((prevData) => setChartDataForType(prevData, result?.data?.results.orderManagerGraph.xAxis, result?.data?.results.orderManagerGraph.yAxis, t("ORDER_MANAGER")));
+        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, t("EARNINGS_IN_GBP")))
       } else {
         notification.error(result?.data?.message);
       }
@@ -241,28 +240,6 @@ function Home() {
               </span>
             </div>
           </Link>
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              <OCountUp value={dashboardDetails?.totalNumberOfCustomersBySupplier} />
-
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_CUSTOMERS_ONBOARDED_BY_SUPPLIERS")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <FaUserTie />
-            </span>
-          </div>
-          <Link to="/supplier-manager">
-            <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-              <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-                <OCountUp value={dashboardDetails?.totalNumberOfSuppliers} />
-
-                <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_SUPPLIERS")}</span>
-              </h3>
-              <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-                <FaUserTie />
-              </span>
-            </div>
-          </Link>
           <Link to="/sub-admin-manager">
             <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
               <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
@@ -275,25 +252,6 @@ function Home() {
               </span>
             </div>
           </Link>
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              {helpers.formattedAmount(dashboardDetails?.totalEarnings)}
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_EARNINGS")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <GiProfit size={30} />
-            </span>
-          </div>
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              {dashboardDetails?.totalNumberOfOrders}
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NO_OF_ORDERS")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <img src={earning} className="h-8 w-8 bg-black" alt="earningImg" />
-            </span>
-          </div>
-
           <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
             <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
               {dashboardDetails?.totalNumberOfProducts}
@@ -331,22 +289,10 @@ function Home() {
 
         <div className="dark:bg-gray-900 dark:border sale_report grid grid-cols-1 gap-5 mb-7 bg-white p-4 md:grid-cols-2">
           <div className="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="col-span-1">
+            <div className="col-span-2">
               <h4 className="font-medium text-lg dark:text-white">{t("EXPENDITURE_BY_TOURIST")}</h4>
               <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-medium text-lg dark:text-white">{t("EARNINGS_IN_GBP")}</h4>
-              <Chart options={earningsInGBP.options} series={earningsInGBP.series} type="line" height="600" />
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-medium text-lg dark:text-white">{t("EARNINGS_IN_EURO")}</h4>
-              <Chart options={earningsInEUR.options} series={earningsInEUR.series} type="line" height="600" />
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-medium text-lg dark:text-white">{t("ORDER_MANAGER")}</h4>
-              <Chart options={orderManager.options} series={orderManager.series} type="line" height="600" />
-            </div>
+            </div>         
           </div>
         </div>
       </div>

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { apiGet } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
-import OfferAppliedTable from "./OrderTable";
 import Pagination from "../Pagination";
 import dayjs from "dayjs";
 import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
@@ -11,14 +10,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import helpers from "utils/helpers";
 import { FaCircleArrowLeft } from "react-icons/fa6";
 import { BiReset } from "react-icons/bi";
-import SupplierInfoModal from "./SupplierInfoModal";
 import OImage from "components/reusable/OImage";
 
 function ViewCustomer() {
   const { t } = useTranslation();
   const router = useNavigate();
   const { state } = useLocation();
-  const [showSupllier, setShowSupllier] = useState(false);
   const [selectedUser, setSelecetdUser] = useState({});
   const [pageSize, setPageSize] = useState(10);
   const [isDelete] = useState(false);
@@ -175,7 +172,6 @@ function ViewCustomer() {
                   {getTableData(selectedUser?.mobile || "N/A")}
                   {getTableData(selectedUser?.email || "N/A")}
                   {getTableData(helpers?.getDateAndTime(selectedUser?.createdAt))}
-                  {getTableData(selectedUser?.supplier ? t("O_SUPPLIER") : t("OWN"), selectedUser?.supplier && "cursor-pointer", () => selectedUser?.supplier && setShowSupllier(!showSupllier))}
                 </tr>
               </tbody>
             </table>
@@ -192,7 +188,6 @@ function ViewCustomer() {
                 </div>
               </div>
             </form>
-            <OfferAppliedTable offerUsers={orders?.docs} page={page} setSort={setSort} sort={sort} pageSize={pageSize} />
             <div className="flex justify-between">
               <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
               {viewPaginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={viewPaginationObj} isDelete={isDelete} page={page} /> : null}
@@ -200,7 +195,6 @@ function ViewCustomer() {
           </div>
         </div>
       </div>
-      {showSupllier && <SupplierInfoModal handleCategory={setShowSupllier} selectedItem={selectedUser} />}
     </div>
   );
 }
