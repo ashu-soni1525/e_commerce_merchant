@@ -2,12 +2,13 @@ import React, { useContext } from "react";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import { isEmpty } from "lodash"; 
+import { isEmpty } from "lodash";
 import { Link } from "react-router-dom";
 import { AiFillEdit } from "react-icons/ai";
 import OEmailTableHead from "../../components/reusable/OTableHead";
+import helpers from "utils/helpers";
 
-const Table = ({ emailTemplate, page=1, manager, sort, setSort }) => {
+const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusChange}) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
 
@@ -24,9 +25,11 @@ const Table = ({ emailTemplate, page=1, manager, sort, setSort }) => {
               <OEmailTableHead sort={sort} setSort={setSort} name="EMAIL_TEMPLATE_NAME" fieldName="title" />
               <OEmailTableHead sort={sort} setSort={setSort} name="O_SUBJECT" fieldName="subject" />
               <OEmailTableHead sort={sort} setSort={setSort} name="O_UPDATED_AT" fieldName="updatedAt" />
+              <th scope="col" className="py-3 px-6 text-center">
+                {t("O_STATUS")}
+              </th>
               {(manager?.add || user?.role === "admin") && (
                 <>
-                  {/* <OEmailTableHead sort={sort} setSort={setSort} name='O_STATUS' fieldName='status' /> */}
                   <th scope="col" className="py-3 px-6 text-center">
                     {t("O_ACTION")}
                   </th>
@@ -43,7 +46,23 @@ const Table = ({ emailTemplate, page=1, manager, sort, setSort }) => {
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{item?.title}</td>
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{item?.subject}</td>
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-left">{dayjs(item?.updatedAt).format("DD-MM-YYYY h:mm A")} </td>
-
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
+                  <label
+                    className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                    title={helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}
+                  >
+                    <input
+                      type="checkbox"
+                      className="sr-only peer"
+                      checked={item?.status === "active"}
+                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked, "active", "inactive")} "${item.title}" template ?`,item, handelStatusChange)}
+                    />
+                    <div
+                      className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo bg-gray-300 dark:bg-gray-600"
+                        }`}
+                    />
+                  </label>
+                </td>
                 {(manager?.add || manager?.edit || user?.role === "admin") && (
                   <td className="py-2 px-4 border-l">
                     <div className="">
