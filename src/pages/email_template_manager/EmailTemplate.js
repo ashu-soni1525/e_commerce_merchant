@@ -1,15 +1,18 @@
 import React, { useContext, useEffect, useState } from "react";
-import { apiGet } from "../../utils/apiFetch";
+import { apiGet, apiPut } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import Table from "./Table";
 import dayjs from "dayjs";
 import AuthContext from "context/AuthContext"; 
+import useToastContext from "hooks/useToastContext";
 
 function EmailTemplate() { 
   const { user } = useContext(AuthContext);
   const manager =
     user?.permission?.find((e) => e.manager === "email_manager") ?? {};
   const [emailTemplate, setEmailTemplate] = useState([]);  
+  const notification = useToastContext()
+
   const [filterData] = useState({
     category: "",
     searchkey: "",
@@ -50,6 +53,22 @@ function EmailTemplate() {
   };
 
 
+  const handelStatusChange = async (item) => {
+    try {
+      const payload = {
+        status: item?.status === "inactive" ? "active" : "inactive",
+      };
+      const path = `${apiPath.emailStatus}/${item?._id}`;
+      const result = await apiPut(path, payload);
+      if (result?.status === 200) {
+        notification.success(result?.data?.message);
+        allEmailTemplate();
+      }
+    } catch (error) {
+      console.error("error==>>>>", error.message);
+    }
+  };
+
   useEffect(() => {
     allEmailTemplate();
   }, [filterData, sort]); 
@@ -60,6 +79,7 @@ function EmailTemplate() {
           <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38] mt-5">
            
             <Table
+              handelStatusChange={handelStatusChange}
               emailTemplate={emailTemplate}
               allEmailTemplate={allEmailTemplate} 
               setSort={setSort}
