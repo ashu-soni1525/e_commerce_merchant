@@ -9,7 +9,7 @@ import pathObj from "utils/apiPath";
 import earning from "assets/images/earning.jpg";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import Chart from "react-apexcharts"; 
+import Chart from "react-apexcharts";
 import AuthContext from "context/AuthContext";
 import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
 import OCountUp from "components/OCountUp";
@@ -17,7 +17,11 @@ import helpers from "utils/helpers";
 import useToastContext from "hooks/useToastContext";
 import { Link } from "react-router-dom";
 import { startCase } from "lodash";
-import { months } from "utils/constants"; 
+import { months } from "utils/constants";
+import { AiOutlineProject, AiOutlineUser, AiFillBehanceSquare } from 'react-icons/ai';
+import { TbCategory, TbCategoryPlus  } from "react-icons/tb";
+
+
 
 export const lineGraphOptions = {
   responsive: true,
@@ -111,8 +115,8 @@ function Home() {
     endDate: "",
     isReset: false,
     isFilter: false,
-  }); 
- 
+  });
+
   const notification = useToastContext();
 
   const manager = user?.permission?.find((e) => e.manager === "dashboard") ?? {};
@@ -195,7 +199,7 @@ function Home() {
     } catch (error) {
       console.error("error:", error);
     }
-  }; 
+  };
 
   const handleReset = () => {
     setSelectedMonth("");
@@ -219,6 +223,8 @@ function Home() {
 
   return (
     <>
+
+
       <div className="py-4 px-4 md:px-8 dark:bg-slate-900">
         <div className="flex flex-wrap items-center mt-3 mb-3">
           <div className="flex flex-wrap items-center lg:pt-0 pt-3 justify-center">
@@ -228,42 +234,105 @@ function Home() {
             </button>
           </div>
         </div>
-        <div className="sale_report grid pt-10 3xl:grid-cols-4 gap-y-10 gap-4 gap-x-10 2xl:grid-cols-4 sm:grid-cols-2 mb-7 ">
-          <Link to="/customer-manager">
-            <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-              <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-                <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
-                <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</span>
-              </h3>
-              <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-                <FaUserTie />
-              </span>
-            </div>
-          </Link>
-          <Link to="/sub-admin-manager">
-            <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-              <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-                <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
 
-                <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NO_OF_SUBADMIN")}</span>
-              </h3>
-              <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-                <FaUserTie />
-              </span>
+
+        <div className="flex flex-wrap justify-between">
+          <Link to="/customer-manager" className="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <div className="bg-white rounded-lg shadow p-4 w-full">
+              <div className="flex justify-between items-center mb-2">
+                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_CUSTOMERS")}</h2>
+                <span className="text-gray-400">
+                <AiOutlineUser size={22} color="black" />
+                </span>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">
+                <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
+              </p>
+              <p className="text-sm">
+                <span className="text-green-600">
+                  <OCountUp value={dashboardDetails?.totalActiveUsers} /> {t("TOTAL_ACTIVE_CUSTOMER")}
+                </span>{" "}
+                •{" "}
+                <span className="text-red-500">
+                  <OCountUp value={dashboardDetails?.totalInactiveUsers} /> {t("TOTAL_INACTIVE_CUSTOMER")}
+                </span>
+              </p>
             </div>
           </Link>
-          <div className="text-center relative  sm:text-left px-3 md:px-4 xl:px-6 lg:px-5 rounded-lg py-4 md:py-8 border">
-            <h3 className="text-center mb-0 text-slate-900 font-bold md:text-3xl sm:text-lg dark:text-white">
-              {dashboardDetails?.totalNumberOfProducts}
-              <span className="text-base text-neutral-400 font-normal block pt-3 ">{t("TOTAL_NO_OF_PRODUCTS")}</span>
-            </h3>
-            <span className="text-4xl ml-auto sm:mr-0  mt-2 sm:mt-0 absolute right-[-10px] top-[-30px] p-3 border z-10 bg-white">
-              <BiMoneyWithdraw size={30} />
-            </span>
-          </div>
+
+          <Link to="/sub-admin-manager" className="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <div className="bg-white rounded-lg shadow p-4 w-full">
+              <div className="flex justify-between items-center mb-2">
+                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
+                <span className="text-gray-400">
+                <AiOutlineUser size={22} color="black" />
+                </span>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">
+                <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
+              </p>
+              <p className="text-sm">
+                <span className="text-green-600">
+                  <OCountUp value={dashboardDetails?.totalActiveSubAdmins} /> {t("TOTAL_ACTIVE_SUBADMIN")}
+                </span>{" "}
+                •{" "}
+                <span className="text-red-500">
+                  <OCountUp value={dashboardDetails?.totalInactiveSubAdmin} /> {t("TOTAL_INACTIVE_SUBADMIN")}
+                </span>
+              </p>
+            </div>
+          </Link>
+
+          <Link to="/product-manager" className="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <div className="bg-white rounded-lg shadow p-4 w-full">
+              <div className="flex justify-between items-center mb-2">
+                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_PRODUCTS")}</h2>
+                <span className="text-gray-400">
+                <TbCategory size={22} color="black" />
+                </span>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">
+                <OCountUp value={dashboardDetails?.totalNumberOfProducts} />
+              </p>
+              <p className="text-sm">
+                <span className="text-green-600">
+                  <OCountUp value={dashboardDetails?.totalActiveProducts} /> {t("TOTAL_ACTIVE_PRODUCTS")}
+                </span>{" "}
+                •{" "}
+                <span className="text-red-500">
+                  <OCountUp value={dashboardDetails?.totalInactiveProducts} /> {t("TOTAL_INACTIVE_PRODUCTS")}
+                </span>
+              </p>
+            </div>
+          </Link>
+
+          <Link to="/sub-category-manager" className="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <div className="bg-white rounded-lg shadow p-4 w-full">
+              <div className="flex justify-between items-center mb-2">
+                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_CATEGORIES")}</h2>
+                <span className="text-gray-400">
+                <TbCategoryPlus size={22} color="black" />
+                </span>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">
+                <OCountUp value={dashboardDetails?.totalNumberOfCategory} />
+              </p>
+              <p className="text-sm">
+                <span className="text-green-600">
+                  <OCountUp value={dashboardDetails?.totalActiveCategory} /> {t("TOTAL_ACTIVE_CATEGORY")}
+                </span>{" "}
+                •{" "}
+                <span className="text-red-500">
+                  <OCountUp value={dashboardDetails?.totalInactiveCategory} /> {t("TOTAL_INACTIVE_CATEGORY")}
+                </span>
+              </p>
+            </div>
+          </Link>
         </div>
-      </div>
-      <div className="dark:bg-gray-800 py-7 px-4 md:px-8 bg-[#F9F9F9] border-solid border-2 border-gray m-10 rounded-md">
+      </div >
+
+
+      <div className="dark:bg-gray-800 py-7 px-4 md:px-8 bg-[#F9F9F9] border-solid border-2 border-gray mx-10 my-3 rounded-md">
         <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border dark:bg-slate-900">
           <div className="sm:w-1/6 w-full mb-4 mr-3 sm:mb-0">
             <label className="mx-2 text-[#7e8083] whitespace-nowrap">{t("MONTH")}</label>
@@ -292,7 +361,7 @@ function Home() {
             <div className="col-span-2">
               <h4 className="font-medium text-lg dark:text-white">{t("EXPENDITURE_BY_TOURIST")}</h4>
               <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
-            </div>         
+            </div>
           </div>
         </div>
       </div>
