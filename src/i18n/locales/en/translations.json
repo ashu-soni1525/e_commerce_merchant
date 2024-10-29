@@ -904,5 +904,22 @@
   "MAXIMUM_LENGTH_MUST_BE_15": "MAximum length must be 15.",
   "FILE_SIZE_SHOULD_2MB": "File size should be 2 Mb.",
   "PLEASE_UPDATE_VALID_IMAGE": "Only jpeg, png, jpg formats are allowed.",
-  "DELETED": "Deleted"
+  "DELETED": "Deleted",
+  "ADMIN_TWITTER_LINK":"Twitter link",
+  "ADMIN_INSTAGRAM_LINK":"Instagram link",
+  "ADMIN_LINKDIN_LINK":"Linkdin link",
+  "ADMIN_FACEBOOK_LINK":"Facebook link",
+  "PLEASE_ENTER_VALID_LINK":"Please enter valid link address.",
+  "TOTAL_ACTIVE_CUSTOMER":"Active",
+  "TOTAL_INACTIVE_CUSTOMER":"Inactive",
+  "TOTAL_CUSTOMERS":"Total customers",
+  "TOTAL_ACTIVE_SUBADMIN":"Active",
+  "TOTAL_INACTIVE_SUBADMIN":"Inactive",
+  "TOTAL_INACTIVE_PRODUCTS":"Inactive",
+  "TOTAL_ACTIVE_PRODUCTS":"Active",
+  "TOTAL_PRODUCTS":"Total products",
+  "TOTAL_ACTIVE_CATEGORY":"Active",
+  "TOTAL_INACTIVE_CATEGORY":"Inactive",
+  "SOCIAL_MEDIA_LINKS":"Social media links",
+  "CONTACT_INFORMATION":"Admin contact info"
 }

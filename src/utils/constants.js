@@ -1,3 +1,6 @@
+import { MdEmail } from 'react-icons/md'
+import { FaTwitter, FaFacebook, FaLinkedin, FaInstagram, MdEm } from 'react-icons/fa';
+
 export const KYCStatusArray = [
   {
     key: "approved",
@@ -53,4 +56,17 @@ export const formLengthValidation = {
   InterestRejex: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[#?!@$%^&*-]).{8,}$/,
   InterestValidation:
     "please enter name in uppercase, lowercase, and all special characters.",
+};
+
+export const inputFieldsLength = {
+  socialMediaLinks: 16,
+}
+
+export const iconMapping = {
+  FaMobile : <MdEmail className="absolute left-3 top-2.5 text-gray-500" />,
+  adminEmail: <MdEmail className="absolute left-3 top-2.5 text-gray-500" />,
+  adminTwitter: <FaTwitter className="absolute left-3 top-2.5 text-gray-500" />,
+  adminInstagram: <FaInstagram className="absolute left-3 top-2.5 text-gray-500" />,
+  adminLinkdin: <FaLinkedin className="absolute left-3 top-2.5 text-gray-500" />,
+  adminFacebook: <FaFacebook className="absolute left-3 top-2.5 text-gray-500" />,
 };
