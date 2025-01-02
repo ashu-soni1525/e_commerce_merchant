@@ -135,7 +135,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                           <td className="py-2 px-4 border-r text-center">
                             <label
                               className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
-                              title={`${item?.status === "active" ? "Active" : "Inactive"}`}
+                              title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
                                 type="checkbox"
