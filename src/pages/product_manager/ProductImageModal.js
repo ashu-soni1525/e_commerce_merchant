@@ -4,7 +4,7 @@ import OImage from "components/reusable/OImage";
 
 const ProductImageModal = ({ selectedItem, setSelectedItem, closeImageModal }) => {
   const { t } = useTranslation();
-
+  //product image modal
   return (
     <div>
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
