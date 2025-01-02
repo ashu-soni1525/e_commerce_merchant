@@ -19,7 +19,6 @@ function ViewCustomer() {
   const [selectedUser, setSelecetdUser] = useState({});
   const [pageSize, setPageSize] = useState(10);
   const [isDelete] = useState(false);
-  const [orders, setOrders] = useState([]);
   const [page, setPage] = useState(1);
   const [filterData, setFilterData] = useState({
     status: "",
@@ -33,10 +32,6 @@ function ViewCustomer() {
     page: 1,
     pageCount: 1,
     pageRangeDisplayed: 10,
-  });
-  const [sort, setSort] = useState({
-    sortBy: "createdAt",
-    sortType: "desc",
   });
   useEffect(() => {
     if (!state) {
@@ -58,15 +53,12 @@ function ViewCustomer() {
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         keyword: helpers.normalizeSpaces(searchKey) || null,
-        sortBy: sort.sortBy,
-        sortType: sort.sortType,
       };
 
       const path = apiPath.orders;
       const result = await apiGet(path, payloadData);
       const response = result?.data?.results;
       const resultStatus = result?.data?.success;
-      setOrders(response);
       setPaginationViewObj({
         ...viewPaginationObj,
         page: resultStatus ? response.page : null,
@@ -110,7 +102,7 @@ function ViewCustomer() {
 
   useEffect(() => {
     getOrderList();
-  }, [filterData, page, sort, pageSize]);
+  }, [filterData, page, pageSize]);
 
   // get all offer list end
 

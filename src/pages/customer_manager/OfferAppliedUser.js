@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { isEmpty, startCase } from "lodash";
 import helpers from "../../utils/helpers";
 import OWalletTableHead from '../../components/reusable/OTableHead'
+import { v4 as uuidv4 } from 'uuid';
 
 const OfferAppliedUser = ({
   offerUsers,
@@ -44,7 +45,7 @@ const getOfferUserValue=(details,detailsClass)=>{
             <tbody>
               {offerUsers?.map((item, i) => (
                 <tr
-                  key={i}
+                  key={uuidv4()}
                   className="bg-white border-b dark:bg-gray-800 dark:border-gray-700"
                 >
                   <th

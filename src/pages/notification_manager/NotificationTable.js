@@ -5,6 +5,8 @@ import ONotificationTableHead from "../../components/reusable/OTableHead";
 import { AiFillEye } from "react-icons/ai";
 import NotificationAdd from "./NotificationAdd";
 import { useState } from "react";
+import { v4 as uuidv4 } from 'uuid';
+
 const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSize, getAllNotifications }) => {
   const { t } = useTranslation();
   const [viewModal, setViewModal] = useState(false);
@@ -27,7 +29,7 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
           </thead>
           <tbody>
             {notifications?.map((item, i) => (
-              <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 <th scope="row" className="py-4 px-6 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + pageSize * (paginationObj?.page - 1)}
                 </th>

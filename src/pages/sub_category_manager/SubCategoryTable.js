@@ -8,6 +8,7 @@ import AuthContext from "context/AuthContext";
 import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
+import { v4 as uuidv4 } from 'uuid';
 
 const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
@@ -54,7 +55,7 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
           </thead>
           <tbody>
             {subCategory?.map((item, i) => (
-              <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 {" "}
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
