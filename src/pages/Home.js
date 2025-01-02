@@ -111,7 +111,7 @@ function Home() {
   const [earningsInEUR, setEarningsInEUR] = useState(getDefaultChartData());
   const [selectedMonth, setSelectedMonth] = useState("");
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
-
+//alredy include state
   const [filterData, setFilterData] = useState({
     startDate: "",
     endDate: "",
