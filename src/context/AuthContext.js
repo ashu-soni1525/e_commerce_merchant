@@ -1,4 +1,4 @@
-import React, { createContext, useState } from 'react'
+import React, { createContext, useMemo, useState } from 'react'
 import jwtDecode from 'jwt-decode'
 import { pick } from 'lodash'
 import { useNavigate } from 'react-router-dom'
@@ -44,7 +44,7 @@ export const AuthProvider = ({ children }) => {
 
   const cipher = salt => {
     const textToChars = text => text.split('').map(c => c.charCodeAt(0))
-    const byteHex = n => ('0' + Number(n).toString(16)).substr(-2)
+    const byteHex = n => ('0' + Number(n).toString(16)).slice(-2);
     const applySaltToChar = code =>
       textToChars(salt).reduce((a, b) => a ^ b, code)
 
@@ -137,7 +137,7 @@ export const AuthProvider = ({ children }) => {
     })
   }
 
-  const contextData = {
+  const contextData = useMemo(() => ({
     user,
     loginUser,
     logoutUser,
@@ -148,8 +148,20 @@ export const AuthProvider = ({ children }) => {
     updatePageName,
     loginMessage,
     pageFilter,
-    filterUpdate
-  }
+    filterUpdate,
+  }), [
+    user,
+    loginUser,
+    logoutUser,
+    updateProfile,
+    sidebarStatus,
+    handleSidebar,
+    pageName,
+    updatePageName,
+    loginMessage,
+    pageFilter,
+    filterUpdate,
+  ]);
   return (
     <AuthContext.Provider value={contextData}>{children}</AuthContext.Provider>
   )

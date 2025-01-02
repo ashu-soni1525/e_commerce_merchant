@@ -70,11 +70,7 @@ const Sidebar = () => {
     if (perIndex < 0) {
       return false;
     }
-    if (localPermissions?.[perIndex]?.view) {
-      return true;
-    }
-
-    return false;
+    return !!localPermissions?.[perIndex]?.view;
   };
 
   const andOperator = (condition, text) => {
@@ -90,10 +86,6 @@ const Sidebar = () => {
 
     return navLink;
   };
-
-  if (!user) {
-    <></>;
-  }
 
   return (
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>

@@ -1,12 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import "chartjs-adapter-date-fns";
-import { BiMoneyWithdraw, BiReset, BiSearch } from "react-icons/bi";
-import { FaUserTie } from "react-icons/fa";
+import { BiReset, BiSearch } from "react-icons/bi";
 import Select from "react-select";
-import { GiProfit } from "react-icons/gi";
 import { apiGet } from "utils/apiFetch";
 import pathObj from "utils/apiPath";
-import earning from "assets/images/earning.jpg";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import Chart from "react-apexcharts";
@@ -18,7 +15,7 @@ import useToastContext from "hooks/useToastContext";
 import { Link } from "react-router-dom";
 import { startCase } from "lodash";
 import { months } from "utils/constants";
-import { AiOutlineProject, AiOutlineUser, AiFillBehanceSquare } from 'react-icons/ai';
+import { AiOutlineUser } from 'react-icons/ai';
 import { TbCategory, TbCategoryPlus  } from "react-icons/tb";
 
 
@@ -106,7 +103,6 @@ function Home() {
   const [userRegistrationGraph, setUserRegistrationGraph] = useState(getDefaultChartData());
   const [earningsInGBP, setEarningsInGBP] = useState(getDefaultChartData());
   const [earningsInEUR, setEarningsInEUR] = useState(getDefaultChartData());
-  const [orderManager, setOrderManager] = useState(getDefaultChartData());
   const [selectedMonth, setSelectedMonth] = useState("");
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
 
