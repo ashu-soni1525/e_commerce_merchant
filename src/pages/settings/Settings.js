@@ -25,6 +25,7 @@ const Settings = () => {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { isDirty, errors },
   } = useForm({
     mode: "onBlur",
