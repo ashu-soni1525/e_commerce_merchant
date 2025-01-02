@@ -1,4 +1,6 @@
 import { MdEmail } from 'react-icons/md'
+import { useTranslation } from "react-i18next";
+
 import { FaTwitter, FaFacebook, FaLinkedin, FaInstagram, MdEm } from 'react-icons/fa';
 
 export const KYCStatusArray = [
@@ -59,7 +61,7 @@ export const formLengthValidation = {
 };
 
 export const inputFieldsLength = {
-  socialMediaLinks: 16,
+  socialMediaLinks: 100,
 }
 
 export const iconMapping = {
@@ -70,3 +72,19 @@ export const iconMapping = {
   adminLinkdin: <FaLinkedin className="absolute left-3 top-2.5 text-gray-500" />,
   adminFacebook: <FaFacebook className="absolute left-3 top-2.5 text-gray-500" />,
 };
+
+const UseChange = ({ data }) => {
+  let { t } = useTranslation();
+  return t(data);
+};
+
+export const getLinkValidation = (fieldName) => ({
+  required: `Please enter ${fieldName} link.`,
+  pattern: {
+    value: validationRules.url,
+    message: "Invalid link.",
+  },
+  validate: {
+    whiteSpace: (value) => (value.trim() ? true : <>{<UseChange data="WHITE_SPACES_NOT_ALLOWED" />}</>),
+  },
+});
