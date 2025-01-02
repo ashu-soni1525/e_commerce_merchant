@@ -16,6 +16,7 @@ import helpers from 'utils/helpers'
 import { startCase } from 'lodash'
 import { IoCaretBackCircleOutline } from 'react-icons/io5'
 import ErrorMessage from 'components/ErrorMessage'
+import { v4 as uuidv4 } from 'uuid';
 
 export default function AddEditEmail() {
   const { t } = useTranslation()
@@ -202,7 +203,7 @@ export default function AddEditEmail() {
             <div className="grid grid-cols-3 gap-5 mt-3">
               {editItem?.keywordList?.map((info, i) => {
                 return (
-                  <div className="bg-gray-200 border  w-full cursor-pointer rounded-sm w-1/2 grid grid-cols-12 bg-white  p-3 gap-2 items-center" key={i}>
+                  <div className="bg-gray-200 border  w-full cursor-pointer rounded-sm w-1/2 grid grid-cols-12 bg-white  p-3 gap-2 items-center" key={uuidv4()}>
                     <div className="col-span-11">
                       <p className="text-black-600 font-semibold">{helpers.orOperator(info?.title, 'N/A')}</p>
                       <p className="text-sm text-gray-800 font-light">{helpers.orOperator(startCase(info?.description), 'N/A')}</p>

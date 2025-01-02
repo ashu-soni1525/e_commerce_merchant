@@ -30,7 +30,7 @@ const ProductImageModal = ({ selectedItem, setSelectedItem, closeImageModal }) =
                   {selectedItem?.images
                     ?.map(({ value }) => value)
                     .map((image) => (
-                      <OImage src={image} className="h-24 w-24 rounded-full m-4" />
+                      <OImage  key={image.id}  src={image} className="h-24 w-24 rounded-full m-4" />
                     ))}
                 </div>
               </div>
