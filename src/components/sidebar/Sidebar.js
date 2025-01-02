@@ -2,11 +2,17 @@ import React, { useContext } from "react";
 import { Link, NavLink } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 import Dashboard from "../../assets/images/sidebar_icon1.svg";
-import SubAdmin from "../../assets/images/sub-admin-manager.svg";
-import Category from "../../assets/images/icons8-categories-100.png";
-import subCategory from "../../assets/images/icons8-folder-tree-64.png";
-import customer from "../../assets/images/icons8-consumer-50.png";
-import Product from "../../assets/images/icons8-management-100.png";
+import SubAdmin from "../../assets/images/subadmin.png";
+import Category from "../../assets/images/category.png";
+import subCategory from "../../assets/images/subcategory.png";
+import customer from "../../assets/images/customer.png";
+import supplier from "../../assets/images/supplier.png";
+import Product from "../../assets/images/product.png";
+import Order from "../../assets/images/order_request.png";
+import LinkApproval from "../../assets/images/link_approval.png";
+import Hire from "../../assets/images/hire_manager.png";
+import Analytics from "../../assets/images/analytics_manager.png";
+import Earning from "../../assets/images/earning_manager.png";
 import notificationManager from "../../assets/images/Notification-manager.svg";
 import manageStaticContents from "../../assets/images/manage-static-contents.svg";
 import globalSettings from "../../assets/images/global-settings.svg";
@@ -70,11 +76,7 @@ const Sidebar = () => {
     if (perIndex < 0) {
       return false;
     }
-    if (localPermissions?.[perIndex]?.view) {
-      return true;
-    }
-
-    return false;
+    return !!(localPermissions?.[perIndex]?.view);
   };
 
   const andOperator = (condition, text) => {
@@ -91,15 +93,11 @@ const Sidebar = () => {
     return navLink;
   };
 
-  if (!user) {
-    <></>;
-  }
-
   return (
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
       <div className="text-sideBarNavColor">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
-          <img src={"/images/octal.svg"} className="inline max-w-[187px]" alt="" />
+          <img src={"/images/quotes-for-it-sidebar-logo.svg"} className="inline max-w-[187px]" alt="" />
         </Link>
         <div className="profile text-center">
           <small className="block text-sm">Welcome</small>
@@ -112,7 +110,7 @@ const Sidebar = () => {
           <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
           <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
           <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
-          <SidebarNavItem permission="product-manager" path="/product-manager" label="PRODUCT_MANAGER" imgSrc={Product} />
+          <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} />
           <SidebarNavItem permission="email_manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
           <SidebarNavItem permission="notification_manager" path="/notification_manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
           <SidebarNavItem permission="static_page_management" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />

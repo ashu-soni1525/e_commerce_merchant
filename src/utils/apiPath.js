@@ -68,6 +68,7 @@ const apiPath = Object.freeze({
   countryList: "/v1/admin/country-list",
   subCategoryList: "/v1/admin/product/sub-category-list",
   reOrderCategory: "/v1/admin/category/re-order",
+  earningList: "/v1/admin/earning",
 });
 
 export default apiPath;

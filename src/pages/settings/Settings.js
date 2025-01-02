@@ -15,8 +15,7 @@ import FormValidation from "utils/formValidation";
 import helpers from "utils/helpers";
 import DepositAmount from "./DepositAmount";
 import { GrUpdate } from "react-icons/gr";
-import { inputFieldsLength } from "utils/constants";
-import { iconMapping } from "utils/constants";
+import { getLinkValidation, inputFieldsLength, iconMapping } from "utils/constants";
 
 const Settings = () => {
   const { logoutUser, user, updatePageName } = useContext(AuthContext);
@@ -83,15 +82,121 @@ const Settings = () => {
     updatePageName(t("SETTINGS"));
   }, []);
 
+  const validationFields = {
+    vat: {
+      required: { value: true, message: t("PLEASE_ENTER_MINIMUM_WITHDRAWAL_AMOUNT_TO_BANK") },
+      validate: (value) => {
+        if (value < 0 || value > 100) return t("ENTERED_VALUE_SHOULD");
+      },
+    },
+
+    payButtonValidity: {
+      required: { value: true, message: t("PLEASE_ENTER_MAXIMUM_WITHDRAWAL_AMOUNT_TO_BANK") },
+      maxLength: {
+        value: 3,
+        message: "Please enter number between 0 and 1000 (excluding extreme limits).",
+      },
+      validate: (value) => {
+        if (value < 0) return t("Entered number should be greater than 0.");
+      },
+    },
+    referralAmount: {
+      required: { value: true, message: t("PLEASE_ENTER_REFERRAL_AMOUNT") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    signupBonus: {
+      required: { value: true, message: t("PLEASE_ENTER_SIGN_UP_BONUS_FOR_LOCAL") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+
+    playerCardPlatfromFee: {
+      required: { value: true, message: t("PLEASE_ENTER_PLAYER_CARD_PLATFORM_FEE") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+
+    stockPlatfromFee: {
+      required: { value: true, message: t("PLEASE_ENTER_STOCK_PLATFORM_FEE") },
+      pattern: { value: /^\d+$/, message: t("ONLY_DIGITS_ARE_ALLOWED") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    questionTradePlatformKey: {
+      required: { value: true, message: t("PLEASE_ENTER_QUESTION_TRADE_FEE") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    numberOfPlayerStocks: {
+      required: { value: true, message: t("PLEASE_ENTER_NUMBER_OF_PLAYER_STOCK") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    numberOfPlayerCards: {
+      required: { value: true, message: t("PLEASE_ENTER_NUMBER_OF_PLAYER_CARD") },
+      maxLength: { value: 40, message: t("MAX_LIMIT_IS_40 CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    penaltyStockPercentage: {
+      required: { value: true, message: t("PLEASE_ENTER_PENALTY_OF_STOCK_PERCENTAGE") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    maximumStockPurchase: {
+      required: { value: true, message: t("PLEASE_ENTER_MAXIMUM_STOCK_CAN_PURCHASE") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    maximumCardPurchase: {
+      required: { value: true, message: t("PLEASE_ENTER_MAXIMUM_CARD_CAN_PURCHASE") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3 CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    tds: {
+      required: { value: true, message: t("PLEASE_ENTER_TDS") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    maximumSharesForTrade: {
+      required: { value: true, message: t("PLEASE_ENTER_MAXIMUM_SHARE_FOR_TRADE") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3 CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+      valueAsNumber: true,
+    },
+    minimumSharesForTrade: {
+      required: { value: true, message: t("PLEASE_ENTER_MINIMUM_SHARE_FOR_TRADE") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3 CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+      valueAsNumber: true,
+      validate: (value) => value < watch("maximumSharesForTrade") || t("MIN_SHARE_FOR_TRADE_MUST_BE_LESS"),
+    },
+
+    playerCardT20: {
+      required: { value: true, message: t("PLEASE_ENTER_PLAYER_CARD_T20") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    playerCardOdi: {
+      required: { value: true, message: t("PLEASE_ENTER_PLAYER_CARD_ODI") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+    playerCardTests: {
+      required: { value: true, message: t("PLEASE_ENTER_PLAYER_CARD_TEST") },
+      maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
+  };
+
   return (
     <section className="">
-      <div className="sm:px-8 px-4 py-4">
-        <div className="border xl:w-full">
-          <header className="border-b py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800">
+      <div className="sm:px-8 px-4 py-4 ">
+        <div className="border  xl:w-full">
+          <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800 ">
             <div className="font-semibold dark:text-white">{t("SETTINGS")}</div>
           </header>
-
-          <div className="bg-white py-6 px-4 rounded-b-md dark:bg-gray-800 dark:text-white">
+          <div className="bg-white py-6 px-4  rounded-b-md dark:bg-gray-800 dark:text-white">
             <div className="bg-white rounded-b-md dark:bg-gray-800 dark:text-white mt-4">
               <div className="flex justify-center mb-3">
                 <div className="relative w-24 h-24 mb-4 sm:mb-0">
@@ -102,21 +207,14 @@ const Settings = () => {
               <main className="flex justify-center items-center flex-wrap grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-6"></main>
             </div>
 
-            {/* Admin Email ID Section */}
-            <div className="p-4 rounded-md mb-6 w-full md:w-1/2">
-              <h2 className="text-lg font-semibold mb-4">{t("CONTACT_INFORMATION")}</h2>
-              <div className="flex gap-4">
-                <ReusableInputField
-                  type={"email"}
-                  label={t("ADMIN_EMAIL_ID")}
-                  id="adminEmail"
-                  register={register}
-                  manager={manager}
-                  errors={errors}
-                  validationRules={formValidation?.email}
-                  labelType={true}
-                  inputIcon={true}
-                />
+            <div className=" p-4 rounded-md">
+              <h2 className="text-lg font-semibold mb-4">{t("GENERAL_SETTING")}</h2>
+              <div className="flex gap-4 flex-nowrap overflow-x-auto">
+                <ReusableInputField label={t("VAT")} id="vat" register={register} errors={errors} manager={manager} validationRules={validationFields?.vat} />
+
+                <ReusableInputField label={t("PAY_BUTTON_VALIDITY")} id="payButtonValidity" register={register} errors={errors} manager={manager} validationRules={validationFields?.payButtonValidity} maxLength={3} />
+
+                <ReusableInputField type={"email"} label={t("ADMIN_EMAIL_ID")} id="adminEmail" register={register} manager={manager} errors={errors} validationRules={formValidation?.email} />
               </div>
             </div>
 
@@ -126,59 +224,75 @@ const Settings = () => {
               <div className="flex gap-4 flex-nowrap overflow-x-auto">
                 <ReusableInputField
                   label={t("ADMIN_TWITTER_LINK")}
-                  id="adminTwitter"
+                  id="twitterLink"
                   register={register}
                   errors={errors}
-                  validationRules={formValidation?.linkValidation}
+                  validationRules={getLinkValidation("twitter")}
                   type={"text"}
                   labelType={false}
-                  maxLength={inputFieldsLength?.socialMediaLinks || 100}
+                  maxLength={inputFieldsLength?.socialMediaLinks}
                   className="flex-1 min-w-[200px]"
                   inputIcon={true}
                 />
                 <ReusableInputField
                   label={t("ADMIN_INSTAGRAM_LINK")}
-                  id="adminInstagram"
+                  id="instagramLink"
                   register={register}
                   errors={errors}
-                  validationRules={formValidation?.linkValidation}
+                  validationRules={getLinkValidation("instagram")}
                   manager={manager}
                   type={"text"}
                   labelType={false}
-                  maxLength={inputFieldsLength?.socialMediaLinks || 100}
-                  className="flex-1 min-w-[200px]"
-                  inputIcon={true}
-                />
-                <ReusableInputField
-                  label={t("ADMIN_LINKDIN_LINK")}
-                  id="adminLinkdin"
-                  register={register}
-                  errors={errors}
-                  validationRules={formValidation?.linkValidation}
-                  manager={manager}
-                  type={"text"}
-                  labelType={false}
-                  maxLength={inputFieldsLength?.socialMediaLinks || 100}
+                  maxLength={inputFieldsLength?.socialMediaLinks}
                   className="flex-1 min-w-[200px]"
                   inputIcon={true}
                 />
                 <ReusableInputField
                   label={t("ADMIN_FACEBOOK_LINK")}
-                  id="adminFacebook"
+                  id="facebookLink"
                   register={register}
                   errors={errors}
-                  validationRules={formValidation?.linkValidation}
+                  validationRules={getLinkValidation("facebook")}
                   manager={manager}
                   type={"text"}
                   labelType={false}
-                  maxLength={inputFieldsLength?.socialMediaLinks || 100}
+                  maxLength={inputFieldsLength?.socialMediaLinks}
                   className="flex-1 min-w-[200px]"
                   inputIcon={true}
                 />
               </div>
             </div>
-
-            {/* Submit Button Section */}
+            {/* App Links Section */}
+            <div className=" p-4 rounded-md">
+              <h2 className="text-lg font-semibold mb-4">{t("APP_LINKS")}</h2>
+              <div className="flex gap-4 flex-nowrap overflow-x-auto">
+                <ReusableInputField
+                  label={t("ADMIN_APPLE_LINK")}
+                  id="appleLink"
+                  register={register}
+                  errors={errors}
+                  validationRules={getLinkValidation("apple")}
+                  type={"text"}
+                  labelType={false}
+                  maxLength={inputFieldsLength?.socialMediaLinks}
+                  className="flex-1 min-w-[200px]"
+                  inputIcon={true}
+                />
+                <ReusableInputField
+                  label={t("ADMIN_GOOGLE_LINK")}
+                  id="googleLink"
+                  register={register}
+                  errors={errors}
+                  validationRules={getLinkValidation("google")}
+                  manager={manager}
+                  type={"text"}
+                  labelType={false}
+                  maxLength={inputFieldsLength?.socialMediaLinks}
+                  className="flex-1 min-w-[200px]"
+                  inputIcon={true}
+                />
+              </div>
+            </div>
             {(manager?.add || user?.role === "admin") && (
               <div className="text-center mt-8">
                 <OButton
@@ -210,25 +324,18 @@ export default Settings;
 
 const ReusableInputField = ({ label, id, register, errors, validationRules, manager, type, maxLength, labelType, inputIcon }) => (
   <div className="relative z-0 mb-6 w-full group">
-    <div className="relative">
-      <OInputField
-        type={type || "number"}
-        wrapperClassName="relative z-0 w-full group pr-10"
-        maxLength={maxLength}
-        labelType={labelType}
-        disable={manager?.add === false}
-        inputLabel={<>{label}</>}
-        id={id}
-        register={register(id, validationRules)}
-        placeholder=" "
-      />
-      {
-        inputIcon && <span className="right-[80px] top-[32px] block absolute">
-          {iconMapping[id]}
-        </span>
-      }
-
-    </div>
+    <OInputField
+      type={type || "number"}
+      wrapperClassName="relative z-0  w-full group"
+      maxLength={maxLength}
+      labelType={labelType}
+      disable={manager?.add === false}
+      inputLabel={<>{label}</>}
+      id={id}
+      register={register(id, validationRules)}
+      placeholder=" "
+    />
+    {inputIcon && <span className="right-[80px] top-[32px] block absolute">{iconMapping[id]}</span>}
     <ErrorMessage message={errors?.[id]?.message} />
   </div>
 );
