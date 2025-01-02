@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { AiFillEdit } from "react-icons/ai";
 import OEmailTableHead from "../../components/reusable/OTableHead";
 import helpers from "utils/helpers";
+import { v4 as uuidv4 } from 'uuid';
 
 const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusChange}) => {
   const { t } = useTranslation();
@@ -39,7 +40,7 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
           </thead>
           <tbody>
             {emailTemplate?.map((item, i) => (
-              <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>

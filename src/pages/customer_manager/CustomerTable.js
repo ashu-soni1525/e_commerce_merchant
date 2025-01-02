@@ -9,6 +9,7 @@ import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 import { useNavigate } from "react-router-dom";
+import { v4 as uuidv4 } from 'uuid';
 
 const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) => {
   const { t } = useTranslation();
@@ -60,7 +61,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
           </thead>
           <tbody>
             {country?.map((item, i) => (
-              <tr key={i} className={item?.isDeleted === true ? "font-medium bg-white border-b dark:bg-gray-800 dark:border-gray-700 remove-data" : "bg-white border-b dark:bg-gray-800 dark:border-gray-700"}>
+              <tr key={uuidv4()} className={item?.isDeleted === true ? "font-medium bg-white border-b dark:bg-gray-800 dark:border-gray-700 remove-data" : "bg-white border-b dark:bg-gray-800 dark:border-gray-700"}>
                 {" "}
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}

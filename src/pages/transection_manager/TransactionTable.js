@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { isEmpty, startCase } from "lodash";
 import helpers from "utils/helpers";
+import { v4 as uuidv4 } from 'uuid';
 
 const TransactionTable = ({ artistVerification, page, userType, pageSize }) => {
   const { t } = useTranslation();
@@ -53,7 +54,7 @@ const TransactionTable = ({ artistVerification, page, userType, pageSize }) => {
           <tbody>
             {artistVerification?.map((item, i) => (
               <tr
-                key={i}
+                key={uuidv4()}
                 className="bg-white border-b dark:bg-gray-800 dark:border-gray-700"
               >
                 <th

@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import useToastContext from "hooks/useToastContext";
-import PageSizeList from "components/PageSizeList";
 import OSearch from "components/reusable/OSearch";
 import { BiReset } from "react-icons/bi";
 import { IoIosAdd } from "react-icons/io";
@@ -80,11 +79,6 @@ function SubAdmin() {
   const handlePageClick = (event) => {
     const newPage = event.selected + 1;
     setPage(newPage);
-  };
-
-  const dynamicPage = (e) => {
-    setPage(1);
-    setPageSize(e.target.value);
   };
 
   useEffect(() => {
