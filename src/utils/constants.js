@@ -1,7 +1,7 @@
 import { MdEmail } from 'react-icons/md'
 import { useTranslation } from "react-i18next";
 
-import { FaTwitter, FaFacebook, FaLinkedin, FaInstagram, MdEm } from 'react-icons/fa';
+import { FaTwitter, FaFacebook, FaLinkedin, FaInstagram } from 'react-icons/fa';
 
 export const KYCStatusArray = [
   {
