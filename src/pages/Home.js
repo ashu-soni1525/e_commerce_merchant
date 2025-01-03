@@ -264,7 +264,7 @@ function Home() {
               <p className="text-3xl font-bold text-gray-900">
                 <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
               </p>
-              <p className="text-sm">
+              <p className="text-sm mt-4">
                 <span className="text-green-600">
                   {dashboardDetails?.totalActiveUsers || 0} Active
                 </span>

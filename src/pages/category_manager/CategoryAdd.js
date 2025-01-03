@@ -128,9 +128,10 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
       filesReader.readAsArrayBuffer(file);
       filesReader.onloadend = async () => {
         const binaryData = filesReader.result;
+        const contentType = file.type;
         const resp = await axios.put(url, binaryData, {
           headers: {
-            "Content-Type": "application/octet-stream",
+            "Content-Type": contentType ? contentType : "application/octet-stream",
           },
         });
         if (resp?.status !== 200) {
