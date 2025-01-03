@@ -139,7 +139,7 @@ const Profile = () => {
     setOpen(true);
     setFile(inputFile);
   };
-
+  //crop image
   const handleSubmitForm = async (data) => {
     try {
       setUpdateProfileLoading(true);
