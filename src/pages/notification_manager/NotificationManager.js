@@ -7,7 +7,6 @@ import AuthContext from "context/AuthContext";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import NotificationAdd from "./NotificationAdd";
-import PageSizeList from "components/PageSizeList";
 import helpers from "utils/helpers";
 import OSearch from "components/reusable/OSearch";
 import { BiReset } from "react-icons/bi";
@@ -124,11 +123,6 @@ function NotificationManager() {
     });
     setSearchTerm("");
     setPage(1);
-  };
-
-  const dynamicPage = (e) => {
-    setPage(1);
-    setPageSize(e.target.value);
   };
 
   return (

@@ -5,7 +5,6 @@ import { useContext, useEffect } from "react";
 import { isEmpty } from "lodash";
 import AuthContext from "context/AuthContext";
 import { NavLink } from "react-router-dom";
-import OStaticTableHead from "../../components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
 const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manager }) => {

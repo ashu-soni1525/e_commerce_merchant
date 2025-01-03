@@ -32,7 +32,6 @@ const Profile = () => {
     watch,
     formState: { errors, isDirty },
   } = useForm({ mode: "onChange", shouldFocusError: true, defaultValues: {} });
-  const router = useNavigate();
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState(null);
   const [key, setKey] = useState("");

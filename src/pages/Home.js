@@ -215,7 +215,7 @@ function Home() {
   };
 
   const handleReset = () => {
-    setSelectedMonth(months.find((month) => month.value === formattedMonth));
+    setSelectedMonth("")
     setSelectedYear(currentYear);
     handleGraphApiCall();
   };
@@ -272,9 +272,25 @@ function Home() {
                 <span className="text-red-500">
                   {dashboardDetails?.totalInactiveUsers || 0} Inactive
                 </span>
+              </p>
+            </Link>
+          </div>
+          <div className="bg-white rounded-lg shadow p-4 w-full">
+            <Link to="/sub-admin-manager">
+              <div className="flex justify-between items-center mb-2">
+                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
+                <span className="text-gray-400 text-2xl"><img src={Subadmin} alt="" /></span>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">
+                <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
+              </p>
+              <p className="text-sm">
+                <span className="text-green-600">
+                  {dashboardDetails?.totalActiveSubAdmins || 0} Active
+                </span>
                 &nbsp;•&nbsp;
-                <span className="text-blue-500">
-                  {dashboardDetails?.totalDeletedUsers || 0} Deleted
+                <span className="text-red-500">
+                  {dashboardDetails?.totalInactiveSubAdmin || 0} Inactive
                 </span>
               </p>
             </Link>
@@ -308,26 +324,7 @@ function Home() {
               </p>
             </Link>
           </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <Link to="/sub-admin-manager">
-              <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
-                <span className="text-gray-400 text-2xl"><img src={Subadmin} alt="" /></span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">
-                <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
-              </p>
-              <p className="text-sm">
-                <span className="text-green-600">
-                  {dashboardDetails?.totalActiveSubAdmin || 0} Active
-                </span>
-                &nbsp;•&nbsp;
-                <span className="text-red-500">
-                  {dashboardDetails?.totalInActiveSubAdmin || 0} Inactive
-                </span>
-              </p>
-            </Link>
-          </div>
+        
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex justify-between items-center mb-2">
               <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_EURO")}</h2>
