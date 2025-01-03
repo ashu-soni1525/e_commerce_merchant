@@ -151,7 +151,7 @@ function ViewCustomer() {
                   {getTableHeader("PHONE_NUMBER")}
                   {getTableHeader("EMAIL_ID")}
                   {getTableHeader("REGISTERED_ON")}
-                  {getTableHeader("ADDED_BY")}
+                  {/* {getTableHeader("ADDED_BY")} */}
                 </tr>
               </thead>
               <tbody>

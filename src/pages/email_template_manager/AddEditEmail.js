@@ -50,7 +50,7 @@ export default function AddEditEmail() {
         path = apiPath.emailTemplate
         result = await apiPost(path, paylod)
       } else if (location?.pathname === '/email-manager/edit') {
-        path = apiPath.editEmail + '/' + editItem._id
+        path = apiPath.emailTemplate + '/' + editItem._id
         result = await apiPut(path, paylod)
       }
 

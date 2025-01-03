@@ -220,7 +220,7 @@ const SubAdd = () => {
         <div className="">
           <div className="">
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              <div className="px-2">{renderInputField(true, "firstName", t("O_FIRST_NAME"), 15, formValidation["subAdminName"], item?.type === "view", t("ENTER_FIRST_NAME"))}</div>
+              <div className="px-2">{renderInputField(true, "firstName", t("O_FIRST_NAME"), 15, formValidation["firstName"], item?.type === "view", t("ENTER_FIRST_NAME"))}</div>
               <div className="px-2">{renderInputField(false, "lastName", t("O_LAST_NAME"), 15, formValidation["subAdminLastName"], item?.type === "view", t("ENTER_LAST_NAME"))}</div>
 
               <div className="px-2">{renderInputField(false, "email", t("O_EMAIL_ID"), 50, formValidation["email"], item?.type === "view" || item?.type === "edit", t("ENTER_EMAIL_ID"))}</div>
