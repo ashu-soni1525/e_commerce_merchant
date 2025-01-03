@@ -175,7 +175,7 @@ function NotificationManager() {
                 </div>
               </div>
             </form>
-            <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} />
+            <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} setPageSize= {setPageSize} />
             {paginationObj?.totalItems !== 0 && <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />}
 
             {categoryAdd && <NotificationAdd categoryAdd={categoryAdd} getAllNotifications={getAllNotifications} handleCategory={handleCategory} />}
