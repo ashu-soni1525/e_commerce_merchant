@@ -118,10 +118,14 @@ const CategoryAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem
     }
   };
 
-  const submitImage = (files, url) => {
+  const submitImage = async(file, url) => {
     const filesReader = new FileReader();
-    if (files) {
-      filesReader.readAsArrayBuffer(files);
+    if (file && picture?.croppedImg) {
+      const response = await fetch(picture.croppedImg);
+      const newData = await response.blob();
+      const file = new File([newData], picture.imageName, { type: newData.type });
+
+      filesReader.readAsArrayBuffer(file);
       filesReader.onloadend = async () => {
         const binaryData = filesReader.result;
         const resp = await axios.put(url, binaryData, {

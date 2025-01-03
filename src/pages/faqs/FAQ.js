@@ -28,10 +28,6 @@ function Faq() {
   const [pageSize, setPageSize] = useState(10)
   const [item, setItem] = useState('')
   const [isDelete, setIsDelete] = useState(false)
-  const [sort, setSort] = useState({
-    sortBy: 'createdAt',
-    sortType: 'desc'
-  })
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('')
   const [isInitialized, setIsInitialized] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
@@ -46,7 +42,6 @@ function Faq() {
   // get all faq function start
   const getAllFAQ = async (data) => {
     try {
-
       if (data?.deletePage && FAQs?.length <= 1) {
         setPage(page - 1);
         setIsDelete(true);
@@ -56,9 +51,7 @@ function Faq() {
       const payload = {
         page,
         pageSize: pageSize,
-        sortKey: sort.sortBy,
         keyword: helpers.normalizeSpaces(filterData?.searchKey) || null,
-        sortType: sort.sortType,
         status: filterData?.status || null,
         startDate: helpers.getFormattedDate(filterData?.startDate),
         endDate: helpers.getFormattedDate(filterData?.endDate)
@@ -109,7 +102,7 @@ function Faq() {
   }
   useEffect(() => {
     getAllFAQ()
-  }, [page, sort, pageSize, filterData])
+  }, [page, pageSize, filterData])
 
 
 
@@ -237,8 +230,6 @@ function Faq() {
               getAllFAQ={getAllFAQ}
               handelEdit={handelEdit}
               page={page}
-              setSort={setSort}
-              sort={sort}
               manager={manager}
               paginationObj={paginationObj}
               pageSize={pageSize}

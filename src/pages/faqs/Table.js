@@ -7,11 +7,10 @@ import AuthContext from "context/AuthContext";
 import { useTranslation } from "react-i18next";
 import useToastContext from "hooks/useToastContext";
 import helpers from "../../utils/helpers";
-import OFaqTableHead from "../../components/reusable/OTableHead";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, sort, setSort, setFAQS }) => {
+const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, setFAQS }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -92,10 +91,16 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("S.NO")}
                 </th>
-                <OFaqTableHead sort={sort} setSort={setSort} name="FAQS_TITLE" fieldName="title" classTd={"justify-center "} />
-                <OFaqTableHead sort={sort} setSort={setSort} name="O_CREATED_AT" fieldName="createdAt" classTd={"justify-center"} />
-                <OFaqTableHead sort={sort} setSort={setSort} name="O_UPDATED_AT" fieldName="updatedAt" classTd={"justify-center"} />
-                <OFaqTableHead sort={sort} setSort={setSort} name="O_STATUS" fieldName="status" classTd={"justify-center"} />
+                <th scope="col" className="py-3 px-6 text-center">
+                  {t("FAQS_TITLE")}
+                </th> <th scope="col" className="py-3 px-6 text-center">
+                  {t("O_CREATED_AT")}
+                </th> <th scope="col" className="py-3 px-6 text-center">
+                  {t("O_UPDATED_AT")}
+                </th>
+                <th scope="col" className="py-3 px-6 text-center">
+                  {t("O_STATUS")}
+                </th>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("O_ACTION")}
                 </th>

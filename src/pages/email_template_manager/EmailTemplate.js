@@ -30,7 +30,6 @@ function EmailTemplate() {
   const allEmailTemplate = async () => {
     try {
       const { category, startDate, endDate, searchkey } = filterData;
-
       const payload = {
         page: 1,
         pageSize: 10,
@@ -38,7 +37,7 @@ function EmailTemplate() {
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         keyword: searchkey?.trim(),
-        sortKey: sort.sortBy,
+        sortKey: sort.sortKey,
         sortType: sort.sortType,
       };
 

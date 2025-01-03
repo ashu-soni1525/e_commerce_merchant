@@ -47,7 +47,6 @@ function NotificationManager() {
   const getAllNotifications = async () => {
     try {
       const { startDate, endDate, searchkey, sendTo } = filterData;
-
       const payload = {
         page,
         pageSize,
@@ -55,7 +54,7 @@ function NotificationManager() {
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         sendTo: sendTo ? sendTo : undefined,
         keyword: helpers.normalizeSpaces(searchkey) || null,
-        sortBy: sort.sortBy,
+        sortBy: sort.sortKey,
         sortType: sort.sortType,
       };
 
@@ -183,13 +182,9 @@ function NotificationManager() {
               </div>
             </form>
             <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} />
+            {paginationObj?.totalItems !== 0 && <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />}
 
             {categoryAdd && <NotificationAdd categoryAdd={categoryAdd} getAllNotifications={getAllNotifications} handleCategory={handleCategory} />}
-
-            <div className="flex justify-between">
-              <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
-              {paginationObj?.totalItems !== 0 && <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />}
-            </div>
           </div>
         </div>
       </div>
