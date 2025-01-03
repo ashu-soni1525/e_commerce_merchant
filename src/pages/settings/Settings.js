@@ -207,8 +207,42 @@ const Settings = () => {
               <main className="flex justify-center items-center flex-wrap grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-6"></main>
             </div>
 
+            <div className="relative z-0 mb-6 group mt-4">
+              <span className="block text-center p-2 text-sm font-bold bg-gray-100">{t("SUPPLIER_LINK_COMMISSION")}</span>
+              <div className="flex flex-wrap justify-center border border-1 border-[#E1DEDE] rounded-md p-4">
+                <div className="w-full md:w-1/2 px-2 mb-4 md:mb-0">
+                  <ReusableInputField
+                    label={t("ENTER_NO_OF_USERS")}
+                    id="supplierLinkCommissionUsers"
+                    register={register}
+                    errors={errors}
+                    manager={manager}
+                    validationRules={{
+                      required: "Number of users is required.",
+                      validate: (value) => {
+                        if (value < 0) return t("Entered number should be greater than 0.");
+                      },
+                    }}
+                  />
+                </div>
+                <div className="w-full md:w-1/2 px-2">
+                  <ReusableInputField
+                    label={t("ENTER_COMMISSION")}
+                    id="supplierLinkCommission"
+                    register={register}
+                    errors={errors}
+                    manager={manager}
+                    validationRules={{
+                      required: "Commission is required.",
+                      validate: (value) => {
+                        if (value < 0) return t("Entered number should be greater than 0.");
+                      },
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
             <div className=" p-4 rounded-md">
-              <h2 className="text-lg font-semibold mb-4">{t("GENERAL_SETTING")}</h2>
               <div className="flex gap-4 flex-nowrap overflow-x-auto">
                 <ReusableInputField label={t("VAT")} id="vat" register={register} errors={errors} manager={manager} validationRules={validationFields?.vat} />
 

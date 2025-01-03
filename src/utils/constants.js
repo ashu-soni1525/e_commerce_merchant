@@ -1,7 +1,7 @@
 import { MdEmail } from 'react-icons/md'
 import { useTranslation } from "react-i18next";
 
-import { FaTwitter, FaFacebook, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { FaTwitter, FaFacebook,  FaInstagram,  FaApple, FaGoogle } from 'react-icons/fa';
 
 export const KYCStatusArray = [
   {
@@ -65,12 +65,12 @@ export const inputFieldsLength = {
 }
 
 export const iconMapping = {
-  FaMobile : <MdEmail className="absolute left-3 top-2.5 text-gray-500" />,
   adminEmail: <MdEmail className="absolute left-3 top-2.5 text-gray-500" />,
-  adminTwitter: <FaTwitter className="absolute left-3 top-2.5 text-gray-500" />,
-  adminInstagram: <FaInstagram className="absolute left-3 top-2.5 text-gray-500" />,
-  adminLinkdin: <FaLinkedin className="absolute left-3 top-2.5 text-gray-500" />,
-  adminFacebook: <FaFacebook className="absolute left-3 top-2.5 text-gray-500" />,
+  twitterLink: <FaTwitter className="absolute left-12 top-2.5 text-gray-500" />,
+  instagramLink: <FaInstagram className="absolute left-12 top-2.5 text-gray-500" />,
+  facebookLink: <FaFacebook className="absolute left-12 top-2.5 text-gray-500" />,
+  appleLink: <FaApple className="absolute left-12 top-2.5 text-gray-500" />,
+  googleLink: <FaGoogle className="absolute left-12 top-2.5 text-gray-500" />,
 };
 
 const UseChange = ({ data }) => {

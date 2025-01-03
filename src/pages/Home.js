@@ -270,7 +270,7 @@ function Home() {
                 </span>
                 &nbsp;•&nbsp;
                 <span className="text-red-500">
-                  {dashboardDetails?.totalInActiveUsers || 0} Inactive
+                  {dashboardDetails?.totalInactiveUsers || 0} Inactive
                 </span>
                 &nbsp;•&nbsp;
                 <span className="text-blue-500">
