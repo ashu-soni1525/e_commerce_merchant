@@ -24,6 +24,7 @@ import SubCategory from "pages/sub_category_manager/SubCategory";
 import Customer from "pages/customer_manager/Customer";
 import ViewCustomer from "pages/customer_manager/ViewCustomer";
 import Product from "pages/product_manager/Product";
+import Earning from "pages/earning_manager/Earning";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -235,6 +236,15 @@ const AdminRoutes = {
       path: "/notification-list",
       element: <BellNotifications />,
       name: <UseChange data="O_NOTIFICATION" />,
+    },
+    {
+      path: "/earning-manager",
+      element: (
+        <AuthorizationRoute>
+          <Earning />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="EARNING_MANAGER" />,
     },
     {
       path: "/",

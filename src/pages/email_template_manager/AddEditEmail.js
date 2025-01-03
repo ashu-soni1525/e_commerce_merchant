@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { apiPost, apiPut } from '../../utils/apiFetch'
 import apiPath from '../../utils/apiPath'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import useToastContext from 'hooks/useToastContext'
 import { useTranslation } from 'react-i18next'
 import OInputField from 'components/reusable/OInputField'
@@ -9,13 +9,13 @@ import { preventMaxInput } from 'utils/validations'
 import FormValidation from '../../utils/formValidation'
 import OButton from 'components/reusable/OButton'
 import { Link } from 'react-router-dom'
-import ReactQuill from 'react-quill'
 import { useLocation, useNavigate } from 'react-router'
 import { FaEdit } from 'react-icons/fa'
 import helpers from 'utils/helpers'
 import { startCase } from 'lodash'
 import { IoCaretBackCircleOutline } from 'react-icons/io5'
-import ErrorMessage from 'components/ErrorMessage'
+import { v4 as uuidv4 } from 'uuid';
+import QuillEditor from './QuillEditor'
 
 export default function AddEditEmail() {
   const { t } = useTranslation()
@@ -67,62 +67,7 @@ export default function AddEditEmail() {
     setIsLoading(false)
   }
 
-  const QuillEditor = ({
-    name,
-    controlField,
-    defaultValue,
-    placeholder,
-    readOnly
-  }) => {
-    return (
-      <div className='md:py-4 sm:px-2 sm:py-3 md:px-7 px-2'>
-        <Controller
-          name={name}
-          control={controlField}
-          defaultValue={defaultValue}
-          rules={{
-            required:t("CONTENT_IS_REQUIRED"),
-            validate: (value) => {
-              const strippedContent = value.replace(/<[^>]*>?/gm, '').trim(); // Remove HTML tags and trim whitespace
-            return strippedContent.length > 0 || t("CONTENT_IS_REQUIRED");
-            }
-          }}
-          render={({ field }) => (
-            <>
-              <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>
-                {name === 'description' ? 'Content' : 'Keyword'}
-                {name === 'description' && (
-                  <span className='text-red-500'>*</span>
-                )}
-              </label>
-              <ReactQuill
-                modules={{
-                  toolbar: [
-                    [{ header: '1' }, { header: '2' }, { font: [] }],
-                    [{ size: [] }],
-                    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-                    [
-                      { list: 'ordered' },
-                      { list: 'bullet' },
-                      { indent: '-1' },
-                      { indent: '+1' }
-                    ],
-                    ['link', 'image', 'video'],
-                    ['clean']
-                  ]
-                }}
-                theme='snow'
-                placeholder={placeholder}
-                {...field}
-                readOnly={readOnly}
-              />
-              <ErrorMessage message={errors?.[name]?.message} />
-            </>
-          )}
-        />
-      </div>
-    )
-  }
+
   let labelName = location?.pathname === '/email-manager/edit' ? 'Edit' : 'Add'
   let submitButton = isLoading ? (
     <div className='spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150'>
@@ -193,8 +138,9 @@ export default function AddEditEmail() {
           defaultValue={editItem?.description}
           placeholder='Write something...'
           readOnly={type === 'view'}
+          t={t}
+          errors={errors}
         />
-
         {helpers.ternaryCondition(editItem?.keywordList?.length, <div className="md:py-5 sm:px-2 sm:py-3 md:px-7 px-2">
           <div className="">
             <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"></label>
@@ -202,7 +148,7 @@ export default function AddEditEmail() {
             <div className="grid grid-cols-3 gap-5 mt-3">
               {editItem?.keywordList?.map((info, i) => {
                 return (
-                  <div className="bg-gray-200 border  w-full cursor-pointer rounded-sm w-1/2 grid grid-cols-12 bg-white  p-3 gap-2 items-center" key={i}>
+                  <div className="bg-gray-200 border  w-full cursor-pointer rounded-sm w-1/2 grid grid-cols-12 bg-white  p-3 gap-2 items-center" key={uuidv4()}>
                     <div className="col-span-11">
                       <p className="text-black-600 font-semibold">{helpers.orOperator(info?.title, 'N/A')}</p>
                       <p className="text-sm text-gray-800 font-light">{helpers.orOperator(startCase(info?.description), 'N/A')}</p>

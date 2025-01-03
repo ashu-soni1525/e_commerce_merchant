@@ -18,6 +18,7 @@ import { FaCircleArrowLeft } from "react-icons/fa6";
 import { FaEdit } from "react-icons/fa";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { IoCaretBackCircleOutline } from "react-icons/io5";
+import { v4 as uuidv4 } from 'uuid';
 
 const { startCase, capitalize } = require("lodash");
 
@@ -219,7 +220,7 @@ const SubAdd = () => {
         <div className="">
           <div className="">
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              <div className="px-2">{renderInputField(true, "firstName", t("O_FIRST_NAME"), 15, formValidation["subAdminName"], item?.type === "view", t("ENTER_FIRST_NAME"))}</div>
+              <div className="px-2">{renderInputField(true, "firstName", t("O_FIRST_NAME"), 15, formValidation["firstName"], item?.type === "view", t("ENTER_FIRST_NAME"))}</div>
               <div className="px-2">{renderInputField(false, "lastName", t("O_LAST_NAME"), 15, formValidation["subAdminLastName"], item?.type === "view", t("ENTER_LAST_NAME"))}</div>
 
               <div className="px-2">{renderInputField(false, "email", t("O_EMAIL_ID"), 50, formValidation["email"], item?.type === "view" || item?.type === "edit", t("ENTER_EMAIL_ID"))}</div>
@@ -308,7 +309,7 @@ const SubAdd = () => {
                 </thead>
                 <tbody>
                   {permissionJons?.map((data, i) => (
-                    <tr key={i} className="bg-white border-b  dark:bg-gray-800 dark:border-gray-700">
+                    <tr key={uuidv4()} className="bg-white border-b  dark:bg-gray-800 dark:border-gray-700">
                       <td className="py-2 px-4 border-r dark:border-[#ffffff38] ">{helpers.ternaryCondition(data.manager === "FAQ", "FAQ", capitalize(startCase(data.manager)))}</td>
                       <td className="py-2 px-4 border-r dark:border-[#ffffff38] ">
                         {helpers.andOperator(data?.shownView, <input type="checkbox" name={data?.manager} id="view" checked={data.view} onChange={onChange} disabled={item?.type === "view"} />)}

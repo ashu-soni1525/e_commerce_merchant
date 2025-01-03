@@ -1,8 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { isEmpty } from "lodash";
-import helpers from "../../utils/helpers";
 import ORatingTableHead from "components/reusable/OTableHead";
+import { v4 as uuidv4 } from 'uuid';
 
 const RatingTable = ({ rating, page, sort, setSort }) => {
   const { t } = useTranslation();
@@ -25,7 +25,7 @@ const RatingTable = ({ rating, page, sort, setSort }) => {
           </thead>
           <tbody>
             {rating?.map((item, i) => (
-              <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 {" "}
                 <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}

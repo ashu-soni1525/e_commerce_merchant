@@ -244,6 +244,16 @@ const FormValidation = () => {
         whiteSpace: (value) => (value.trim() ? true : t("WHITE_SPACES_NOT_ALLOWED")),
       },
     },
+    linkValidation: {
+      validate: {
+        isValidLink: (value) => {
+          if (!value) return true; // Skip validation if the field is empty
+          const urlPattern = /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+(com|in)(\/[^\s]*)?$/;
+          const noMiddleOrLeadingSpaces = /^[^\s]+(\s*)$/;
+          return (urlPattern.test(value) && noMiddleOrLeadingSpaces.test(value)) || t("PLEASE_ENTER_VALID_LINK");
+        },
+      },
+    }    
   };
 };
 

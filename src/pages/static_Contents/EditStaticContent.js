@@ -33,21 +33,6 @@ const EditStaticContent = () => {
   const [loading, setLoading] = useState(false);
   const { updatePageName } = useContext(AuthContext);
 
-  // const modules = {
-  //   toolbar: [
-  //     [{ size: [] }],
-  //     [{ font: [] }],
-  //     [{ align: ["right", "center", "justify"] }],
-  //     [{ header: [1, 2, 3, 4, 5, 6, false] }],
-  //     ["bold", "italic", "underline", "strike", "blockquote"],
-  //     [{ list: "ordered" }, { list: "bullet" }],
-  //     ["link", "image"],
-  //     [{ color: ["red", "#785412"] }],
-  //     [{ background: ["red", "#785412"] }],
-  //   ],
-  // };
-  // const formats = ["header", "bold", "italic", "underline", "strike", "blockquote", "list", "bullet", "link", "color", "align", "size", "font"];
-
   // edit static content function start
   const onSubmit = async (data) => {
     console.log("data", data);

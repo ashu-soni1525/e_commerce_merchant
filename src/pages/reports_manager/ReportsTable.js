@@ -4,6 +4,7 @@ import helpers from '../../utils/helpers'
 import QRCodeGenerator from 'components/QRCodeGenerator'
 import { useState } from 'react'
 import ViewImage from './ViewImage'
+import { v4 as uuidv4 } from 'uuid';
 
 const ReportsTable = ({ users, page, userType, pageSize }) => {
   const { t } = useTranslation()
@@ -67,7 +68,7 @@ const ReportsTable = ({ users, page, userType, pageSize }) => {
             {users?.length > 0 &&
               users?.map((item, i) => (
                 <tr
-                  key={i}
+                  key={uuidv4()}
                   className='bg-white border-b dark:bg-gray-800 dark:border-[#ffffff38]'
                 >
                   <th

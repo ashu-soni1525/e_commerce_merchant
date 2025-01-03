@@ -9,6 +9,8 @@ import helper from 'utils/helpers'
 import dayjs from 'dayjs'
 import PageSizeList from 'components/PageSizeList'
 import ONotificationTableHead from '../../components/reusable/OTableHead'
+import { v4 as uuidv4 } from 'uuid';
+
 const BellNotifications = () => {
   const { updatePageName, logoutUser } = useContext(AuthContext)
   const { t } = useTranslation()
@@ -102,7 +104,7 @@ const BellNotifications = () => {
               {users &&
                 users?.map((item, i) => (
                   <tr
-                    key={i}
+                    key={uuidv4()}
                     className='even:bg-gray-50 odd:bg-white bg-white border-b dark:bg-gray-800 dark:border-gray-700'
                   >
                     <th

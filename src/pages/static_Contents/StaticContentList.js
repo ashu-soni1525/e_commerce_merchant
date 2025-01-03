@@ -4,9 +4,9 @@ import dayjs from "dayjs";
 import { useContext, useEffect } from "react";
 import { isEmpty } from "lodash";
 import AuthContext from "context/AuthContext";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import OStaticTableHead from "../../components/reusable/OTableHead";
-import helpers from "utils/helpers";
+import { v4 as uuidv4 } from 'uuid';
 
 const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manager }) => {
   const { t } = useTranslation();
@@ -37,7 +37,7 @@ const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manag
             <tbody>
               {countryList.map((item, i) => {
                 return (
-                  <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                  <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                     <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white">
                       {i + 1 + 10 * (page - 1)}
                     </th>

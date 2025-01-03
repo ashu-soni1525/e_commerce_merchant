@@ -199,7 +199,6 @@ const ProductAdd = ({ getProducts, handleCategory, selectedItem, setSelectedItem
       const images = await downloadFileAndSaveInState(selectedItem?.images);
       setValue("images", images);
     }
-    return;
   };
 
   useEffect(() => {

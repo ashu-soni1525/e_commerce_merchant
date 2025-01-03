@@ -6,6 +6,7 @@ import { isEmpty, startCase } from "lodash";
 import { useNavigate } from "react-router-dom";
 import helpers from "../../utils/helpers";
 import OSubadminTableHead from "../../components/reusable/OTableHead"; 
+import { v4 as uuidv4 } from 'uuid';
 
 const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, pageSize }) => {
   const { t } = useTranslation();
@@ -56,7 +57,7 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
           </thead>
           <tbody>
             {subAdmin?.map((item, i) => (
-              <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white">
                   {i + 1 + pageSize * (page - 1)}
                 </th>

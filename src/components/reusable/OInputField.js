@@ -3,6 +3,7 @@ import { capitalize } from 'lodash'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import helpers from 'utils/helpers'
+import { v4 as uuidv4 } from 'uuid';
 
 const OInputField = props => {
   const {
@@ -103,7 +104,7 @@ const OInputField = props => {
             > 
               <option value={""}>{t("SELECT")}{" "}{capitalize(name)}</option>
               {selectOptions?.map(item => (
-                <option value={item}>{item}</option>
+               <option key={uuidv4()} value={item}>{item}</option>
               ))}
             </select>
             {helpers.andOperator(inputLabel,

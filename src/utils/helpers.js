@@ -114,12 +114,6 @@ const helpers = {
     }
     return type;
   },
-  isInputNumber: (event) => {
-    const char = String.fromCharCode(event.which);
-    if (!/[0-9]/.test(char)) {
-      event.preventDefault();
-    }
-  },
 
   alertFunction: (title, item, changeFunction, deleteIcon, note) => {
     MySwal.fire({
@@ -271,6 +265,26 @@ const helpers = {
       currency: "INR",
       currencyDisplay: "symbol",
     });
+  },
+  formattedAmountEURO: (value) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "EUR",
+    }).format(value);
+  },
+  formattedAmountDynamic: (value, currency) => {
+    if (currency === "GBP") {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "GBP",
+      }).format(value);
+    } else if (currency === "EUR") {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "EUR",
+      }).format(value);
+    }
+    return "";
   },
   formateNull: (text) => {
     let result = "";

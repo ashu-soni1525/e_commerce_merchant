@@ -11,6 +11,7 @@ import OTableHead from "components/reusable/OTableHead";
 import RatingManager from "pages/rating_supplier/Rating";
 import { Rating } from "@mui/material";
 import OImage from "components/reusable/OImage";
+import { v4 as uuidv4 } from 'uuid';
 
 const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowModal, setImageShowModal, setSelectedItem, setType, manager }) => {
   const { t } = useTranslation();
@@ -76,7 +77,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
           <tbody>
             {products?.map((item, i) => (
               <>
-                <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                   {" "}
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
