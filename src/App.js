@@ -7,6 +7,7 @@ import { ToastContextProvider } from "./context/ToastContext";
 import CombineRoutes from "routes/CombineRoutes";
 import "react-phone-input-2/lib/style.css";
 import { StrictMode } from "react";
+//run build for test
 function App() {
   return (
     <StrictMode>
