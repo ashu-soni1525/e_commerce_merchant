@@ -5,7 +5,6 @@ import { useContext, useEffect } from "react";
 import { isEmpty } from "lodash";
 import AuthContext from "context/AuthContext";
 import { NavLink } from "react-router-dom";
-import OStaticTableHead from "../../components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
 const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manager }) => {
@@ -26,9 +25,11 @@ const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manag
                 <th scope="col" className="py-3 px-6">
                   {t("S.NO")}
                 </th>
-
-                <OStaticTableHead sort={sort} setSort={setSort} name="Title" fieldName="title" />
-                <OStaticTableHead sort={sort} setSort={setSort} name="O_UPDATED_AT" fieldName="updatedAt" />
+                <th scope="col" className="py-3 px-6">
+                  {t("Title")}
+                </th>   <th scope="col" className="py-3 px-6">
+                  {t("O_UPDATED_AT")}
+                </th>
                 <th scope="col" className="py-3 px-6 text-center  ">
                   {t("O_ACTION")}
                 </th>

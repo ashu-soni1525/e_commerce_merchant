@@ -7,7 +7,6 @@ import AuthContext from "context/AuthContext";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import NotificationAdd from "./NotificationAdd";
-import PageSizeList from "components/PageSizeList";
 import helpers from "utils/helpers";
 import OSearch from "components/reusable/OSearch";
 import { BiReset } from "react-icons/bi";
@@ -47,7 +46,6 @@ function NotificationManager() {
   const getAllNotifications = async () => {
     try {
       const { startDate, endDate, searchkey, sendTo } = filterData;
-
       const payload = {
         page,
         pageSize,
@@ -55,7 +53,7 @@ function NotificationManager() {
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         sendTo: sendTo ? sendTo : undefined,
         keyword: helpers.normalizeSpaces(searchkey) || null,
-        sortBy: sort.sortBy,
+        sortBy: sort.sortKey,
         sortType: sort.sortType,
       };
 
@@ -127,11 +125,6 @@ function NotificationManager() {
     setPage(1);
   };
 
-  const dynamicPage = (e) => {
-    setPage(1);
-    setPageSize(e.target.value);
-  };
-
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-slate-900">
@@ -182,14 +175,10 @@ function NotificationManager() {
                 </div>
               </div>
             </form>
-            <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} />
+            <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} setPageSize= {setPageSize} />
+            {paginationObj?.totalItems !== 0 && <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />}
 
             {categoryAdd && <NotificationAdd categoryAdd={categoryAdd} getAllNotifications={getAllNotifications} handleCategory={handleCategory} />}
-
-            <div className="flex justify-between">
-              <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
-              {paginationObj?.totalItems !== 0 && <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />}
-            </div>
           </div>
         </div>
       </div>

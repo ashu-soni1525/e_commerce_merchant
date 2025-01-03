@@ -24,7 +24,8 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
               <ONotificationTableHead sort={sort} setSort={setSort} name="O_CREATED_AT" fieldName="createdAt" classTd={"justify-center"} />
               <ONotificationTableHead sort={sort} setSort={setSort} name="O_MESSAGE" fieldName="description" classTd={"justify-center"} />
               <ONotificationTableHead sort={sort} setSort={setSort} name="TYPE" fieldName="userData.firstName" classTd={"justify-center"} />
-              <ONotificationTableHead name="O_ACTION" fieldName="userData.firstName" classTd={"justify-center"} />
+              {/* <ONotificationTableHead name="O_ACTION" fieldName="userData.firstName" classTd={"justify-center"} /> */}
+              <th className="py-3 px-6 text-center"> {t("O_ACTION")}</th>
             </tr>
           </thead>
           <tbody>

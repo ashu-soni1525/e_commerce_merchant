@@ -46,10 +46,8 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
               <th scope="col" className="py-3 px-6 text-center">
                 {t("ROLE_ASSIGNED")}
               </th>
-              <th scope="col" className="py-3 px-6">
-                {t("O_CREATED_AT")}
-              </th>
-              {(manager?.add || manager?.edit || user?.role === "admin") && <OSubadminTableHead sort={sort} setSort={setSort} name="O_STATUS" fieldName="status" />}
+              <OSubadminTableHead name="O_CREATED_AT" sort={sort} setSort={setSort} fieldName="createdAt" />
+              {(manager?.add || manager?.edit || user?.role === "admin") && <th className = "py-3 px-6 text-center"> {t("O_STATUS")}</th> }
               <th scope="col" className="py-3 px-6 text-center">
                 {t("O_ACTION")}
               </th>
