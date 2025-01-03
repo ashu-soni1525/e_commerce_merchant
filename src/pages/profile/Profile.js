@@ -137,9 +137,10 @@ const Profile = () => {
         imageReader.readAsArrayBuffer(file);
         imageReader.onloadend = async () => {
           const binaryData = imageReader.result;
+          const contentType = file.type;
           const resp = await axios.put(url, binaryData, {
             headers: {
-              "Content-Type": "application/octet-stream",
+              "Content-Type": contentType ? contentType : "application/octet-stream",
             },
           });
           if (resp?.status === 200) {
