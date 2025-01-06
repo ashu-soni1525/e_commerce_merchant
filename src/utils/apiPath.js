@@ -69,6 +69,8 @@ const apiPath = Object.freeze({
   subCategoryList: "/v1/admin/product/sub-category-list",
   reOrderCategory: "/v1/admin/category/re-order",
   earningList: "/v1/admin/earning",
+  subscriptionAdd: "/v1/admin/subscription",
+  subscriptionList: "/v1/admin/subscription",
 });
 
 export default apiPath;

@@ -117,9 +117,6 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                   height={20}
                                   alt="category"
                                   className="aspect-square rounded-md object-cover w-full h-full"
-                                  onError={(e) => {
-                                    e.target.src = "/images/no-image.jpg";
-                                  }}
                                   onClick={() => {
                                     setSelectedItem(item);
                                     setImageShowModal(true);
