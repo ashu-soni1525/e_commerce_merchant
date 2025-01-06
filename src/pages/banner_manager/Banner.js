@@ -16,15 +16,16 @@ function Banner() {
   const { t } = useTranslation();
   const { user, updatePageName } = useContext(AuthContext);
   const [addShowModal, setADDShowModal] = useState(false);
-  const [imageShowModal, setImageShowModal] = useState(false);
-  const manager = user?.permission?.find((e) => e.manager === "banner-manager") ?? {};
+  const manager =
+    user?.permission?.find((e) => e.manager === "banner-manager") ?? {};
   const [categories, setCategory] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
+  const [imageShowModal, setImageShowModal] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
   const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedItem, setSelectedItem] = useState({});
-  const [isInitialized, setIsInitialized] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
@@ -49,10 +50,16 @@ function Banner() {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData;
 
-      if ((data?.deletePage && categories?.length >= 1) || (isFilter && categories && data?.statusChange && categories?.length >= 1)) {
+      if (
+        (data?.deletePage && categories?.length >= 1) ||
+        (isFilter &&
+          categories &&
+          data?.statusChange &&
+          categories?.length >= 1)
+      ) {
+        setPaginationObj({ ...paginationObj, page: page - 1 });
         setPage(page - 1);
         setIsDelete(true);
-        setPaginationObj({ ...paginationObj, page: page - 1 });
       } else {
         setIsDelete(false);
       }
@@ -60,12 +67,12 @@ function Banner() {
       const payload = {
         page,
         pageSize: pageSize,
-        status: category,
-        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
-        endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        status: category,
+        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
+        endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
       };
 
       const path = apiPath.banner;
@@ -94,10 +101,6 @@ function Banner() {
     setPage(newPage);
   };
 
-  useEffect(() => {
-    getAllBanners();
-  }, [filterData, page, sort]);
-
   const handleReset = () => {
     setSearchTerm("");
     setFilterData({
@@ -111,6 +114,19 @@ function Banner() {
     setPage(1);
   };
 
+  useEffect(() => {
+    getAllBanners();
+  }, [filterData, page, sort]);
+
+  const statusPage = (e) => {
+    setPage(1);
+    setFilterData({
+      ...filterData,
+      isReset: false,
+      category: e.target.value,
+      isFilter: true,
+    });
+  };
   const handleDateChange = (start, end) => {
     setPage(1);
     setFilterData({
@@ -121,15 +137,7 @@ function Banner() {
       isFilter: true,
     });
   };
-  const statusPage = (e) => {
-    setPage(1);
-    setFilterData({
-      ...filterData,
-      isReset: false,
-      category: e.target.value,
-      isFilter: true,
-    });
-  };
+
   useEffect(() => {
     if (!isInitialized) {
       setIsInitialized(true);
@@ -145,6 +153,10 @@ function Banner() {
   }, [debouncedSearchTerm]);
 
   useEffect(() => {
+    updatePageName(t("BANNER_MANAGER"));
+  }, []);
+
+  useEffect(() => {
     const timeoutId = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm.trim());
     }, 500);
@@ -153,32 +165,34 @@ function Banner() {
     };
   }, [searchTerm]);
 
-
-  useEffect(() => {
-    updatePageName(t("BANNER_MANAGER"));
-  }, []);
-
-
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800">
+          <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
             {/* filter section */}
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
+                <div className="flex  lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
-                    <OSearch searchTerm={searchTerm} placeholder={t("SEARCH_BY_TITLE")} setSearchTerm={setSearchTerm} />
+                    <OSearch
+                      searchTerm={searchTerm}
+                      placeholder={t("SEARCH_BY_TITLE")}
+                      setSearchTerm={setSearchTerm}
+                    />
                   </div>
-                  <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
+                  <ODateRangePicker
+                    handleDateChange={handleDateChange}
+                    isReset={filterData?.isReset}
+                    setIsReset={setFilterData}
+                  />
                   <div className="flex items-center  ml-3 mb-3">
                     <select
                       id=""
-                      type="text "
-                      name="category"
                       className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       placeholder=" "
+                      type="text "
+                      name="category"
                       onChange={(e) => statusPage(e)}
                       value={filterData?.category}
                     >
@@ -189,14 +203,22 @@ function Banner() {
                       <option value="inactive">{t("O_INACTIVE")}</option>
                     </select>
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button
+                    title={t("O_RESET")}
+                    type="button"
+                    onClick={handleReset}
+                    className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                  >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                 </div>
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">
+                <label
+                  htmlFor="default-search"
+                  className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
+                >
                   {t("O_SEARCH")}
                 </label>
                 <div className="flex">
@@ -204,7 +226,7 @@ function Banner() {
                     <button
                       title={t("ADD_BANNER")}
                       type="button"
-                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");
@@ -230,12 +252,33 @@ function Banner() {
               setImageShowModal={setImageShowModal}
               manager={manager}
             />
-            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            {paginationObj?.totalItems ? (
+              <Pagination
+                handlePageClick={handlePageClick}
+                options={paginationObj}
+                isDelete={isDelete}
+                page={page}
+              />
+            ) : null}
           </div>
         </div>
       </div>
-      {addShowModal && <CategoryAdd allCountry={getAllBanners} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
-      {imageShowModal && <CategoryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
+      {addShowModal && (
+        <CategoryAdd
+          allCountry={getAllBanners}
+          handleCategory={setADDShowModal}
+          selectedItem={selectedItem}
+          setSelectedItem={setSelectedItem}
+          type={type}
+        />
+      )}
+      {imageShowModal && (
+        <CategoryImageModal
+          selectedItem={selectedItem}
+          setSelectedItem={setSelectedItem}
+          closeImageModal={setImageShowModal}
+        />
+      )}
     </div>
   );
 }

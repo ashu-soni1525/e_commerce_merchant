@@ -14,6 +14,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
+  const [firstId, setFirstId] = useState();
 
   const handelStatusChange = async (item) => {
     try {
@@ -29,6 +30,19 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
     } catch (error) {
       console.error("error in get all category list==>>>>", error.message);
     }
+  };
+
+  const onDragEnd = (result) => {
+    if (!result.destination) return;
+
+    const updatedItems = [...country];
+    const [movedItem] = updatedItems.splice(result.source.index, 1);
+    updatedItems.splice(result.destination.index, 0, movedItem);
+    const updatedSequence = updatedItems.map((element, index) => {
+      return { ...element, sequence: index + 1 };
+    });
+    setCategory(updatedSequence);
+    sequenceSort(updatedSequence);
   };
   const sequenceSort = async (payload) => {
     const sequence = payload?.map((element) => {
@@ -52,19 +66,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
     }
   };
 
-  const onDragEnd = (result) => {
-    if (!result.destination) return;
 
-    const updatedItems = [...country];
-    const [movedItem] = updatedItems.splice(result.source.index, 1);
-    updatedItems.splice(result.destination.index, 0, movedItem);
-    const updatedSequence = updatedItems.map((element, index) => {
-      return { ...element, sequence: index + 1 };
-    });
-    setCategory(updatedSequence);
-    sequenceSort(updatedSequence);
-  };
-  const [firstId, setFirstId] = useState();
   useEffect(() => {
     if (country?.length > 0) {
       setFirstId(country[0]?.id);
@@ -75,8 +77,8 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
         <DragDropContext onDragEnd={onDragEnd}>
-          <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+          <table className="dark:text-gray-400 w-full text-xs  text-[#A5A5A5] text-left ">
+            <thead className="text-xs text-gray-900 border  bg-[#E1E6EE] dark:bg-gray-700 border-[#E1E6EE] dark:text-gray-400">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -116,7 +118,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                   width={20}
                                   height={20}
                                   alt="category"
-                                  className="aspect-square rounded-md object-cover w-full h-full"
+                                  className="aspect-square object-cover w-full h-full rounded-md"
                                   onClick={() => {
                                     setSelectedItem(item);
                                     setImageShowModal(true);
@@ -131,7 +133,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                           </td>
                           <td className="py-2 px-4 border-r text-center">
                             <label
-                              className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`inline-flex relative cursor-pointer items-center  ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
