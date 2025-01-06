@@ -27,6 +27,7 @@ import Product from "pages/product_manager/Product";
 import Earning from "pages/earning_manager/Earning";
 import SubscriptionManager from "pages/subscription/Subscription_manager";
 import SubscriptionAdd from "pages/subscription/SubscriptionAdd";
+import Banner from "pages/banner_manager/Banner";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -280,6 +281,15 @@ const AdminRoutes = {
       element: (
         <AuthorizationRoute>
           <SubscriptionAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
+    },
+    {
+      path: "/banner-manager",
+      element: (
+        <AuthorizationRoute>
+          <Banner />
         </AuthorizationRoute>
       ),
       name: <UseChange data="SUBSCRIPTION_MANAGER" />,

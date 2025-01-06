@@ -10,6 +10,7 @@ import Earning from "../../assets/images/earning_manager.png";
 import notificationManager from "../../assets/images/Notification-manager.svg";
 import manageStaticContents from "../../assets/images/manage-static-contents.svg";
 import subscriptionManager from "../../assets/images/reward-withdrawal-request.svg";
+import bannerManager from "../../assets/images/report-manager.svg";
 import globalSettings from "../../assets/images/global-settings.svg";
 import faqs from "../../assets/images/faqs.svg";
 import emailManager from "../../assets/images/email-manager.svg";
@@ -110,6 +111,7 @@ const Sidebar = () => {
           <SidebarNavItem permission="notification_manager" path="/notification_manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
           <SidebarNavItem permission="static_page_management" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
           <SidebarNavItem permission="subscription_management" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
+          <SidebarNavItem permission="banner_management" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
           <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
           <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
           <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo">

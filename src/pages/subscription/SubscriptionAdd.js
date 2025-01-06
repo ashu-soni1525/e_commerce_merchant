@@ -72,6 +72,24 @@ const SubscriptionAddEdit = () => {
     }
   };
 
+  let buttonContent;
+  if (loader) {
+    buttonContent = t("PROCESSING");
+  } else if (isEdit) {
+    buttonContent = (
+      <>
+        <FaEdit size={16} /> {t("EDIT")}
+      </>
+    );
+  } else {
+    buttonContent = (
+      <>
+        <IoIosAddCircleOutline size={18} /> {t("ADD")}
+      </>
+    );
+  }
+
+
   return (
     <>
       <div className="relative p-6 flex-auto">
@@ -192,26 +210,15 @@ const SubscriptionAddEdit = () => {
             >
               <IoCaretBackCircleOutline size={18} /> {t("BACK")}
             </button>
-            {
-              !isView && (
-                <button
-                  className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 ease-linear transition-all duration-150"
-                  type="submit"
-                  disabled={loader}
-                >
-                  {loader
-                    ? t("PROCESSING")
-                    : isEdit
-                      ? <>
-                        <FaEdit size={16} /> {t("EDIT")}
-                      </>
-                      : <>
-                        <IoIosAddCircleOutline size={18} /> {t("ADD")}
-                      </>
-                  }
-                </button>
-              )
-            }
+            {!isView && (
+              <button
+                className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 ease-linear transition-all duration-150"
+                type="submit"
+                disabled={loader}
+              >
+                {buttonContent}
+              </button>
+            )}
 
           </div>
         </form>
