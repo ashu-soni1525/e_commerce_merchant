@@ -12,8 +12,9 @@ import movePng from "../../assets/images/move.png";
 
 const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
   const { t } = useTranslation();
-  const { user } = useContext(AuthContext);
   const notification = useToastContext();
+
+  const { user } = useContext(AuthContext);
 
   const handelStatusChange = async (item) => {
     try {
@@ -34,8 +35,8 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
     const sequence = payload?.map((element) => {
       return {
         _id: element._id,
-        sequence: element?.sequence,
         title: element?.title,
+        sequence: element?.sequence,
       };
     });
 
@@ -61,8 +62,8 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
     const updatedSequence = updatedItems.map((element, index) => {
       return { ...element, sequence: index + 1 };
     });
-    setCategory(updatedSequence);
     sequenceSort(updatedSequence);
+    setCategory(updatedSequence);
   };
   const [firstId, setFirstId] = useState();
   useEffect(() => {
@@ -73,10 +74,10 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
 
   return (
     <div className="p-3">
-      <div className="overflow-x-auto rounded-lg border relative">
+      <div className="overflow-x-auto relative rounded-lg border">
         <DragDropContext onDragEnd={onDragEnd}>
           <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -101,7 +102,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                   {country?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
@@ -116,7 +117,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                   width={20}
                                   height={20}
                                   alt="category"
-                                  className="aspect-square rounded-md object-cover w-full h-full"
+                                  className="aspect-square rounded-md w-full object-cover h-full"
                                   onClick={() => {
                                     setSelectedItem(item);
                                     setImageShowModal(true);
@@ -130,7 +131,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                           </td>
                           <td className="py-2 px-4 border-r text-center">
                             <label
-                              className={`inline-flex relative items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`inline-flex relative cursor-pointer items-center ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
@@ -162,8 +163,8 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                   <li
                                     onClick={() => {
                                       setType("edit");
-                                      setADDShowModal(true);
                                       setSelectedItem(item);
+                                      setADDShowModal(true);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent "
                                   >
@@ -176,8 +177,8 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                 {(manager?.view || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
-                                      setType("view");
                                       setSelectedItem(item);
+                                      setType("view");
                                       setADDShowModal(true);
                                     }}
                                     className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
@@ -196,7 +197,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                     </Draggable>
                   ))}
                   {isEmpty(country) ? (
-                    <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center  border-b w-full ">
+                    <tr className="bg-whitedark:bg-gray-800 text-center dark:border-gray-700  border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

@@ -166,14 +166,14 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                   <li
                                     onClick={() => {
                                       setType("edit");
-                                      setADDShowModal(true);
                                       setSelectedItem(item);
+                                      setADDShowModal(true);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent "
                                   >
                                     <a>
                                       {" "}
-                                      <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
+                                      <AiFillEdit className=" text-slate-600 h-5 w-5 cursor-pointer " />
                                     </a>
                                   </li>
                                 )}
@@ -181,10 +181,10 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                   <li
                                     onClick={() => {
                                       setType("view");
-                                      setSelectedItem(item);
                                       setADDShowModal(true);
+                                      setSelectedItem(item);
                                     }}
-                                    className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                                    className="px-4 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
                                   >
                                     <a>
                                       {" "}
@@ -200,7 +200,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                     </Draggable>
                   ))}
                   {isEmpty(country) ? (
-                    <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center  border-b w-full ">
+                    <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

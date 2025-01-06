@@ -20,10 +20,10 @@ function SubscriptionManager() {
   const notification = useToastContext();
   const { user, updatePageName } = useContext(AuthContext);
   const manager = user?.permission?.find((e) => e.manager === "subscription_manager") ?? {};
-  const [listData, setListData] = useState();
-  const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [isDelete] = useState(false);
+  const [listData, setListData] = useState();
+  const [page, setPage] = useState(1);
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -36,9 +36,10 @@ function SubscriptionManager() {
     category: "",
     searchKey: "",
     startDate: "",
-    endDate: "",
     isReset: false,
     isFilter: false,
+    endDate: "",
+
   });
   const [sort, setSort] = useState({
     sortKey: "createdAt",
@@ -53,11 +54,12 @@ function SubscriptionManager() {
         page,
         pageSize: pageSize,
         status: category,
-        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
-        endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         keyword: helpers.normalizeSpaces(searchKey) || null,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
+        endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
+      
       };
 
       const path = apiPath.subscriptionList;
@@ -68,9 +70,10 @@ function SubscriptionManager() {
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
-        pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
         totalItems: resultStatus ? response.totalDocs : null,
+        pageCount: resultStatus ? response.totalPages : null,
+      
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -119,23 +122,25 @@ function SubscriptionManager() {
     setFilterData({
       category: "",
       startDate: "",
-      searchKey: "",
-      endDate: "",
       isReset: true,
       isFilter: false,
+      searchKey: "",
+      endDate: "",
     });
     setPage(1);
-    setSearchTerm("");
     setPageSize(10);
+    setSearchTerm("");
+
   };
 
   const handleDateChange = (start, end) => {
     setPage(1);
     setFilterData({
       ...filterData,
+      isFilter: true,
       startDate: start,
       endDate: end,
-      isFilter: true,
+    
     });
   };
 
@@ -146,18 +151,17 @@ function SubscriptionManager() {
       setFilterData({
         ...filterData,
         isReset: false,
-        searchKey: debouncedSearchTerm || "",
         isFilter: !!debouncedSearchTerm,
+        searchKey: debouncedSearchTerm || "",
       });
       setPage(1);
     }
   }, [debouncedSearchTerm]);
 
-  const adminStatusPage = (e) => {
-    setPage(1);
-    setFilterData({ ...filterData, category: e.target.value, isFilter: true });
-  };
-
+ 
+  useEffect(() => {
+    updatePageName(t("SUBSCRIPTION_MANAGER"));
+  }, []);
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
@@ -166,24 +170,28 @@ function SubscriptionManager() {
       clearTimeout(timeoutId);
     };
   }, [searchTerm]);
-  useEffect(() => {
-    updatePageName(t("SUBSCRIPTION_MANAGER"));
-  }, []);
+
+  const adminStatusPage = (e) => {
+    setPage(1);
+    setFilterData({ ...filterData, category: e.target.value, isFilter: true });
+  };
+
+
 
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-slate-900">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]">
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3">
-              <div className="col-span-2 flex flex-wrap  items-center">
+          <div className=" border bg-white border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]">
+            <form className="border-b border-b-[#E3E3E3] px-4 py-3 2xl:flex gap-2 ">
+              <div className="flex flex-wrap  items-center col-span-2">
                 <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
-                  <div className="relative flex items-center mb-3">
+                  <div className="relative items-center flex mb-3">
                     <OSearch
                       searchTerm={searchTerm}
                       setSearchTerm={setSearchTerm}
                       placeholder={t("SEARCH_NAME")}
-                      inputClass="block w-full p-2 outline-none text-sm text-gray-900 2xl:min-w-[350px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      inputClass="block w-full p-2 text-sm text-gray-900 2xl:min-w-[350px]  outline-none  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                     />
                   </div>
 
@@ -193,8 +201,8 @@ function SubscriptionManager() {
                       <select
                         id="countries"
                         type=" password"
+                        className="block p-2 w-full text-sm text-[#A5A5A5]  border-2 rounded-lg bg-transparent border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                         name="floating_password"
-                        className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                         placeholder=" "
                         value={filterData?.category}
                         onChange={(e) => adminStatusPage(e)}
@@ -214,12 +222,12 @@ function SubscriptionManager() {
                   </button>
                 </div>
               </div>
-              <div className="flex items-center justify-end px-4 ms-auto mb-3">
+              <div className="flex items-center px-4 justify-end ms-auto mb-3">
                 {(manager?.add || user?.role === "admin") && (
                   <button
                     title={t("ADD_SUBSCRIPTION")}
                     type="button"
-                    className="bg-gradientTo flex text-sm px-4 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap"
+                    className="bg-gradientTo  text-sm px-4 ml-3 py-2 flex rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap"
                     onClick={() => navigate("/subscription-manager/add")}
                   >
                     <IoIosAdd size={20} />
