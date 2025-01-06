@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useLocation } from "react-router-dom";
-import { apiPost, apiPut } from "../../utils/apiFetch";
+import { apiPost} from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import AuthContext from "context/AuthContext";
 import OInputField from "components/reusable/OInputField";
@@ -22,7 +22,6 @@ const SubscriptionAddEdit = () => {
   const subscription = location.state?.item || {};
   const isEdit = location.state?.type === "edit";
   const isView = location.state?.type === "view";
-  console.log('location.state==>>>>>>>>>>', isView)
 
   const {
     register,
@@ -122,7 +121,7 @@ const SubscriptionAddEdit = () => {
                 register={register("price", {
                   required: t("PRICE_REQUIRED"),
                   pattern: {
-                    value: /^[0-9]+$/,
+                    value: /^\d+$/,
                     message: t("PRICE_NUMERIC_ONLY"), // Custom message for non-numeric input
                   },
                   validate: (value) => {
@@ -141,7 +140,7 @@ const SubscriptionAddEdit = () => {
                 disable={isView}
                 onKeyPress={(e) => {
                   // Prevent non-numeric inputs and additional symbols
-                  if (!/[0-9]/.test(e.key)) {
+                  if (!/\d/.test(e.key)) { 
                     e.preventDefault();
                   }
                 }}
