@@ -71,7 +71,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
       setFirstId(country[0]?.id);
     }
   }, [country]);
-
+  //comment
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
