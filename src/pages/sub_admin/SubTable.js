@@ -22,10 +22,12 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
     return prmissionAssigned?.filter((pManager) => pManager.view)?.length;
   };
 
-  const navigatTo = (item, type) =>
-    navigate("/sub-admin-manager/view", {
+  const navigatTo = (item, type) =>{
+    navigate(`/sub-admin-manager/${type}`, {
       state: { item, type: type },
     });
+  }
+   
 
   return (
     <div className="p-3">
