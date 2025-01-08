@@ -55,7 +55,9 @@ const apiPath = Object.freeze({
   downloadCsv: "/v1/admin/offer/csv-download",
   generatePreSignUrl: "/v1/admin/generatePreSignedUrl",
   category: "/v1/admin/category",
+  banner: "/v1/admin/banner",
   categoryStatus: "/v1/admin/category/status-change",
+  bannerStatus: "/v1/admin/banner/status-change",
   subCategory: "/v1/admin/sub-category",
   subCategoryStatus: "/v1/admin/sub-category/status-change",
   productStatus: "/v1/admin/product/status-change",
@@ -68,7 +70,10 @@ const apiPath = Object.freeze({
   countryList: "/v1/admin/country-list",
   subCategoryList: "/v1/admin/product/sub-category-list",
   reOrderCategory: "/v1/admin/category/re-order",
+  reOrderBanner: "/v1/admin/banner/re-order",
   earningList: "/v1/admin/earning",
+  subscriptionAdd: "/v1/admin/subscription",
+  subscriptionList: "/v1/admin/subscription",
 });
 
 export default apiPath;

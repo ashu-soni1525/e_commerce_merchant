@@ -9,6 +9,8 @@ import customer from "../../assets/images/customer.png";
 import Earning from "../../assets/images/earning_manager.png";
 import notificationManager from "../../assets/images/Notification-manager.svg";
 import manageStaticContents from "../../assets/images/manage-static-contents.svg";
+import subscriptionManager from "../../assets/images/reward-withdrawal-request.svg";
+import bannerManager from "../../assets/images/report-manager.svg";
 import globalSettings from "../../assets/images/global-settings.svg";
 import faqs from "../../assets/images/faqs.svg";
 import emailManager from "../../assets/images/email-manager.svg";
@@ -91,7 +93,7 @@ const Sidebar = () => {
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
       <div className="text-sideBarNavColor">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
-          <img src={"/images/quotes-for-it-sidebar-logo.svg"} className="inline max-w-[187px]" alt="" />
+          <img src={"/images/octal.svg"} className="inline max-w-[187px]" alt="" />
         </Link>
         <div className="profile text-center">
           <small className="block text-sm">Welcome</small>
@@ -108,6 +110,8 @@ const Sidebar = () => {
           <SidebarNavItem permission="email_manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
           <SidebarNavItem permission="notification_manager" path="/notification_manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
           <SidebarNavItem permission="static_page_management" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
+          <SidebarNavItem permission="subscription_management" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
+          <SidebarNavItem permission="banner_management" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
           <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
           <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
           <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo">

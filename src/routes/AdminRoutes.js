@@ -25,6 +25,9 @@ import Customer from "pages/customer_manager/Customer";
 import ViewCustomer from "pages/customer_manager/ViewCustomer";
 import Product from "pages/product_manager/Product";
 import Earning from "pages/earning_manager/Earning";
+import SubscriptionManager from "pages/subscription/Subscription_manager";
+import SubscriptionAdd from "pages/subscription/SubscriptionAdd";
+import Banner from "pages/banner_manager/Banner";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -245,6 +248,51 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="EARNING_MANAGER" />,
+    },
+    {
+      path: "/subscription-manager",
+      element: (
+        <AuthorizationRoute>
+          <SubscriptionManager />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
+    },
+    {
+      path: "/subscription-manager/add",
+      element: (
+        <AuthorizationRoute>
+          <SubscriptionAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
+    },
+    {
+      path: "/subscription-manager/edit",
+      element: (
+        <AuthorizationRoute>
+          <SubscriptionAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
+    },
+    {
+      path: "/subscription-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <SubscriptionAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
+    },
+    {
+      path: "/banner-manager",
+      element: (
+        <AuthorizationRoute>
+          <Banner />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
     },
     {
       path: "/",

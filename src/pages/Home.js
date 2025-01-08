@@ -16,14 +16,12 @@ import { Link } from "react-router-dom";
 import { startCase } from "lodash";
 import { months } from "utils/constants";
 import { preventMaxInput } from "utils/validations";
-import Customer from "../assets/images/total_customer.png";
-import SupplierCustomer from "../assets/images/customers_suppliers.png";
-import Supplier from "../assets/images/suppliers.png";
-import Subadmin from "../assets/images/home_subadmin.png";
-import Euro from "../assets/images/euro.png";
-import Gbp from "../assets/images/gbp.png";
-import Order from "../assets/images/orders.png";
-import Product from "../assets/images/products.png";
+import Customer from "../assets/images/customer.png";
+import Subadmin from "../assets/images/subadmin.png";
+import Category from "../assets/images/category.png";
+import SubCategory from "../assets/images/subcategory.png";
+import Earning from "../assets/images/earning_manager.png";
+
 
 
 export const lineGraphOptions = {
@@ -112,7 +110,7 @@ function Home() {
   const [orderManager, setOrderManager] = useState(getDefaultChartData());
   const [selectedMonth, setSelectedMonth] = useState("");
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
-//alredy include state
+  //alredy include state
   const [filterData, setFilterData] = useState({
     startDate: "",
     endDate: "",
@@ -215,7 +213,7 @@ function Home() {
   };
 
   const handleReset = () => {
-    setSelectedMonth(months.find((month) => month.value === formattedMonth));
+    setSelectedMonth("")
     setSelectedYear(currentYear);
     handleGraphApiCall();
   };
@@ -259,51 +257,18 @@ function Home() {
             <Link to="/customer-manager">
               <div className="flex justify-between items-center mb-2">
                 <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</h2>
-                <span className="text-gray-400 text-2xl"><img src={Customer} alt="" /></span>
+                <span className="text-gray-400 text-2xl filter brightness-0"><img src={Customer} alt="" /></span>
               </div>
               <p className="text-3xl font-bold text-gray-900">
                 <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
               </p>
-              <p className="text-sm">
+              <p className="text-sm mt-4">
                 <span className="text-green-600">
                   {dashboardDetails?.totalActiveUsers || 0} Active
                 </span>
                 &nbsp;•&nbsp;
                 <span className="text-red-500">
                   {dashboardDetails?.totalInactiveUsers || 0} Inactive
-                </span>
-                &nbsp;•&nbsp;
-                <span className="text-blue-500">
-                  {dashboardDetails?.totalDeletedUsers || 0} Deleted
-                </span>
-              </p>
-            </Link>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CUSTOMERS_ONBOARDED_BY_SUPPLIERS")}</h2>
-              <span className="text-gray-400 text-2xl"><img src={SupplierCustomer} alt="" /></span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">
-              <OCountUp value={dashboardDetails?.totalNumberOfCustomersBySupplier} />
-            </p>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <Link to="/supplier-manager">
-              <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_SUPPLIERS")}</h2>
-                <span className="text-gray-400 text-2xl"><img src={Supplier} alt="" /></span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">
-                <OCountUp value={dashboardDetails?.totalNumberOfSuppliers} />
-              </p>
-              <p className="text-sm">
-                <span className="text-green-600">
-                  {dashboardDetails?.totalActiveSuppliers || 0} Active
-                </span>
-                &nbsp;•&nbsp;
-                <span className="text-red-500">
-                  {dashboardDetails?.totalInActiveSuppliers || 0} Inactive
                 </span>
               </p>
             </Link>
@@ -312,54 +277,70 @@ function Home() {
             <Link to="/sub-admin-manager">
               <div className="flex justify-between items-center mb-2">
                 <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
-                <span className="text-gray-400 text-2xl"><img src={Subadmin} alt="" /></span>
+                <span className="text-gray-400 text-2xl filter brightness-0"><img src={Subadmin} alt="" /></span>
               </div>
               <p className="text-3xl font-bold text-gray-900">
                 <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
               </p>
               <p className="text-sm">
                 <span className="text-green-600">
-                  {dashboardDetails?.totalActiveSubAdmin || 0} Active
+                  {dashboardDetails?.totalActiveSubAdmins || 0} Active
                 </span>
                 &nbsp;•&nbsp;
                 <span className="text-red-500">
-                  {dashboardDetails?.totalInActiveSubAdmin || 0} Inactive
+                  {dashboardDetails?.totalInactiveSubAdmin || 0} Inactive
                 </span>
               </p>
             </Link>
           </div>
-          <div className="bg-white rounded-lg shadow p-4">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_EURO")}</h2>
-              <span className="text-gray-400"><img src={Euro} alt="" /></span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{helpers.formattedAmountEURO(dashboardDetails?.totalEarningsInEURO || 0)}</p>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_GBP")}</h2>
-              <span className="text-gray-400"><img src={Gbp} alt="" /></span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900"> {helpers.formattedAmount(dashboardDetails?.totalEarningsInGBP || 0)}</p>
-          </div>
           <div className="bg-white rounded-lg shadow p-4 w-full">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_ORDERS")}</h2>
-              <span className="text-gray-400 text-2xl"><img src={Order} alt="" /></span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">
-              {dashboardDetails?.totalNumberOfOrders}
-            </p>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <Link to="/product-manager">
+            <Link to="/category-manager">
               <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_PRODUCTS")}</h2>
-                <span className="text-gray-400 text-2xl"><img src={Product} alt="" /></span>
+                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CATEGORY")}</h2>
+                <span className="text-gray-400 text-2xl filter brightness-0"><img src={Category} alt="" /></span>
               </div>
               <p className="text-3xl font-bold text-gray-900">
-                {dashboardDetails?.totalNumberOfProducts}
+                <OCountUp value={dashboardDetails?.totalNumberOfCategory} />
               </p>
+              <p className="text-sm">
+                <span className="text-green-600">
+                  {dashboardDetails?.totalActiveCategory || 0} Active
+                </span>
+                &nbsp;•&nbsp;
+                <span className="text-red-500">
+                  {dashboardDetails?.totalInactiveCategory || 0} Inactive
+                </span>
+              </p>
+            </Link>
+          </div>
+          <div className="bg-white rounded-lg shadow p-4 w-full">
+          <Link to="/sub-category-manager">
+            <div className="flex justify-between items-center mb-2">
+              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_SUB_CATEGORY")}</h2>
+              <span className="text-gray-400 text-2xl filter brightness-0"><img src={SubCategory} alt="" /></span>
+            </div>
+            <p className="text-3xl font-bold text-gray-900">
+              <OCountUp value={dashboardDetails?.totalNumberOfSubCategory} />
+            </p>
+            <p className="text-sm">
+              <span className="text-green-600">
+                {dashboardDetails?.totalActiveSubCategory || 0} Active
+              </span>
+              &nbsp;•&nbsp;
+              <span className="text-red-500">
+                {dashboardDetails?.totalInActiveSubCategory || 0} Inactive
+              </span>
+            </p>
+            </Link>
+          </div>
+
+          <div className="bg-white rounded-lg shadow p-4">
+          <Link to="/earning-manager">
+            <div className="flex justify-between items-center mb-2">
+              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_GBP")}</h2>
+              <span className="text-gray-400 filter brightness-0"><img src={Earning} alt="" /></span>
+            </div>
+            <p className="text-3xl font-bold text-gray-900"> {helpers.formattedAmount(dashboardDetails?.totalEarningsInGBP || 0)}</p>
             </Link>
           </div>
 
@@ -402,23 +383,11 @@ function Home() {
           </button>
         </div>
 
-        <div className="dark:bg-gray-900 dark:border sale_report grid grid-cols-1 gap-5 mb-7 bg-white p-4 md:grid-cols-2">
-          <div className="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="dark:bg-gray-900 dark:border sale_report grid grid-cols-1 gap-5 mb-7 bg-white p-4">
+          <div className="">
             <div className="col-span-1">
               <h4 className="font-medium text-lg dark:text-white">{t("EXPENDITURE_BY_TOURIST")}</h4>
               <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-medium text-lg dark:text-white">{t("EARNINGS_IN_GBP")}</h4>
-              <Chart options={earningsInGBP.options} series={earningsInGBP.series} type="line" height="600" />
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-medium text-lg dark:text-white">{t("EARNINGS_IN_EURO")}</h4>
-              <Chart options={earningsInEUR.options} series={earningsInEUR.series} type="line" height="600" />
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-medium text-lg dark:text-white">{t("ORDER_MANAGER")}</h4>
-              <Chart options={orderManager.options} series={orderManager.series} type="line" height="600" />
             </div>
           </div>
         </div>
