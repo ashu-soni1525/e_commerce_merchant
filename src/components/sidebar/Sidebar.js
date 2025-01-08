@@ -14,11 +14,14 @@ import bannerManager from "../../assets/images/report-manager.svg";
 import globalSettings from "../../assets/images/global-settings.svg";
 import faqs from "../../assets/images/faqs.svg";
 import emailManager from "../../assets/images/email-manager.svg";
+import transactionManager from "../../assets/images/transaction-manager.svg";
 import Logout from "../../assets/images/logout.svg";
 import { useTranslation } from "react-i18next";
 import Swal from "sweetalert2";
 
+
 import helpers from "utils/helpers";
+import AnimatedNavItem from "components/reusable/AnimatedNavItem";
 
 const classNames = require("classnames");
 
@@ -83,11 +86,14 @@ const Sidebar = () => {
     const navLink = generateNavLink(path, label, helpers.orOperator(icon, <img src={imgSrc} className="max-w-[18px]" title={t(label)} alt="" />));
 
     if (permission) {
-      return andOperator(checkSidebarPermission(permission), navLink);
+      console.log('andOperator(checkSidebarPermission(permission), navLink);==>>>>>>>>', andOperator(checkSidebarPermission(permission), navLink))
+      // return andOperator(checkSidebarPermission(permission), navLink);
+     return <AnimatedNavItem>{andOperator(checkSidebarPermission(permission), navLink)}</AnimatedNavItem>
     }
 
-    return navLink;
+    return <AnimatedNavItem>{navLink}</AnimatedNavItem>;
   };
+  
 
   return (
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
@@ -102,16 +108,17 @@ const Sidebar = () => {
 
         <nav className="pt-4 pb-5 flex flex-col justify-center font-normal text-xs overflow-y-auto">
           <SidebarNavItem path="/dashboard" label="NAV_DASHBOARD" imgSrc={Dashboard} />
-          <SidebarNavItem permission="subAdmin_manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
+          <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
           <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
           <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
           <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
           <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} />
-          <SidebarNavItem permission="email_manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
-          <SidebarNavItem permission="notification_manager" path="/notification_manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
-          <SidebarNavItem permission="static_page_management" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
-          <SidebarNavItem permission="subscription_management" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
-          <SidebarNavItem permission="banner_management" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
+          <SidebarNavItem permission="email-manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
+          <SidebarNavItem permission="transaction-manager" path="/transaction-manager" label="TRANSACTION_MANAGER" imgSrc={transactionManager} />
+          <SidebarNavItem permission="notification-manager" path="/notification-manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
+          <SidebarNavItem permission="static-page-manager" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
+          <SidebarNavItem permission="subscription-manager" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
+          <SidebarNavItem permission="banner-manager" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
           <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
           <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
           <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo">

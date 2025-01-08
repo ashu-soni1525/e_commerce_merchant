@@ -17,7 +17,6 @@ function Transaction() {
   const [artistVerification, setArtistVerification] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [userType, setUserType] = useState("tourist");
 
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -48,13 +47,11 @@ function Transaction() {
       const payload = {
         page,
         pageSize,
-        // status: category,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
 
         sortBy: sort.sortBy,
         sortType: sort.sortType,
-        userType,
       };
 
       const path = apiPath.transactionList;
@@ -80,7 +77,7 @@ function Transaction() {
 
   useEffect(() => {
     allTransaction();
-  }, [filterData, page, sort, pageSize, userType]);
+  }, [filterData, page, sort, pageSize]);
 
   const handleReset = () => {
     setFilterData({
@@ -107,27 +104,8 @@ function Transaction() {
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-slate-900 p-4">
-        <div className="p-5 dark:bg-slate-800 rounded-md ">
-          <div className="flex justify-center items-center grid grid-cols-2 w-[500px]">
-            <button
-              type="button"
-              title={t("FOREIGN_TOURIST")}
-              className={`pr-6 bg-white border border-1 border-[#000] text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center  text-black  sm:w-auto w-1/2 ${userType === "tourist" && "bg-[#000!important] text-white"
-                }`}
-              onClick={() => setUserType("tourist")}
-            >
-              {t("FOREIGN_TOURIST")}
-            </button>
-            <button
-              type="button"
-              title={t("THAI_LOCAL")}
-              className={` pr-6 bg-white border border-1 border-[#000] text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center  text-black  sm:w-auto w-1/2 ${userType === "local" && "bg-[#000!important] text-white"
-                }`}
-              onClick={() => setUserType("local")}
-            >
-              {t("THAI_LOCAL")}
-            </button>
-          </div>
+        <div className="">
+       
           <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-gray-800 dark:mt-4">
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3">
               <div className="col-span-2 flex flex-wrap  items-center">
@@ -157,7 +135,6 @@ function Transaction() {
               sort={sort}
               manager={manager}
               pageSize={pageSize}
-              userType={userType}
             />
             <div className="flex justify-between">
               <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />

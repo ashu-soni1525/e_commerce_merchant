@@ -37,7 +37,7 @@ const Table = ({ earningList, page, sort, setSort }) => {
                   {i + 1 + 10 * (page - 1)}
                 </th>
                 <td className="py-2 px-3 border-r">{item?.transactionID}</td>
-                <td className="py-2 px-3 border-r">{item?.orderId}</td>
+                <td className="py-2 px-3 border-r">{item?.orderId || 'N/A'}</td>
                 <td className="py-2 px-3 border-r">{startCase(item?.name)}</td>
                 <td className="py-2 px-3 border-r">{startCase(item?.type)}</td>
                 <td className="py-2 px-3 border-r">{helpers.formattedAmountDynamic(item?.amount, item?.currency)}</td>

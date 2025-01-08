@@ -267,6 +267,7 @@ const Settings = () => {
                   maxLength={inputFieldsLength?.socialMediaLinks}
                   className="flex-1 min-w-[200px]"
                   inputIcon={true}
+                  manager={manager}
                 />
                 <ReusableInputField
                   label={t("ADMIN_INSTAGRAM_LINK")}
@@ -311,6 +312,7 @@ const Settings = () => {
                   maxLength={inputFieldsLength?.socialMediaLinks}
                   className="flex-1 min-w-[200px]"
                   inputIcon={true}
+                  manager={manager}
                 />
                 <ReusableInputField
                   label={t("ADMIN_GOOGLE_LINK")}

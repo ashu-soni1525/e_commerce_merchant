@@ -28,6 +28,7 @@ import Earning from "pages/earning_manager/Earning";
 import SubscriptionManager from "pages/subscription/Subscription_manager";
 import SubscriptionAdd from "pages/subscription/SubscriptionAdd";
 import Banner from "pages/banner_manager/Banner";
+import Transaction from "pages/transection_manager/Transaction";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -66,6 +67,15 @@ const AdminRoutes = {
 
     {
       path: "/sub-admin-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <SubAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUB_ADMIN_MANAGERS" />,
+    },
+    {
+      path: "/sub-admin-manager/edit",
       element: (
         <AuthorizationRoute>
           <SubAdd />
@@ -185,7 +195,7 @@ const AdminRoutes = {
     },
 
     {
-      path: "/notification_manager",
+      path: "/notification-manager",
       element: (
         <AuthorizationRoute>
           {" "}
@@ -196,7 +206,7 @@ const AdminRoutes = {
     },
 
     {
-      path: "/notification_manager/add",
+      path: "/notification-manager/add",
       element: (
         <AuthorizationRoute>
           {" "}
@@ -290,6 +300,15 @@ const AdminRoutes = {
       element: (
         <AuthorizationRoute>
           <Banner />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUBSCRIPTION_MANAGER" />,
+    },
+    {
+      path: "/transaction-manager",
+      element: (
+        <AuthorizationRoute>
+          <Transaction />
         </AuthorizationRoute>
       ),
       name: <UseChange data="SUBSCRIPTION_MANAGER" />,

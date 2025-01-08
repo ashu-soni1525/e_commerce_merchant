@@ -4,7 +4,7 @@ import { isEmpty, startCase } from "lodash";
 import helpers from "utils/helpers";
 import { v4 as uuidv4 } from 'uuid';
 
-const TransactionTable = ({ artistVerification, page, userType, pageSize }) => {
+const TransactionTable = ({ artistVerification, page, pageSize }) => {
   const { t } = useTranslation();
 
   return (
@@ -20,32 +20,14 @@ const TransactionTable = ({ artistVerification, page, userType, pageSize }) => {
                 {t("FIRST_NAME")}
               </th>
               <th className="px-5 py-3 " scope="col">
-                {t("USER_ID")}
+                {t("TRANSACTION_TYPE")}
               </th>
               <th className="px-5 py-3 " scope="col">
                 {t("TRANSACTION_ID")}
               </th>
-              {userType === "tourist" && (
-                <>
-                  <th className="px-5 py-3 " scope="col">
-                    {t("TRANSACTION_AMOUNT")}
-                  </th>
-                </>
-              )}
-              {userType === "local" && (
-                <>
-                  <th scope="col" className="px-5 py-3 ">
-                    {" "}
-                    {t("TRANSACTION_AMOUNT")}
-                  </th>
-                  <th scope="col" className="px-5 py-3 ">
-                    {t("REWARD_AMOUNT")}
-                  </th>
-                  <th scope="col" className="px-5 py-3 ">
-                    {t("MODE_OF_PAYMENT")}
-                  </th>
-                </>
-              )}
+              <th className="px-5 py-3 " scope="col">
+                {t("TRANSACTION_AMOUNT")}
+              </th>
               <th scope="col" className="py-3 px-5 text-center">
                 {t("O_CREATED_AT")}
               </th>
@@ -64,33 +46,20 @@ const TransactionTable = ({ artistVerification, page, userType, pageSize }) => {
                   {i + 1 + pageSize * (page - 1)}
                 </th>
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-                  {startCase(item?.user?.firstName) || "N/A"}
+                  {startCase(item?.name) || "N/A"}
                 </td>
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-                  {item?.user?.userId || "N/A"}
+                  {item?.transactionType || "N/A"}
                 </td>
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">
-                  {item?.transactionId || "N/A"}
+                  {item?.transactionID || "N/A"}
                 </td>
                 <td
                   className="py-2 px-4 border-r dark:border-[#ffffff38]"
-                  // className={`py-2 px-4 border-r dark:border-[#ffffff38] ${item?.transactionAmount < 0 ? 'text-red-600' : 'text-green-500'
-                  // }`}
                 >
-                  {helpers.formattedAmount(item?.transactionAmount)}
+                  {helpers.formattedAmount(item?.amount)}
                 </td>
-                {userType === "local" && (
-                  <td className="py-2 px-4 border-r dark:border-[#ffffff38] ">
-                    {helpers.formattedAmount(
-                      item?.paymentRequestDetails?.rewardAmount
-                    )}
-                  </td>
-                )}
-                {userType === "local" && (
-                  <td className="py-2 px-4 border-r dark:border-[#ffffff38] ">
-                    {startCase(item?.transactionType) || "N/A"}
-                  </td>
-                )}
+
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
                   {helpers.getDateAndTime(item?.createdAt)}
                 </td>

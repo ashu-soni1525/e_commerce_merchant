@@ -21,7 +21,7 @@ import Subadmin from "../assets/images/subadmin.png";
 import Category from "../assets/images/category.png";
 import SubCategory from "../assets/images/subcategory.png";
 import Earning from "../assets/images/earning_manager.png";
-
+import { AnimatePresence, motion } from "framer-motion";
 
 
 export const lineGraphOptions = {
@@ -252,99 +252,160 @@ function Home() {
           </div>
         </div>
 
-        <div className="sale_report grid pt-10 3xl:grid-cols-4 gap-y-10 gap-4 gap-x-10 2xl:grid-cols-4 sm:grid-cols-2 mb-7">
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <Link to="/customer-manager">
-              <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</h2>
-                <span className="text-gray-400 text-2xl filter brightness-0"><img src={Customer} alt="" /></span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">
-                <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
-              </p>
-              <p className="text-sm mt-4">
-                <span className="text-green-600">
-                  {dashboardDetails?.totalActiveUsers || 0} Active
-                </span>
-                &nbsp;•&nbsp;
-                <span className="text-red-500">
-                  {dashboardDetails?.totalInactiveUsers || 0} Inactive
-                </span>
-              </p>
-            </Link>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <Link to="/sub-admin-manager">
-              <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
-                <span className="text-gray-400 text-2xl filter brightness-0"><img src={Subadmin} alt="" /></span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">
-                <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
-              </p>
-              <p className="text-sm">
-                <span className="text-green-600">
-                  {dashboardDetails?.totalActiveSubAdmins || 0} Active
-                </span>
-                &nbsp;•&nbsp;
-                <span className="text-red-500">
-                  {dashboardDetails?.totalInactiveSubAdmin || 0} Inactive
-                </span>
-              </p>
-            </Link>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-            <Link to="/category-manager">
-              <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CATEGORY")}</h2>
-                <span className="text-gray-400 text-2xl filter brightness-0"><img src={Category} alt="" /></span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">
-                <OCountUp value={dashboardDetails?.totalNumberOfCategory} />
-              </p>
-              <p className="text-sm">
-                <span className="text-green-600">
-                  {dashboardDetails?.totalActiveCategory || 0} Active
-                </span>
-                &nbsp;•&nbsp;
-                <span className="text-red-500">
-                  {dashboardDetails?.totalInactiveCategory || 0} Inactive
-                </span>
-              </p>
-            </Link>
-          </div>
-          <div className="bg-white rounded-lg shadow p-4 w-full">
-          <Link to="/sub-category-manager">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_SUB_CATEGORY")}</h2>
-              <span className="text-gray-400 text-2xl filter brightness-0"><img src={SubCategory} alt="" /></span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">
-              <OCountUp value={dashboardDetails?.totalNumberOfSubCategory} />
-            </p>
-            <p className="text-sm">
-              <span className="text-green-600">
-                {dashboardDetails?.totalActiveSubCategory || 0} Active
-              </span>
-              &nbsp;•&nbsp;
-              <span className="text-red-500">
-                {dashboardDetails?.totalInActiveSubCategory || 0} Inactive
-              </span>
-            </p>
-            </Link>
-          </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={"empty"}
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -10, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="sale_report grid pt-10 3xl:grid-cols-4 gap-y-10 gap-4 gap-x-10 2xl:grid-cols-4 sm:grid-cols-2 mb-7">
 
-          <div className="bg-white rounded-lg shadow p-4">
-          <Link to="/earning-manager">
-            <div className="flex justify-between items-center mb-2">
-              <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_GBP")}</h2>
-              <span className="text-gray-400 filter brightness-0"><img src={Earning} alt="" /></span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900"> {helpers.formattedAmount(dashboardDetails?.totalEarningsInGBP || 0)}</p>
-            </Link>
-          </div>
+              <motion.div
+                className=""
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <div className="bg-white rounded-lg shadow p-4 w-full">
+                  <Link to="/customer-manager">
+                    <div className="flex justify-between items-center mb-2">
+                      <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</h2>
+                      <span className="text-gray-400 text-2xl filter brightness-0"><img src={Customer} alt="" /></span>
+                    </div>
+                    <p className="text-3xl font-bold text-gray-900">
+                      <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
+                    </p>
+                    <p className="text-sm mt-4">
+                      <span className="text-green-600">
+                        {dashboardDetails?.totalActiveUsers || 0} Active
+                      </span>
+                      &nbsp;•&nbsp;
+                      <span className="text-red-500">
+                        {dashboardDetails?.totalInactiveUsers || 0} Inactive
+                      </span>
+                    </p>
+                  </Link>
+                </div>
+              </motion.div>
 
-        </div>
+              <motion.div
+                className=""
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
+                whileTap={{ scale: 0.95 }}
+              >
+              <div className="bg-white rounded-lg shadow p-4 w-full">
+                <Link to="/sub-admin-manager">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
+                    <span className="text-gray-400 text-2xl filter brightness-0"><img src={Subadmin} alt="" /></span>
+                  </div>
+                  <p className="text-3xl font-bold text-gray-900">
+                    <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
+                  </p>
+                  <p className="text-sm mt-4">
+                    <span className="text-green-600">
+                      {dashboardDetails?.totalActiveSubAdmins || 0} Active
+                    </span>
+                    &nbsp;•&nbsp;
+                    <span className="text-red-500">
+                      {dashboardDetails?.totalInactiveSubAdmin || 0} Inactive
+                    </span>
+                  </p>
+                </Link>
+              </div>
+              </motion.div>
+
+              <motion.div
+                className=""
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
+                whileTap={{ scale: 0.95 }}
+              >
+              <div className="bg-white rounded-lg shadow p-4 w-full">
+                <Link to="/category-manager">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CATEGORY")}</h2>
+                    <span className="text-gray-400 text-2xl filter brightness-0"><img src={Category} alt="" /></span>
+                  </div>
+                  <p className="text-3xl font-bold text-gray-900">
+                    <OCountUp value={dashboardDetails?.totalNumberOfCategory} />
+                  </p>
+                  <p className="text-sm mt-4">
+                    <span className="text-green-600">
+                      {dashboardDetails?.totalActiveCategory || 0} Active
+                    </span>
+                    &nbsp;•&nbsp;
+                    <span className="text-red-500">
+                      {dashboardDetails?.totalInactiveCategory || 0} Inactive
+                    </span>
+                  </p>
+                </Link>
+              </div>
+              </motion.div>
+
+              <motion.div
+                className=""
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
+                whileTap={{ scale: 0.95 }}
+              >
+              <div className="bg-white rounded-lg shadow p-4 w-full">
+                <Link to="/sub-category-manager">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_SUB_CATEGORY")}</h2>
+                    <span className="text-gray-400 text-2xl filter brightness-0"><img src={SubCategory} alt="" /></span>
+                  </div>
+                  <p className="text-3xl font-bold text-gray-900">
+                    <OCountUp value={dashboardDetails?.totalNumberOfSubCategory} />
+                  </p>
+                  <p className="text-sm mt-4">
+                    <span className="text-green-600">
+                      {dashboardDetails?.totalActiveSubCategory || 0} Active
+                    </span>
+                    &nbsp;•&nbsp;
+                    <span className="text-red-500">
+                      {dashboardDetails?.totalInActiveSubCategory || 0} Inactive
+                    </span>
+                  </p>
+                </Link>
+              </div>
+              </motion.div>
+
+              <motion.div
+                className=""
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
+                whileTap={{ scale: 0.95 }}
+              >
+              <div className="bg-white rounded-lg shadow p-4">
+                <Link to="/earning-manager">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_GBP")}</h2>
+                    <span className="text-gray-400 filter brightness-0"><img src={Earning} alt="" /></span>
+                  </div>
+                  <p className="text-3xl font-bold text-gray-900"> {helpers.formattedAmount(dashboardDetails?.totalEarningsInGBP || 0)}</p>
+                </Link>
+              </div>
+              </motion.div>
+
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+
       </div>
       <div className="dark:bg-gray-800 py-7 px-4 md:px-8 bg-[#F9F9F9] border-solid border-2 border-gray m-10 rounded-md">
         <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border dark:bg-slate-900">
