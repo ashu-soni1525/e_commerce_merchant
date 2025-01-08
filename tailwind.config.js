@@ -17,6 +17,7 @@ module.exports = {
         gradientFrom: "#ee3532", // Sidebar Gradiant
         sideBarNavColor: "#ffffff",
         sideBarNavActiveColor: "#ffffff",
+        customGray: '#fafafa',
       },
 
       backgroundImage: {

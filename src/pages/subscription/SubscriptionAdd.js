@@ -105,7 +105,12 @@ const SubscriptionAddEdit = () => {
               <OInputField
                 wrapperClassName="relative z-0 mb-6 w-full group bg-white"
                 name="name"
-                inputLabel={t("NAME")}
+                inputLabel={
+                  <>
+                    {t("NAME")}
+                    <span className="text-red-500">*</span>
+                  </>
+                }
                 type="text"
                 register={register("name", { required: t("NAME_REQUIRED") })}
                 errors={errors}
@@ -117,7 +122,12 @@ const SubscriptionAddEdit = () => {
               <OInputField
                 wrapperClassName="relative z-0 mb-6 w-full group"
                 name="price"
-                inputLabel={t("PRICE")}
+                inputLabel={
+                  <>
+                    {t("PRICE")}
+                    <span className="text-red-500">*</span>
+                  </>
+                }
                 type="number"
                 register={register("price", {
                   required: t("PRICE_REQUIRED"),
@@ -158,7 +168,7 @@ const SubscriptionAddEdit = () => {
                 <span className="block text-gray-700 font-medium mb-1">{t("DURATION")}</span>
                 <select
                   {...register("duration", { required: t("DURATION_REQUIRED") })}
-                  className="w-full p-2 border rounded"
+                  className={`w-full p-2 border rounded ${isView ? "bg-customGray" : ""}`} 
                   disabled={isView}
                 >
                   <option value="monthly">{t("MONTHLY")}</option>
@@ -175,7 +185,7 @@ const SubscriptionAddEdit = () => {
                   {...register("months", {
                     required: t("MONTHS_REQUIRED"),
                   })}
-                  className="w-full p-2 border rounded"
+                  className={`w-full p-2 border rounded ${selectedDuration === "yearly" || isView ? "bg-customGray" : ""}`} 
                   disabled={selectedDuration === "yearly" || isView} // Disable if yearly is selected
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => (
@@ -192,7 +202,12 @@ const SubscriptionAddEdit = () => {
               <OInputField
                 wrapperClassName="relative z-0 mb-6 w-full group"
                 name="description"
-                inputLabel={t("DESCRIPTION")}
+                inputLabel={
+                  <>
+                    {t("DESCRIPTION")}
+                    <span className="text-red-500">*</span>
+                  </>
+                }
                 type="textarea"
                 register={register("description", { required: t("DESCRIPTION_REQUIRED") })}
                 errors={errors}
