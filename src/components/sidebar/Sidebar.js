@@ -21,7 +21,6 @@ import Swal from "sweetalert2";
 
 
 import helpers from "utils/helpers";
-import AnimatedNavItem from "components/reusable/AnimatedNavItem";
 
 const classNames = require("classnames");
 
@@ -86,14 +85,11 @@ const Sidebar = () => {
     const navLink = generateNavLink(path, label, helpers.orOperator(icon, <img src={imgSrc} className="max-w-[18px]" title={t(label)} alt="" />));
 
     if (permission) {
-      console.log('andOperator(checkSidebarPermission(permission), navLink);==>>>>>>>>', andOperator(checkSidebarPermission(permission), navLink))
-      // return andOperator(checkSidebarPermission(permission), navLink);
-     return <AnimatedNavItem>{andOperator(checkSidebarPermission(permission), navLink)}</AnimatedNavItem>
+      return andOperator(checkSidebarPermission(permission), navLink);
     }
 
-    return <AnimatedNavItem>{navLink}</AnimatedNavItem>;
+    return navLink;
   };
-  
 
   return (
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>

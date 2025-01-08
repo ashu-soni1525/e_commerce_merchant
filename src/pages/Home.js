@@ -105,9 +105,7 @@ function Home() {
   const { logoutUser, user } = useContext(AuthContext);
   const [dashboardDetails, setDashboardDetails] = useState({});
   const [userRegistrationGraph, setUserRegistrationGraph] = useState(getDefaultChartData());
-  const [earningsInGBP, setEarningsInGBP] = useState(getDefaultChartData());
-  const [earningsInEUR, setEarningsInEUR] = useState(getDefaultChartData());
-  const [orderManager, setOrderManager] = useState(getDefaultChartData());
+ 
   const [selectedMonth, setSelectedMonth] = useState("");
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   //alredy include state
@@ -201,9 +199,6 @@ function Home() {
       const result = await apiGet(path, payload);
       if (result?.data?.success) {
         setUserRegistrationGraph((prevData) => setChartDataForType(prevData, result?.data?.results.userRegistrationGraph.xAxis, result?.data?.results.userRegistrationGraph.yAxis, t("USER_REGISTRATION")));
-        setEarningsInEUR((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInEuroGraph.xAxis, result?.data?.results.earningsInEuroGraph.yAxis, t("EARNINGS_IN_EUR")));
-        setEarningsInGBP((prevData) => setChartDataForType(prevData, result?.data?.results.earningsInGBPGraph.xAxis, result?.data?.results.earningsInGBPGraph.yAxis, t("EARNINGS_IN_GBP")));
-        setOrderManager((prevData) => setChartDataForType(prevData, result?.data?.results.orderManagerGraph.xAxis, result?.data?.results.orderManagerGraph.yAxis, t("ORDER_MANAGER")));
       } else {
         notification.error(result?.data?.message);
       }

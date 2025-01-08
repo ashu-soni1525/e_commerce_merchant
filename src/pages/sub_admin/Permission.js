@@ -22,6 +22,7 @@ const Permission = [
   generateManager("banner-manager", { shownAdd: true, shownAll: true }),
   generateManager("settings", { shownAdd: true, shownAll: true }),
   generateManager("FAQ", { shownAdd: true, shownAll: true }),
+  generateManager("transaction-manager", { shownAdd: true, shownAll: true }),
 ];
 
 export default Permission;
