@@ -153,12 +153,10 @@ const CategoryAdd = ({
       const res = !isEmpty(selectedItem)
         ? await apiPut(apiPath.category + "/" + selectedItem?._id, {
             ...data,
-            colorCode: color,
             file: keys || undefined,
           })
         : await apiPost(apiPath.category, {
             ...data,
-            colorCode: color,
             file: keys || undefined,
           });
       if (res.data.success) {
@@ -246,30 +244,7 @@ const CategoryAdd = ({
               </div>
               <div className="relative p-6 flex-auto dark:bg-gray-800">
                 <div className="">
-                  <div className="px-2 mb-5">
-                    <label
-                      htmlFor="classification"
-                      className="block mb-2 font-medium text-sm text-gray-900 dark:text-white"
-                    >
-                      {t("CLASSIFICATION_OF_CATGORY")}
-                      {<span className="text-red-500">*</span>}
-                    </label>
-                    <select
-                      id="categoryType"
-                      className="block p-2 w-full text-sm bg-transparent border-2 dark:border-[#fff] border-[#DFDFDF] rounded-lg  dark:text-[#A5A5A5] dark:border-gray-600"
-                      name="categoryType"
-                      {...register("categoryType", {
-                        required: t("CLASSIFICATION_IS_REQUIRED"),
-                      })}
-                      placeholder=" "
-                      disabled={type === "view"}
-                    >
-                      <option value="">{t("SELECT_CLASSIFICATION")}</option>
-                      <option value="hire">{t("HIRING")}</option>
-                      <option value="buy">{t("BUYING")}</option>
-                    </select>
-                    <ErrorMessage message={errors?.categoryType?.message} />
-                  </div>
+                
                   <div className="px-2">
                     <OInputField
                       name="name"
@@ -298,21 +273,6 @@ const CategoryAdd = ({
                       })}
                       autoFocus
                       errors={errors}
-                    />
-                  </div>
-                  <div className="px-2 pb-3 py-2">
-                    <label
-                      htmlFor="classification"
-                      className=" text-sm block mb-1 font-medium text-gray-900 dark:text-white"
-                    >
-                      {t("BACKGROUND_COLOR")}
-                    </label>
-
-                    <ColorButton
-                      editColor={selectedItem?.color}
-                      viewType={type === "view"}
-                      color={color}
-                      setColor={setColor}
                     />
                   </div>
                   <div className="flex justify-center mb-0">

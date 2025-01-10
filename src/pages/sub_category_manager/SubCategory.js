@@ -11,11 +11,13 @@ import { BiReset } from "react-icons/bi";
 import SubCategoryAdd from "./SubCategoryAdd";
 import SubCategoryTable from "./SubCategoryTable";
 import ReactSelect from "react-select";
+import SubCategoryImageModal from "./SubCategoryImageModal";
 
 function SubCategory() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [addShowModal, setADDShowModal] = useState(false);
+  const [imageShowModal, setImageShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "sub-category-manager") ?? {};
   const [subCategory, setSubCategory] = useState([]);
   const [page, setPage] = useState(1);
@@ -260,12 +262,16 @@ function SubCategory() {
               setSelectedItem={setSelectedItem}
               setType={setType}
               manager={manager}
+              setImageShowModal={setImageShowModal}
+
             />
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
       {addShowModal && <SubCategoryAdd getSubCategory={getSubCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {imageShowModal && <SubCategoryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
+
     </div>
   );
 }

@@ -9,30 +9,16 @@ import PageSizeList from "components/PageSizeList";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import helpers from "utils/helpers";
 import { FaCircleArrowLeft } from "react-icons/fa6";
-import { BiReset } from "react-icons/bi";
 import OImage from "components/reusable/OImage";
+import UserLog from "./CustomerLog";
 
 function ViewCustomer() {
   const { t } = useTranslation();
   const router = useNavigate();
   const { state } = useLocation();
   const [selectedUser, setSelecetdUser] = useState({});
-  const [pageSize, setPageSize] = useState(10);
-  const [isDelete] = useState(false);
-  const [page, setPage] = useState(1);
-  const [filterData, setFilterData] = useState({
-    status: "",
-    searchKey: "",
-    startDate: "",
-    endDate: "",
-    isReset: false,
-    isFilter: false,
-  });
-  const [viewPaginationObj, setPaginationViewObj] = useState({
-    page: 1,
-    pageCount: 1,
-    pageRangeDisplayed: 10,
-  });
+
+
   useEffect(() => {
     if (!state) {
       router("/customer-manager");
@@ -41,40 +27,6 @@ function ViewCustomer() {
     }
   }, [state]);
 
-  // get all offer list start
-  const getOrderList = async () => {
-    try {
-      const { status, startDate, endDate, searchKey } = filterData;
-      const payloadData = {
-        userId: state || "66b9d1ca874b1c1f2e616c52",
-        page,
-        pageSize: pageSize,
-        status,
-        startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
-        endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
-        keyword: helpers.normalizeSpaces(searchKey) || null,
-      };
-
-      const path = apiPath.orders;
-      const result = await apiGet(path, payloadData);
-      const response = result?.data?.results;
-      const resultStatus = result?.data?.success;
-      setPaginationViewObj({
-        ...viewPaginationObj,
-        page: resultStatus ? response.page : null,
-        pageCount: resultStatus ? response.totalPages : null,
-        perPageItem: resultStatus ? response?.docs.length : null,
-        totalItems: resultStatus ? response.totalDocsCount : null,
-      });
-    } catch (error) {
-      console.error("error in get all sub admin list==>>>>", error.message);
-    }
-  };
-
-  const dynamicPage = (e) => {
-    setPage(1);
-    setPageSize(e.target.value);
-  };
 
   const getUserDetails = async () => {
     try {
@@ -87,39 +39,8 @@ function ViewCustomer() {
     } catch (error) {}
   };
 
-  const handleReset = () => {
-    setFilterData({
-      category: "",
-      startDate: "",
-      searchKey: "",
-      endDate: "",
-      isReset: true,
-      isFilter: false,
-    });
-    setPage(1);
-    setPageSize(10);
-  };
 
-  useEffect(() => {
-    getOrderList();
-  }, [filterData, page, pageSize]);
 
-  // get all offer list end
-
-  const handlePageClick = (event) => {
-    const newPage = event.selected + 1;
-    setPage(newPage);
-  };
-
-  const handleDateChange = (start, end) => {
-    setPage(1);
-    setFilterData({
-      ...filterData,
-      startDate: start,
-      endDate: end,
-      isFilter: true,
-    });
-  };
 
   const getTableData = (details, inputClass, onClick) => {
     return (
@@ -167,23 +88,7 @@ function ViewCustomer() {
               </tbody>
             </table>
           </div>
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]">
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 justify-between">
-              <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
-                  <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
-                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo flex gap-2 text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
-                    <BiReset size={18} />
-                    {t("O_RESET")}
-                  </button>
-                </div>
-              </div>
-            </form>
-            <div className="flex justify-between">
-              <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
-              {viewPaginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={viewPaginationObj} isDelete={isDelete} page={page} /> : null}
-            </div>
-          </div>
+          <UserLog selectedUser={selectedUser} />
         </div>
       </div>
     </div>

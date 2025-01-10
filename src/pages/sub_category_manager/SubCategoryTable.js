@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
-const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager }) => {
+const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager, setImageShowModal }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -40,6 +40,9 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
               <th scope="col" className="py-3 px-3">
                 {t("S.NO")}
               </th>
+              <th scope="col" className="py-3 px-6 ">
+                  {t("IMAGE")}
+                </th>
               <th scope="col" className="py-3 text-left px-3 ">
                 {t("CATEGORY_NAME")}
               </th>
@@ -60,22 +63,39 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>
+
+                <td className="py-2 px-3 border-r cursor-pointer">
+                  <div className="flex items-center ">
+                    <figure className="border rounded-lg w-[70px] h-[70px] overflow-hidden mr-3">
+                      <img
+                        src={item?.file || "/images/user.png"}
+                        width={20}
+                        height={20}
+                        alt="category"
+                        className="aspect-square object-cover w-full h-full rounded-md"
+                        onClick={() => {
+                          setSelectedItem(item);
+                          setImageShowModal(true);
+                        }}
+                      />
+                    </figure>
+                  </div>
+                </td>
                 <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
                 <td className="py-2 px-3 border-r">{item?.name}</td>
                 <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                 <td className="py-2 px-3 border-r text-center">
-                  <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                  <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
-                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange, null, !e.target.checked &&"Note: This will inactive this sub-category, and they will not be shown in dropdown lists for corresponding product add/edit scenarios.")}
+                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange, null, !e.target.checked && "Note: This will inactive this sub-category, and they will not be shown in dropdown lists for corresponding product add/edit scenarios.")}
                       checked={item?.status === "active"}
-                      disabled={helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)}
+                      disabled={helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)}
                       type="checkbox"
                       className="sr-only peer"
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 rounded-full  peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 peer peer-focus:ring-0 after:rounded-full after:h-4 after:w-4 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-['']  after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border  after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                        (helpers.ternaryCondition(!isEmpty(manager) , !manager?.add , !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
-                      }`}
+                      className={`w-10 h-5 bg-gray-200 rounded-full  peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 peer peer-focus:ring-0 after:rounded-full after:h-4 after:w-4 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-['']  after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border  after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
+                        }`}
                     />
                   </label>
                 </td>

@@ -46,10 +46,6 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
               <OTableHead sort={sort} name={"COUNTRY_CODE"} fieldName={"countryCode"} setSort={setSort} />
               <OTableHead sort={sort} name={"MOBILE_NUMBER"} fieldName={"mobile"} setSort={setSort} />
               <OTableHead sort={sort} name={"EMAIL_ID"} fieldName={"email"} setSort={setSort} />
-              <OTableHead sort={sort} name={"NO_OF_ORDERS"} fieldName={"orders"} setSort={setSort} />
-              <th scope="col" className="py-3 px-3">
-                {t("ADDED_BY")}
-              </th>
               <OTableHead sort={sort} name={"CREATED_DATE"} fieldName={"createdAt"} setSort={setSort} />
               <th scope="col" className="text-center py-3 px-3 ">
                 {t("O_STATUS")}
@@ -70,8 +66,6 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
                 <td className="py-2 px-3 border-r">{item?.countryCode ? "+" + item?.countryCode : "N/A"}</td>
                 <td className="py-2 px-3 border-r">{item?.mobile}</td>
                 <td className="py-2 px-3 border-r">{item?.email}</td>
-                <td className="py-2 px-3 border-r">{item?.orders}</td>
-                <td className="py-2 px-3 border-r">{t("OWN")}</td>
                 <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
                 <td className="py-2 px-3 text-center border-r ">
                   {item?.isDeleted === true ? (

@@ -65,6 +65,7 @@ const apiPath = Object.freeze({
   categoryList: "/v1/admin/sub-category/category-list",
   customer: "/v1/admin/user",
   orders: "/v1/admin/user/orders",
+  userLogList: "/v1/admin/user/log-list",
   product: "/v1/admin/product",
   productRating: "/v1/admin/product/rating-list",
   countryList: "/v1/admin/country-list",
