@@ -15,7 +15,6 @@ import useToastContext from "hooks/useToastContext";
 import { Link } from "react-router-dom";
 import { startCase } from "lodash";
 import { months } from "utils/constants";
-import { preventMaxInput } from "utils/validations";
 import Customer from "../assets/images/customer.png";
 import Subadmin from "../assets/images/subadmin.png";
 import Category from "../assets/images/category.png";

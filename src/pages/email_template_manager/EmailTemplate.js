@@ -3,14 +3,15 @@ import { apiGet, apiPut } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import Table from "./Table";
 import dayjs from "dayjs";
-import AuthContext from "context/AuthContext"; 
+import AuthContext from "context/AuthContext";
 import useToastContext from "hooks/useToastContext";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
-function EmailTemplate() { 
+function EmailTemplate() {
   const { user } = useContext(AuthContext);
   const manager =
     user?.permission?.find((e) => e.manager === "email_manager") ?? {};
-  const [emailTemplate, setEmailTemplate] = useState([]);  
+  const [emailTemplate, setEmailTemplate] = useState([]);
   const notification = useToastContext()
 
   const [filterData] = useState({
@@ -70,22 +71,22 @@ function EmailTemplate() {
 
   useEffect(() => {
     allEmailTemplate();
-  }, [filterData, sort]); 
+  }, [filterData, sort]);
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-slate-900">
         <div className="px-3 py-4">
           <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38] ">
-           
-            <Table
-              handelStatusChange={handelStatusChange}
-              emailTemplate={emailTemplate}
-              allEmailTemplate={allEmailTemplate} 
-              setSort={setSort}
-              sort={sort}
-              manager={manager} 
-            />
-
+            <AnimatedComponent>
+              <Table
+                handelStatusChange={handelStatusChange}
+                emailTemplate={emailTemplate}
+                allEmailTemplate={allEmailTemplate}
+                setSort={setSort}
+                sort={sort}
+                manager={manager}
+              />
+            </AnimatedComponent>
           </div>
         </div>
       </div>

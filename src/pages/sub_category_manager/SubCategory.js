@@ -12,6 +12,7 @@ import SubCategoryAdd from "./SubCategoryAdd";
 import SubCategoryTable from "./SubCategoryTable";
 import ReactSelect from "react-select";
 import SubCategoryImageModal from "./SubCategoryImageModal";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 function SubCategory() {
   const { t } = useTranslation();
@@ -251,21 +252,23 @@ function SubCategory() {
                 </div>
               </div>
             </form>
-            <SubCategoryTable
-              subCategory={subCategory}
-              getSubCategory={getSubCategory}
-              page={page}
-              setSort={setSort}
-              sort={sort}
-              setPage={setPage}
-              setADDShowModal={setADDShowModal}
-              setSelectedItem={setSelectedItem}
-              setType={setType}
-              manager={manager}
-              setImageShowModal={setImageShowModal}
+            <AnimatedComponent>
+              <SubCategoryTable
+                subCategory={subCategory}
+                getSubCategory={getSubCategory}
+                page={page}
+                setSort={setSort}
+                sort={sort}
+                setPage={setPage}
+                setADDShowModal={setADDShowModal}
+                setSelectedItem={setSelectedItem}
+                setType={setType}
+                manager={manager}
+                setImageShowModal={setImageShowModal}
 
-            />
-            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+              />
+            </AnimatedComponent>
+              {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
