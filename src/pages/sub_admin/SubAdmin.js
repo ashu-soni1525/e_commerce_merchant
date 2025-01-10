@@ -13,6 +13,7 @@ import OSearch from "components/reusable/OSearch";
 import { BiReset } from "react-icons/bi";
 import { IoIosAdd } from "react-icons/io";
 import helpers from "utils/helpers";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 function SubAdmin() {
   const { t } = useTranslation();
@@ -228,7 +229,9 @@ function SubAdmin() {
                 )}
               </div>
             </form>
+            <AnimatedComponent> 
             <SubTable subAdmin={subAdmin?.docs} allSubAdmin={allSubAdmin} handelDelete={handelDelete} page={page} setSort={setSort} sort={sort} manager={manager} handelStatusChange={handelStatusChange} pageSize={pageSize} />
+            </AnimatedComponent>
 
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>

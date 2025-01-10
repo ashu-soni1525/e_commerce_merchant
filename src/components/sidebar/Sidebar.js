@@ -21,6 +21,7 @@ import Swal from "sweetalert2";
 
 
 import helpers from "utils/helpers";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 const classNames = require("classnames");
 
@@ -101,29 +102,30 @@ const Sidebar = () => {
           <small className="block text-sm">Welcome</small>
           <strong className="block text-lg overflow-hidden text-ellipsis px-2 whitespace-nowrap ">{user?.firstName + " " + user?.lastName}</strong>
         </div>
-
-        <nav className="pt-4 pb-5 flex flex-col justify-center font-normal text-xs overflow-y-auto">
-          <SidebarNavItem path="/dashboard" label="NAV_DASHBOARD" imgSrc={Dashboard} />
-          <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
-          <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
-          <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
-          <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
-          <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} />
-          <SidebarNavItem permission="email-manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
-          <SidebarNavItem permission="transaction-manager" path="/transaction-manager" label="TRANSACTION_MANAGER" imgSrc={transactionManager} />
-          <SidebarNavItem permission="notification-manager" path="/notification-manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
-          <SidebarNavItem permission="static-page-manager" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
-          <SidebarNavItem permission="subscription-manager" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
-          <SidebarNavItem permission="banner-manager" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
-          <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
-          <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
-          <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo">
-            <span className="mr-2">
-              <img src={Logout} className="max-w-[18px]" title={t("NAV_LOGOUT")} alt="logout" />
-            </span>
-            {t("NAV_LOGOUT")}
-          </Link>
-        </nav>
+        <AnimatedComponent>
+          <nav className="pt-4 pb-5 flex flex-col justify-center font-normal text-xs overflow-y-auto">
+            <SidebarNavItem path="/dashboard" label="NAV_DASHBOARD" imgSrc={Dashboard} />
+            <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
+            <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
+            <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
+            <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
+            <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} />
+            <SidebarNavItem permission="email-manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
+            <SidebarNavItem permission="transaction-manager" path="/transaction-manager" label="TRANSACTION_MANAGER" imgSrc={transactionManager} />
+            <SidebarNavItem permission="notification-manager" path="/notification-manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
+            <SidebarNavItem permission="static-page-manager" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} />
+            <SidebarNavItem permission="subscription-manager" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
+            <SidebarNavItem permission="banner-manager" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
+            <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
+            <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
+            <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo">
+              <span className="mr-2">
+                <img src={Logout} className="max-w-[18px]" title={t("NAV_LOGOUT")} alt="logout" />
+              </span>
+              {t("NAV_LOGOUT")}
+            </Link>
+          </nav>
+        </AnimatedComponent>
       </div>
     </div>
   );

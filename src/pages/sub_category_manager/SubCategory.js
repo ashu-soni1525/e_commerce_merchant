@@ -11,11 +11,14 @@ import { BiReset } from "react-icons/bi";
 import SubCategoryAdd from "./SubCategoryAdd";
 import SubCategoryTable from "./SubCategoryTable";
 import ReactSelect from "react-select";
+import SubCategoryImageModal from "./SubCategoryImageModal";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 function SubCategory() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [addShowModal, setADDShowModal] = useState(false);
+  const [imageShowModal, setImageShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "sub-category-manager") ?? {};
   const [subCategory, setSubCategory] = useState([]);
   const [page, setPage] = useState(1);
@@ -249,23 +252,29 @@ function SubCategory() {
                 </div>
               </div>
             </form>
-            <SubCategoryTable
-              subCategory={subCategory}
-              getSubCategory={getSubCategory}
-              page={page}
-              setSort={setSort}
-              sort={sort}
-              setPage={setPage}
-              setADDShowModal={setADDShowModal}
-              setSelectedItem={setSelectedItem}
-              setType={setType}
-              manager={manager}
-            />
-            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            <AnimatedComponent>
+              <SubCategoryTable
+                subCategory={subCategory}
+                getSubCategory={getSubCategory}
+                page={page}
+                setSort={setSort}
+                sort={sort}
+                setPage={setPage}
+                setADDShowModal={setADDShowModal}
+                setSelectedItem={setSelectedItem}
+                setType={setType}
+                manager={manager}
+                setImageShowModal={setImageShowModal}
+
+              />
+            </AnimatedComponent>
+              {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>
       {addShowModal && <SubCategoryAdd getSubCategory={getSubCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {imageShowModal && <SubCategoryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
+
     </div>
   );
 }

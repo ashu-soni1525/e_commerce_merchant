@@ -17,7 +17,6 @@ import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
-import ColorButton from "./ColorButton";
 import helpers from "utils/helpers";
 
 const CategoryAdd = ({
@@ -45,7 +44,6 @@ const CategoryAdd = ({
 
   const notification = useToastContext();
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
-  const [color, setColor] = useState(selectedItem?.colorCode || "#03af69");
 
   const [open, setOpen] = useState(false);
 
@@ -152,15 +150,13 @@ const CategoryAdd = ({
     try {
       const res = !isEmpty(selectedItem)
         ? await apiPut(apiPath.category + "/" + selectedItem?._id, {
-            ...data,
-            colorCode: color,
-            file: keys || undefined,
-          })
+          ...data,
+          file: keys || undefined,
+        })
         : await apiPost(apiPath.category, {
-            ...data,
-            colorCode: color,
-            file: keys || undefined,
-          });
+          ...data,
+          file: keys || undefined,
+        });
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
@@ -214,6 +210,7 @@ const CategoryAdd = ({
   }, []);
 
   return (
+
     <div>
       <div className="flex overflow-x-hidden overflow-y-auto fixed  items-center inset-0 z-50 outline-none focus:outline-none justify-center">
         <div className="my-6 relative max-w-sm w-[90%]  mx-auto">
@@ -246,30 +243,7 @@ const CategoryAdd = ({
               </div>
               <div className="relative p-6 flex-auto dark:bg-gray-800">
                 <div className="">
-                  <div className="px-2 mb-5">
-                    <label
-                      htmlFor="classification"
-                      className="block mb-2 font-medium text-sm text-gray-900 dark:text-white"
-                    >
-                      {t("CLASSIFICATION_OF_CATGORY")}
-                      {<span className="text-red-500">*</span>}
-                    </label>
-                    <select
-                      id="categoryType"
-                      className="block p-2 w-full text-sm bg-transparent border-2 dark:border-[#fff] border-[#DFDFDF] rounded-lg  dark:text-[#A5A5A5] dark:border-gray-600"
-                      name="categoryType"
-                      {...register("categoryType", {
-                        required: t("CLASSIFICATION_IS_REQUIRED"),
-                      })}
-                      placeholder=" "
-                      disabled={type === "view"}
-                    >
-                      <option value="">{t("SELECT_CLASSIFICATION")}</option>
-                      <option value="hire">{t("HIRING")}</option>
-                      <option value="buy">{t("BUYING")}</option>
-                    </select>
-                    <ErrorMessage message={errors?.categoryType?.message} />
-                  </div>
+
                   <div className="px-2">
                     <OInputField
                       name="name"
@@ -298,21 +272,6 @@ const CategoryAdd = ({
                       })}
                       autoFocus
                       errors={errors}
-                    />
-                  </div>
-                  <div className="px-2 pb-3 py-2">
-                    <label
-                      htmlFor="classification"
-                      className=" text-sm block mb-1 font-medium text-gray-900 dark:text-white"
-                    >
-                      {t("BACKGROUND_COLOR")}
-                    </label>
-
-                    <ColorButton
-                      editColor={selectedItem?.color}
-                      viewType={type === "view"}
-                      color={color}
-                      setColor={setColor}
                     />
                   </div>
                   <div className="flex justify-center mb-0">
@@ -401,61 +360,63 @@ const CategoryAdd = ({
           </div>
         </div>
       </div>
-      <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-      <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                <AvatarEditor
-                  ref={setEditorRef}
-                  height={200}
-                  border={50}
-                
-                  rotate={0}
-                  image={picture.img}
-                  width={200}
-                  color={[255, 255, 255, 0.6]}
-                  scale={picture.zoom}
-                  sc
-                  className="m-auto mb-4"
-                />
-                <Slider
-                  aria-label="raceSlider"
-                  min={1}
-               
-                  step={0.1}
-                  max={10}
-                  value={picture.zoom}
-                  onChange={handleSlider}
-                />
-                <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                  <button
-                    className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
-                    type="button"
-                    onClick={handleCancel}
-                  >
-                    {t("CANCEL")}
-                  </button>
-                  <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                    onClick={handleSave}
-                    type="submit"
-                  >
-                    {t("O_SAVE")}
-                  </button>
+        <div className="opacity-25 fixed inset-0 z-40 bg-black" />
+        <Dialog
+          open={open}
+          onClose={() => setOpen(false)}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+        >
+          <DialogContent>
+            <DialogContentText id="alert-dialog-description">
+              {picture.cropperOpen && (
+                <div className="pb-0 bg-white shadow-lg mt-[30px]">
+                  <AvatarEditor
+                    ref={setEditorRef}
+                    height={200}
+                    border={50}
+
+                    rotate={0}
+                    image={picture.img}
+                    width={200}
+                    color={[255, 255, 255, 0.6]}
+                    scale={picture.zoom}
+                    sc
+                    className="m-auto mb-4"
+                  />
+                  <Slider
+                    aria-label="raceSlider"
+                    min={1}
+
+                    step={0.1}
+                    max={10}
+                    value={picture.zoom}
+                    onChange={handleSlider}
+                  />
+                  <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
+                    <button
+                      className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
+                      type="button"
+                      onClick={handleCancel}
+                    >
+                      {t("CANCEL")}
+                    </button>
+                    <button
+                      className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                      onClick={handleSave}
+                      type="submit"
+                    >
+                      {t("O_SAVE")}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
-          </DialogContentText>
-        </DialogContent>
-      </Dialog>
+              )}
+            </DialogContentText>
+          </DialogContent>
+        </Dialog>
     </div>
+
+
   );
 };
 

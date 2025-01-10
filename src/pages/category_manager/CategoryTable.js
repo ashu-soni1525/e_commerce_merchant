@@ -5,7 +5,7 @@ import useToastContext from "hooks/useToastContext";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import { isEmpty, startCase } from "lodash";
+import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
@@ -127,7 +127,6 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                               </figure>
                               <figcaption className="w-[calc(100%-82px)]">
                                 <strong className="text-black">{helpers?.ternaryCondition(item?.name, item?.name, "N/A")}</strong>
-                                <span className="block">{helpers?.ternaryCondition(item?.categoryType, startCase(item?.categoryType), "N/A")}</span>
                               </figcaption>
                             </div>
                           </td>

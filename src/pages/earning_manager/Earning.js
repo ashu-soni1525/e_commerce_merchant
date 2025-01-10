@@ -10,6 +10,7 @@ import apiPath from "utils/apiPath";
 import { BiReset, BiSolidFileExport } from "react-icons/bi";
 import helpers from "utils/helpers";
 import Table from "./Table";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 function Earning() {
   const { t } = useTranslation();
@@ -222,7 +223,9 @@ function Earning() {
                 </label>
               </div>
             </form>
+            <AnimatedComponent> 
             <Table earningList={earningList} getEarning={getEarning} page={page} setSort={setSort} sort={sort} setPage={setPage} setSelectedItem={setSelectedItem} setType={setType} manager={manager} />
+            </AnimatedComponent>
             {helpers.ternaryCondition(paginationObj?.totalItems, <Pagination handlePageClick={handlePageEarning} options={paginationObj} page={page} />, null)}
           </div>
         </div>

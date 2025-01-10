@@ -11,6 +11,7 @@ import CategoryTable from "./CategoryTable";
 import CategoryAdd from "./CategoryAdd";
 import { BiReset } from "react-icons/bi";
 import CategoryImageModal from "./CategoryImageModal";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 function Category() {
   const { t } = useTranslation();
@@ -210,25 +211,31 @@ function Category() {
                 </div>
               </div>
             </form>
-            <CategoryTable
-              country={categories}
-              getAllCategory={getAllCategory}
-              page={page}
-              setSort={setSort}
-              sort={sort}
-              setPage={setPage}
-              setADDShowModal={setADDShowModal}
-              setSelectedItem={setSelectedItem}
-              setType={setType}
-              setCategory={setCategory}
-              setImageShowModal={setImageShowModal}
-              manager={manager}
-            />
-            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            <AnimatedComponent>
+              <CategoryTable
+                country={categories}
+                getAllCategory={getAllCategory}
+                page={page}
+                setSort={setSort}
+                sort={sort}
+                setPage={setPage}
+                setADDShowModal={setADDShowModal}
+                setSelectedItem={setSelectedItem}
+                setType={setType}
+                setCategory={setCategory}
+                setImageShowModal={setImageShowModal}
+                manager={manager}
+              />
+            </AnimatedComponent>
+            <AnimatedComponent>
+              {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            </AnimatedComponent>
           </div>
         </div>
       </div>
+      
       {addShowModal && <CategoryAdd allCountry={getAllCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      
       {imageShowModal && <CategoryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
     </div>
   );

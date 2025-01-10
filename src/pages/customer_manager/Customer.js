@@ -10,6 +10,7 @@ import apiPath from "utils/apiPath";
 import { BiReset, BiSolidFileExport } from "react-icons/bi";
 import CustomerTable from "./CustomerTable";
 import helpers from "utils/helpers";
+import AnimatedComponent from "components/reusable/AnimatedComponent";
 
 function Customer() {
   const { t } = useTranslation();
@@ -199,7 +200,9 @@ function Customer() {
                 </label>
               </div>
             </form>
+            <AnimatedComponent> 
             <CustomerTable country={customer} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} manager={manager} />
+            </AnimatedComponent>
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} /> : null}
           </div>
         </div>
