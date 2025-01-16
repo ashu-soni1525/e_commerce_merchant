@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import OTableHead from "components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
-const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager, setImageShowModal }) => {
+const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager, setImageShowModal }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -57,7 +57,7 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
             </tr>
           </thead>
           <tbody>
-            {subCategory?.map((item, i) => (
+            {city?.map((item, i) => (
               <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 {" "}
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
@@ -137,7 +137,7 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                 </td>
               </tr>
             ))}
-            {isEmpty(subCategory) ? (
+            {isEmpty(city) ? (
               <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 w-full text-center">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}

@@ -20,7 +20,7 @@ function City() {
   const [addShowModal, setADDShowModal] = useState(false);
   const [imageShowModal, setImageShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "sub-category-manager") ?? {};
-  const [subCategory, setSubCategory] = useState([]);
+  const [city, setCity] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [selectedItem, setSelectedItem] = useState({});
@@ -78,7 +78,7 @@ function City() {
       const resultStatus = result?.data?.success;
       const response = result?.data?.results;
       if (resultStatus) setSelectedItem({});
-      setSubCategory(response?.docs);
+      setCity(response?.docs);
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
@@ -130,7 +130,7 @@ function City() {
     });
   };
 
-  const getCategories = async () => {
+  const getCountry = async () => {
     try {
       const res = await apiGet(apiPath.countryListData);
       if (res?.data?.success) {
@@ -165,28 +165,28 @@ function City() {
   }, [filterData, page, sort]);
 
   useEffect(() => {
-    getCategories();
+    getCountry();
   }, []);
 
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border rounded-lg border-[#E9EDF9] dark:bg-slate-800">
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
-              <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex lg:pt-0 pt-3 flex-wrap items-center justify-center mb-2 2xl:mb-0">
-                  <div className="relative flex items-center mb-3">
+          <div className="rounded-lg bg-white border border-[#E9EDF9] dark:bg-slate-800">
+            <form className="border-b-[#E3E3E3] 2xl:flex border-b gap-2 px-4 py-3 flex-wrap justify-between">
+              <div className="col-span-2 flex items-center flex-wrap">
+                <div className="flex-wrap flex lg:pt-0 pt-3 items-center justify-center mb-2 2xl:mb-0">
+                  <div className="relative items-center mb-3 flex">
                     <OSearch searchTerm={searchTerm} placeholder={t("SEARCH_BY_CITY_NAME")} setSearchTerm={setSearchTerm} />
                   </div>
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
 
-                  <div className="flex items-center  ml-3 mb-3">
+                  <div className="items-center flex ml-3 mb-3">
                     <select
                       id=""
                       type="text "
                       name="country"
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-2 w-full text-[#A5A5A5] bg-transparent text-sm border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
                       placeholder=" "
                       value={filterData?.status}
                       onChange={(e) => statusPage(e)}
@@ -200,7 +200,7 @@ function City() {
                     <ReactSelect
                       name="country"
                       options={options}
-                      className="relative w-full ml-3 group "
+                      className="relative group w-full ml-3"
                       placeholder={<>{t("SELECT_COUNTRY")}</>}
                       onChange={(e) => {
                         setSelectedCategory(e);
@@ -232,13 +232,13 @@ function City() {
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">
+                <label htmlFor="default-search" className="mb-2 font-medium text-sm text-gray-900 sr-only dark:text-white">
                   {t("O_SEARCH")}
                 </label>
                 <div className="flex">
                   {(manager?.add || user.permission?.length === 0) && (
                     <button
-                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo px-6 flex text-sm gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                       type="button"
                       onClick={() => {
                         setADDShowModal(true);
@@ -254,7 +254,7 @@ function City() {
             </form>
             <AnimatedComponent>
               <CityTable
-                subCategory={subCategory}
+                city={city}
                 getSubCategory={getCity}
                 page={page}
                 setSort={setSort}

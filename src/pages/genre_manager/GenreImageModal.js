@@ -11,7 +11,7 @@ const GenreImageModal = ({
 
   return (
     <div>
-      <div className="justify-center  flex overflow-y-auto items-center overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
+      <div className="justify-center flex overflow-y-auto items-center overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className=" rounded-lg relative shadow-lg border-0 flex flex-col w-full bg-white focus:outline-none outline-none">
