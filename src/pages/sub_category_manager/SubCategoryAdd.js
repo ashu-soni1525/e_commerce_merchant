@@ -89,13 +89,6 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     });
   };
 
-  const handleCancel = () => {
-    setPicture({
-      ...picture,
-      cropperOpen: false,
-    });
-    setOpen(false);
-  };
   const handleSave = async (e) => {
     if (setEditorRef) {
       const canvasScaled = editor.getImageScaledToCanvas();
@@ -110,6 +103,15 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       setOpen(false);
     }
   };
+
+  const handleCancel = () => {
+    setPicture({
+      ...picture,
+      cropperOpen: false,
+    });
+    setOpen(false);
+  };
+
   const submitImage = async (file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
@@ -222,15 +224,15 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
 
   return (
     <div>
-      <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+      <div className="justify-center items-center flex  overflow-y-auto overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="relative my-6 mx-auto max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:bg-LightBlue dark:text-white flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+            <div className="border-0 rounded-lg relative flex shadow-lg flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="dark:bg-LightBlue flex border-solid items-center dark:text-white justify-between p-5 border-b border-slate-200 rounded-t">
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY")}</h3>}
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex justify-center items-center text-black border-2 h-8 w-8 float-right rounded-full text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
@@ -244,7 +246,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
               <div className="relative p-6 flex-auto dark:bg-gray-800">
                 <div className="">
                   <div className="px-2 mb-2">
-                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    <label className="block mb-2 font-medium text-sm text-gray-900 dark:text-white">
                       {t("SELECT_CATEGORY")}
                       <span className="text-red-500">*</span>
                     </label>

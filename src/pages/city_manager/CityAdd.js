@@ -24,21 +24,22 @@ import axios from "axios";
 const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const profilePicRef = useRef();
-
+  const notification = useToastContext();
+  
   const {
     register,
     setValue,
-    control,
     handleSubmit,
     clearErrors,
+    control,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
   });
-  const notification = useToastContext();
-  const [options, setOptions] = useState([]);
+
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [options, setOptions] = useState([]);
   const [picture, setPicture] = useState({
     zoom: 2,
     croppedImg: null,
@@ -224,15 +225,15 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
 
   return (
     <div>
-      <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+      <div className="items-center justify-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="relative my-6 mx-auto max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:bg-LightBlue dark:text-white flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+            <div className="border-0 rounded-lg shadow-lg flex-col relative flex w-full bg-white outline-none focus:outline-none">
+              <div className="dark:bg-LightBlue dark:text-white justify-between flex items-center p-5 border-b border-solid border-slate-200 rounded-t">
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_CITY") : t("EDIT_CITY")}</h3>}
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_CITY")}</h3>}
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto justify-center font-extralight flex items-center text-black border-2 rounded-full h-8 w-8 float-right text-3xl leading-none  outline-none focus:outline-none"
                   onClick={() => {
                     handleCity(false);
                     setSelectedItem({});
@@ -246,7 +247,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
               <div className="relative p-6 flex-auto dark:bg-gray-800">
                 <div className="">
                   <div className="px-2 mb-2">
-                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    <label className="block mb-2 font-medium text-sm dark:text-white text-gray-900">
                       {t("SELECT_COUNTRY")}
                       <span className="text-red-500">*</span>
                     </label>
@@ -298,7 +299,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                       type="text"
                       autoFocus
                       disable={type === "view"}
-                      wrapperClassName={"relative z-0 w-full group"}
+                      wrapperClassName={"relative z-0 group  w-full"}
                       register={register("name", {
                         required: t("CITY_NAME_IS_REQUIRED"),
                         validate: (val) => helpers.CheckOnlySpace(val),
@@ -362,10 +363,10 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
 
                 </div>
               </div>
-              <div className="justify-center p-6 border-t border-solid dark:bg-LightBlue flex items-center border-slate-200 rounded-b">
+              <div className="justify-center p-6 border-t border-solid flex  dark:bg-LightBlue items-center border-slate-200 rounded-b">
                 <button
                   title={t("O_BACK")}
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-black bg-[#E1E1E1] px-12 py-2.5 font-normal text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => {
                     handleCity(false);
