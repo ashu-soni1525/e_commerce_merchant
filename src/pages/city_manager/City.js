@@ -272,7 +272,7 @@ function City() {
           </div>
         </div>
       </div>
-      {addShowModal && <CityAdd getSubCategory={getSubCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <CityAdd getSubCategory={getSubCategory} handleCity={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
       {imageShowModal && <CityImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
 
     </div>

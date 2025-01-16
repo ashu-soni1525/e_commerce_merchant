@@ -21,15 +21,15 @@ import AvatarEditor from "react-avatar-editor";
 import axios from "axios";
 
 
-const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
+const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const profilePicRef = useRef();
 
   const {
     register,
-    handleSubmit,
     setValue,
     control,
+    handleSubmit,
     clearErrors,
     formState: { errors },
   } = useForm({
@@ -37,8 +37,8 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
     shouldFocusError: true,
   });
   const notification = useToastContext();
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
   const [options, setOptions] = useState([]);
+  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
   const [picture, setPicture] = useState({
     zoom: 2,
     croppedImg: null,
@@ -46,9 +46,9 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
     cropperOpen: false,
     img: null,
   });
-  const [open, setOpen] = useState(false);
   const [file, setFile] = useState(null);
-
+  const [open, setOpen] = useState(false);
+ 
   let editor = "";
 
   const handleFileChange = (e) => {
@@ -78,15 +78,16 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
     clearErrors("file");
   };
 
-  const setEditorRef = (ed) => {
-    editor = ed;
-  };
-
+ 
   const handleSlider = (event, value) => {
     setPicture({
       ...picture,
       zoom: value,
     });
+  };
+
+  const setEditorRef = (ed) => {
+    editor = ed;
   };
 
   const handleCancel = () => {
@@ -174,7 +175,7 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
     try {
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.city + "/" + selectedItem?._id, { ...data, country: data?.country?.value, file: keys || undefined, }) : await apiPost(apiPath.city, { ...data, country: data?.country?.value, file: keys || undefined, });
       if (res.data.success) {
-        handleCategory(false);
+        handleCity(false);
         notification.success(res?.data?.message);
         getSubCategory();
       } else {
@@ -186,6 +187,11 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
       setAddMerchantLoading(false);
     }
   };
+
+  const handleDeleteImage = () => {
+    setPicture({ croppedImg: "", deleted: true });
+    setFile(null);
+  }
 
   const getCategories = async () => {
     try {
@@ -202,10 +208,6 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
     }
   };
 
-  const handleDeleteImage = () => {
-    setPicture({ croppedImg: "", deleted: true });
-    setFile(null);
-  }
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
       setValue("name", selectedItem?.name);
@@ -232,7 +234,7 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
                 <button
                   className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
-                    handleCategory(false);
+                    handleCity(false);
                     setSelectedItem({});
                   }}
                 >
@@ -366,7 +368,7 @@ const CityAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => {
-                    handleCategory(false);
+                    handleCity(false);
                     setSelectedItem({});
                   }}
                 >
