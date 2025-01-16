@@ -234,7 +234,7 @@ function Country() {
         </div>
       </div>
       
-      {addShowModal && <CountryAdd allCountry={getAllCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <CountryAdd allCountry={getAllCategory} handleCountry={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
       
       {imageShowModal && <CountryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
     </div>

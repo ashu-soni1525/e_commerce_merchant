@@ -14,23 +14,24 @@ import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import helpers from "utils/helpers";
 
-const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, type }) => {
+const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
   const {
     register,
     handleSubmit,
-    setValue,
     setError,
     clearErrors,
+    setValue,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
   });
-  const profilePicRef = useRef();
   const notification = useToastContext();
-  const [open, setOpen] = useState(false);
+  const profilePicRef = useRef();
   const [file, setFile] = useState(null);
+  const [open, setOpen] = useState(false);
+  
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
 
   let editor = "";
@@ -42,13 +43,7 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
     type: "png",
   });
 
-  const handleCancel = () => {
-    setPicture({
-      ...picture,
-      cropperOpen: false,
-    });
-    setOpen(false);
-  };
+ 
   const setEditorRef = (ed) => {
     editor = ed;
   };
@@ -58,6 +53,14 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
       ...picture,
       zoom: value,
     });
+  };
+
+  const handleCancel = () => {
+    setPicture({
+      ...picture,
+      cropperOpen: false,
+    });
+    setOpen(false);
   };
 
   const handleFileChange = (e) => {
@@ -86,19 +89,7 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
     setFile(e.target.files[0]);
     clearErrors("file");
   };
-  const handleSave = async (e) => {
-    if (setEditorRef) {
-      const canvasScaled = editor.getImageScaledToCanvas();
-      const croppedImg = canvasScaled.toDataURL();
-      setPicture({
-        ...picture,
-        img: null,
-        cropperOpen: false,
-        croppedImg,
-      });
-      setOpen(false);
-    }
-  };
+
 
   const preassignUrlApi = async (types) => {
     try {
@@ -113,6 +104,20 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
       }
     } catch (error) {
       console.error("error in get player limit edit list==>>>>", error.message);
+    }
+  };
+
+  const handleSave = async (e) => {
+    if (setEditorRef) {
+      const canvasScaled = editor.getImageScaledToCanvas();
+      const croppedImg = canvasScaled.toDataURL();
+      setPicture({
+        ...picture,
+        img: null,
+        cropperOpen: false,
+        croppedImg,
+      });
+      setOpen(false);
     }
   };
 
@@ -178,7 +183,7 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
       // Handle response
       if (res.data.success) {
         notification.success(res?.data?.message);
-        handleCategory(false);
+        handleGenre(false);
         allCountry();
       } else {
         notification.error(res?.data?.message || "Something went wrong.");
@@ -215,7 +220,7 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
                   className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     setSelectedItem({});
-                    handleCategory(false);
+                    handleGenre(false);
                   }}
                 >
                   <span className=" text-[#B8BBBF]  text-4xl " title="Close">
@@ -290,7 +295,7 @@ const GenreAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, t
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
-                    handleCategory(false);
+                    handleGenre(false);
                     setSelectedItem({});
                   }}
                   type="button"

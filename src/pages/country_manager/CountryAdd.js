@@ -21,7 +21,7 @@ import helpers from "utils/helpers";
 
 const CountryAdd = ({
   allCountry,
-  handleCategory,
+  handleCountry,
   selectedItem,
   setSelectedItem,
   type,
@@ -29,19 +29,17 @@ const CountryAdd = ({
   const { t } = useTranslation();
   const {
     register,
-    handleSubmit,
-
     clearErrors,
     setValue,
+    handleSubmit,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
   });
   const profilePicRef = useRef();
-  const [file, setFile] = useState(null);
-
   const notification = useToastContext();
+  const [file, setFile] = useState(null);
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
 
   const [open, setOpen] = useState(false);
@@ -55,15 +53,17 @@ const CountryAdd = ({
     img: null,
   });
 
+  const setEditorRef = (ed) => {
+    editor = ed;
+  };
+
   const handleSlider = (event, value) => {
     setPicture({
       ...picture,
       zoom: value,
     });
   };
-  const setEditorRef = (ed) => {
-    editor = ed;
-  };
+
   const handleFileChange = (e) => {
     const fileInner = e.target.files[0];
 
@@ -157,7 +157,7 @@ const CountryAdd = ({
           file: keys || undefined,
         });
       if (res.data.success) {
-        handleCategory(false);
+        handleCountry(false);
         notification.success(res?.data?.message);
         allCountry();
       } else {
@@ -232,7 +232,7 @@ const CountryAdd = ({
                 <button
                   className=" ml-auto flex items-center justify-center  text-black border-2   h-8 w-8 rounded-full float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
-                    handleCategory(false);
+                    handleCountry(false);
                     setSelectedItem({});
                   }}
                 >
@@ -354,7 +354,7 @@ const CountryAdd = ({
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
-                    handleCategory(false);
+                    handleCountry(false);
                     setSelectedItem({});
                   }}
                   type="button"
@@ -382,60 +382,60 @@ const CountryAdd = ({
           </div>
         </div>
       </div>
-        <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-        <Dialog
-          open={open}
-          onClose={() => setOpen(false)}
-          aria-labelledby="alert-dialog-title"
-          aria-describedby="alert-dialog-description"
-        >
-          <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              {picture.cropperOpen && (
-                <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                  <AvatarEditor
-                    ref={setEditorRef}
-                    height={200}
-                    border={50}
+      <div className="opacity-25 fixed inset-0 z-40 bg-black" />
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            {picture.cropperOpen && (
+              <div className="pb-0 bg-white shadow-lg mt-[30px]">
+                <AvatarEditor
+                  ref={setEditorRef}
+                  height={200}
+                  border={50}
 
-                    rotate={0}
-                    image={picture.img}
-                    width={200}
-                    color={[255, 255, 255, 0.6]}
-                    scale={picture.zoom}
-                    sc
-                    className="m-auto mb-4"
-                  />
-                  <Slider
-                    aria-label="raceSlider"
-                    min={1}
+                  rotate={0}
+                  image={picture.img}
+                  width={200}
+                  color={[255, 255, 255, 0.6]}
+                  scale={picture.zoom}
+                  sc
+                  className="m-auto mb-4"
+                />
+                <Slider
+                  aria-label="raceSlider"
+                  min={1}
 
-                    step={0.1}
-                    max={10}
-                    value={picture.zoom}
-                    onChange={handleSlider}
-                  />
-                  <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                    <button
-                      className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
-                      type="button"
-                      onClick={handleCancel}
-                    >
-                      {t("CANCEL")}
-                    </button>
-                    <button
-                      className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                      onClick={handleSave}
-                      type="submit"
-                    >
-                      {t("O_SAVE")}
-                    </button>
-                  </div>
+                  step={0.1}
+                  max={10}
+                  value={picture.zoom}
+                  onChange={handleSlider}
+                />
+                <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
+                  <button
+                    className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
+                    type="button"
+                    onClick={handleCancel}
+                  >
+                    {t("CANCEL")}
+                  </button>
+                  <button
+                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    onClick={handleSave}
+                    type="submit"
+                  >
+                    {t("O_SAVE")}
+                  </button>
                 </div>
-              )}
-            </DialogContentText>
-          </DialogContent>
-        </Dialog>
+              </div>
+            )}
+          </DialogContentText>
+        </DialogContent>
+      </Dialog>
     </div>
 
 

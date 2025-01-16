@@ -266,7 +266,7 @@ function Genre() {
       {addShowModal && (
         <GenreAdd
           allCountry={getAllBanners}
-          handleCategory={setADDShowModal}
+          handleGenre={setADDShowModal}
           selectedItem={selectedItem}
           setSelectedItem={setSelectedItem}
           type={type}
