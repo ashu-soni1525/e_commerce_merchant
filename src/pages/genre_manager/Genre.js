@@ -46,7 +46,7 @@ function Genre() {
     sortType: "desc",
   });
 
-  const getAllBanners = async (data) => {
+  const getAllGenre = async (data) => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData;
 
@@ -115,7 +115,7 @@ function Genre() {
   };
 
   useEffect(() => {
-    getAllBanners();
+    getAllGenre();
   }, [filterData, page, sort]);
 
   const statusPage = (e) => {
@@ -240,7 +240,7 @@ function Genre() {
             </form>
             <GenreTable
               country={categories}
-              getAllBanners={getAllBanners}
+              getAllGenre={getAllGenre}
               page={page}
               setSort={setSort}
               sort={sort}
@@ -265,7 +265,7 @@ function Genre() {
       </div>
       {addShowModal && (
         <GenreAdd
-          allCountry={getAllBanners}
+          allCountry={getAllGenre}
           handleGenre={setADDShowModal}
           selectedItem={selectedItem}
           setSelectedItem={setSelectedItem}

@@ -23,10 +23,10 @@ function City() {
   const [subCategory, setSubCategory] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
-  const [isDelete, setIsDelete] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [options, setOptions] = useState([]);
   const [selectedItem, setSelectedItem] = useState({});
+  const [isDelete, setIsDelete] = useState(false);
+  const [options, setOptions] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState({ label: t("SELECT_COUNTRY"), value: "" });
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -48,7 +48,7 @@ function City() {
     sortType: "desc",
   });
 
-  const getSubCategory = async (data) => {
+  const getCity = async (data) => {
     try {
       const { status, category, startDate, endDate, searchkey, isFilter } = filterData;
 
@@ -161,7 +161,7 @@ function City() {
   }, [searchTerm]);
 
   useEffect(() => {
-    getSubCategory();
+    getCity();
   }, [filterData, page, sort]);
 
   useEffect(() => {
@@ -172,10 +172,10 @@ function City() {
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800">
+          <div className="bg-white border rounded-lg border-[#E9EDF9] dark:bg-slate-800">
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
+                <div className="flex lg:pt-0 pt-3 flex-wrap items-center justify-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
                     <OSearch searchTerm={searchTerm} placeholder={t("SEARCH_BY_CITY_NAME")} setSearchTerm={setSearchTerm} />
                   </div>
@@ -255,7 +255,7 @@ function City() {
             <AnimatedComponent>
               <CityTable
                 subCategory={subCategory}
-                getSubCategory={getSubCategory}
+                getSubCategory={getCity}
                 page={page}
                 setSort={setSort}
                 sort={sort}
@@ -272,7 +272,7 @@ function City() {
           </div>
         </div>
       </div>
-      {addShowModal && <CityAdd getSubCategory={getSubCategory} handleCity={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <CityAdd getSubCategory={getCity} handleCity={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
       {imageShowModal && <CityImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
 
     </div>

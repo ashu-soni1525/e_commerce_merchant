@@ -77,19 +77,19 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
         <DragDropContext onDragEnd={onDragEnd}>
-          <table className="dark:text-gray-400 w-full text-xs  text-[#A5A5A5] text-left ">
+          <table className="dark:text-gray-400 text-[#A5A5A5]  w-full text-xs text-left ">
             <thead className="text-xs text-gray-900 border  bg-[#E1E6EE] dark:bg-gray-700 border-[#E1E6EE] dark:text-gray-400">
               <tr>
-                <th scope="col" className="py-3 px-6 text-center">
+                <th scope="col" className="py-3 text-center px-6">
                   {t("DRAG_ROW")}
                 </th>
-                <th scope="col" className="py-3 px-6">
+                <th scope="col" className="px-6 py-3">
                   {t("S.NO")}
                 </th>
                 <th scope="col" className="py-3 px-6 ">
                   {t("CATEGORY_IMAGE")}
                 </th>
-                <th scope="col" className="text-center py-3 px-6 ">
+                <th scope="col" className="text-center px-6 py-3">
                   {t("O_STATUS")}
                 </th>
                 <th scope="col" className="py-3 px-6 text-center">
@@ -103,11 +103,11 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                   {country?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
+                          <th scope="row" className="py-2 px-4  font-medium border-r text-gray-900  dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">

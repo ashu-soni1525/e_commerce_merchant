@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const GenreTable = ({ country, getAllBanners, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
+const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
   const { t } = useTranslation();
   const notification = useToastContext();
 
@@ -25,7 +25,7 @@ const GenreTable = ({ country, getAllBanners, page, setImageShowModal, setADDSho
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        getAllBanners({ statusChange: 1 });
+        getAllGenre({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all genre list==>>>>", error.message);
@@ -46,7 +46,7 @@ const GenreTable = ({ country, getAllBanners, page, setImageShowModal, setADDSho
       });
       if (reOrderResult?.data?.success) {
         notification.success(reOrderResult?.data?.message);
-        getAllBanners();
+        getAllGenre();
       }
     } catch (error) {
       console.error("error in get all category list==>>>>", error.message);
@@ -77,7 +77,7 @@ const GenreTable = ({ country, getAllBanners, page, setImageShowModal, setADDSho
       <div className="overflow-x-auto relative rounded-lg border">
         <DragDropContext onDragEnd={onDragEnd}>
           <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
+            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:text-gray-400 dark:bg-gray-700  bg-[#E1E6EE] ">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -102,22 +102,22 @@ const GenreTable = ({ country, getAllBanners, page, setImageShowModal, setADDSho
                   {country?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-white dark:border-gray-700 border-b dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
+                          <th scope="row" className="py-2 px-4 border-r  text-gray-900 font-medium dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">
-                            <div className="flex items-center justify-center">
+                            <div className="flex justify-center items-center">
                               <figure className="border rounded-lg w-[70px] h-[70px] overflow-hidden mr-3">
                                 <img
                                   src={item?.file || "/images/user.png"}
                                   width={20}
                                   height={20}
                                   alt="category"
-                                  className="aspect-square rounded-md w-full object-cover h-full"
+                                  className="aspect-square w-full rounded-md object-cover h-full"
                                   onClick={() => {
                                     setSelectedItem(item);
                                     setImageShowModal(true);
