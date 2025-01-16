@@ -29,6 +29,11 @@ import SubscriptionManager from "pages/subscription/Subscription_manager";
 import SubscriptionAdd from "pages/subscription/SubscriptionAdd";
 import Banner from "pages/banner_manager/Banner";
 import Transaction from "pages/transection_manager/Transaction";
+import Country from "pages/country_manager/Country";
+import City from "pages/city_manager/City";
+import Language from "pages/language_manager/Language";
+import Media from "pages/media-content-manager/Media";
+import Genre from "pages/genre_manager/Genre";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -93,6 +98,15 @@ const AdminRoutes = {
       name: <UseChange data="CATEGORY_MANAGER" />,
     },
     {
+      path: "/country-manager",
+      element: (
+        <AuthorizationRoute>
+          <Country />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="COUNTRY_MANAGER" />,
+    },
+    {
       path: "/sub-category-manager",
       element: (
         <AuthorizationRoute>
@@ -100,6 +114,42 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="SUB_CATEGORY_MANAGER" />,
+    },
+    {
+      path: "/city-manager",
+      element: (
+        <AuthorizationRoute>
+          <City />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="CITY_MANAGER" />,
+    },
+    {
+      path: "/language-manager",
+      element: (
+        <AuthorizationRoute>
+          <Language />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="LANGUAGE_MANAGER" />,
+    },
+    {
+      path: "/media-manager",
+      element: (
+        <AuthorizationRoute>
+          <Media />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="MEDIA_MANAGER" />,
+    },
+    {
+      path: "/genre-manager",
+      element: (
+        <AuthorizationRoute>
+          <Genre />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="MEDIA_MANAGER" />,
     },
     {
       path: "/customer-manager",
