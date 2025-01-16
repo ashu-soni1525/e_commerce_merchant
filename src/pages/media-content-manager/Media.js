@@ -19,12 +19,12 @@ function Media() {
     user?.permission?.find((e) => e.manager === "media-manager") ?? {};
   const [media, setMedia] = useState([]);
   const [page, setPage] = useState(1);
-  const [pageSize] = useState(10);
-  const [isInitialized, setIsInitialized] = useState(false);
-  const [isDelete, setIsDelete] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
   const [selectedItem, setSelectedItem] = useState({});
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [pageSize] = useState(10);
+  const [isDelete, setIsDelete] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
@@ -112,9 +112,6 @@ function Media() {
     setPage(1);
   };
 
-  useEffect(() => {
-    getAllMedia();
-  }, [filterData, page, sort]);
 
   const statusPage = (e) => {
     setPage(1);
@@ -135,6 +132,10 @@ function Media() {
       isFilter: true,
     });
   };
+
+  useEffect(() => {
+    getAllMedia();
+  }, [filterData, page, sort]);
 
   useEffect(() => {
     if (!isInitialized) {
@@ -172,7 +173,7 @@ function Media() {
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
                 <div className="flex  lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
-                  <div className="relative flex items-center mb-3">
+                  <div className="relative items-center flex mb-3">
                     <OSearch
                       searchTerm={searchTerm}
                       placeholder={t("SEARCH_BY_TITLE")}
@@ -187,7 +188,7 @@ function Media() {
                   <div className="flex items-center  ml-3 mb-3">
                     <select
                       id=""
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-2 w-full text-sm bg-transparent text-[#A5A5A5] border-2 dark:border-[#fff] rounded-lg dark:text-[#A5A5A5] border-[#DFDFDF]  dark:border-gray-600"
                       placeholder=" "
                       type="text "
                       name="category"
@@ -205,7 +206,7 @@ function Media() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="text-sm px-6 bg-gradientTo flex gap-2 ml-3 mb-3 py-2 rounded-lg border border-transparent items-center text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -215,7 +216,7 @@ function Media() {
               <div className="lg:pt-0 pt-2">
                 <label
                   htmlFor="default-search"
-                  className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
+                  className="mb-2 text-sm text-gray-900 sr-only font-medium dark:text-white"
                 >
                   {t("O_SEARCH")}
                 </label>
@@ -224,7 +225,7 @@ function Media() {
                     <button
                       title={t("ADD_MEDIA")}
                       type="button"
-                      className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo  ml-3 text-sm px-6 flex gap-2 mb-3 py-2 rounded-lg items-center border text-white border-transparent hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");

@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
+const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setGenre }) => {
   const { t } = useTranslation();
   const notification = useToastContext();
 
@@ -56,30 +56,30 @@ const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowM
   const onDragEnd = (result) => {
     if (!result.destination) return;
 
-    const updatedItems = [...country];
+    const updatedItems = [...genre];
     const [movedItem] = updatedItems.splice(result.source.index, 1);
     updatedItems.splice(result.destination.index, 0, movedItem);
     const updatedSequence = updatedItems.map((element, index) => {
       return { ...element, sequence: index + 1 };
     });
     sequenceSort(updatedSequence);
-    setCategory(updatedSequence);
+    setGenre(updatedSequence);
   };
   const [firstId, setFirstId] = useState();
   useEffect(() => {
-    if (country?.length > 0) {
-      setFirstId(country[0]?.id);
+    if (genre?.length > 0) {
+      setFirstId(genre[0]?.id);
     }
-  }, [country]);
+  }, [genre]);
   //comment
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
         <DragDropContext onDragEnd={onDragEnd}>
           <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:text-gray-400 dark:bg-gray-700  bg-[#E1E6EE] ">
+            <thead className="text-xs border-[#E1E6EE] dark:text-gray-400 text-gray-900 border dark:bg-gray-700  bg-[#E1E6EE] ">
               <tr>
-                <th scope="col" className="py-3 px-6 text-center">
+                <th scope="col" className="text-center py-3 px-6">
                   {t("DRAG_ROW")}
                 </th>
                 <th scope="col" className="py-3 px-6">
@@ -88,7 +88,7 @@ const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowM
                 <th scope="col" className="py-3 px-6 ">
                   {t("IMAGE")}
                 </th>
-                <th scope="col" className="text-center py-3 px-6 ">
+                <th scope="col" className="text-center px-6  py-3">
                   {t("O_STATUS")}
                 </th>
                 <th scope="col" className="py-3 px-6 text-center">
@@ -99,18 +99,18 @@ const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowM
             <Droppable droppableId={firstId}>
               {(provided) => (
                 <tbody ref={provided?.innerRef} {...provided?.droppableProps}>
-                  {country?.map((item, i) => (
+                  {genre?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white dark:border-gray-700 border-b dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r  text-gray-900 font-medium dark:text-white">
+                          <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900 dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">
-                            <div className="flex justify-center items-center">
+                            <div className="flex items-center justify-center">
                               <figure className="border rounded-lg w-[70px] h-[70px] overflow-hidden mr-3">
                                 <img
                                   src={item?.file || "/images/user.png"}
@@ -131,7 +131,7 @@ const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowM
                           </td>
                           <td className="py-2 px-4 border-r text-center">
                             <label
-                              className={`inline-flex relative cursor-pointer items-center ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`inline-flex cursor-pointer  relative items-center ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
@@ -196,7 +196,7 @@ const GenreTable = ({ country, getAllGenre, page, setImageShowModal, setADDShowM
                       )}
                     </Draggable>
                   ))}
-                  {isEmpty(country) ? (
+                  {isEmpty(genre) ? (
                     <tr className="bg-whitedark:bg-gray-800 text-center dark:border-gray-700  border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}

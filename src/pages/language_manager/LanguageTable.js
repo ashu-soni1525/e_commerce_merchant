@@ -10,27 +10,12 @@ import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setLanguage }) => {
+const LanguageTable = ({ language, getAllLangauge, page, setADDShowModal, setSelectedItem, setType, manager, setLanguage }) => {
   const { t } = useTranslation();
   const notification = useToastContext();
 
   const { user } = useContext(AuthContext);
 
-  const handelStatusChange = async (item) => {
-    try {
-      const payload = {
-        status: item?.status === "inactive" ? "active" : "inactive",
-      };
-      const path = `${apiPath.languageStatus}/${item?._id}`;
-      const result = await apiPut(path, payload);
-      if (result?.status === 200) {
-        notification.success(result.data.message);
-        getAllLangauge({ statusChange: 1 });
-      }
-    } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
-    }
-  };
   const sequenceSort = async (payload) => {
     const sequence = payload?.map((element) => {
       return {
@@ -49,7 +34,23 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
         getAllLangauge();
       }
     } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+      console.error("error in get all language list==>>>>", error.message);
+    }
+  };
+
+  const handelStatusChange = async (item) => {
+    try {
+      const payload = {
+        status: item?.status === "inactive" ? "active" : "inactive",
+      };
+      const path = `${apiPath.languageStatus}/${item?._id}`;
+      const result = await apiPut(path, payload);
+      if (result?.status === 200) {
+        notification.success(result.data.message);
+        getAllLangauge({ statusChange: 1 });
+      }
+    } catch (error) {
+      console.error("error in get all language list==>>>>", error.message);
     }
   };
 
@@ -74,10 +75,10 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
   //comment
   return (
     <div className="p-3">
-      <div className="overflow-x-auto relative rounded-lg border">
+      <div className="overflow-x-auto relative border rounded-lg">
         <DragDropContext onDragEnd={onDragEnd}>
-          <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
+          <table className="dark:text-gray-400 w-full text-left text-xs text-[#A5A5A5]">
+            <thead className="text-xs  border border-[#E1E6EE] dark:bg-gray-700 text-gray-900 dark:text-gray-400 bg-[#E1E6EE] ">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -94,7 +95,7 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
                 <th scope="col" className="text-center py-3 px-6 ">
                   {t("O_STATUS")}
                 </th>
-                <th scope="col" className="py-3 px-6 text-center">
+                <th scope="col" className="py-3 text-center px-6 ">
                   {t("O_ACTION")}
                 </th>
               </tr>
@@ -105,19 +106,19 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
                   {language?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-white dark:border-gray-700 border-b dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
+                          <th scope="row" className="border-r font-medium py-2 px-4 text-gray-900  dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">
-                            <div className="flex items-center">
+                            <div className="items-center flex">
                               <strong className="text-black">{helpers?.ternaryCondition(item?.title, item?.title, "N/A")}</strong>
                             </div>
                           </td>
-                          <td className="py-2 px-3 border-r">
+                          <td className="py-2 border-r px-3">
                             <div className="flex items-center">
                               {helpers?.ternaryCondition(item?.code, item?.code, "N/A")}
                             </div>
@@ -151,7 +152,7 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
                           </td>
                           <td className="py-2 border-l px-4">
                             <div className="">
-                              <ul className="flex justify-center">
+                              <ul className="justify-center flex">
                                 {(manager?.add || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
@@ -159,11 +160,11 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
                                       setSelectedItem(item);
                                       setADDShowModal(true);
                                     }}
-                                    className="px-4 py-2 dark:hover:bg-transparent "
+                                    className="py-2 px-4 dark:hover:bg-transparent "
                                   >
                                     <a>
                                       {" "}
-                                      <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
+                                      <AiFillEdit className="text-slate-600 w-5 h-5 cursor-pointer " />
                                     </a>
                                   </li>
                                 )}
@@ -190,7 +191,7 @@ const LanguageTable = ({ language, getAllLangauge, page, setImageShowModal, setA
                     </Draggable>
                   ))}
                   {isEmpty(language) ? (
-                    <tr className="bg-whitedark:bg-gray-800 text-center dark:border-gray-700  border-b w-full ">
+                    <tr className="bg-whitedark:bg-gray-800 text-center border-b w-full  dark:border-gray-700">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

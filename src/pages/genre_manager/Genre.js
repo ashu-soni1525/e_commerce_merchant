@@ -18,7 +18,7 @@ function Genre() {
   const [addShowModal, setADDShowModal] = useState(false);
   const manager =
     user?.permission?.find((e) => e.manager === "genre-manager") ?? {};
-  const [categories, setCategory] = useState([]);
+  const [genre, setGenre] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [imageShowModal, setImageShowModal] = useState(false);
@@ -51,11 +51,11 @@ function Genre() {
       const { category, startDate, endDate, searchkey, isFilter } = filterData;
 
       if (
-        (data?.deletePage && categories?.length >= 1) ||
+        (data?.deletePage && genre?.length >= 1) ||
         (isFilter &&
-          categories &&
+          genre &&
           data?.statusChange &&
-          categories?.length >= 1)
+          genre?.length >= 1)
       ) {
         setPaginationObj({ ...paginationObj, page: page - 1 });
         setPage(page - 1);
@@ -84,7 +84,7 @@ function Genre() {
       const dragIdResponse = response?.docs?.map((element, index) => {
         return { ...element, id: `${index}` };
       });
-      setCategory(dragIdResponse);
+      setGenre(dragIdResponse);
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
@@ -239,7 +239,7 @@ function Genre() {
               </div>
             </form>
             <GenreTable
-              country={categories}
+              genre={genre}
               getAllGenre={getAllGenre}
               page={page}
               setSort={setSort}
@@ -248,7 +248,7 @@ function Genre() {
               setADDShowModal={setADDShowModal}
               setSelectedItem={setSelectedItem}
               setType={setType}
-              setCategory={setCategory}
+              setGenre={setGenre}
               setImageShowModal={setImageShowModal}
               manager={manager}
             />

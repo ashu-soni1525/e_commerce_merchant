@@ -25,7 +25,7 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
   const [open, setOpen] = useState(false);
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
 
-  let editor = "";
+
   const [picture, setPicture] = useState({
     cropperOpen: false,
     img: null,
@@ -34,6 +34,13 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
     type: "png",
   });
 
+  const handleSlider = (event, value) => {
+    setPicture({
+      ...picture,
+      zoom: value,
+    });
+  };
+
   const handleCancel = () => {
     setPicture({
       ...picture,
@@ -41,15 +48,9 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
     });
     setOpen(false);
   };
+  let editor = "";
   const setEditorRef = (ed) => {
     editor = ed;
-  };
-
-  const handleSlider = (event, value) => {
-    setPicture({
-      ...picture,
-      zoom: value,
-    });
   };
 
   const handleSave = async (e) => {
@@ -104,15 +105,15 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
 
   return (
     <div>
-      <div className="flex overflow-x-hidden overflow-y-auto fixed justify-center items-center inset-0 z-50 outline-none focus:outline-none">
+      <div className="flex overflow-y-auto  overflow-x-hidden fixed justify-center items-center inset-0 z-50 outline-none focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+            <div className="border-0 shadow-lg rounded-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
               <div className="dark:text-white flex items-center justify-between dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_MEDIA")}</h3>}
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_MEDIA") : t("EDIT_MEDIA")}</h3>}
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex  justify-center items-center text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     setSelectedItem({});
                     handleCategory(false);
@@ -123,7 +124,7 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="relative  flex-auto p-6 dark:bg-gray-800">
                 <div className="">
                   <div className="px-2">
                     <OInputField
@@ -136,7 +137,7 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
                           <span className="text-red-500">*</span>
                         </>
                       }
-                      wrapperClassName={"relative z-0 mb-2 w-full group"}
+                      wrapperClassName={"relative z-0 w-full mb-2 group"}
                       type="text"
                       register={register("title", {
                         required: t("MEDIA_TITLE_IS_REQUIRED"),
