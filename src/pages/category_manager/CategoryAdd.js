@@ -279,7 +279,6 @@ const CategoryAdd = ({
                       <div className="relative ">
                         <label className="block mb-2 text-sm  text-gray-900 font-medium dark:text-white w-auto">
                           {t("CATEGORY_IMAGE")}{" "}
-                          <span className="text-red-500">*</span>
                         </label>
 
                         <div className="relative">
@@ -343,12 +342,12 @@ const CategoryAdd = ({
                       className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
                       onClick={handleSubmit(onSubmit, () => {
-                        if (isEmpty(picture?.croppedImg)) {
-                          return setError("file", {
-                            type: "png",
-                            message: "Please select category image.",
-                          });
-                        }
+                        // if (isEmpty(picture?.croppedImg)) {
+                        //   return setError("file", {
+                        //     type: "png",
+                        //     message: "Please select category image.",
+                        //   });
+                        // }
                       })}
                     >
                       {t("O_SUBMIT")}

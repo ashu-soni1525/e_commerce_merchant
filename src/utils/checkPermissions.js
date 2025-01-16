@@ -7,6 +7,7 @@ export const permissionsMap = Object.freeze({
   "email-manager": "/email-manager",
   "FAQ": "/faqs",
   "banner-manager": "/banner-manager",
+  "language-manager": "/language-manager",
   "trading-question-manager": "/trading-question-manager",
   "notification-manager": "/notification-manager",
   "offer-manager": "/offer-manager",
