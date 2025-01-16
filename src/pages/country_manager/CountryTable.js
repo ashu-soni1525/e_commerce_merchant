@@ -75,7 +75,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
 
   return (
     <div className="p-3">
-      <div className="overflow-x-auto rounded-lg border relative">
+      <div className="overflow-x-auto border relative rounded-lg">
         <DragDropContext onDragEnd={onDragEnd}>
           <table className="dark:text-gray-400 w-full text-xs  text-[#A5A5A5] text-left ">
             <thead className="text-xs text-gray-900 border  bg-[#E1E6EE] dark:bg-gray-700 border-[#E1E6EE] dark:text-gray-400">

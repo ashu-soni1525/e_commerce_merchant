@@ -31,6 +31,11 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
     }
   };
 
+  
+  const getTableSubCategory = (details) =>{
+    return <td className="py-2 px-3 border-r">{details || 'N/A'}</td>
+  }
+
   return (
     <div className="p-3">
       <div className="rounded-lg overflow-x-auto border relative">
@@ -81,9 +86,9 @@ const SubCategoryTable = ({ subCategory, getSubCategory, page, sort, setSort, se
                     </figure>
                   </div>
                 </td>
-                <td className="py-2 px-3 border-r">{item?.categoryDetails?.name}</td>
-                <td className="py-2 px-3 border-r">{item?.name}</td>
-                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
+                {getTableSubCategory(item?.categoryDetails?.name)}
+                {getTableSubCategory(item?.name)}
+                {getTableSubCategory(helpers.getDateAndTime(item?.createdAt))}
                 <td className="py-2 px-3 border-r text-center">
                   <label className={`inline-flex  items-center relative cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input

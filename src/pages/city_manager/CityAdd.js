@@ -25,7 +25,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
   const { t } = useTranslation();
   const profilePicRef = useRef();
   const notification = useToastContext();
-  
+
   const {
     register,
     setValue,
@@ -359,8 +359,6 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                       </div>
                     </div>
                   </div>
-
-
                 </div>
               </div>
               <div className="justify-center p-6 border-t border-solid flex  dark:bg-LightBlue items-center border-slate-200 rounded-b">

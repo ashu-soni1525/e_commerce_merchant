@@ -32,6 +32,10 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
     }
   };
 
+  const getTableCity = (details) =>{
+    return <td className="py-2 px-3 border-r">{details || 'N/A'}</td>
+  }
+
   return (
     <div className="p-3">
       <div className="rounded-lg overflow-x-auto border relative">
@@ -82,9 +86,9 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
                     </figure>
                   </div>
                 </td>
-                <td className="py-2 px-3 border-r">{item?.countryDetails?.name}</td>
-                <td className="py-2 px-3 border-r">{item?.name}</td>
-                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
+                {getTableCity(item?.countryDetails?.name)}
+                {getTableCity(item?.name)}
+                {getTableCity(helpers.getDateAndTime(item?.createdAt))}
                 <td className="py-2 px-3 border-r text-center">
                   <label className={`inline-flex  items-center relative cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
