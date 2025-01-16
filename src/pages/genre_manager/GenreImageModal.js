@@ -11,16 +11,16 @@ const GenreImageModal = ({
 
   return (
     <div>
-      <div className="justify-center items-center flex overflow-y-auto  overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
+      <div className="justify-center  flex overflow-y-auto items-center overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className=" rounded-lg shadow-lg border-0 relative flex flex-col w-full bg-white outline-none focus:outline-none">
+            <div className=" rounded-lg relative shadow-lg border-0 flex flex-col w-full bg-white focus:outline-none outline-none">
               <div className="dark:bg-LightBlue dark:text-white flex justify-between  items-center p-5 border-b border-solid border-slate-200 rounded-t">
                 <h3 className="text-xl font-semibold">
                   {t("VIEW_CATEGORY_IMAGES")}
                 </h3>
                 <button
-                  className=" ml-auto flex items-center   text-black border-2 rounded-full justify-center  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex items-center text-black border-2 rounded-full justify-center  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     closeImageModal(false);
                     setSelectedItem({});
@@ -31,7 +31,7 @@ const GenreImageModal = ({
                   </span>
                 </button>
               </div>
-              <div className="flex justify-center gap-x-4">
+              <div className="justify-center flex gap-x-4">
                 <OImage
                   src={selectedItem?.file || "/images/user.png"}
                   className="h-[200px] object-contain w-full m-4 max-w-[300px]"

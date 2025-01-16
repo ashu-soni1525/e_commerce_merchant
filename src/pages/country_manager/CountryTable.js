@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const CountryTable = ({ country, getAllCategory, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
+const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -25,7 +25,7 @@ const CountryTable = ({ country, getAllCategory, page, setImageShowModal, setADD
       const result = await apiPut(path, payload);
       if (result?.status === 200) {
         notification.success(result.data.message);
-        getAllCategory({ statusChange: 1 });
+        getAllCountry({ statusChange: 1 });
       }
     } catch (error) {
       console.error("error in get all category list==>>>>", error.message);
@@ -59,7 +59,7 @@ const CountryTable = ({ country, getAllCategory, page, setImageShowModal, setADD
       });
       if (reOrderResult?.data?.success) {
         notification.success(reOrderResult?.data?.message);
-        getAllCategory();
+        getAllCountry();
       }
     } catch (error) {
       console.error("error in get all category list==>>>>", error.message);

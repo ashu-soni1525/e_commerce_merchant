@@ -76,8 +76,8 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
         <DragDropContext onDragEnd={onDragEnd}>
-          <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
+          <table className="dark:text-gray-400 text-xs w-full text-left text-[#A5A5A5]">
+            <thead className="text-xs border text-gray-900 border-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -85,13 +85,13 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                 <th scope="col" className="py-3 px-6">
                   {t("S.NO")}
                 </th>
-                <th scope="col" className="py-3 px-6 ">
+                <th scope="col" className="px-6 py-3">
                   {t("IMAGE")}
                 </th>
-                <th scope="col" className="text-center py-3 px-6 ">
+                <th scope="col" className="py-3 text-center px-6 ">
                   {t("O_STATUS")}
                 </th>
-                <th scope="col" className="py-3 px-6 text-center">
+                <th scope="col" className="py-3 text-center px-6">
                   {t("O_ACTION")}
                 </th>
               </tr>

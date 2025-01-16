@@ -16,16 +16,16 @@ import CountryImageModal from "./CountryImageModal";
 function Country() {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
-  const [addShowModal, setADDShowModal] = useState(false);
   const [imageShowModal, setImageShowModal] = useState(false);
+  const [addShowModal, setADDShowModal] = useState(false);
   const manager = user?.permission?.find((e) => e.manager === "category-manager") ?? {};
   const [categories, setCategory] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
-  const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedItem, setSelectedItem] = useState({});
+  const [isDelete, setIsDelete] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
+  const [selectedItem, setSelectedItem] = useState({});
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
   const [paginationObj, setPaginationObj] = useState({
@@ -46,7 +46,7 @@ function Country() {
     sortType: "desc",
   });
 
-  const getAllCategory = async (data) => {
+  const getAllCountry = async (data) => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData;
 
@@ -96,7 +96,7 @@ function Country() {
   };
 
   useEffect(() => {
-    getAllCategory();
+    getAllCountry();
   }, [filterData, page, sort]);
 
   const handleReset = () => {
@@ -214,7 +214,7 @@ function Country() {
             <AnimatedComponent>
               <CountryTable
                 country={categories}
-                getAllCategory={getAllCategory}
+                getAllCountry={getAllCountry}
                 page={page}
                 setSort={setSort}
                 sort={sort}
@@ -234,7 +234,7 @@ function Country() {
         </div>
       </div>
       
-      {addShowModal && <CountryAdd allCountry={getAllCategory} handleCountry={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
+      {addShowModal && <CountryAdd allCountry={getAllCountry} handleCountry={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
       
       {imageShowModal && <CountryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
     </div>
