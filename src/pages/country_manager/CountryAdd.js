@@ -33,7 +33,6 @@ const CountryAdd = ({
 
     clearErrors,
     setValue,
-    setError,
     formState: { errors },
   } = useForm({
     mode: "onChange",

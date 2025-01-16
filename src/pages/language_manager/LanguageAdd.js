@@ -16,7 +16,6 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
     register,
     handleSubmit,
     setValue,
-    setError,
     formState: { errors },
   } = useForm({
     mode: "onChange",

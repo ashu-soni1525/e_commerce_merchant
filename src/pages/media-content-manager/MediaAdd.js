@@ -16,8 +16,6 @@ const MediaAdd = ({ getAllMedia, handleCategory, selectedItem, setSelectedItem, 
     register,
     handleSubmit,
     setValue,
-    setError,
-    clearErrors,
     formState: { errors },
   } = useForm({
     mode: "onChange",
