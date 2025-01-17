@@ -17,7 +17,6 @@ import AvatarEditor from "react-avatar-editor";
 import OCategoryImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
-import helpers from "utils/helpers";
 import FormValidation from "utils/formValidation";
 
 const CategoryAdd = ({
