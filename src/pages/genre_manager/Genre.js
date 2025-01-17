@@ -25,18 +25,13 @@ function Genre() {
   const [isDelete, setIsDelete] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const [selectedItem, setSelectedItem] = useState({});
-  const [searchTerm, setSearchTerm] = useState("");
   const [type, setType] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
     pageRangeDisplayed: 10,
-  });
-
-  const [sort, setSort] = useState({
-    sortKey: "createdAt",
-    sortType: "desc",
   });
 
   const [filterData, setFilterData] = useState({
@@ -46,6 +41,11 @@ function Genre() {
     endDate: "",
     isReset: false,
     isFilter: false,
+  });
+
+  const [sort, setSort] = useState({
+    sortKey: "createdAt",
+    sortType: "desc",
   });
 
   const getAllGenre = async (data) => {
@@ -59,8 +59,8 @@ function Genre() {
           data?.statusChange &&
           genre?.length >= 1)
       ) {
-        setPaginationObj({ ...paginationObj, page: page - 1 });
         setPage(page - 1);
+        setPaginationObj({ ...paginationObj, page: page - 1 });
         setIsDelete(true);
       } else {
         setIsDelete(false);
@@ -69,9 +69,9 @@ function Genre() {
       const payload = {
         page,
         pageSize: pageSize,
-        keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        keyword: searchkey,
         status: category,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
@@ -144,13 +144,13 @@ function Genre() {
     if (!isInitialized) {
       setIsInitialized(true);
     } else if (searchTerm || !filterData?.isReset) {
-      setPage(1);
       setFilterData({
         ...filterData,
         isReset: false,
         searchkey: debouncedSearchTerm ? debouncedSearchTerm : "",
         isFilter: debouncedSearchTerm ? true : false,
       });
+      setPage(1);
     }
   }, [debouncedSearchTerm]);
 
@@ -193,8 +193,8 @@ function Genre() {
                     <select
                       id=""
                       className="text-sm  block p-2 w-full text-[#A5A5A5] bg-transparentborder-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
-                      placeholder=" "
                       type="text "
+                      placeholder=" "
                       name="category"
                       onChange={(e) => statusPage(e)}
                       value={filterData?.category}
