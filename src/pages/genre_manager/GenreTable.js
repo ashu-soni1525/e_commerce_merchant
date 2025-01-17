@@ -121,7 +121,7 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                                   className="aspect-square w-full rounded-md object-cover h-full"
                                   onClick={() => {
                                     setImageShowModal(true);
-                                    setSelectedItem(item);s
+                                    setSelectedItem(item);
                                   }}
                                 />
                               </figure>
