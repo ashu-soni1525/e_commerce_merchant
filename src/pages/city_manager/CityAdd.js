@@ -38,7 +38,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
     shouldFocusError: true,
   });
 
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [addLoading, setLoading] = useState(false);
   const [options, setOptions] = useState([]);
   const [picture, setPicture] = useState({
     zoom: 2,
@@ -70,13 +70,13 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
     setPicture({
       ...picture,
       img: URL.createObjectURL(e.target.files[0]),
-      cropperOpen: true,
       imageName: e.target.files[0].name,
+      cropperOpen: true,
       type: e.target.files[0].type,
     });
     setOpen(true);
-    setFile(e.target.files[0]);
     clearErrors("file");
+    setFile(e.target.files[0]);
   };
 
  
@@ -145,16 +145,16 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
         folder: "city",
       };
       const path = apiPath.generatePreSignUrl;
-      const result = await apiPost(path, payloadPre);
-      if (result?.data?.success) {
-        return { key: result?.data.results.key, url: result?.data.results.url };
+      const result1 = await apiPost(path, payloadPre);
+      if (result1?.data?.success) {
+        return { key: result1?.data.results.key, url: result1?.data.results.url };
       }
-    } catch (error) {
-      console.error("error in get player limit edit list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get city limit edit list==>>>>", error1.message);
     }
   };
   const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
+    setLoading(true);
     let keys = "";
     if (file && picture?.croppedImg) {
       if (picture?.croppedImg && file) {
@@ -162,10 +162,10 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
           const { key, url } = await preassignUrlApi(picture?.type);
           submitImage(file, url);
           keys = key;
-        } catch (error) {
+        } catch (error1) {
           console.error(
-            "error in get player limit edit list==>>>>",
-            error.message
+            "error in get city limit edit list==>>>>",
+            error1.message
           );
         }
       }
@@ -177,15 +177,15 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.city + "/" + selectedItem?._id, { ...data, country: data?.country?.value, file: keys || undefined, }) : await apiPost(apiPath.city, { ...data, country: data?.country?.value, file: keys || undefined, });
       if (res.data.success) {
         handleCity(false);
-        notification.success(res?.data?.message);
         getSubCategory();
+        notification.success(res?.data?.message);
       } else {
         notification.error(res?.data?.message);
       }
     } catch (err) {
       console.error("err:", err);
     } finally {
-      setAddMerchantLoading(false);
+      setLoading(false);
     }
   };
 
@@ -373,7 +373,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
+                {addLoading ? (
                   <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>

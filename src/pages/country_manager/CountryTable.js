@@ -27,8 +27,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
         notification.success(result.data.message);
         getAllCountry({ statusChange: 1 });
       }
-    } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get all category list==>>>>", error1.message);
     }
   };
 
@@ -41,8 +41,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
     const updatedSequence = updatedItems.map((element, index) => {
       return { ...element, sequence: index + 1 };
     });
-    setCountry(updatedSequence);
     sequenceSort(updatedSequence);
+    setCountry(updatedSequence);
   };
   const sequenceSort = async (payload) => {
     const sequence = payload?.map((element) => {
@@ -58,11 +58,11 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
         sequence: sequence,
       });
       if (reOrderResult?.data?.success) {
-        notification.success(reOrderResult?.data?.message);
         getAllCountry();
+        notification.success(reOrderResult?.data?.message);
       }
-    } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get all category list==>>>>", error1.message);
     }
   };
 
@@ -83,13 +83,13 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
                 </th>
-                <th scope="col" className="py-3 px-6">
+                <th scope="col" className="px-6 py-3">
                   {t("S.NO")}
                 </th>
                 <th scope="col" className="py-3 px-6 ">
                   {t("COUNTRY_IMAGE")}
                 </th>
-                <th scope="col" className="text-center py-3 px-6 ">
+                <th scope="col" className=" py-3 px-6 text-center">
                   {t("O_STATUS")}
                 </th>
                 <th scope="col" className="py-3 px-6 text-center">
@@ -103,11 +103,11 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                   {country?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="dark:bg-gray-800 bg-white border-b dark:border-gray-700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
+                          <th scope="row" className="py-2 font-medium px-4 border-r text-gray-900  dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">
@@ -120,8 +120,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                   alt="category"
                                   className="aspect-square object-cover w-full h-full rounded-md"
                                   onClick={() => {
-                                    setSelectedItem(item);
                                     setImageShowModal(true);
+                                    setSelectedItem(item);
                                   }}
                                 />
                               </figure>
@@ -132,7 +132,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                           </td>
                           <td className="py-2 px-4 border-r text-center">
                             <label
-                              className={`inline-flex relative cursor-pointer items-center  ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`cursor-pointer inline-flex relative  items-center  ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
@@ -152,7 +152,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                                className={`w-10 h-5 peer bg-gray-200 peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
                                   helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
                                 }`}
                               />
@@ -164,8 +164,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 {(manager?.add || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
-                                      setType("edit");
                                       setSelectedItem(item);
+                                      setType("edit");
                                       setADDShowModal(true);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent "
@@ -179,8 +179,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 {(manager?.view || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
-                                      setType("view");
                                       setADDShowModal(true);
+                                      setType("view");
                                       setSelectedItem(item);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
