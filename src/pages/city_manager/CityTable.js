@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead";
+import OTableCityHead from "components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
 const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager, setImageShowModal }) => {
@@ -51,8 +51,8 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
               <th scope="col" className="py-3 text-left px-3 ">
                 {t("COUNTRY_NAME")}
               </th>
-              <OTableHead sort={sort} name={"CITY_NAME"} fieldName={"name"} setSort={setSort} />
-              <OTableHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
+              <OTableCityHead sort={sort} name={"CITY_NAME"} fieldName={"name"} setSort={setSort} />
+              <OTableCityHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
               <th scope="col" className="text-center py-3 px-3 ">
                 {t("O_STATUS")}
               </th>

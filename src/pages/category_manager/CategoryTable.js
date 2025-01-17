@@ -32,7 +32,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
     }
   };
 
-  const onDragEnd = (result) => {
+  const onDraggEnd = (result) => {
     if (!result.destination) return;
 
     const updatedItems = [...country];
@@ -42,9 +42,9 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
       return { ...element, sequence: index + 1 };
     });
     setCategory(updatedSequence);
-    sequenceSort(updatedSequence);
+    sequenceeSort(updatedSequence);
   };
-  const sequenceSort = async (payload) => {
+  const sequenceeSort = async (payload) => {
     const sequence = payload?.map((element) => {
       return {
         _id: element._id,
@@ -76,7 +76,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
   return (
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
-        <DragDropContext onDragEnd={onDragEnd}>
+        <DragDropContext onDragEnd={onDraggEnd}>
           <table className="dark:text-gray-400 text-[#A5A5A5]  w-full text-xs text-left ">
             <thead className="text-xs text-gray-900 border  bg-[#E1E6EE] dark:bg-gray-700 border-[#E1E6EE] dark:text-gray-400">
               <tr>
