@@ -85,8 +85,8 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   <div className="px-2">
                     <OInputLanguageField
                       name="title"
-                      disable={type === "view"}
                       maxLength={15}
+                      disable={type === "view"}
                       inputLabel={
                         <>
                           {t("LANGUAGE_TITLE")}
@@ -107,15 +107,15 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                         },
                         validate: (val) => helpers.CheckOnlySpace(val),
                       })}
-                      autoFocus
                       errors={errors}
+                      autoFocus
                     />
                   </div>
                   <div className="px-2">
                     <OInputLanguageField
                       name="code"
-                      disable={type === "view"}
                       maxLength={15}
+                      disable={type === "view"}
                       inputLabel={
                         <>
                           {t("LANGUAGE_CODE")}
@@ -142,7 +142,7 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   </div>
                 </div>
               </div>
-              <div className="border-solid dark:bg-LightBlue border-slate-200 flex items-center justify-center p-6 border-t rounded-b">
+              <div className="dark:bg-LightBlue border-solid border-slate-200 flex items-center justify-center p-6 border-t rounded-b">
                 <button
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
@@ -155,7 +155,7 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   {t("O_BACK")}
                 </button>
                 {addMerchantLoading ? (
-                  <div className="spinner-container font-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (

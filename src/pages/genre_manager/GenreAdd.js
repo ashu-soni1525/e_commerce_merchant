@@ -9,7 +9,7 @@ import OInputGenreField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
 import { Dialog, DialogContent, DialogContentText, Slider } from "@mui/material";
 import AvatarEditor from "react-avatar-editor";
-import OImage from "components/reusable/OImage";
+import OGenreImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import FormValidation from "utils/formValidation";
@@ -45,15 +45,8 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
   });
 
  
-  const setEditorRef = (ed) => {
+  const setGenreEditorRef = (ed) => {
     editor = ed;
-  };
-
-  const handleSlider = (event, value) => {
-    setPicture({
-      ...picture,
-      zoom: value,
-    });
   };
 
   const handleCancel = () => {
@@ -64,7 +57,15 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
     setOpen(false);
   };
 
-  const handleFileChange = (e) => {
+
+  const handleSlider = (event, value) => {
+    setPicture({
+      ...picture,
+      zoom: value,
+    });
+  };
+
+  const handleImageChange = (e) => {
     const fileInner = e.target.files[0];
 
     if (!fileInner) return;
@@ -81,18 +82,17 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
     }
     setPicture({
       ...picture,
-      img: URL.createObjectURL(e.target.files[0]),
       cropperOpen: true,
+      img: URL.createObjectURL(e.target.files[0]),
       imageName: e.target.files[0].name,
       type: e.target.files[0].type,
     });
     setOpen(true);
-    setFile(e.target.files[0]);
     clearErrors("file");
+    setFile(e.target.files[0]);
   };
 
-
-  const preassignUrlApi = async (types) => {
+  const preassignUrl = async (types) => {
     try {
       const payloadPre = {
         contentType: types,
@@ -103,26 +103,27 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
       if (result?.data?.success) {
         return { key: result?.data.results.key, url: result?.data.results.url };
       }
-    } catch (error) {
-      console.error("error in get player limit edit list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get genre limit edit list==>>>>", error1.message);
     }
   };
 
   const handleSave = async (e) => {
-    if (setEditorRef) {
+    if (setGenreEditorRef) {
       const canvasScaled = editor.getImageScaledToCanvas();
       const croppedImg = canvasScaled.toDataURL();
+      setOpen(false);
       setPicture({
         ...picture,
         img: null,
         cropperOpen: false,
         croppedImg,
       });
-      setOpen(false);
+     
     }
   };
 
-  const submitImage = async(file, url) => {
+  const submitFile = async(file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
       const response = await fetch(picture.croppedImg);
@@ -161,13 +162,13 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
       // Handle file upload if file and cropped image are available
       if (file && picture?.croppedImg) {
         try {
-          const { key, url } = await preassignUrlApi(picture?.type);
-          await submitImage(file, url); // Ensure `submitImage` is awaited if it’s asynchronous
+          const { key, url } = await preassignUrl(picture?.type);
+          await submitFile(file, url); // Ensure `submitImage` is awaited if it’s asynchronous
           keys = key;
-        } catch (error) {
-          console.error("Error during image upload:", error.message);
+        } catch (error1) {
+          console.error("Error during image upload:", error1.message);
           notification.error("Failed to upload image. Please try again.");
-          return; // Exit early to prevent further execution
+          return; 
         }
       }
       // Prepare payload
@@ -200,25 +201,25 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
-      setValue("title", selectedItem?.title);
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
       });
+      setValue("title", selectedItem?.title);
     }
   }, []);
 
   return (
     <div>
-      <div className="flex overflow-x-hidden overflow-y-auto fixed justify-center items-center inset-0 z-50 outline-none focus:outline-none">
+      <div className="flex overflow-y-auto fixed overflow-x-hidden  justify-center items-center inset-0 z-50 outline-none focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:text-white flex items-center justify-between dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
+            <div className="border-0 relative  rounded-lg shadow-lg flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="dark:text-white flex dark:bg-LightBlue justify-between items-center p-5 border-b border-solid border-slate-200 rounded-t">
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_GENRE")}</h3>}
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_GENRE") : t("EDIT_GENRE")}</h3>}
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex items-center justify-center text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     setSelectedItem({});
                     handleGenre(false);
@@ -234,8 +235,8 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
                   <div className="px-2">
                     <OInputGenreField
                       name="title"
-                      disable={type === "view"}
                       maxLength={15}
+                      disable={type === "view"}
                       inputLabel={
                         <>
                           {t("GENRE_TITLE")}
@@ -252,21 +253,21 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
                   <div className="flex justify-center mb-0">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative ">
-                        <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-auto">
+                        <label className="block mb-2 text-sm text-gray-900  font-medium dark:text-white w-auto">
                           {t("GENRE_IMAGE")} <span className="text-red-500">*</span>
                         </label>
 
                         <div className="relative">
-                          <input type="file" accept="image/png, image/jpg, image/jpeg" disabled={type === "view"} name="profilePic" ref={profilePicRef} onChange={handleFileChange} className="hidden" />
-                          <OImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
+                          <input type="file" accept="image/png, image/jpg, image/jpeg" disabled={type === "view"} name="profilePic" ref={profilePicRef} onChange={handleImageChange} className="hidden" />
+                          <OGenreImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
                           <AiFillCamera
                             className=" bg-gray-100  absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
                             style={{
                               width: "1.5rem",
+                              bottom: "0px",
                               height: "1.5rem",
                               padding: "1px",
-                              bottom: "0px",
                               background: "",
                               right: "24px",
                             }}
@@ -285,8 +286,8 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
-                    handleGenre(false);
                     setSelectedItem({});
+                    handleGenre(false);
                   }}
                   type="button"
                 >
@@ -320,21 +321,21 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
           </div>
         </div>
       </div>
-      <div className="opacity-25 fixed inset-0 z-40 bg-black" />
+      <div className="inset-0 opacity-25 fixed z-40 bg-black" />
       <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
               <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                <AvatarEditor ref={setEditorRef} height={200} border={50} image={picture.img} width={200} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
-                <Slider aria-label="raceSlider" min={1} max={10} value={picture.zoom} step={0.1} onChange={handleSlider} />
+                <AvatarEditor ref={setGenreEditorRef} border={50} height={200}  image={picture.img} width={200} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
+                <Slider aria-label="raceSlider" max={10} min={1} value={picture.zoom} step={0.1} onChange={handleSlider} />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                  <button className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
+                  <button className="text-black  text-sm  outline-none px-12 py-2.5 focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
                     {t("CANCEL")}
                   </button>
                   <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     type="submit"
+                    className=" bg-gradientTo text-white cursor-pointer  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     onClick={handleSave}
                   >
                     {t("O_SAVE")}

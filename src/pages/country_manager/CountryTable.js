@@ -130,15 +130,15 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                               </figcaption>
                             </div>
                           </td>
-                          <td className="py-2 px-4 border-r text-center">
+                          <td className="px-4 border-r py-2 text-center">
                             <label
                               className={`cursor-pointer inline-flex relative  items-center  ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
                                 type="checkbox"
-                                disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length == 0}
                                 className="sr-only peer"
+                                disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length == 0}
                                 onChange={(e) =>
                                   helpers.alertFunction(
                                     `Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`,
@@ -152,7 +152,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 peer bg-gray-200 peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
+                                className={`w-10 h-5 peer peer-focus:ring-0 bg-gray-200 dark:peer-focus:ring-blue-800 rounded-full peer-focus:ring-blue-300  dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
                                   helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
                                 }`}
                               />
@@ -165,10 +165,10 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                   <li
                                     onClick={() => {
                                       setSelectedItem(item);
-                                      setType("edit");
                                       setADDShowModal(true);
+                                      setType("edit");
                                     }}
-                                    className="px-4 py-2 dark:hover:bg-transparent "
+                                    className="py-2 px-4 dark:hover:bg-transparent "
                                   >
                                     <a>
                                       {" "}
@@ -179,15 +179,15 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 {(manager?.view || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
+                                      setSelectedItem(item);
                                       setADDShowModal(true);
                                       setType("view");
-                                      setSelectedItem(item);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
                                   >
                                     <a>
                                       {" "}
-                                      <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer" />
+                                      <AiFillEye className="text-slate-600 w-5 h-5 cursor-pointer" />
                                     </a>
                                   </li>
                                 )}
@@ -199,7 +199,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                     </Draggable>
                   ))}
                   {isEmpty(country) ? (
-                    <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center border-b w-full ">
+                    <tr className="dark:border-gray-700 bg-whitedark:bg-gray-800 text-center border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

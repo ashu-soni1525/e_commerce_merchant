@@ -48,8 +48,8 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
         notification.success(reOrderResult?.data?.message);
         getAllGenre();
       }
-    } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get all genre list==>>>>", error1.message);
     }
   };
 
@@ -65,6 +65,7 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
     sequenceSort(updatedSequence);
     setGenre(updatedSequence);
   };
+
   const [firstId, setFirstId] = useState();
   useEffect(() => {
     if (genre?.length > 0) {
@@ -114,13 +115,13 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                               <figure className="border rounded-lg w-[70px] h-[70px] overflow-hidden mr-3">
                                 <img
                                   src={item?.file || "/images/user.png"}
-                                  width={20}
                                   height={20}
+                                  width={20}
                                   alt="category"
                                   className="aspect-square w-full rounded-md object-cover h-full"
                                   onClick={() => {
-                                    setSelectedItem(item);
                                     setImageShowModal(true);
+                                    setSelectedItem(item);s
                                   }}
                                 />
                               </figure>
@@ -131,13 +132,13 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                           </td>
                           <td className="py-2 px-4 border-r text-center">
                             <label
-                              className={`inline-flex cursor-pointer  relative items-center ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`inline-flex relative  cursor-pointer items-center ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
                                 type="checkbox"
-                                disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length == 0}
                                 className="sr-only peer"
+                                disabled={!isEmpty(manager) ? !manager?.add : !user?.permission?.length == 0}
                                 onChange={(e) =>
                                   helpers.alertFunction(
                                     `Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.title}"?`,
@@ -162,8 +163,8 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                                 {(manager?.add || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
-                                      setType("edit");
                                       setSelectedItem(item);
+                                      setType("edit");
                                       setADDShowModal(true);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent "
@@ -178,10 +179,10 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                                   <li
                                     onClick={() => {
                                       setSelectedItem(item);
-                                      setType("view");
                                       setADDShowModal(true);
+                                      setType("view");
                                     }}
-                                    className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                                    className="px-4 py-2 hover:text-LightBlue hover:bg-white dark:hover:bg-transparent"
                                   >
                                     <a>
                                       {" "}
@@ -197,7 +198,7 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                     </Draggable>
                   ))}
                   {isEmpty(genre) ? (
-                    <tr className="bg-whitedark:bg-gray-800 text-center dark:border-gray-700  border-b w-full ">
+                    <tr className="bg-whitedark:bg-gray-800  dark:border-gray-700 text-center border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>
