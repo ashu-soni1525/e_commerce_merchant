@@ -40,7 +40,7 @@ const CountryAdd = ({
   const profilePicRef = useRef();
   const notification = useToastContext();
   const [file, setFile] = useState(null);
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const [open, setOpen] = useState(false);
 
@@ -53,18 +53,23 @@ const CountryAdd = ({
     img: null,
   });
 
-  const setEditorRef = (ed) => {
+  const initializeEditorRef  = (ed) => {
     editor = ed;
   };
 
-  const handleSlider = (event, value) => {
-    setPicture({
-      ...picture,
-      zoom: value,
-    });
+  const modifyPictureState = (updatedProperties) => {
+    setPicture((prevState) => ({
+      ...prevState,
+      ...updatedProperties,
+    }));
+  };
+  
+  // Handle changes in the zoom slider
+  const adjustZoomLevel = (event, value) => {
+    modifyPictureState({ zoom: value });
   };
 
-  const handleFileChange = (e) => {
+  const processFileInput  = (e) => {
     const fileInner = e.target.files[0];
 
     if (!fileInner) return;
@@ -91,7 +96,7 @@ const CountryAdd = ({
     clearErrors("file");
   };
   const handleSave = async (e) => {
-    if (setEditorRef) {
+    if (initializeEditorRef ) {
       const canvasScaled = editor.getImageScaledToCanvas();
       const croppedImg = canvasScaled.toDataURL();
       setPicture({
@@ -129,18 +134,18 @@ const CountryAdd = ({
     setOpen(false);
   };
 
-  const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
+  const onSubmitData = async (data) => {
+    setLoading(true);
     let keys = "";
     if (file && picture?.croppedImg) {
       if (picture?.croppedImg && file) {
         try {
           const { key, url } = await preassignUrlApi(picture?.type);
-          submitImage(file, url);
+          submitFile(file, url);
           keys = key;
         } catch (error) {
           console.error(
-            "error in get player limit edit list==>>>>",
+            "error in get country limit edit list==>>>>",
             error.message
           );
         }
@@ -166,11 +171,11 @@ const CountryAdd = ({
     } catch (err) {
       console.error("err:", err);
     } finally {
-      setAddMerchantLoading(false);
+      setLoading(false);
     }
   };
 
-  const submitImage = async (file, url) => {
+  const submitFile = async (file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
       const response = await fetch(picture.croppedImg);
@@ -318,7 +323,7 @@ const CountryAdd = ({
                             disabled={type === "view"}
                             name="profilePic"
                             ref={profilePicRef}
-                            onChange={handleFileChange}
+                            onChange={processFileInput }
                             className="hidden"
                           />
                           <OImage
@@ -361,7 +366,7 @@ const CountryAdd = ({
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
+                {loading ? (
                   <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
@@ -371,7 +376,7 @@ const CountryAdd = ({
                       title={t("O_SUBMIT")}
                       className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
-                      onClick={handleSubmit(onSubmit)}
+                      onClick={handleSubmit(onSubmitData)}
                     >
                       {t("O_SUBMIT")}
                     </button>
@@ -394,7 +399,7 @@ const CountryAdd = ({
             {picture.cropperOpen && (
               <div className="pb-0 bg-white shadow-lg mt-[30px]">
                 <AvatarEditor
-                  ref={setEditorRef}
+                  ref={initializeEditorRef }
                   height={200}
                   border={50}
 
@@ -413,7 +418,7 @@ const CountryAdd = ({
                   step={0.1}
                   max={10}
                   value={picture.zoom}
-                  onChange={handleSlider}
+                  onChange={adjustZoomLevel}
                 />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
                   <button
