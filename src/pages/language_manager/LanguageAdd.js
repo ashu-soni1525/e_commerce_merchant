@@ -121,7 +121,7 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   </div>
                 </div>
               </div>
-              <div className="dark:bg-LightBlue border-slate-200  border-solidflex items-center justify-center p-6 border-t rounded-b">
+              <div className="border-solid border-slate-200 dark:bg-LightBlue flex items-center justify-center p-6 border-t rounded-b">
                 <button
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
@@ -134,16 +134,16 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   {t("O_BACK")}
                 </button>
                 {addLanguageLoading ? (
-                  <div className="spinner-container sfont-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
                   type !== "view" && (
                     <button
                       title={t("O_SUBMIT")}
-                      className="bg-gradientTo font-normal text-white text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                      onClick={handleSubmit(onSubmit)}
+                      className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
+                      onClick={handleSubmit(onSubmit)}
                     >
                       {t("O_SUBMIT")}
                     </button>

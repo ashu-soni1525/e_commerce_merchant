@@ -338,7 +338,6 @@ const CountryAdd = ({
                             style={{
                               width: "1.5rem",
                               height: "1.5rem",
-
                               background: "",
                               right: "24px",
                               padding: "1px",
