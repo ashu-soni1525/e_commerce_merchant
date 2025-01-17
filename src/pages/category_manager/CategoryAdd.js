@@ -30,7 +30,6 @@ const CategoryAdd = ({
   const {
     register,
     handleSubmit,
-
     clearErrors,
     setValue,
     formState: { errors },
@@ -38,10 +37,11 @@ const CategoryAdd = ({
     mode: "onChange",
     shouldFocusError: true,
   });
+  
+  const notification = useToastContext();
   const profilePicRef = useRef();
   const [file, setFile] = useState(null);
 
-  const notification = useToastContext();
   const [addMerchantLoading, setAddMerchantLoading] = useState(false);
 
   const [open, setOpen] = useState(false);
@@ -55,16 +55,18 @@ const CategoryAdd = ({
     img: null,
   });
 
+  const setEditorRef = (ed) => {
+    editor = ed;
+  };
+
   const handleSlider = (event, value) => {
     setPicture({
       ...picture,
       zoom: value,
     });
   };
-  const setEditorRef = (ed) => {
-    editor = ed;
-  };
-  const handleFileChange = (e) => {
+
+  const handleCategoryFileChange = (e) => {
     const fileInner = e.target.files[0];
 
     if (!fileInner) return;
@@ -82,26 +84,25 @@ const CategoryAdd = ({
     setPicture({
       ...picture,
       img: URL.createObjectURL(e.target.files[0]),
-      cropperOpen: true,
       imageName: e.target.files[0].name,
+      cropperOpen: true,
       type: e.target.files[0].type,
     });
-    setOpen(true);
     setFile(e.target.files[0]);
+    setOpen(true);
     clearErrors("file");
   };
   const handleSave = async (e) => {
     if (setEditorRef) {
       const canvasScaled = editor.getImageScaledToCanvas();
       const croppedImg = canvasScaled.toDataURL();
+      setOpen(false);
       setPicture({
         ...picture,
         cropperOpen: false,
         img: null,
-
         croppedImg,
       });
-      setOpen(false);
     }
   };
 
@@ -117,7 +118,7 @@ const CategoryAdd = ({
         return { key: result?.data.results.key, url: result?.data.results.url };
       }
     } catch (error) {
-      console.error("error in get player limit edit list==>>>>", error.message);
+      console.error("error in get category limit edit list==>>>>", error.message);
     }
   };
 
@@ -136,11 +137,11 @@ const CategoryAdd = ({
       if (picture?.croppedImg && file) {
         try {
           const { key, url } = await preassignUrlApi(picture?.type);
-          submitImage(file, url);
+          submitImageCategory(file, url);
           keys = key;
         } catch (error) {
           console.error(
-            "error in get player limit edit list==>>>>",
+            "error in get category limit edit list==>>>>",
             error.message
           );
         }
@@ -170,7 +171,7 @@ const CategoryAdd = ({
     }
   };
 
-  const submitImage = async (file, url) => {
+  const submitImageCategory = async (file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
       const response = await fetch(picture.croppedImg);
@@ -199,8 +200,8 @@ const CategoryAdd = ({
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
-      setValue("categoryType", selectedItem?.categoryType);
       setValue("name", selectedItem?.name);
+      setValue("categoryType", selectedItem?.categoryType);
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
@@ -214,8 +215,8 @@ const CategoryAdd = ({
       <div className="flex overflow-x-hidden overflow-y-auto fixed  items-center inset-0 z-50 outline-none focus:outline-none justify-center">
         <div className="my-6 relative max-w-sm w-[90%]  mx-auto">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative focus:outline-none flex flex-col w-full bg-white outline-none ">
-              <div className="dark:text-white flex items-center justify-between dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
+            <div className="border-0  focus:outline-none rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none ">
+              <div className="dark:text-white items-center justify-between flex dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
                 {type === "view" && (
                   <h3 className="text-xl font-semibold">
                     {t("VIEW_CATEGORY")}
@@ -229,7 +230,7 @@ const CategoryAdd = ({
                   </h3>
                 )}
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2   h-8 w-8 rounded-full float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex  text-black border-2 items-center justify-center h-8 w-8 rounded-full float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
@@ -240,7 +241,7 @@ const CategoryAdd = ({
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="relative dark:bg-gray-800 p-6 flex-auto ">
                 <div className="">
 
                   <div className="px-2">
@@ -276,7 +277,7 @@ const CategoryAdd = ({
                   <div className="flex justify-center mb-0">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative ">
-                        <label className="block mb-2 text-sm  text-gray-900 font-medium dark:text-white w-auto">
+                        <label className="text-gray-900 block mb-2 text-sm font-medium dark:text-white w-auto">
                           {t("CATEGORY_IMAGE")}{" "}
                         </label>
 
@@ -287,7 +288,7 @@ const CategoryAdd = ({
                             disabled={type === "view"}
                             name="profilePic"
                             ref={profilePicRef}
-                            onChange={handleFileChange}
+                            onChange={handleCategoryFileChange}
                             className="hidden"
                           />
                           <OImage
@@ -297,7 +298,7 @@ const CategoryAdd = ({
                             style={{ borderRadius: "50%" }}
                           />
                           <AiFillCamera
-                            className=" bg-gray-100  absolute w-4 rounded-xl cursor-pointer"
+                            className=" bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
                             style={{
                               width: "1.5rem",
@@ -318,10 +319,10 @@ const CategoryAdd = ({
                   </div>
                 </div>
               </div>
-              <div className="border-solid border-slate-200 dark:bg-LightBlue flex items-center justify-center p-6 border-t rounded-b">
+              <div className="border-solid dark:bg-LightBlue border-slate-200 flex items-center justify-center p-6 border-t rounded-b">
                 <button
                   title={t("O_BACK")}
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm  focus:outline-none outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});

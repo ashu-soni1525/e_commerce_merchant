@@ -68,13 +68,13 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
     setPicture({
       ...picture,
-      img: URL.createObjectURL(e.target.files[0]),
       cropperOpen: true,
       imageName: e.target.files[0].name,
+      img: URL.createObjectURL(e.target.files[0]),  
       type: e.target.files[0].type,
     });
-    setOpen(true);
     setFile(e.target.files[0]);
+    setOpen(true);
     clearErrors("file");
   };
 
@@ -150,7 +150,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
         return { key: result?.data.results.key, url: result?.data.results.url };
       }
     } catch (error) {
-      console.error("error in get player limit edit list==>>>>", error.message);
+      console.error("error in get sub-category limit edit list==>>>>", error.message);
     }
   };
   const onSubmit = async (data) => {
@@ -164,7 +164,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
           keys = key;
         } catch (error) {
           console.error(
-            "error in get player limit edit list==>>>>",
+            "error in get sub-category limit edit list==>>>>",
             error.message
           );
         }
@@ -177,8 +177,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.subCategory + "/" + selectedItem?._id, { ...data, category: data?.category?.value, file: keys || undefined, }) : await apiPost(apiPath.subCategory, { ...data, category: data?.category?.value, file: keys || undefined, });
       if (res.data.success) {
         handleCategory(false);
-        notification.success(res?.data?.message);
         getSubCategory();
+        notification.success(res?.data?.message);
       } else {
         notification.error(res?.data?.message);
       }
@@ -205,34 +205,32 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
   };
 
   const handleDeleteImage = () => {
-    setPicture({ croppedImg: "", deleted: true });
     setFile(null);
+    setPicture({ croppedImg: "", deleted: true });
   }
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
       setValue("name", selectedItem?.name);
       setValue("category", { label: selectedItem?.categoryDetails?.name, value: selectedItem?.categoryDetails?._id });
+      getCategories();
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
       });
     }
-    getCategories();
   }, []);
-
-
 
   return (
     <div>
-      <div className="justify-center items-center flex  overflow-y-auto overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
+      <div className="justify-center overflow-y-auto items-center flex overflow-x-hidden fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="relative my-6 mx-auto max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg relative flex shadow-lg flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:bg-LightBlue flex border-solid items-center dark:text-white justify-between p-5 border-b border-slate-200 rounded-t">
+            <div className="border-0  shadow-lg rounded-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="dark:bg-LightBlue flex border-solid items-center dark:text-white p-5 border-b justify-between border-slate-200 rounded-t">
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY")}</h3>}
                 <button
-                  className=" ml-auto flex justify-center items-center text-black border-2 h-8 w-8 float-right rounded-full text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex justify-center float-right rounded-full text-black border-2 items-center h-8 w-8  text-3xl leading-none outline-none font-extralight focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
@@ -243,10 +241,10 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="relative flex-auto p-6 dark:bg-gray-800">
                 <div className="">
                   <div className="px-2 mb-2">
-                    <label className="block mb-2 font-medium text-sm text-gray-900 dark:text-white">
+                    <label className="block font-medium mb-2 text-sm text-gray-900 dark:text-white">
                       {t("SELECT_CATEGORY")}
                       <span className="text-red-500">*</span>
                     </label>
@@ -310,7 +308,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   <div className="flex justify-center mb-0">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative">
-                        <label className="block mb-2 text-sm text-gray-900 font-medium dark:text-white w-auto">
+                        <label className="text-sm block mb-2 text-gray-900 font-medium dark:text-white w-auto">
                           {t("SUB_CATEGORY_IMAGE")}
                         </label>
 

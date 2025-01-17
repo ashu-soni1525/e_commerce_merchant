@@ -19,15 +19,15 @@ function Banner() {
   const manager =
     user?.permission?.find((e) => e.manager === "banner-manager") ?? {};
   const [categories, setCategory] = useState([]);
-  const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
+  const [page, setPage] = useState(1);
   const [imageShowModal, setImageShowModal] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
   const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isInitialized, setIsInitialized] = useState(false);
   const [selectedItem, setSelectedItem] = useState({});
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -57,8 +57,8 @@ function Banner() {
           data?.statusChange &&
           categories?.length >= 1)
       ) {
-        setPaginationObj({ ...paginationObj, page: page - 1 });
         setPage(page - 1);
+        setPaginationObj({ ...paginationObj, page: page - 1 });
         setIsDelete(true);
       } else {
         setIsDelete(false);
@@ -67,9 +67,9 @@ function Banner() {
       const payload = {
         page,
         pageSize: pageSize,
-        keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        keyword: searchkey,
         status: category,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
@@ -87,9 +87,9 @@ function Banner() {
       setCategory(dragIdResponse);
       setPaginationObj({
         ...paginationObj,
-        page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
+        page: resultStatus ? response.page : null,
         totalItems: resultStatus ? response.totalDocs : null,
       });
     } catch (error) {
@@ -114,10 +114,6 @@ function Banner() {
     setPage(1);
   };
 
-  useEffect(() => {
-    getAllBanners();
-  }, [filterData, page, sort]);
-
   const statusPage = (e) => {
     setPage(1);
     setFilterData({
@@ -127,6 +123,11 @@ function Banner() {
       isFilter: true,
     });
   };
+
+  useEffect(() => {
+    getAllBanners();
+  }, [filterData, page, sort]);
+
   const handleDateChange = (start, end) => {
     setPage(1);
     setFilterData({
@@ -153,10 +154,6 @@ function Banner() {
   }, [debouncedSearchTerm]);
 
   useEffect(() => {
-    updatePageName(t("BANNER_MANAGER"));
-  }, []);
-
-  useEffect(() => {
     const timeoutId = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm.trim());
     }, 500);
@@ -165,14 +162,18 @@ function Banner() {
     };
   }, [searchTerm]);
 
+  useEffect(() => {
+    updatePageName(t("BANNER_MANAGER"));
+  }, []);
+
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
           <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
             {/* filter section */}
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
-              <div className="col-span-2 flex flex-wrap  items-center">
+            <form className="border-b 2xl:flex gap-2 border-b-[#E3E3E3] px-4 py-3 flex-wrap justify-between">
+              <div className="col-span-2 items-center flex flex-wrap">
                 <div className="flex  lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
                     <OSearch
