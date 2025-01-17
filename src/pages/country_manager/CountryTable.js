@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCategory }) => {
+const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setCountry }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const notification = useToastContext();
@@ -41,7 +41,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
     const updatedSequence = updatedItems.map((element, index) => {
       return { ...element, sequence: index + 1 };
     });
-    setCategory(updatedSequence);
+    setCountry(updatedSequence);
     sequenceSort(updatedSequence);
   };
   const sequenceSort = async (payload) => {

@@ -19,7 +19,7 @@ function City() {
   const { user } = useContext(AuthContext);
   const [addShowModal, setADDShowModal] = useState(false);
   const [imageShowModal, setImageShowModal] = useState(false);
-  const manager = user?.permission?.find((e) => e.manager === "sub-category-manager") ?? {};
+  const manager = user?.permission?.find((e) => e.manager === "city-manager") ?? {};
   const [city, setCity] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
@@ -39,7 +39,7 @@ function City() {
     searchkey: "",
     startDate: "",
     endDate: "",
-    category: "",
+    country: "",
     isReset: false,
     isFilter: false,
   });
@@ -50,9 +50,9 @@ function City() {
 
   const getCity = async (data) => {
     try {
-      const { status, category, startDate, endDate, searchkey, isFilter } = filterData;
+      const { status, country, startDate, endDate, searchkey, isFilter } = filterData;
 
-      if ((data?.deletePage && category?.length >= 1) || (isFilter && category && data?.statusChange && category?.length >= 1)) {
+      if ((data?.deletePage && country?.length >= 1) || (isFilter && country && data?.statusChange && country?.length >= 1)) {
         setPage(page - 1);
         setIsDelete(true);
         setPaginationObj({ ...paginationObj, page: page - 1 });
@@ -68,7 +68,7 @@ function City() {
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         keyword: searchkey,
         sortKey: sort.sortKey,
-        category: category,
+        country: country,
         sortType: sort.sortType,
       };
 
