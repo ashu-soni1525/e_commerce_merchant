@@ -119,8 +119,8 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                   alt="category"
                                   className="aspect-square rounded-md w-full object-cover h-full"
                                   onClick={() => {
-                                    setSelectedItem(item);
                                     setImageShowModal(true);
+                                    setSelectedItem(item);
                                   }}
                                 />
                               </figure>
@@ -151,19 +151,19 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
+                                className={`w-10 h-5 peer peer-focus:ring-0 bg-gray-200 dark:peer-focus:ring-blue-800  peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
                                   }`}
                               />
                             </label>
                           </td>
                           <td className="py-2 border-l px-4">
                             <div className="">
-                              <ul className="flex justify-center">
+                              <ul className="justify-center flex">
                                 {(manager?.add || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {
-                                      setType("edit");
                                       setSelectedItem(item);
+                                      setType("edit");
                                       setADDShowModal(true);
                                     }}
                                     className="px-4 py-2 dark:hover:bg-transparent "
@@ -181,7 +181,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                       setType("view");
                                       setADDShowModal(true);
                                     }}
-                                    className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                                    className="px-4 py-2 hover:text-LightBlue hover:bg-white  dark:hover:bg-transparent"
                                   >
                                     <a>
                                       {" "}
@@ -197,7 +197,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                     </Draggable>
                   ))}
                   {isEmpty(country) ? (
-                    <tr className="bg-whitedark:bg-gray-800 text-center dark:border-gray-700  border-b w-full ">
+                    <tr className="text-center bg-whitedark:bg-gray-800 dark:border-gray-700  border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

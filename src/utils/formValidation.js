@@ -247,15 +247,28 @@ const FormValidation = () => {
     },
     genreTitle: {
       required: t("GENRE_TITLE_IS_REQUIRED"),
-        minLength: {
-          value: 2,
-          message: t("MINIMUM_LENGTH_MUST_BE_2"),
-        },
-        maxLength: {
-          value: 15,
-          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
-        },
-        validate: (val) => helpers.CheckOnlySpace(val),
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
+    },
+    categoryTitle: {
+      required: t("CATEGORY_NAME_IS_REQUIRED"),
+
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
     },
     linkValidation: {
       validate: {
@@ -266,7 +279,7 @@ const FormValidation = () => {
           return (urlPattern.test(value) && noMiddleOrLeadingSpaces.test(value)) || t("PLEASE_ENTER_VALID_LINK");
         },
       },
-    }    
+    }
   };
 };
 

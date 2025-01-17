@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
-import OInputField from "components/reusable/OInputField";
+import OInputCategoryField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
 import {
   Dialog,
@@ -14,10 +14,11 @@ import {
   Slider,
 } from "@mui/material";
 import AvatarEditor from "react-avatar-editor";
-import OImage from "components/reusable/OImage";
+import OCategoryImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import helpers from "utils/helpers";
+import FormValidation from "utils/formValidation";
 
 const CategoryAdd = ({
   allCountry,
@@ -37,12 +38,13 @@ const CategoryAdd = ({
     mode: "onChange",
     shouldFocusError: true,
   });
-  
+
   const notification = useToastContext();
   const profilePicRef = useRef();
   const [file, setFile] = useState(null);
+  const formValidation = FormValidation()
 
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [addCategoryLoading, setAddCategoryLoading] = useState(false);
 
   const [open, setOpen] = useState(false);
 
@@ -84,13 +86,13 @@ const CategoryAdd = ({
     setPicture({
       ...picture,
       img: URL.createObjectURL(e.target.files[0]),
-      imageName: e.target.files[0].name,
       cropperOpen: true,
+      imageName: e.target.files[0].name,
       type: e.target.files[0].type,
     });
+    clearErrors("file");
     setFile(e.target.files[0]);
     setOpen(true);
-    clearErrors("file");
   };
   const handleSave = async (e) => {
     if (setEditorRef) {
@@ -113,25 +115,25 @@ const CategoryAdd = ({
         folder: "category",
       };
       const path = apiPath.generatePreSignUrl;
-      const result = await apiPost(path, payloadPre);
-      if (result?.data?.success) {
-        return { key: result?.data.results.key, url: result?.data.results.url };
+      const result1 = await apiPost(path, payloadPre);
+      if (result1?.data?.success) {
+        return { key: result1?.data.results.key, url: result1?.data.results.url };
       }
-    } catch (error) {
-      console.error("error in get category limit edit list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get category limit edit list==>>>>", error1.message);
     }
   };
 
   const handleCancel = () => {
+    setOpen(false);
     setPicture({
       ...picture,
       cropperOpen: false,
     });
-    setOpen(false);
   };
 
   const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
+    setAddCategoryLoading(true);
     let keys = "";
     if (file && picture?.croppedImg) {
       if (picture?.croppedImg && file) {
@@ -167,7 +169,7 @@ const CategoryAdd = ({
     } catch (err) {
       console.error("err:", err);
     } finally {
-      setAddMerchantLoading(false);
+      setAddCategoryLoading(false);
     }
   };
 
@@ -245,7 +247,7 @@ const CategoryAdd = ({
                 <div className="">
 
                   <div className="px-2">
-                    <OInputField
+                    <OInputCategoryField
                       name="name"
                       maxLength={15}
                       disable={type === "view"}
@@ -255,21 +257,11 @@ const CategoryAdd = ({
                           <span className="text-red-500">*</span>
                         </>
                       }
-                      wrapperClassName={"relative z-0 mb-2 w-full group"}
                       type="text"
-                      register={register("name", {
-                        required: t("CATEGORY_NAME_IS_REQUIRED"),
-
-                        maxLength: {
-                          value: 15,
-                          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
-                        },
-                        minLength: {
-                          value: 2,
-                          message: t("MINIMUM_LENGTH_MUST_BE_2"),
-                        },
-                        validate: (val) => helpers.CheckOnlySpace(val),
-                      })}
+                      wrapperClassName={"relative z-0 mb-2 w-full group"}
+                      register={register("name",
+                        formValidation.categoryTitle
+                      )}
                       autoFocus
                       errors={errors}
                     />
@@ -284,14 +276,14 @@ const CategoryAdd = ({
                         <div className="relative">
                           <input
                             type="file"
-                            accept="image/png, image/jpg, image/jpeg"
                             disabled={type === "view"}
                             name="profilePic"
+                            accept="image/png, image/jpg, image/jpeg"
                             ref={profilePicRef}
                             onChange={handleCategoryFileChange}
                             className="hidden"
                           />
-                          <OImage
+                          <OCategoryImage
                             className="w-24 h-24"
                             alt=""
                             src={picture.croppedImg || "/images/user.png"}
@@ -301,10 +293,9 @@ const CategoryAdd = ({
                             className=" bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
                             style={{
-                              width: "1.5rem",
                               height: "1.5rem",
-
                               background: "",
+                              width: "1.5rem",
                               right: "24px",
                               padding: "1px",
                               bottom: "0px",
@@ -324,15 +315,15 @@ const CategoryAdd = ({
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm  focus:outline-none outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
-                    handleCategory(false);
                     setSelectedItem({});
+                    handleCategory(false);
                   }}
                   type="button"
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
-                  <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                {addCategoryLoading ? (
+                  <div className="spinner-container font-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
@@ -352,60 +343,59 @@ const CategoryAdd = ({
           </div>
         </div>
       </div>
-        <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-        <Dialog
-          open={open}
-          onClose={() => setOpen(false)}
-          aria-labelledby="alert-dialog-title"
-          aria-describedby="alert-dialog-description"
-        >
-          <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              {picture.cropperOpen && (
-                <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                  <AvatarEditor
-                    ref={setEditorRef}
-                    height={200}
-                    border={50}
+      <div className="opacity-25 z-40 fixed inset-0 bg-black" />
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            {picture.cropperOpen && (
+              <div className="shadow-lg pb-0 bg-white mt-[30px]">
+                <AvatarEditor
+                  ref={setEditorRef}
+                  height={200}
+                  border={50}
+                  rotate={0}
+                  image={picture.img}
+                  width={200}
+                  color={[255, 255, 255, 0.6]}
+                  scale={picture.zoom}
+                  sc
+                  className="m-auto mb-4"
+                />
+                <Slider
+                  aria-label="raceSlider"
+                  min={1}
 
-                    rotate={0}
-                    image={picture.img}
-                    width={200}
-                    color={[255, 255, 255, 0.6]}
-                    scale={picture.zoom}
-                    sc
-                    className="m-auto mb-4"
-                  />
-                  <Slider
-                    aria-label="raceSlider"
-                    min={1}
-
-                    step={0.1}
-                    max={10}
-                    value={picture.zoom}
-                    onChange={handleSlider}
-                  />
-                  <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                    <button
-                      className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
-                      type="button"
-                      onClick={handleCancel}
-                    >
-                      {t("CANCEL")}
-                    </button>
-                    <button
-                      className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                      onClick={handleSave}
-                      type="submit"
-                    >
-                      {t("O_SAVE")}
-                    </button>
-                  </div>
+                  step={0.1}
+                  max={10}
+                  value={picture.zoom}
+                  onChange={handleSlider}
+                />
+                <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
+                  <button
+                    className="text-black px-12 outline-none  py-2.5 text-smfocus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
+                    type="button"
+                    onClick={handleCancel}
+                  >
+                    {t("CANCEL")}
+                  </button>
+                  <button
+                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    onClick={handleSave}
+                    type="submit"
+                  >
+                    {t("O_SAVE")}
+                  </button>
                 </div>
-              )}
-            </DialogContentText>
-          </DialogContent>
-        </Dialog>
+              </div>
+            )}
+          </DialogContentText>
+        </DialogContent>
+      </Dialog>
     </div>
 
 

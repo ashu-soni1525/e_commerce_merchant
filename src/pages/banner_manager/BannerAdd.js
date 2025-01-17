@@ -5,11 +5,11 @@ import { useForm } from "react-hook-form";
 import { apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
-import OInputField from "components/reusable/OInputField";
+import OInputBannerField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
 import { Dialog, DialogContent, DialogContentText, Slider } from "@mui/material";
 import AvatarEditor from "react-avatar-editor";
-import OImage from "components/reusable/OImage";
+import OBannerImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import helpers from "utils/helpers";
@@ -78,28 +78,16 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
     }
     setPicture({
       ...picture,
-      img: URL.createObjectURL(e.target.files[0]),
       cropperOpen: true,
       imageName: e.target.files[0].name,
+      img: URL.createObjectURL(e.target.files[0]),
       type: e.target.files[0].type,
     });
-    setFile(e.target.files[0]);
     setOpen(true);
+    setFile(e.target.files[0]);
     clearErrors("file");
   };
-  const handleSave = async (e) => {
-    if (setBannerEditorRef) {
-      const canvasScaled = editor.getImageScaledToCanvas();
-      const croppedImg = canvasScaled.toDataURL();
-      setOpen(false);
-      setPicture({
-        ...picture,
-        img: null,
-        cropperOpen: false,
-        croppedImg,
-      });
-    }
-  };
+
 
   const preassignUrl = async (types) => {
     try {
@@ -113,7 +101,21 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
         return { key: result?.data.results.key, url: result?.data.results.url };
       }
     } catch (error) {
-      console.error("error in get player limit edit list==>>>>", error.message);
+      console.error("error in get banner limit edit list==>>>>", error.message);
+    }
+  };
+
+  const handleSave = async (e) => {
+    if (setBannerEditorRef) {
+      const canvasScaled = editor.getImageScaledToCanvas();
+      const croppedImg = canvasScaled.toDataURL();
+      setPicture({
+        ...picture,
+        img: null,
+        cropperOpen: false,
+        croppedImg,
+      });
+      setOpen(false);
     }
   };
 
@@ -149,34 +151,28 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
     }
     
     setAddLoading(true);
-    
     try {
       let keys = "";
-      
-      // Handle file upload if file and cropped image are available
+    
       if (file && picture?.croppedImg) {
         try {
           const { key, url } = await preassignUrl(picture?.type);
-          await submitImage(file, url); // Ensure `submitImage` is awaited if it’s asynchronous
+          await submitImage(file, url);
           keys = key;
         } catch (error) {
           console.error("Error during image upload:", error.message);
           notification.error("Failed to upload image. Please try again.");
-          return; // Exit early to prevent further execution
+          return; 
         }
       }
-      // Prepare payload
       const payload = { ...data, file: keys || undefined };
-  
-      // Determine whether to update or create
+
       const apiCall = !isEmpty(selectedItem)
         ? apiPut(`${apiPath.banner}/${selectedItem?._id}`, payload)
         : apiPost(apiPath.banner, payload);
   
-      // Make the API call
       const res = await apiCall;
-  
-      // Handle response
+
       if (res.data.success) {
         notification.success(res?.data?.message);
         handleCategory(false);
@@ -184,9 +180,9 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
       } else {
         notification.error(res?.data?.message || "Something went wrong.");
       }
-    } catch (err) {
+    } catch (err1) {
       notification.error("An error occurred while processing your request.");
-      console.error("API error:", err.message);
+      console.error("API error:", err1.message);
     } finally {
       setAddLoading(false);
     }
@@ -195,17 +191,18 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
+      setValue("title", selectedItem?.title);
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
       });
-      setValue("title", selectedItem?.title);
+     
     }
   }, []);
 
   return (
     <div>
-      <div className="flex overflow-x-hidden justify-center  overflow-y-auto fixed items-center outline-none inset-0 z-50 focus:outline-none">
+      <div className="flex overflow-y-auto  overflow-x-hidden justify-center fixed items-center outline-none inset-0 z-50 focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
@@ -215,8 +212,8 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                 <button
                   className=" ml-auto flex rounded-full items-center justify-center  text-black border-2   h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
-                    setSelectedItem({});
                     handleCategory(false);
+                    setSelectedItem({});
                   }}
                 >
                   <span className=" text-[#B8BBBF]  text-4xl " title="Close">
@@ -224,10 +221,10 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="dark:bg-gray-800 relative p-6 flex-auto">
                 <div className="">
                   <div className="px-2">
-                    <OInputField
+                    <OInputBannerField
                       name="title"
                       disable={type === "view"}
                       maxLength={15}
@@ -237,8 +234,8 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                           <span className="text-red-500">*</span>
                         </>
                       }
-                      wrapperClassName={"relative z-0 mb-2 w-full group"}
                       type="text"
+                      wrapperClassName={"relative z-0 mb-2 w-full group"}
                       register={register("title", {
                         required: t("BANNER_TITLE_IS_REQUIRED"),
                         minLength: {
@@ -264,7 +261,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
 
                         <div className="relative">
                           <input type="file" accept="image/png, image/jpg, image/jpeg" disabled={type === "view"} name="profilePic" ref={profilePicRef} onChange={handleImageChange} className="hidden" />
-                          <OImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
+                          <OBannerImage className="w-24 h-24" alt="" src={picture.croppedImg || "/images/user.png"} style={{ borderRadius: "50%" }} />
                           <AiFillCamera
                             className=" bg-gray-100  absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
@@ -299,7 +296,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                   {t("O_BACK")}
                 </button>
                 {addLoading ? (
-                  <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container  font-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
@@ -327,7 +324,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
         </div>
       </div>
       <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-      <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
+      <Dialog onClose={() => setOpen(false)}  open={open} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
@@ -335,7 +332,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                 <AvatarEditor ref={setBannerEditorRef} height={200} border={50} image={picture.img} width={200} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
                 <Slider aria-label="raceSlider" min={1} max={10} value={picture.zoom} step={0.1} onChange={handleSlider} />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                  <button className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
+                  <button className="text-black px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
                     {t("CANCEL")}
                   </button>
                   <button
