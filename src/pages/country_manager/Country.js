@@ -18,7 +18,7 @@ function Country() {
   const { user } = useContext(AuthContext);
   const [imageShowModal, setImageShowModal] = useState(false);
   const [addShowModal, setADDShowModal] = useState(false);
-  const manager = user?.permission?.find((e) => e.manager === "category-manager") ?? {};
+  const manager = user?.permission?.find((e) => e.manager === "country-manager") ?? {};
   const [country, setCountry] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);

@@ -17,4 +17,8 @@ export const permissionsMap = Object.freeze({
   "product-manager": "/product-manager",
   "order-manager": "/order-manager",
   "transaction-manager": "/transaction-manager",
+  "media-manager":"/media-manager",
+  "genre-manager": "/genre-manager",
+  "country-manager": "/country-manager",
+  "city-manager":"/city-manager"
 });
