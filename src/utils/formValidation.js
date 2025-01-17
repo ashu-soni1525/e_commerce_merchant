@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { validationRules } from "./constants";
+import helpers from "utils/helpers";
 
 const FormValidation = () => {
   const { t } = useTranslation();
@@ -243,6 +244,18 @@ const FormValidation = () => {
       validate: {
         whiteSpace: (value) => (value.trim() ? true : t("WHITE_SPACES_NOT_ALLOWED")),
       },
+    },
+    genreTitle: {
+      required: t("GENRE_TITLE_IS_REQUIRED"),
+        minLength: {
+          value: 2,
+          message: t("MINIMUM_LENGTH_MUST_BE_2"),
+        },
+        maxLength: {
+          value: 15,
+          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+        },
+        validate: (val) => helpers.CheckOnlySpace(val),
     },
     linkValidation: {
       validate: {

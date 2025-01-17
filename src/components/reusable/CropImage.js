@@ -1,16 +1,11 @@
 import { Dialog } from "@headlessui/react";
 import { DialogContent, DialogContentText, Slider } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import AvatarEditor from "react-avatar-editor";
 
-function CropImage({ setOpen, open, picture }) {
-    const [picture, setPicture] = useState({
-        cropperOpen: false,
-        img: null,
-        zoom: 2,
-        croppedImg: null,
-        type: "png",
-    });
-
+function CropImage({ setOpen, open, picture ,setPicture }) {
+    const { t } = useTranslation();
+    
     let editor = "";
 
     const setEditorRef = (ed) => {
@@ -47,6 +42,7 @@ function CropImage({ setOpen, open, picture }) {
         }
     };
     return (
+     
         <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
             <DialogContent>
                 <DialogContentText id="alert-dialog-description">
@@ -71,6 +67,7 @@ function CropImage({ setOpen, open, picture }) {
                 </DialogContentText>
             </DialogContent>
         </Dialog>
+        
     )
 }
 export default CropImage

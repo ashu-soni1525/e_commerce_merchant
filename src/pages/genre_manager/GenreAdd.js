@@ -5,14 +5,14 @@ import { useForm } from "react-hook-form";
 import { apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
-import OInputField from "components/reusable/OInputField";
+import OInputGenreField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
 import { Dialog, DialogContent, DialogContentText, Slider } from "@mui/material";
 import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
-import helpers from "utils/helpers";
+import FormValidation from "utils/formValidation";
 
 const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -28,11 +28,12 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
     shouldFocusError: true,
   });
   const notification = useToastContext();
+  const formValidation = FormValidation() 
   const profilePicRef = useRef();
   const [file, setFile] = useState(null);
   const [open, setOpen] = useState(false);
   
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [addGenreLoading, setAddGenreLoading] = useState(false);
 
   let editor = "";
   const [picture, setPicture] = useState({
@@ -152,7 +153,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
       });
     }
     
-    setAddMerchantLoading(true);
+    setAddGenreLoading(true);
     
     try {
       let keys = "";
@@ -188,11 +189,11 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
       } else {
         notification.error(res?.data?.message || "Something went wrong.");
       }
-    } catch (err) {
-      console.error("API error:", err.message);
+    } catch (err1) {
+      console.error("API error:", err1.message);
       notification.error("An error occurred while processing your request.");
     } finally {
-      setAddMerchantLoading(false);
+      setAddGenreLoading(false);
     }
   };
   
@@ -231,7 +232,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
               <div className="relative p-6 flex-auto dark:bg-gray-800">
                 <div className="">
                   <div className="px-2">
-                    <OInputField
+                    <OInputGenreField
                       name="title"
                       disable={type === "view"}
                       maxLength={15}
@@ -243,18 +244,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
                       }
                       wrapperClassName={"relative z-0 mb-2 w-full group"}
                       type="text"
-                      register={register("title", {
-                        required: t("GENRE_TITLE_IS_REQUIRED"),
-                        minLength: {
-                          value: 2,
-                          message: t("MINIMUM_LENGTH_MUST_BE_2"),
-                        },
-                        maxLength: {
-                          value: 15,
-                          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
-                        },
-                        validate: (val) => helpers.CheckOnlySpace(val),
-                      })}
+                      register={register("title", formValidation.genreTitle)}
                       autoFocus
                       errors={errors}
                     />
@@ -302,7 +292,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
+                {addGenreLoading ? (
                   <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
