@@ -6,7 +6,7 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputLanguageField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
-import helpers from "utils/helpers";
+import FormValidation from "utils/formValidation";
 
 const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -21,21 +21,22 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
   });
 
   const notification = useToastContext();
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [addLanguageLoading, setAddLanguageLoading] = useState(false);
+  const formValidation = FormValidation()
 
   const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
-    
+    setAddLanguageLoading(true);
+
     try {
-  
-      const payload = { ...data};
-  
+
+      const payload = { ...data };
+
       const apiCall = !isEmpty(selectedItem)
         ? apiPut(`${apiPath.language}/${selectedItem?._id}`, payload)
         : apiPost(apiPath.language, payload);
-  
+
       const res = await apiCall;
-  
+
       if (res.data.success) {
         notification.success(res?.data?.message);
         handleCategory(false);
@@ -47,21 +48,21 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
       console.error("API error:", err.message);
       notification.error("An error occurred while processing your request.");
     } finally {
-      setAddMerchantLoading(false);
+      setAddLanguageLoading(false);
     }
   };
-  
+
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
-      setValue("title", selectedItem?.title);
       setValue("code", selectedItem?.code);
+      setValue("title", selectedItem?.title);
     }
   }, []);
 
   return (
     <div>
-      <div className="flex  overflow-y-auto fixed overflow-x-hidden justify-center items-center inset-0 z-50 outline-none focus:outline-none">
+      <div className="flex  overflow-y-auto fixed  justify-center  overflow-x-hidden items-center inset-0 z-50 outline-none focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg shadow-lg flex-col relative flex  w-full bg-white outline-none focus:outline-none">
@@ -85,8 +86,9 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   <div className="px-2">
                     <OInputLanguageField
                       name="title"
-                      maxLength={15}
                       disable={type === "view"}
+                      maxLength={15}
+                      type="text"
                       inputLabel={
                         <>
                           {t("LANGUAGE_TITLE")}
@@ -94,19 +96,7 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                         </>
                       }
                       wrapperClassName={"relative z-0 mb-2 w-full group"}
-                      type="text"
-                      register={register("title", {
-                        required: t("LANGUAGE_TITLE_IS_REQUIRED"),
-                        minLength: {
-                          value: 2,
-                          message: t("MINIMUM_LENGTH_MUST_BE_2"),
-                        },
-                        maxLength: {
-                          value: 15,
-                          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
-                        },
-                        validate: (val) => helpers.CheckOnlySpace(val),
-                      })}
+                      register={register("title", formValidation.languageTitle)}
                       errors={errors}
                       autoFocus
                     />
@@ -114,8 +104,8 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                   <div className="px-2">
                     <OInputLanguageField
                       name="code"
-                      maxLength={15}
                       disable={type === "view"}
+                      maxLength={15}
                       inputLabel={
                         <>
                           {t("LANGUAGE_CODE")}
@@ -124,47 +114,36 @@ const LanguageAdd = ({ getAllLangauge, handleCategory, selectedItem, setSelected
                       }
                       wrapperClassName={"relative z-0 mb-2 w-full group"}
                       type="text"
-                      register={register("code", {
-                        required: t("LANGUAGE_CODE_IS_REQUIRED"),
-                        minLength: {
-                          value: 2,
-                          message: t("MINIMUM_LENGTH_MUST_BE_2"),
-                        },
-                        maxLength: {
-                          value: 15,
-                          message: t("MAXIMUM_LENGTH_MUST_BE_15"),
-                        },
-                        validate: (val) => helpers.CheckOnlySpace(val),
-                      })}
+                      register={register("code", formValidation.languageCode)}
                       autoFocus
                       errors={errors}
                     />
                   </div>
                 </div>
               </div>
-              <div className="dark:bg-LightBlue border-solid border-slate-200 flex items-center justify-center p-6 border-t rounded-b">
+              <div className="dark:bg-LightBlue border-slate-200  border-solidflex items-center justify-center p-6 border-t rounded-b">
                 <button
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
-                    handleCategory(false);
                     setSelectedItem({});
+                    handleCategory(false);
                   }}
                   type="button"
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
-                  <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                {addLanguageLoading ? (
+                  <div className="spinner-container sfont-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
                   type !== "view" && (
                     <button
                       title={t("O_SUBMIT")}
-                      className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                      type="submit"
+                      className="bg-gradientTo font-normal text-white text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       onClick={handleSubmit(onSubmit)}
+                      type="submit"
                     >
                       {t("O_SUBMIT")}
                     </button>

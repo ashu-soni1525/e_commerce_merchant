@@ -2,10 +2,10 @@ import React, { useContext, useEffect, useState } from "react";
 import { apiGet } from "../../utils/apiFetch";
 import Pagination from "../Pagination";
 import dayjs from "dayjs";
-import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
+import ODateCityRangePicker from "components/shared/datePicker/ODateRangePicker";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import OSearch from "components/reusable/OSearch";
+import OCitySearch from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
 import { BiReset } from "react-icons/bi";
 import ReactSelect from "react-select";
@@ -62,13 +62,13 @@ function City() {
 
       const payload = {
         page,
-        pageSize: pageSize,
         status: status,
+        pageSize: pageSize,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         keyword: searchkey,
-        sortKey: sort.sortKey,
         country: country,
+        sortKey: sort.sortKey,
         sortType: sort.sortType,
       };
 
@@ -82,12 +82,12 @@ function City() {
       setPaginationObj({
         ...paginationObj,
         page: resultStatus ? response.page : null,
-        pageCount: resultStatus ? response.totalPages : null,
         totalItems: resultStatus ? response.totalDocs : null,
         perPageItem: resultStatus ? response?.docs.length : null,
+        pageCount: resultStatus ? response.totalPages : null,
       });
-    } catch (error) {
-      console.error("error in get all sub admin list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get all city list==>>>>", error1.message);
     }
   };
   const handlePageClick = (event) => {
@@ -106,12 +106,11 @@ function City() {
       isReset: true,
       isFilter: false,
     });
-    setSelectedCategory({ label: t("SELECT_COUNTRY"), value: "" });
     setPage(1);
+    setSelectedCategory({ label: t("SELECT_COUNTRY"), value: "" });
   };
 
-  const handleDateChange = (start, end) => {
-    setPage(1);
+  const handleDateChange = (start, end) => { 
     setFilterData({
       ...filterData,
       isReset: false,
@@ -119,7 +118,9 @@ function City() {
       endDate: end,
       isFilter: true,
     });
+    setPage(1);
   };
+
   const statusPage = (e) => {
     setPage(1);
     setFilterData({
@@ -140,20 +141,20 @@ function City() {
           })
         );
       }
-    } catch (error) {
-      console.log("error>>", error.message);
+    } catch (error1) {
+      console.log("error>>", error1.message);
     }
   };
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
+      setPage(1);
       setFilterData({
         ...filterData,
         isReset: false,
         searchkey: searchTerm ? searchTerm.trim() : "",
         isFilter: searchTerm ? true : false,
       });
-      setPage(1);
     }, 500);
     return () => {
       clearTimeout(timeoutId);
@@ -172,14 +173,14 @@ function City() {
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="rounded-lg bg-white border border-[#E9EDF9] dark:bg-slate-800">
+          <div className="rounded-lg bg-white  border-[#E9EDF9]  border dark:bg-slate-800">
             <form className="border-b-[#E3E3E3] 2xl:flex border-b gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex items-center flex-wrap">
-                <div className="flex-wrap flex lg:pt-0 pt-3 items-center justify-center mb-2 2xl:mb-0">
-                  <div className="relative items-center mb-3 flex">
-                    <OSearch searchTerm={searchTerm} placeholder={t("SEARCH_BY_CITY_NAME")} setSearchTerm={setSearchTerm} />
+                <div className="flex-wrap  lg:pt-0 pt-3 flex items-center justify-center mb-2 2xl:mb-0">
+                  <div className="relative flex items-center mb-3">
+                    <OCitySearch searchTerm={searchTerm} placeholder={t("SEARCH_BY_CITY_NAME")} setSearchTerm={setSearchTerm} />
                   </div>
-                  <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
+                  <ODateCityRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
 
                   <div className="items-center flex ml-3 mb-3">
                     <select
@@ -217,8 +218,8 @@ function City() {
                           //   : "#E5E7EB",
                           // height: "3.40rem",
                           width: "200px",
-                          borderWidth: "2px",
                           height: "8px",
+                          borderWidth: "2px",
                           borderRadius: "0.5rem",
                         }),
                       }}
