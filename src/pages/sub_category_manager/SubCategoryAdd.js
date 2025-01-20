@@ -22,6 +22,7 @@ import axios from "axios";
 
 
 const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
+  console.log(selectedItem,'selectedItem')
   const { t } = useTranslation();
   const profilePicRef = useRef();
 
@@ -97,7 +98,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
   };
 
-  const handleSlider = (value) => {
+  const handleSlider = (event,value) => {
     setPicture({
       ...picture,
       zoom: value,
@@ -197,6 +198,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
   const getCategories = async () => {
     try {
       const res1 = await apiGet(apiPath.categoryList);
+      console.log(res1 ,'res1')
       if (res1?.data?.success) {
         setOptions(
           res1.data.results.map((item) => {
@@ -213,15 +215,14 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     if (!isEmpty(selectedItem)) {
       setValue("category", { label: selectedItem?.categoryDetails?.name, value: selectedItem?.categoryDetails?._id });
       setValue("name", selectedItem?.name);
-      getCategories();
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
       });
-
     }
+    getCategories();
   }, []);
-
+  console.log(options ,'options')
   return (
     <div>
       <div className="overflow-y-auto justify-center  fixed inset-0 z-50 flex overflow-x-hidden items-center outline-none focus:outline-none">
@@ -331,13 +332,13 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                             style={{ borderRadius: "50%" }}
                           />
                           <AiFillCamera
-                            className="bg-gray-100 rounded-xl absolute w-4 cursor-pointer"
+                            className="bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
                             style={{
-                              width: "1.5rem",
-                              right: "24px",
                               height: "1.5rem",
                               background: "",
+                              width: "1.5rem",
+                              right: "24px",
                               padding: "1px",
                               bottom: "0px",
                             }}

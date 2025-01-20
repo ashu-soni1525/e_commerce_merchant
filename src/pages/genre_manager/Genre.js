@@ -10,7 +10,8 @@ import apiPath from "utils/apiPath";
 import { BiReset } from "react-icons/bi";
 import GenreAdd from "./GenreAdd";
 import GenreTable from "./GenreTable";
-import GenreImageModal from "./GenreImageModal";
+import OSelect from "components/reusable/OSelect";
+import { statusOptions } from "utils/constants";
 
 function Genre() {
   const { t } = useTranslation();
@@ -21,7 +22,6 @@ function Genre() {
   const [genre, setGenre] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
-  const [imageShowModal, setImageShowModal] = useState(false);
   const [isDelete, setIsDelete] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const [selectedItem, setSelectedItem] = useState({});
@@ -35,7 +35,7 @@ function Genre() {
   });
 
   const [filterData, setFilterData] = useState({
-    category: "",
+    status: "",
     searchkey: "",
     startDate: "",
     endDate: "",
@@ -50,7 +50,7 @@ function Genre() {
 
   const getAllGenre = async (data) => {
     try {
-      const { category, startDate, endDate, searchkey, isFilter } = filterData;
+      const { status, startDate, endDate, searchkey, isFilter } = filterData;
 
       if (
         (data?.deletePage && genre?.length >= 1) ||
@@ -72,7 +72,7 @@ function Genre() {
         sortKey: sort.sortKey,
         sortType: sort.sortType,
         keyword: searchkey,
-        status: category,
+        status: status,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
       };
@@ -106,7 +106,7 @@ function Genre() {
   const handleReset = () => {
     setSearchTerm("");
     setFilterData({
-      category: "",
+      status: "",
       searchkey: "",
       startDate: "",
       endDate: "",
@@ -125,7 +125,7 @@ function Genre() {
     setFilterData({
       ...filterData,
       isReset: false,
-      category: e.target.value,
+      status: e.target.value,
       isFilter: true,
     });
   };
@@ -190,21 +190,14 @@ function Genre() {
                     setIsReset={setFilterData}
                   />
                   <div className="flex items-center  ml-3 mb-3">
-                    <select
-                      id=""
-                      className="text-sm  block p-2 w-full text-[#A5A5A5] bg-transparentborder-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
-                      type="text "
-                      placeholder=" "
-                      name="category"
+                    <OSelect
+                      name='status'
+                      value={filterData?.status}
                       onChange={(e) => statusPage(e)}
-                      value={filterData?.category}
-                    >
-                      <option defaultValue value="">
-                        {t("O_ALL")}
-                      </option>
-                      <option value="active">{t("O_ACTIVE")}</option>
-                      <option value="inactive">{t("O_INACTIVE")}</option>
-                    </select>
+                      options={statusOptions}
+                      placeholder='O_ALL'
+                      t={t}
+                    />
                   </div>
                   <button
                     title={t("O_RESET")}
@@ -218,12 +211,6 @@ function Genre() {
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label
-                  htmlFor="default-search"
-                  className="mb-2 text-sm text-gray-900 font-medium sr-only dark:text-white"
-                >
-                  {t("O_SEARCH")}
-                </label>
                 <div className="flex">
                   {(manager?.add || user.permission?.length === 0) && (
                     <button
@@ -252,7 +239,6 @@ function Genre() {
               setSelectedItem={setSelectedItem}
               setType={setType}
               setGenre={setGenre}
-              setImageShowModal={setImageShowModal}
               manager={manager}
             />
             {paginationObj?.totalItems ? (
@@ -273,13 +259,6 @@ function Genre() {
           selectedItem={selectedItem}
           setSelectedItem={setSelectedItem}
           type={type}
-        />
-      )}
-      {imageShowModal && (
-        <GenreImageModal
-          selectedItem={selectedItem}
-          setSelectedItem={setSelectedItem}
-          closeImageModal={setImageShowModal}
         />
       )}
     </div>

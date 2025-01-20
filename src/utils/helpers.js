@@ -120,7 +120,7 @@ const helpers = {
       // title: <h3>{title}</h3>,
       html: (
         <>
-          <div><strong className="">{title}</strong>{note &&<><br/><p className="text-sm text-red-500 ">{note}</p></>}</div>,
+          <div><strong className="">{title}</strong>{note &&<><br/><p className="text-sm text-red-500 ">{note}</p></>}</div>
         </>
       ),
       icon: deleteIcon ? "error" : "warning",

@@ -187,7 +187,7 @@ function Banner() {
                   <ODateBannerRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
-                    setIsReset={setFilterData}
+                    setIsReset={setFilterData} 
                   />
                   <div className="flex items-center  ml-3 mb-3">
                     <select

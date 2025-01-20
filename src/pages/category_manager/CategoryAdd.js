@@ -61,6 +61,7 @@ const CategoryAdd = ({
   };
 
   const handleSlider = (event, value) => {
+    console.log(event ,value,'value')
     setPicture({
       ...picture,
       zoom: value,
@@ -287,9 +288,9 @@ const CategoryAdd = ({
                             alt=""
                             src={picture.croppedImg || "/images/user.png"}
                             style={{ borderRadius: "50%" }}
-                          />
+                          /> 
                           <AiFillCamera
-                            className=" bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
+                            className="bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
                             style={{
                               height: "1.5rem",

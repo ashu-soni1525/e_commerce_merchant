@@ -10,7 +10,7 @@ import helpers from "../../utils/helpers";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import movePng from "../../assets/images/move.png";
 
-const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowModal, setSelectedItem, setType, manager, setGenre }) => {
+const GenreTable = ({ genre, getAllGenre, page, setADDShowModal, setSelectedItem, setType, manager, setGenre }) => {
   const { t } = useTranslation();
   const notification = useToastContext();
 
@@ -72,7 +72,7 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
       setFirstId(genre[0]?.id);
     }
   }, [genre]);
-  //comment
+
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
@@ -120,7 +120,6 @@ const GenreTable = ({ genre, getAllGenre, page, setImageShowModal, setADDShowMod
                                   alt="category"
                                   className="aspect-square w-full rounded-md object-cover h-full"
                                   onClick={() => {
-                                    setImageShowModal(true);
                                     setSelectedItem(item);
                                   }}
                                 />

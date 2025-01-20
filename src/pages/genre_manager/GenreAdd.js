@@ -7,12 +7,11 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputGenreField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
-import { Dialog, DialogContent, DialogContentText, Slider } from "@mui/material";
-import AvatarEditor from "react-avatar-editor";
 import OGenreImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import FormValidation from "utils/formValidation";
+import CropImage from "components/reusable/CropImage";
 
 const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type }) => {
   const { t } = useTranslation();
@@ -35,7 +34,6 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
   
   const [addGenreLoading, setAddGenreLoading] = useState(false);
 
-  let editor = "";
   const [picture, setPicture] = useState({
     cropperOpen: false,
     img: null,
@@ -44,26 +42,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
     type: "png",
   });
 
- 
-  const setGenreEditorRef = (ed) => {
-    editor = ed;
-  };
 
-  const handleCancel = () => {
-    setPicture({
-      ...picture,
-      cropperOpen: false,
-    });
-    setOpen(false);
-  };
-
-
-  const handleSlider = (event, value) => {
-    setPicture({
-      ...picture,
-      zoom: value,
-    });
-  };
 
   const handleImageChange = (e) => {
     const fileInner = e.target.files[0];
@@ -108,20 +87,6 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
     }
   };
 
-  const handleSave = async (e) => {
-    if (setGenreEditorRef) {
-      const canvasScaled = editor.getImageScaledToCanvas();
-      const croppedImg = canvasScaled.toDataURL();
-      setOpen(false);
-      setPicture({
-        ...picture,
-        img: null,
-        cropperOpen: false,
-        croppedImg,
-      });
-     
-    }
-  };
 
   const submitFile = async(file, url) => {
     const filesReader = new FileReader();
@@ -197,7 +162,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
       setAddGenreLoading(false);
     }
   };
-  
+   
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
@@ -322,30 +287,7 @@ const GenreAdd = ({ allCountry, handleGenre, selectedItem, setSelectedItem, type
         </div>
       </div>
       <div className="inset-0 opacity-25 fixed z-40 bg-black" />
-      <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                <AvatarEditor ref={setGenreEditorRef} border={50} height={200}  image={picture.img} width={200} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
-                <Slider aria-label="raceSlider" max={10} min={1} value={picture.zoom} step={0.1} onChange={handleSlider} />
-                <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                  <button className="text-black  text-sm  outline-none px-12 py-2.5 focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
-                    {t("CANCEL")}
-                  </button>
-                  <button
-                    type="submit"
-                    className=" bg-gradientTo text-white cursor-pointer  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                    onClick={handleSave}
-                  >
-                    {t("O_SAVE")}
-                  </button>
-                </div>
-              </div>
-            )}
-          </DialogContentText>
-        </DialogContent>
-      </Dialog>
+      <CropImage setOpen={setOpen} open={open} picture={picture} setPicture={setPicture} />
     </div>
   );
 };

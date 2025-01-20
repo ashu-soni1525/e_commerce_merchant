@@ -28,7 +28,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
         getAllCountry({ statusChange: 1 });
       }
     } catch (error1) {
-      console.error("error in get all category list==>>>>", error1.message);
+      console.error("error in get all country list==>>>>", error1.message);
     }
   };
 
@@ -62,7 +62,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
         notification.success(reOrderResult?.data?.message);
       }
     } catch (error1) {
-      console.error("error in get all category list==>>>>", error1.message);
+      console.error("error in get all country list==>>>>", error1.message);
     }
   };
 

@@ -1,9 +1,9 @@
-import { Dialog } from "@headlessui/react";
-import { DialogContent, DialogContentText, Slider } from "@mui/material";
+import { Dialog ,DialogContent, DialogContentText, Slider } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import AvatarEditor from "react-avatar-editor";
 
 function CropImage({ setOpen, open, picture ,setPicture }) {
+    console.log(open ,picture ,'jhfjhgjfdhgkfdj================')
     const { t } = useTranslation();
     
     let editor = "";
@@ -12,7 +12,8 @@ function CropImage({ setOpen, open, picture ,setPicture }) {
         editor = ed;
     };
 
-    const handleSlider = (value) => {
+    const handleSlider = (event, value) => {
+        console.log(value ,'value')
         setPicture({
             ...picture,
             zoom: value,
@@ -42,7 +43,7 @@ function CropImage({ setOpen, open, picture ,setPicture }) {
         }
     };
     return (
-     
+      
         <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
             <DialogContent>
                 <DialogContentText id="alert-dialog-description">

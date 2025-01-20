@@ -7,17 +7,11 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
-import {
-  Dialog,
-  DialogContent,
-  DialogContentText,
-  Slider,
-} from "@mui/material";
-import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import helpers from "utils/helpers";
+import CropImage from "components/reusable/CropImage";
 
 const CountryAdd = ({
   allCountry,
@@ -44,7 +38,6 @@ const CountryAdd = ({
 
   const [open, setOpen] = useState(false);
 
-  let editor = "";
   const [picture, setPicture] = useState({
     zoom: 2,
     croppedImg: null,
@@ -53,21 +46,7 @@ const CountryAdd = ({
     img: null,
   });
 
-  const initializeEditorRef  = (ed) => {
-    editor = ed;
-  };
 
-  const modifyPictureState = (updatedProperties) => {
-    setPicture((prevState) => ({
-      ...prevState,
-      ...updatedProperties,
-    }));
-  };
-  
-  // Handle changes in the zoom slider
-  const adjustZoomLevel = (event, value) => {
-    modifyPictureState({ zoom: value });
-  };
 
   const processFileInput  = (e) => {
     const fileInner = e.target.files[0];
@@ -95,20 +74,6 @@ const CountryAdd = ({
     setFile(e.target.files[0]);
     clearErrors("file");
   };
-  const handleSave = async (e) => {
-    if (initializeEditorRef ) {
-      const canvasScaled = editor.getImageScaledToCanvas();
-      const croppedImg = canvasScaled.toDataURL();
-      setPicture({
-        ...picture,
-        cropperOpen: false,
-        img: null,
-
-        croppedImg,
-      });
-      setOpen(false);
-    }
-  };
 
   const preassignUrlApi = async (types) => {
     try {
@@ -126,13 +91,6 @@ const CountryAdd = ({
     }
   };
 
-  const handleCancel = () => {
-    setPicture({
-      ...picture,
-      cropperOpen: false,
-    });
-    setOpen(false);
-  };
 
   const onSubmitData = async (data) => {
     setLoading(true);
@@ -387,62 +345,8 @@ const CountryAdd = ({
         </div>
       </div>
       <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-      <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                <AvatarEditor
-                  ref={initializeEditorRef }
-                  height={200}
-                  border={50}
-
-                  rotate={0}
-                  image={picture.img}
-                  width={200}
-                  color={[255, 255, 255, 0.6]}
-                  scale={picture.zoom}
-                  sc
-                  className="m-auto mb-4"
-                />
-                <Slider
-                  aria-label="raceSlider"
-                  min={1}
-
-                  step={0.1}
-                  max={10}
-                  value={picture.zoom}
-                  onChange={adjustZoomLevel}
-                />
-                <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                  <button
-                    className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
-                    type="button"
-                    onClick={handleCancel}
-                  >
-                    {t("CANCEL")}
-                  </button>
-                  <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                    onClick={handleSave}
-                    type="submit"
-                  >
-                    {t("O_SAVE")}
-                  </button>
-                </div>
-              </div>
-            )}
-          </DialogContentText>
-        </DialogContent>
-      </Dialog>
+      <CropImage setOpen={setOpen} open={open} picture={picture} setPicture={setPicture}/>
     </div>
-
-
   );
 };
 

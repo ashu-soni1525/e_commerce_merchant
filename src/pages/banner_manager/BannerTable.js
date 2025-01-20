@@ -28,7 +28,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
         getAllBanners({ statusChange: 1 });
       }
     } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+      console.error("error in get all banner list==>>>>", error.message);
     }
   };
   const sequenceSort = async (payload) => {
@@ -49,7 +49,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
         getAllBanners();
       }
     } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+      console.error("error in get all banner list==>>>>", error.message);
     }
   };
 
