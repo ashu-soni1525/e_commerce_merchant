@@ -2,10 +2,10 @@ import React, { useContext, useEffect, useState } from "react";
 import { apiGet } from "../../utils/apiFetch";
 import Pagination from "../Pagination";
 import dayjs from "dayjs";
-import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
+import ODateRangePickerLanguage from "components/shared/datePicker/ODateRangePicker";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import OSearch from "components/reusable/OSearch";
+import OSearchLanguage from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
 import LanguageAdd from "./LanguageAdd";
 import { BiReset } from "react-icons/bi";
@@ -24,13 +24,19 @@ function Language() {
   const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedItem, setSelectedItem] = useState({});
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
     pageRangeDisplayed: 10,
   });
+
+  const [sort, setSort] = useState({
+    sortKey: "createdAt",
+    sortType: "desc",
+  });
+
   const [filterData, setFilterData] = useState({
     category: "",
     searchkey: "",
@@ -39,11 +45,7 @@ function Language() {
     isReset: false,
     isFilter: false,
   });
-  const [sort, setSort] = useState({
-    sortKey: "createdAt",
-    sortType: "desc",
-  });
-
+ 
   const getAllLangauge = async (data) => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData;
@@ -55,8 +57,8 @@ function Language() {
           data?.statusChange &&
           language?.length >= 1)
       ) {
-        setPaginationObj({ ...paginationObj, page: page - 1 });
         setPage(page - 1);
+        setPaginationObj({ ...paginationObj, page: page - 1 });
         setIsDelete(true);
       } else {
         setIsDelete(false);
@@ -64,9 +66,9 @@ function Language() {
 
       const payload = {
         page,
-        pageSize: pageSize,
         keyword: searchkey,
         sortKey: sort.sortKey,
+        pageSize: pageSize,
         sortType: sort.sortType,
         status: category,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
@@ -75,9 +77,9 @@ function Language() {
 
       const path = apiPath.language;
 
-      const result = await apiGet(path, payload);
-      const response = result?.data?.results;
-      const resultStatus = result?.data?.success;
+      const result1 = await apiGet(path, payload);
+      const response = result1?.data?.results;
+      const resultStatus = result1?.data?.success;
       if (resultStatus) setSelectedItem({});
       const dragIdResponse = response?.docs?.map((element, index) => {
         return { ...element, id: `${index}` };
@@ -85,22 +87,20 @@ function Language() {
       setLanguage(dragIdResponse);
       setPaginationObj({
         ...paginationObj,
-        page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
+        page: resultStatus ? response.page : null,
         totalItems: resultStatus ? response.totalDocs : null,
       });
-    } catch (error) {
-      console.error("error in get all sub admin list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get all language list==>>>>", error1.message);
     }
   };
-  const handlePageClick = (event) => {
-    const newPage = event.selected + 1;
-    setPage(newPage);
-  };
+
 
   const handleReset = () => {
     setSearchTerm("");
+    setPage(1);
     setFilterData({
       category: "",
       searchkey: "",
@@ -109,12 +109,13 @@ function Language() {
       isReset: true,
       isFilter: false,
     });
-    setPage(1);
+  
   };
 
-  useEffect(() => {
-    getAllLangauge();
-  }, [filterData, page, sort]);
+  const handlePageClick = (event) => {
+    const newPage = event.selected + 1;
+    setPage(newPage);
+  };
 
   const statusPage = (e) => {
     setPage(1);
@@ -136,6 +137,15 @@ function Language() {
     });
   };
 
+
+  useEffect(() => {
+    getAllLangauge();
+  }, [filterData, sort, page]);
+
+  useEffect(() => {
+    updatePageName(t("LANGUAGE_MANAGER"));
+  }, []);
+
   useEffect(() => {
     if (!isInitialized) {
       setIsInitialized(true);
@@ -149,10 +159,6 @@ function Language() {
       setPage(1);
     }
   }, [debouncedSearchTerm]);
-
-  useEffect(() => {
-    updatePageName(t("LANGUAGE_MANAGER"));
-  }, []);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -169,17 +175,17 @@ function Language() {
         <div className="px-3 py-4">
           <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
             {/* filter section */}
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
-              <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex  lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
-                  <div className="relative flex items-center mb-3">
-                    <OSearch
+            <form className="border-b 2xl:flex gap-2 px-4 border-b-[#E3E3E3] py-3 justify-between flex-wrap">
+              <div className="col-span-2 flex flex-wrap items-center">
+                <div className="flex lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
+                  <div className="items-center relative flex mb-3">
+                    <OSearchLanguage
                       searchTerm={searchTerm}
                       placeholder={t("SEARCH_BY_TITLE")}
                       setSearchTerm={setSearchTerm}
                     />
                   </div>
-                  <ODateRangePicker
+                  <ODateRangePickerLanguage
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
                     setIsReset={setFilterData}
@@ -205,7 +211,7 @@ function Language() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="bg-gradientTo px-6 flex gap-2 text-sm ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -213,18 +219,12 @@ function Language() {
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label
-                  htmlFor="default-search"
-                  className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
-                >
-                  {t("O_SEARCH")}
-                </label>
                 <div className="flex">
                   {(manager?.add || user.permission?.length === 0) && (
                     <button
                       title={t("ADD_LANGUAGE")}
                       type="button"
-                      className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo ml-3 text-sm flex gap-2 px-6 mb-3 py-2 items-center rounded-lg border text-white hover:bg-DarkBlue border-transparent sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");

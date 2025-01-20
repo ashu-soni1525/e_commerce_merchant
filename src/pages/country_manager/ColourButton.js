@@ -7,9 +7,9 @@ function ColorButton({ viewType, setColor, color }) {
   const { t } = useTranslation();
   return (
     <div>
-      <button style={{ height: "46px" }} onClick={() => !viewType && colorPickerRef.current.openModal()} type="button" className="w-full text-center focus:outline-none mr-1  ease-linear transition-all duration-150 ">
-        <div className="flex gap-2 items-center   ">
-          <div className="w-[35px] h-[35px] border-1 border-gray-500 " style={{ background: color, borderRadius: "10px" }}></div>
+      <button style={{ height: "46px" }} onClick={() => !viewType && colorPickerRef.current.openModal()} type="button" className="w-full focus:outline-none mr-1 text-center ease-linear transition-all duration-150 ">
+        <div className="flex items-center gap-2">
+          <div className="w-[35px] h-[35px]  border-gray-500 border-1" style={{ background: color, borderRadius: "10px" }}></div>
           <span className="text-black">Pick Color</span>
         </div>
       </button>

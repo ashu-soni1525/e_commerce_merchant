@@ -12,9 +12,8 @@ import movePng from "../../assets/images/move.png";
 
 const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem, setType, manager, setMedia }) => {
   const { t } = useTranslation();
-  const notification = useToastContext();
-
   const { user } = useContext(AuthContext);
+  const notification = useToastContext();
 
   const handelStatusChange = async (item) => {
     try {
@@ -28,7 +27,7 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
         getAllMedia({ statusChange: 1 });
       }
     } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+      console.error("error in get all media list==>>>>", error.message);
     }
   };
   const sequenceSort = async (payload) => {
@@ -49,7 +48,7 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
         getAllMedia();
       }
     } catch (error) {
-      console.error("error in get all category list==>>>>", error.message);
+      console.error("error in get all media list==>>>>", error.message);
     }
   };
 
@@ -74,15 +73,15 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
   //comment
   return (
     <div className="p-3">
-      <div className="overflow-x-auto relative rounded-lg border">
+      <div className="overflow-x-auto rounded-lg relative border">
         <DragDropContext onDragEnd={onDragEnd}>
           <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
+            <thead className="text-xs border border-[#E1E6EE] text-gray-900 dark:bg-gray-700 dark:text-gray-400 bg-[#E1E6EE] ">
               <tr>
-                <th scope="col" className="py-3 px-6 text-center">
+                <th scope="col" className="px-6 py-3text-center">
                   {t("DRAG_ROW")}
                 </th>
-                <th scope="col" className="py-3 px-6">
+                <th scope="col" className="px-6 py-3">
                   {t("S.NO")}
                 </th>
                 <th scope="col" className="py-3 px-6 ">
@@ -102,21 +101,21 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
                   {media?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-white dark:border-gray-700  border-b  dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
+                          <th scope="row" className="py-2 px-4 font-medium border-r  text-gray-900  dark:text-white">
                             {i + 1 + 10 * (page - 1)}
                           </th>
-                          <td className="py-2 px-3 border-r">
-                            <div className="flex items-center">
+                          <td className="py-2 border-r px-3 ">
+                            <div className="items-center flex">
                                 <strong className="text-black">{helpers?.ternaryCondition(item?.title, item?.title, "N/A")}</strong>
                             </div>
                           </td>
-                          <td className="py-2 px-4 border-r text-center">
+                          <td className="py-2 px-4 text-center border-r">
                             <label
-                              className={`inline-flex relative cursor-pointer items-center ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
+                              className={`inline-flex relative  items-center cursor-pointer ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "opacity-50 cursor-not-allowed", "")}`}
                               title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}
                             >
                               <input
@@ -136,14 +135,14 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
+                                className={`w-10 h-5 bg-gray-200  peer dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 peer-focus:ring-0 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
                                   }`}
                               />
                             </label>
                           </td>
-                          <td className="py-2 border-l px-4">
+                          <td className="py-2 px-4 border-l">
                             <div className="">
-                              <ul className="flex justify-center">
+                              <ul className="justify-center flex">
                                 {(manager?.add || user.permission?.length === 0) && (
                                   <li
                                     onClick={() => {

@@ -88,3 +88,9 @@ export const getLinkValidation = (fieldName) => ({
     whiteSpace: (value) => (value.trim() ? true : <>{<UseChange data="WHITE_SPACES_NOT_ALLOWED" />}</>),
   },
 });
+
+export const statusOptions = [
+  { value: 'active', label: 'O_ACTIVE' },
+  { value: 'inactive', label: 'O_INACTIVE' }
+]
+

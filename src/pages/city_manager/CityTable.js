@@ -7,13 +7,14 @@ import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
 import { isEmpty } from "lodash";
 import helpers from "../../utils/helpers";
-import OTableHead from "components/reusable/OTableHead";
+import OTableCityHead from "components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
-const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager, setImageShowModal }) => {
+const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal, setSelectedItem, setType, manager, setImageShowModal }) => {
+  const notification = useToastContext();
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
-  const notification = useToastContext();
+
 
   const handelStatusChange = async (item) => {
     try {
@@ -31,11 +32,15 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
     }
   };
 
+  const getTableCity = (details) =>{
+    return <td className="py-2 px-3 border-r">{details || 'N/A'}</td>
+  }
+
   return (
     <div className="p-3">
-      <div className="overflow-x-auto rounded-lg border relative">
-        <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+      <div className="rounded-lg overflow-x-auto border relative">
+        <table className="dark:text-gray-400 text-xs w-full text-left text-[#A5A5A5]">
+          <thead className="text-gray-900 text-xs border border-[#E1E6EE] bg-[#E1E6EE] dark:text-gray-400 dark:bg-gray-700">
             <tr>
               <th scope="col" className="py-3 px-3">
                 {t("S.NO")}
@@ -46,8 +51,8 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
               <th scope="col" className="py-3 text-left px-3 ">
                 {t("COUNTRY_NAME")}
               </th>
-              <OTableHead sort={sort} name={"CITY_NAME"} fieldName={"name"} setSort={setSort} />
-              <OTableHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
+              <OTableCityHead sort={sort} name={"CITY_NAME"} fieldName={"name"} setSort={setSort} />
+              <OTableCityHead sort={sort} name={"O_CREATED_AT"} fieldName={"createdAt"} setSort={setSort} />
               <th scope="col" className="text-center py-3 px-3 ">
                 {t("O_STATUS")}
               </th>
@@ -57,14 +62,14 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
             </tr>
           </thead>
           <tbody>
-            {subCategory?.map((item, i) => (
-              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+            {city?.map((item, i) => (
+              <tr key={uuidv4()} className="dark:bg-gray-800 bg-white border-b dark:border-gray-700">
                 {" "}
-                <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
+                <th scope="row" className="py-2 px-3 font-medium border-r text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>
 
-                <td className="py-2 px-3 border-r cursor-pointer">
+                <td className="py-2 px-3 cursor-pointer border-r">
                   <div className="flex items-center ">
                     <figure className="border rounded-lg w-[70px] h-[70px] overflow-hidden mr-3">
                       <img
@@ -72,7 +77,7 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                         width={20}
                         height={20}
                         alt="category"
-                        className="aspect-square object-cover w-full h-full rounded-md"
+                        className="object-cover aspect-square w-full h-full rounded-md"
                         onClick={() => {
                           setSelectedItem(item);
                           setImageShowModal(true);
@@ -81,11 +86,11 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                     </figure>
                   </div>
                 </td>
-                <td className="py-2 px-3 border-r">{item?.countryDetails?.name}</td>
-                <td className="py-2 px-3 border-r">{item?.name}</td>
-                <td className="py-2 px-3 border-r">{helpers.getDateAndTime(item?.createdAt)}</td>
+                {getTableCity(item?.countryDetails?.name)}
+                {getTableCity(item?.name)}
+                {getTableCity(helpers.getDateAndTime(item?.createdAt))}
                 <td className="py-2 px-3 border-r text-center">
-                  <label className={`inline-flex relative items-center cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
+                  <label className={`inline-flex  items-center relative cursor-pointer ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "opacity-50 cursor-not-allowed" : ""}`} title={`${item?.status === "active" ? "Active" : "Inactive"}`}>
                     <input
                       onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.name}"?`, item, handelStatusChange, null, !e.target.checked && "Note: This will inactive this sub-category, and they will not be shown in dropdown lists for corresponding product add/edit scenarios.")}
                       checked={item?.status === "active"}
@@ -94,12 +99,12 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                       className="sr-only peer"
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 rounded-full  peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 peer peer-focus:ring-0 after:rounded-full after:h-4 after:w-4 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-['']  after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border  after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
+                      className={`w-10 h-5 rounded-full  bg-gray-200 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 peer peer-focus:ring-0 after:rounded-full after:h-4 after:w-4 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-['']  after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border  after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0)) ? "bg-gray-300 dark:bg-gray-600" : ""
                         }`}
                     />
                   </label>
                 </td>
-                <td className="py-2 border-l px-3">
+                <td className="py-2 px-3 border-l">
                   <div className="">
                     <ul className="justify-center flex">
                       {(manager?.add || user.permission?.length === 0) && (
@@ -109,11 +114,11 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                             setType("edit");
                             setSelectedItem(item);
                           }}
-                          className="px-2 hover:text-LightBlue py-2 hover:bg-white dark:hover:bg-transparent"
+                          className="px-2 hover:text-LightBlue py-2 dark:hover:bg-transparent hover:bg-white"
                         >
                           <a>
                             {" "}
-                            <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
+                            <AiFillEdit className="cursor-pointer text-slate-600 w-5 h-5" />
                           </a>
                         </li>
                       )}
@@ -124,7 +129,7 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                             setSelectedItem(item);
                             setType("view");
                           }}
-                          className="px-2 dark:hover:bg-transparent py-2 hover:bg-white hover:text-LightBlue "
+                          className="px-2  py-2 hover:bg-white dark:hover:bg-transparent hover:text-LightBlue "
                         >
                           <a>
                             {" "}
@@ -137,7 +142,7 @@ const CityTable = ({ subCategory, getSubCategory, page, sort, setSort, setADDSho
                 </td>
               </tr>
             ))}
-            {isEmpty(subCategory) ? (
+            {isEmpty(city) ? (
               <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 w-full text-center">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}

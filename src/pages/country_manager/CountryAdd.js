@@ -7,21 +7,15 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import { isEmpty } from "lodash";
-import {
-  Dialog,
-  DialogContent,
-  DialogContentText,
-  Slider,
-} from "@mui/material";
-import AvatarEditor from "react-avatar-editor";
 import OImage from "components/reusable/OImage";
 import { AiFillCamera } from "react-icons/ai";
 import axios from "axios";
 import helpers from "utils/helpers";
+import CropImage from "components/reusable/CropImage";
 
 const CountryAdd = ({
   allCountry,
-  handleCategory,
+  handleCountry,
   selectedItem,
   setSelectedItem,
   type,
@@ -29,25 +23,21 @@ const CountryAdd = ({
   const { t } = useTranslation();
   const {
     register,
-    handleSubmit,
-
     clearErrors,
     setValue,
-    setError,
+    handleSubmit,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
   });
   const profilePicRef = useRef();
-  const [file, setFile] = useState(null);
-
   const notification = useToastContext();
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
+  const [file, setFile] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const [open, setOpen] = useState(false);
 
-  let editor = "";
   const [picture, setPicture] = useState({
     zoom: 2,
     croppedImg: null,
@@ -56,16 +46,9 @@ const CountryAdd = ({
     img: null,
   });
 
-  const handleSlider = (event, value) => {
-    setPicture({
-      ...picture,
-      zoom: value,
-    });
-  };
-  const setEditorRef = (ed) => {
-    editor = ed;
-  };
-  const handleFileChange = (e) => {
+
+
+  const processFileInput  = (e) => {
     const fileInner = e.target.files[0];
 
     if (!fileInner) return;
@@ -91,20 +74,6 @@ const CountryAdd = ({
     setFile(e.target.files[0]);
     clearErrors("file");
   };
-  const handleSave = async (e) => {
-    if (setEditorRef) {
-      const canvasScaled = editor.getImageScaledToCanvas();
-      const croppedImg = canvasScaled.toDataURL();
-      setPicture({
-        ...picture,
-        cropperOpen: false,
-        img: null,
-
-        croppedImg,
-      });
-      setOpen(false);
-    }
-  };
 
   const preassignUrlApi = async (types) => {
     try {
@@ -122,26 +91,19 @@ const CountryAdd = ({
     }
   };
 
-  const handleCancel = () => {
-    setPicture({
-      ...picture,
-      cropperOpen: false,
-    });
-    setOpen(false);
-  };
 
-  const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
+  const onSubmitData = async (data) => {
+    setLoading(true);
     let keys = "";
     if (file && picture?.croppedImg) {
       if (picture?.croppedImg && file) {
         try {
           const { key, url } = await preassignUrlApi(picture?.type);
-          submitImage(file, url);
+          submitFile(file, url);
           keys = key;
         } catch (error) {
           console.error(
-            "error in get player limit edit list==>>>>",
+            "error in get country limit edit list==>>>>",
             error.message
           );
         }
@@ -158,7 +120,7 @@ const CountryAdd = ({
           file: keys || undefined,
         });
       if (res.data.success) {
-        handleCategory(false);
+        handleCountry(false);
         notification.success(res?.data?.message);
         allCountry();
       } else {
@@ -167,11 +129,11 @@ const CountryAdd = ({
     } catch (err) {
       console.error("err:", err);
     } finally {
-      setAddMerchantLoading(false);
+      setLoading(false);
     }
   };
 
-  const submitImage = async (file, url) => {
+  const submitFile = async (file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
       const response = await fetch(picture.croppedImg);
@@ -233,7 +195,7 @@ const CountryAdd = ({
                 <button
                   className=" ml-auto flex items-center justify-center  text-black border-2   h-8 w-8 rounded-full float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
-                    handleCategory(false);
+                    handleCountry(false);
                     setSelectedItem({});
                   }}
                 >
@@ -319,7 +281,7 @@ const CountryAdd = ({
                             disabled={type === "view"}
                             name="profilePic"
                             ref={profilePicRef}
-                            onChange={handleFileChange}
+                            onChange={processFileInput }
                             className="hidden"
                           />
                           <OImage
@@ -334,7 +296,6 @@ const CountryAdd = ({
                             style={{
                               width: "1.5rem",
                               height: "1.5rem",
-
                               background: "",
                               right: "24px",
                               padding: "1px",
@@ -355,14 +316,14 @@ const CountryAdd = ({
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
-                    handleCategory(false);
+                    handleCountry(false);
                     setSelectedItem({});
                   }}
                   type="button"
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
+                {loading ? (
                   <div className="spinner-container active:bg-emerald-600 font-normal bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
@@ -372,7 +333,7 @@ const CountryAdd = ({
                       title={t("O_SUBMIT")}
                       className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
-                      onClick={handleSubmit(onSubmit)}
+                      onClick={handleSubmit(onSubmitData)}
                     >
                       {t("O_SUBMIT")}
                     </button>
@@ -383,63 +344,9 @@ const CountryAdd = ({
           </div>
         </div>
       </div>
-        <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-        <Dialog
-          open={open}
-          onClose={() => setOpen(false)}
-          aria-labelledby="alert-dialog-title"
-          aria-describedby="alert-dialog-description"
-        >
-          <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              {picture.cropperOpen && (
-                <div className="pb-0 bg-white shadow-lg mt-[30px]">
-                  <AvatarEditor
-                    ref={setEditorRef}
-                    height={200}
-                    border={50}
-
-                    rotate={0}
-                    image={picture.img}
-                    width={200}
-                    color={[255, 255, 255, 0.6]}
-                    scale={picture.zoom}
-                    sc
-                    className="m-auto mb-4"
-                  />
-                  <Slider
-                    aria-label="raceSlider"
-                    min={1}
-
-                    step={0.1}
-                    max={10}
-                    value={picture.zoom}
-                    onChange={handleSlider}
-                  />
-                  <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                    <button
-                      className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
-                      type="button"
-                      onClick={handleCancel}
-                    >
-                      {t("CANCEL")}
-                    </button>
-                    <button
-                      className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
-                      onClick={handleSave}
-                      type="submit"
-                    >
-                      {t("O_SAVE")}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </DialogContentText>
-          </DialogContent>
-        </Dialog>
+      <div className="opacity-25 fixed inset-0 z-40 bg-black" />
+      <CropImage setOpen={setOpen} open={open} picture={picture} setPicture={setPicture}/>
     </div>
-
-
   );
 };
 
