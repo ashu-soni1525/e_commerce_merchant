@@ -73,6 +73,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
     }
   }, [country]);
 
+  console.log(country)
+
   return (
     <div className="p-3">
       <div className="overflow-x-auto border relative rounded-lg">

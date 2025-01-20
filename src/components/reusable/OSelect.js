@@ -15,8 +15,8 @@ function OSelect({ id, name, value, onChange, options, placeholder, inputClass, 
             {helpers.andOperator(placeholder, <option defaultValue value=''>
                 {t(placeholder)}
             </option>)}
-            {options.map((option, i) => (
-                <option key={i} value={option.value}>
+            {options.map((option) => (
+                <option key={option.label} value={option.value}>
                     {t(option.label)}
                 </option>
             ))}
