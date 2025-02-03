@@ -18,34 +18,52 @@ function SubscriptionManager() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const notification = useToastContext();
+
   const { user, updatePageName } = useContext(AuthContext);
+  console.log("user, updatePageName ")
   const manager = user?.permission?.find((e) => e.manager === "subscription_manager") ?? {};
-  const [pageSize, setPageSize] = useState(10);
+
   const [isDelete] = useState(false);
+
+
+
   const [listData, setListData] = useState();
-  const [page, setPage] = useState(1);
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
     pageRangeDisplayed: 10,
   });
+
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [isInitialized, setIsInitialized] = useState(false);
+
+
+
   const [filterData, setFilterData] = useState({
     category: "",
     searchKey: "",
     startDate: "",
-    isReset: false,
-    isFilter: false,
     endDate: "",
-
+    isReset: false,
+    isFilter: false
   });
+
+  const [pageSize, setPageSize] = useState(10);
+  const [page, setPage] = useState(1);
   const [sort, setSort] = useState({
     sortKey: "createdAt",
     sortType: "desc",
   });
 
+
+  const handlePageClick = (event) => {
+    const newPage = event.selected + 1;
+    setPage(newPage);
+  };
+
+
+  //Function to fetch data from API's
   const allSubscription = async (data, pageNO) => {
     try {
       const { category, startDate, endDate, searchKey } = filterData;
@@ -59,7 +77,6 @@ function SubscriptionManager() {
         sortType: sort.sortType,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
-      
       };
 
       const path = apiPath.subscriptionList;
@@ -79,11 +96,8 @@ function SubscriptionManager() {
       console.error("error in get all sub admin list==>>>>", error.message);
     }
   };
-  const handlePageClick = (event) => {
-    const newPage = event.selected + 1;
-    setPage(newPage);
-  };
 
+  // This will run first time when component mount (All the useEffect will run when component get mount)
   useEffect(() => {
     allSubscription();
   }, [filterData, page, sort, pageSize]);
@@ -158,7 +172,7 @@ function SubscriptionManager() {
     }
   }, [debouncedSearchTerm]);
 
- 
+
   useEffect(() => {
     updatePageName(t("SUBSCRIPTION_MANAGER"));
   }, []);
@@ -186,6 +200,8 @@ function SubscriptionManager() {
             <form className="border-b border-b-[#E3E3E3] px-4 py-3 2xl:flex gap-2 ">
               <div className="flex flex-wrap  items-center col-span-2">
                 <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
+
+                  {/* Input search filter */}
                   <div className="relative items-center flex mb-3">
                     <OSearch
                       searchTerm={searchTerm}
@@ -195,7 +211,11 @@ function SubscriptionManager() {
                     />
                   </div>
 
+
+                  {/* Date picker filter */}
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
+
+                  {/* Active Inactive status button */}
                   {(manager?.add || manager?.edit || user?.role === "admin") && (
                     <div className="flex items-center mb-3 ml-3">
                       <select
@@ -216,12 +236,15 @@ function SubscriptionManager() {
                     </div>
                   )}
 
+                  {/* Reset Button */}
                   <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo flex gap-2 text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}
                   </button>
                 </div>
               </div>
+
+              {/* Add Subscription Button */}
               <div className="flex items-center px-4 justify-end ms-auto mb-3">
                 {(manager?.add || user?.role === "admin") && (
                   <button
@@ -236,8 +259,14 @@ function SubscriptionManager() {
                 )}
               </div>
             </form>
+
+
+            {/* Table  */}
             <SubscriptionTable listData={listData?.docs}  handelDelete={handelDelete} page={page} setSort={setSort} sort={sort} manager={manager} handelStatusChange={handelStatusChange} pageSize={pageSize} />
 
+
+
+            {/* Pagination button */}
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>

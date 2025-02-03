@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useLocation } from "react-router-dom";
-import { apiPost} from "../../utils/apiFetch";
+import { apiPost } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import AuthContext from "context/AuthContext";
 import OInputField from "components/reusable/OInputField";
@@ -36,6 +36,9 @@ const SubscriptionAddEdit = () => {
       price: subscription?.price || "",
       duration: subscription?.duration || "yearly", // Default to "yearly"
       months: subscription?.months || "12", // Default to 12 months for yearly
+
+
+      newName: subscription?.newName || "",
     },
   });
 
@@ -89,7 +92,7 @@ const SubscriptionAddEdit = () => {
   }
 
 
-  
+
   return (
     <>
       <div className="relative p-6 flex-auto">
@@ -151,7 +154,7 @@ const SubscriptionAddEdit = () => {
                 disable={isView}
                 onKeyPress={(e) => {
                   // Prevent non-numeric inputs and additional symbols
-                  if (!/\d/.test(e.key)) { 
+                  if (!/\d/.test(e.key)) {
                     e.preventDefault();
                   }
                 }}
@@ -168,7 +171,7 @@ const SubscriptionAddEdit = () => {
                 <span className="block text-gray-700 font-medium mb-1">{t("DURATION")}</span>
                 <select
                   {...register("duration", { required: t("DURATION_REQUIRED") })}
-                  className={`w-full p-2 border rounded ${isView ? "bg-customGray" : ""}`} 
+                  className={`w-full p-2 border rounded ${isView ? "bg-customGray" : ""}`}
                   disabled={isView}
                 >
                   <option value="monthly">{t("MONTHLY")}</option>
@@ -185,7 +188,7 @@ const SubscriptionAddEdit = () => {
                   {...register("months", {
                     required: t("MONTHS_REQUIRED"),
                   })}
-                  className={`w-full p-2 border rounded ${selectedDuration === "yearly" || isView ? "bg-customGray" : ""}`} 
+                  className={`w-full p-2 border rounded ${selectedDuration === "yearly" || isView ? "bg-customGray" : ""}`}
                   disabled={selectedDuration === "yearly" || isView} // Disable if yearly is selected
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => (
@@ -215,6 +218,41 @@ const SubscriptionAddEdit = () => {
                 maxLength={300}
               />
             </div>
+
+
+
+
+            <div>
+              <OInputField
+                wrapperClassName="relative z-0 mb-6 w-full group bg-white"
+                name="newName"
+                inputLabel={
+                  <>
+                    {t("NAME")}
+                    <span className="text-red-500">*</span>
+                  </>
+                }
+                type="text"
+                register={register("newName", {
+                  required: t("NAME_REQUIRED"),
+                  validate: {
+                    noNumbersOrSpecialChars: (value) =>
+                      /^[a-zA-Z\s]+$/.test(value) || t("NAME_NO_NUMBERS_SPECIAL"),
+                    noDoubleSpaces: (value) =>
+                      !/\s{2,}/.test(value) || t("NAME_NO_DOUBLE_SPACES"),
+                    minLength: (value) =>
+                      value.length >= 20 || t("NAME_MIN_LENGTH"),
+                  },
+                })}
+                errors={errors}
+                disable={isView}
+              />
+            </div>
+
+
+
+
+
           </div>
 
           <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
