@@ -7,6 +7,7 @@ export const permissionsMap = Object.freeze({
   "email-manager": "/email-manager",
   "FAQ": "/faqs",
   "banner-manager": "/banner-manager",
+  "language-manager": "/language-manager",
   "trading-question-manager": "/trading-question-manager",
   "notification-manager": "/notification-manager",
   "offer-manager": "/offer-manager",
@@ -16,4 +17,8 @@ export const permissionsMap = Object.freeze({
   "product-manager": "/product-manager",
   "order-manager": "/order-manager",
   "transaction-manager": "/transaction-manager",
+  "media-manager":"/media-manager",
+  "genre-manager": "/genre-manager",
+  "country-manager": "/country-manager",
+  "city-manager":"/city-manager"
 });

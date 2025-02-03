@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { validationRules } from "./constants";
+import helpers from "utils/helpers";
 
 const FormValidation = () => {
   const { t } = useTranslation();
@@ -244,6 +245,55 @@ const FormValidation = () => {
         whiteSpace: (value) => (value.trim() ? true : t("WHITE_SPACES_NOT_ALLOWED")),
       },
     },
+    genreTitle: {
+      required: t("GENRE_TITLE_IS_REQUIRED"),
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
+    },
+    categoryTitle: {
+      required: t("CATEGORY_NAME_IS_REQUIRED"),
+
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
+    },
+    languageTitle: {
+      required: t("LANGUAGE_TITLE_IS_REQUIRED"),
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
+    },
+    languageCode: {
+      required: t("LANGUAGE_CODE_IS_REQUIRED"),
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
+    },
     linkValidation: {
       validate: {
         isValidLink: (value) => {
@@ -253,7 +303,7 @@ const FormValidation = () => {
           return (urlPattern.test(value) && noMiddleOrLeadingSpaces.test(value)) || t("PLEASE_ENTER_VALID_LINK");
         },
       },
-    }    
+    }
   };
 };
 

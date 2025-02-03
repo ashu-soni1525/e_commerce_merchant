@@ -2,10 +2,10 @@ import React, { useContext, useEffect, useState } from "react";
 import { apiGet } from "../../utils/apiFetch";
 import Pagination from "../Pagination";
 import dayjs from "dayjs";
-import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
+import ODateBannerRangePicker from "components/shared/datePicker/ODateRangePicker";
 import { useTranslation } from "react-i18next";
 import AuthContext from "context/AuthContext";
-import OSearch from "components/reusable/OSearch";
+import OBannerSearch from "components/reusable/OSearch";
 import apiPath from "utils/apiPath";
 import CategoryAdd from "./BannerAdd";
 import { BiReset } from "react-icons/bi";
@@ -19,15 +19,15 @@ function Banner() {
   const manager =
     user?.permission?.find((e) => e.manager === "banner-manager") ?? {};
   const [categories, setCategory] = useState([]);
-  const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
+  const [page, setPage] = useState(1);
   const [imageShowModal, setImageShowModal] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
   const [isDelete, setIsDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isInitialized, setIsInitialized] = useState(false);
   const [selectedItem, setSelectedItem] = useState({});
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [type, setType] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -57,8 +57,8 @@ function Banner() {
           data?.statusChange &&
           categories?.length >= 1)
       ) {
-        setPaginationObj({ ...paginationObj, page: page - 1 });
         setPage(page - 1);
+        setPaginationObj({ ...paginationObj, page: page - 1 });
         setIsDelete(true);
       } else {
         setIsDelete(false);
@@ -67,9 +67,9 @@ function Banner() {
       const payload = {
         page,
         pageSize: pageSize,
-        keyword: searchkey,
         sortKey: sort.sortKey,
         sortType: sort.sortType,
+        keyword: searchkey,
         status: category,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
@@ -87,36 +87,34 @@ function Banner() {
       setCategory(dragIdResponse);
       setPaginationObj({
         ...paginationObj,
-        page: resultStatus ? response.page : null,
         pageCount: resultStatus ? response.totalPages : null,
         perPageItem: resultStatus ? response?.docs.length : null,
+        page: resultStatus ? response.page : null,
         totalItems: resultStatus ? response.totalDocs : null,
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
     }
   };
+
+
+  const handleReset = () => {
+    setSearchTerm("");
+    setPage(1);
+    setFilterData({
+      category: "",
+      searchkey: "",
+      endDate: "",
+      isReset: true,
+      startDate: "",
+      isFilter: false,
+    });
+  };
+
   const handlePageClick = (event) => {
     const newPage = event.selected + 1;
     setPage(newPage);
   };
-
-  const handleReset = () => {
-    setSearchTerm("");
-    setFilterData({
-      category: "",
-      searchkey: "",
-      startDate: "",
-      endDate: "",
-      isReset: true,
-      isFilter: false,
-    });
-    setPage(1);
-  };
-
-  useEffect(() => {
-    getAllBanners();
-  }, [filterData, page, sort]);
 
   const statusPage = (e) => {
     setPage(1);
@@ -127,6 +125,11 @@ function Banner() {
       isFilter: true,
     });
   };
+
+  useEffect(() => {
+    getAllBanners();
+  }, [filterData, page, sort]);
+
   const handleDateChange = (start, end) => {
     setPage(1);
     setFilterData({
@@ -142,19 +145,15 @@ function Banner() {
     if (!isInitialized) {
       setIsInitialized(true);
     } else if (searchTerm || !filterData?.isReset) {
+      setPage(1);
       setFilterData({
         ...filterData,
         isReset: false,
         searchkey: debouncedSearchTerm ? debouncedSearchTerm : "",
         isFilter: debouncedSearchTerm ? true : false,
       });
-      setPage(1);
     }
   }, [debouncedSearchTerm]);
-
-  useEffect(() => {
-    updatePageName(t("BANNER_MANAGER"));
-  }, []);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -165,33 +164,37 @@ function Banner() {
     };
   }, [searchTerm]);
 
+  useEffect(() => {
+    updatePageName(t("BANNER_MANAGER"));
+  }, []);
+
   return (
     <div>
       <div className="bg-[#F9F9F9] dark:bg-LightBlue">
         <div className="px-3 py-4">
           <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
             {/* filter section */}
-            <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
-              <div className="col-span-2 flex flex-wrap  items-center">
+            <form className="border-b 2xl:flex gap-2 border-b-[#E3E3E3] px-4 py-3 flex-wrap justify-between">
+              <div className="col-span-2 items-center flex flex-wrap">
                 <div className="flex  lg:pt-0 pt-3 flex-wrap justify-center items-center mb-2 2xl:mb-0">
                   <div className="relative flex items-center mb-3">
-                    <OSearch
+                    <OBannerSearch
                       searchTerm={searchTerm}
                       placeholder={t("SEARCH_BY_TITLE")}
                       setSearchTerm={setSearchTerm}
                     />
                   </div>
-                  <ODateRangePicker
+                  <ODateBannerRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
-                    setIsReset={setFilterData}
+                    setIsReset={setFilterData} 
                   />
                   <div className="flex items-center  ml-3 mb-3">
                     <select
                       id=""
                       className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
-                      placeholder=" "
                       type="text "
+                      placeholder=" "
                       name="category"
                       onChange={(e) => statusPage(e)}
                       value={filterData?.category}
@@ -228,8 +231,8 @@ function Banner() {
                       type="button"
                       className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
-                        setADDShowModal(true);
                         setType("add");
+                        setADDShowModal(true);
                       }}
                     >
                       + {t("ADD_BANNER")}

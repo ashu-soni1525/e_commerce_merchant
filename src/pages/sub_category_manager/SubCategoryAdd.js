@@ -5,11 +5,11 @@ import { Controller, useForm } from "react-hook-form";
 import { apiGet, apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
-import OInputField from "components/reusable/OInputField";
+import OInputSubCategoryField from "components/reusable/OInputField";
 import Select from "react-select";
 import { isEmpty } from "lodash";
 import helpers from "utils/helpers";
-import OImage from "components/reusable/OImage";
+import OSubCategoryImage from "components/reusable/OImage";
 import { AiFillCamera, AiOutlineDelete } from "react-icons/ai";
 import {
   Dialog,
@@ -22,6 +22,7 @@ import axios from "axios";
 
 
 const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
+  console.log(selectedItem,'selectedItem')
   const { t } = useTranslation();
   const profilePicRef = useRef();
 
@@ -37,8 +38,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     shouldFocusError: true,
   });
   const notification = useToastContext();
-  const [addMerchantLoading, setAddMerchantLoading] = useState(false);
   const [options, setOptions] = useState([]);
+  const [addLoading, setAddLoading] = useState(false);
   const [picture, setPicture] = useState({
     zoom: 2,
     croppedImg: null,
@@ -46,12 +47,17 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     cropperOpen: false,
     img: null,
   });
-  const [open, setOpen] = useState(false);
+
   const [file, setFile] = useState(null);
+  const [open, setOpen] = useState(false);
 
   let editor = "";
 
-  const handleFileChange = (e) => {
+  const setEditorRef = (ed) => {
+    editor = ed;
+  };
+
+  const handleImageChange = (e) => {
     const fileInner = e.target.files[0];
 
     if (!fileInner) return;
@@ -68,34 +74,16 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
     setPicture({
       ...picture,
-      img: URL.createObjectURL(e.target.files[0]),
-      cropperOpen: true,
       imageName: e.target.files[0].name,
+      img: URL.createObjectURL(e.target.files[0]),
       type: e.target.files[0].type,
+      cropperOpen: true,
     });
     setOpen(true);
-    setFile(e.target.files[0]);
     clearErrors("file");
+    setFile(e.target.files[0]);
   };
 
-  const setEditorRef = (ed) => {
-    editor = ed;
-  };
-
-  const handleSlider = (event, value) => {
-    setPicture({
-      ...picture,
-      zoom: value,
-    });
-  };
-
-  const handleCancel = () => {
-    setPicture({
-      ...picture,
-      cropperOpen: false,
-    });
-    setOpen(false);
-  };
   const handleSave = async (e) => {
     if (setEditorRef) {
       const canvasScaled = editor.getImageScaledToCanvas();
@@ -104,13 +92,28 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
         ...picture,
         cropperOpen: false,
         img: null,
-
         croppedImg,
       });
       setOpen(false);
     }
   };
-  const submitImage = async (file, url) => {
+
+  const handleSlider = (event,value) => {
+    setPicture({
+      ...picture,
+      zoom: value,
+    });
+  };
+
+  const handleCancel = () => {
+    setOpen(false);
+    setPicture({
+      ...picture,
+      cropperOpen: false,
+    });
+  };
+
+  const submitSubCategoryImage = async (file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
       const response = await fetch(picture.croppedImg);
@@ -143,27 +146,27 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
         folder: "sub-category",
       };
       const path = apiPath.generatePreSignUrl;
-      const result = await apiPost(path, payloadPre);
-      if (result?.data?.success) {
-        return { key: result?.data.results.key, url: result?.data.results.url };
+      const result1 = await apiPost(path, payloadPre);
+      if (result1?.data?.success) {
+        return { key: result1?.data.results.key, url: result1?.data.results.url };
       }
-    } catch (error) {
-      console.error("error in get player limit edit list==>>>>", error.message);
+    } catch (error1) {
+      console.error("error in get sub-category limit edit list==>>>>", error1.message);
     }
   };
   const onSubmit = async (data) => {
-    setAddMerchantLoading(true);
+    setAddLoading(true);
     let keys = "";
     if (file && picture?.croppedImg) {
       if (picture?.croppedImg && file) {
         try {
           const { key, url } = await preassignUrlApi(picture?.type);
-          submitImage(file, url);
+          submitSubCategoryImage(file, url);
           keys = key;
-        } catch (error) {
+        } catch (error1) {
           console.error(
-            "error in get player limit edit list==>>>>",
-            error.message
+            "error in get sub-category limit edit list==>>>>",
+            error1.message
           );
         }
       }
@@ -174,42 +177,44 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     try {
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.subCategory + "/" + selectedItem?._id, { ...data, category: data?.category?.value, file: keys || undefined, }) : await apiPost(apiPath.subCategory, { ...data, category: data?.category?.value, file: keys || undefined, });
       if (res.data.success) {
+        getSubCategory();
         handleCategory(false);
         notification.success(res?.data?.message);
-        getSubCategory();
       } else {
         notification.error(res?.data?.message);
       }
     } catch (err) {
       console.error("err:", err);
     } finally {
-      setAddMerchantLoading(false);
+      setAddLoading(false);
     }
   };
 
+  const handleDeleteFile = () => {
+    setFile(null);
+    setPicture({ croppedImg: "", deleted: true });
+  }
+
   const getCategories = async () => {
     try {
-      const res = await apiGet(apiPath.categoryList);
-      if (res?.data?.success) {
+      const res1 = await apiGet(apiPath.categoryList);
+      console.log(res1 ,'res1')
+      if (res1?.data?.success) {
         setOptions(
-          res.data.results.map((item) => {
+          res1.data.results.map((item) => {
             return { label: item.name, value: item._id };
           })
         );
       }
-    } catch (error) {
-      console.log("error>>", error.message);
+    } catch (err) {
+      console.log("error>>", err.message);
     }
   };
 
-  const handleDeleteImage = () => {
-    setPicture({ croppedImg: "", deleted: true });
-    setFile(null);
-  }
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
-      setValue("name", selectedItem?.name);
       setValue("category", { label: selectedItem?.categoryDetails?.name, value: selectedItem?.categoryDetails?._id });
+      setValue("name", selectedItem?.name);
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
@@ -217,20 +222,18 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
     getCategories();
   }, []);
-
-
-
+  console.log(options ,'options')
   return (
     <div>
-      <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-        <div className="relative my-6 mx-auto max-w-sm w-[90%]">
+      <div className="overflow-y-auto justify-center  fixed inset-0 z-50 flex overflow-x-hidden items-center outline-none focus:outline-none">
+        <div className="relative max-w-sm my-6 mx-auto  w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:bg-LightBlue dark:text-white flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+            <div className="border-0  relative flex flex-col  shadow-lg outline-none rounded-lg w-full bg-white  focus:outline-none">
+              <div className="flex dark:bg-LightBlue border-solid items-center dark:text-white p-5 border-b justify-between border-slate-200 rounded-t">
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY")}</h3>}
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto justify-center text-black border-2 items-center h-8 w-8  float-right flex rounded-full text-3xl leading-none outline-none font-extralight focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
@@ -241,10 +244,10 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="p-6 relative dark:bg-gray-800 flex-auto">
                 <div className="">
                   <div className="px-2 mb-2">
-                    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    <label className="text-gray-900 block font-medium text-sm mb-2 dark:text-white">
                       {t("SELECT_CATEGORY")}
                       <span className="text-red-500">*</span>
                     </label>
@@ -273,8 +276,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                               //   : "#E5E7EB",
                               // height: "3.40rem",
                               // width: "200px",
-                              height: "8px",
                               borderRadius: "0.5rem",
+                              height: "8px",
                               borderWidth: "2px",
                             }),
                           }}
@@ -285,7 +288,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                     <ErrorMessage message={errors?.category?.message} />
                   </div>
                   <div className="px-2 mb-2">
-                    <OInputField
+                    <OInputSubCategoryField
                       name="name"
                       inputLabel={
                         <>
@@ -294,9 +297,9 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                         </>
                       }
                       type="text"
-                      autoFocus
                       disable={type === "view"}
-                      wrapperClassName={"relative z-0 w-full group"}
+                      autoFocus
+                      wrapperClassName={"relative z-0 group w-full"}
                       register={register("name", {
                         required: t("SUB_CATEGORY_NAME_IS_REQUIRED"),
                         validate: (val) => helpers.CheckOnlySpace(val),
@@ -305,24 +308,24 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                     />
                   </div>
 
-                  <div className="flex justify-center mb-0">
+                  <div className="flex mb-0 justify-center">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative">
-                        <label className="block mb-2 text-sm text-gray-900 font-medium dark:text-white w-auto">
+                        <label className="text-sm text-gray-900 block mb-2 font-medium dark:text-white w-auto">
                           {t("SUB_CATEGORY_IMAGE")}
                         </label>
 
                         <div className="relative">
                           <input
                             type="file"
-                            accept="image/png, image/jpg, image/jpeg"
                             disabled={type === "view"}
                             name="profilePic"
+                            accept="image/png, image/jpg, image/jpeg"
                             ref={profilePicRef}
-                            onChange={handleFileChange}
+                            onChange={handleImageChange}
                             className="hidden"
                           />
-                          <OImage
+                          <OSubCategoryImage
                             className="w-24 h-24"
                             alt=""
                             src={picture.croppedImg || "/images/user.png"}
@@ -332,9 +335,9 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                             className="bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}
                             style={{
-                              width: "1.5rem",
                               height: "1.5rem",
                               background: "",
+                              width: "1.5rem",
                               right: "24px",
                               padding: "1px",
                               bottom: "0px",
@@ -344,8 +347,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                           {/* Conditional render for delete icon */}
                           {picture.croppedImg && (
                             <AiOutlineDelete
-                              className="bg-red-500 absolute top-0 right-0 w-5 h-5 rounded-full text-white cursor-pointer"
-                              onClick={handleDeleteImage}
+                              className="bg-red-500 absolute rounded-full top-0 right-0 w-5 h-5 text-white cursor-pointer"
+                              onClick={handleDeleteFile}
                               style={{
                                 right: "4px",
                                 top: "4px",
@@ -356,11 +359,9 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                       </div>
                     </div>
                   </div>
-
-
                 </div>
               </div>
-              <div className="justify-center p-6 border-t border-solid dark:bg-LightBlue flex items-center border-slate-200 rounded-b">
+              <div className="justify-center dark:bg-LightBlue border-t p-6 border-solid flex items-center border-slate-200 rounded-b">
                 <button
                   title={t("O_BACK")}
                   className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
@@ -372,8 +373,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                 >
                   {t("O_BACK")}
                 </button>
-                {addMerchantLoading ? (
-                  <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                {addLoading ? (
+                  <div className="spinner-container  active:bg-emerald-600 bg-LightBlue text-white font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
@@ -395,7 +396,6 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       </div>
       <div className="opacity-25 fixed inset-0 z-40 bg-black" />
 
-
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
@@ -410,7 +410,6 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   ref={setEditorRef}
                   height={200}
                   border={50}
-
                   rotate={0}
                   image={picture.img}
                   width={200}
@@ -430,8 +429,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                 />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
                   <button
-                    className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
                     type="button"
+                    className="text-black px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
                     onClick={handleCancel}
                   >
                     {t("CANCEL")}
@@ -449,9 +448,6 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
           </DialogContentText>
         </DialogContent>
       </Dialog>
-
-
-
     </div>
   );
 };
