@@ -1,5 +1,6 @@
 import React from "react";
 import { AiFillEdit, AiFillEye } from "react-icons/ai";
+import { v4 as uuidv4 } from 'uuid';
 
 const ActionButtons = ({ user, manager, item, navigatTo }) => {
 
@@ -30,7 +31,7 @@ const ActionButtons = ({ user, manager, item, navigatTo }) => {
 
                             return (
                                 <li
-                                    key={index}
+                                    key={uuidv4()}
                                     onClick={action.onClick}
                                     className="px-2 py-2 hover:text-gradientTo cursor-pointer"
                                 >

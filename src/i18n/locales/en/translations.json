@@ -1023,7 +1023,6 @@
   "BANNER_DIMENSION_ERROR": "Banner must be {{width}}px by {{height}}px.",
   "INVALID_IMAGE_FILE": "Invalid image file. Please try again.",
   "TRANSACTION_TYPE": "Transaction Type",
-<<<<<<< Updated upstream
   "COUNTRY_MANAGER": "Country Manager",
   "SEARCH_BY_COUNTRY_NAME": "Search by country name",
   "COUNTRY_IMAGE":"Country Image",
@@ -1061,10 +1060,8 @@
   "GENRE_TITLE": "Genre Title",
   "GENRE_IMAGE": "Genre Image",
   "GENRE_TITLE_IS_REQUIRED":"Genre title is required",
-  "CITY_NAME_IS_REQUIRED": "City name is required"
-=======
+  "CITY_NAME_IS_REQUIRED": "City name is required",
   "NAME_NO_NUMBERS_SPECIAL":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed.",
   "NAME_NO_DOUBLE_SPACES":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed.",
   "NAME_MIN_LENGTH":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed."
->>>>>>> Stashed changes
 }
