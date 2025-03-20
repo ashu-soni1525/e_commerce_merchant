@@ -108,7 +108,7 @@ const Profile = () => {
       }
     }
   };
-
+ console.log("change")
   const handleFileChange = (e) => {
     clearErrors();
     const inputFile = e.target.files[0];
