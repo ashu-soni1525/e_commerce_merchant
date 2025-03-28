@@ -1063,5 +1063,8 @@
   "CITY_NAME_IS_REQUIRED": "City name is required",
   "NAME_NO_NUMBERS_SPECIAL":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed.",
   "NAME_NO_DOUBLE_SPACES":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed.",
-  "NAME_MIN_LENGTH":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed."
+  "NAME_MIN_LENGTH":"Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed.",
+  "PERSONAL_DETAILS": "Personal Details",
+  "TRANSACTION_HISTORY": "Transaction",
+  "WALLET_BALANCE": "Wallet Balance"
 }

@@ -90,6 +90,7 @@ const apiPath = Object.freeze({
   genre: "/v1/admin/genre",
   reOrderGenre: "/v1/admin/genre/re-order",
   genreStatus: "/v1/admin/genre/status-change",
+  changeUserPassword: '/v1/admin/user/change-user-password'
 });
 
 export default apiPath;
