@@ -7,6 +7,7 @@ import { apiGet } from 'utils/apiFetch'
 import apiPath from 'utils/apiPath'
 import { useParams } from 'react-router-dom'
 import helpers from 'utils/helpers'
+import { v4 as uuidV4 } from 'uuid'
 
 const UserTransactionTable = ({ page, pageSize, sort, setSort, setPage ,filterData ,paginationObj ,setPaginationObj}) => {
   const { t } = useTranslation()
@@ -94,7 +95,7 @@ const UserTransactionTable = ({ page, pageSize, sort, setSort, setPage ,filterDa
           <tbody>
             {transactionsData?.map((item, i) => (
               <tr
-                key={i}
+                key={uuidV4()}
                 className="bg-white border-b dark:bg-gray-800 dark:border-gray-700"
               >
                 <th

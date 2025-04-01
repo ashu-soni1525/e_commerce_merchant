@@ -30,7 +30,6 @@ const ChangePassword = ({state}) => {
   const [icon3, setIcon3] = useState(true);
   const {updatePageName } = useContext(AuthContext);
   const newPassword = watch("newPassword");
-  const userId = useParams()
 
   const handleSubmitForm = async (data) => {
     try {
