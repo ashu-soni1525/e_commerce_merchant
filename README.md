@@ -15,6 +15,7 @@ The admin panel includes the following essential modules:
 13. **Notifications Manager**: Manage the users notifications and alerts for front end application to send custom notifications.
 
 
+
 # Admin Panel
 
 ## Install dependencies:
