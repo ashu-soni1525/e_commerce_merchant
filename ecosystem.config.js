@@ -1,6 +1,6 @@
 module.exports = {
   apps : [{
-    name: 'cricket-pandit-admin',
+    name: 'admin-panel',
     script: 'server.js',
     watch: false
   }],
