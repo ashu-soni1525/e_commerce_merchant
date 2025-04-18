@@ -14,8 +14,6 @@ The admin panel includes the following essential modules:
 12. **FAQ Manager**: Manage Frequently Asked Questions to assist users.
 13. **Notifications Manager**: Manage the users notifications and alerts for front end application to send custom notifications.
 
-
-
 # Admin Panel
 
 ## Install dependencies:
