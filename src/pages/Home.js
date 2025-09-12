@@ -187,11 +187,12 @@ function Home() {
       let payload = {
         month: selectedMonth?.value || "",
         year: selectedYear?.value || "",
+        type: "user"
       };
       if (isReset === "reset") {
         payload = {}
       }
-      const path = "/v1/admin/graph";
+      const path = `/v1/admin/graph`;
       const result = await apiGet(path, payload);
       if (result?.data?.success) {
         const yearList = result?.data?.results.yearList.map((year) => ({ value: year, label: year }));
