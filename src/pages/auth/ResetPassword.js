@@ -58,7 +58,7 @@ function ResetPassword() {
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src="/images/octal.svg" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
+            <img src="/images/waplia-logo.png" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
             />
             <h1 className="text-center text-[40px] font-bold mb-6">
               {t("RESET_PASSWORD")}

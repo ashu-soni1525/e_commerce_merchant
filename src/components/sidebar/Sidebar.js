@@ -96,7 +96,7 @@ const Sidebar = () => {
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
       <div className="text-sideBarNavColor">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
-          <img src={"/images/octal.svg"} className="inline max-w-[187px]" alt="" />
+          <img src={"/images/waplia-logo.png"} className="inline max-w-[187px]" alt="" />
         </Link>
         <div className="profile text-center">
           <small className="block text-sm">Welcome</small>
@@ -119,7 +119,7 @@ const Sidebar = () => {
             <SidebarNavItem permission="subscription-manager" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} />
             <SidebarNavItem permission="banner-manager" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} />
             <SidebarNavItem permission="language-manager" path="/language-manager" label="LANGUAGE_MANAGER" imgSrc={bannerManager} />
-            <SidebarNavItem permission="media-manager" path="/media-manager" label="MEDIA_MANAGER" imgSrc={bannerManager} />
+            {/* <SidebarNavItem permission="media-manager" path="/media-manager" label="MEDIA_MANAGER" imgSrc={bannerManager} /> */}
             <SidebarNavItem permission="genre-manager" path="/genre-manager" label="GENRE_MANAGER" imgSrc={bannerManager} />
             <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
             <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
