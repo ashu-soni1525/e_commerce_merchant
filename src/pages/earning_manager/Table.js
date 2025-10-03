@@ -32,7 +32,7 @@ const Table = ({ earningList, page, sort, setSort }) => {
           <tbody>
             {earningList?.map((item, i) => (
               <tr key={item?.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                {" "}
+
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>

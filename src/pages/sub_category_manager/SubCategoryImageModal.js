@@ -11,7 +11,7 @@ const SubCategoryImageModal = ({ selectedItem, setSelectedItem, closeImageModal 
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg relative shadow-lg flex flex-col bg-white w-full outline-none focus:outline-none">
-              <div className="dark:bg-LightBlue dark:text-white flex items-center p-5 border-b justify-between border-solid border-slate-200 rounded-t">
+              <div className="dark:bg-LightBlue  flex items-center p-5 border-b justify-between border-solid border-slate-200 rounded-t">
                 <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY_IMAGES")}</h3>
                 <button
                   className=" ml-auto flex justify-center items-center text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
@@ -26,7 +26,7 @@ const SubCategoryImageModal = ({ selectedItem, setSelectedItem, closeImageModal 
                 </button>
               </div>
               <div className="flex justify-center gap-x-4">
-                <OImage src={selectedItem?.file || "/images/user.png"} className="h-[200px] object-contain m-4 w-full max-w-[300px]" />
+                {/* <OImage src={selectedItem?.file || "/images/user.png"} className="h-[200px] object-contain m-4 w-full max-w-[300px]" /> */}
               </div>
               <div className="dark:bg-LightBlue justify-center flex items-center p-6 border-t border-solid border-slate-200 rounded-b">
                 <button

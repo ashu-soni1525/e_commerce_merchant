@@ -12,7 +12,7 @@ const CityImageModal = ({ selectedItem, setSelectedItem, closeImageModal }) => {
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0 rounded-lg relative  shadow-lg  w-full bg-white flex flex-col outline-none focus:outline-none">
               <div className="dark:bg-LightBlue flex items-center justify-between dark:text-white border-solid p-5 border-b border-slate-200 rounded-t">
-                <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY_IMAGES")}</h3>
+                <h3 className="text-xl text-black font-semibold">{t("VIEW_SUB_CATEGORY_IMAGES")}</h3>
                 <button
                   className="justify-center ml-auto flex  rounded-full items-center text-black border-2 h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {

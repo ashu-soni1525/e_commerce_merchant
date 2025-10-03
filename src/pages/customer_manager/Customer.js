@@ -200,8 +200,8 @@ function Customer() {
                 </label>
               </div>
             </form>
-            <AnimatedComponent> 
-            <CustomerTable country={customer} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} manager={manager} />
+            <AnimatedComponent>
+              <CustomerTable country={customer} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} manager={manager} />
             </AnimatedComponent>
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} /> : null}
           </div>

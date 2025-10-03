@@ -53,7 +53,7 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
                     className="hover:text-blue-700 transition duration-150 ease-in-out"
                     data-bs-toggle="tooltip"
                   >
-                    {" "}
+
                     <span className=" text-[#B8BBBF]  text-4xl ">×</span>
                   </a>
                 </button>
@@ -151,7 +151,7 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
                     className="bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-4 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     type="submit"
                   >
-                   <IoIosAddCircleOutline size={18}/> Add FAQ
+                    <IoIosAddCircleOutline size={18} /> Add FAQ
                   </button>
                 )}
               </div>

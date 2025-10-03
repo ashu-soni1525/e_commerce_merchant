@@ -110,7 +110,7 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
                           </th>
                           <td className="py-2 border-r px-3 ">
                             <div className="items-center flex">
-                                <strong className="text-black">{helpers?.ternaryCondition(item?.title, item?.title, "N/A")}</strong>
+                              <strong className="text-black">{helpers?.ternaryCondition(item?.title, item?.title, "N/A")}</strong>
                             </div>
                           </td>
                           <td className="py-2 px-4 text-center border-r">
@@ -153,7 +153,7 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
                                     className="px-4 py-2 dark:hover:bg-transparent "
                                   >
                                     <a>
-                                      {" "}
+
                                       <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
                                     </a>
                                   </li>
@@ -168,7 +168,7 @@ const MediaTable = ({ media, getAllMedia, page, setADDShowModal, setSelectedItem
                                     className="px-4 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
                                   >
                                     <a>
-                                      {" "}
+
                                       <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer" />
                                     </a>
                                   </li>

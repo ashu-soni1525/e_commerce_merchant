@@ -48,6 +48,7 @@ function SubCategory() {
     sortType: "desc",
   });
 
+
   const getSubCategory = async (data) => {
     try {
       const { status, category, startDate, endDate, searchkey, isFilter } = filterData;
@@ -268,7 +269,7 @@ function SubCategory() {
 
               />
             </AnimatedComponent>
-              {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
+            {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>
         </div>
       </div>

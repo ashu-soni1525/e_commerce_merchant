@@ -34,6 +34,12 @@ import City from "pages/city_manager/City";
 import Language from "pages/language_manager/Language";
 import Media from "pages/media-content-manager/Media";
 import Genre from "pages/genre_manager/Genre";
+import Restaurent from "pages/restaurent-manager/Restaurent";
+import ViewRestaurent from "pages/restaurent-manager/ViewRestaurent";
+import DeliveryMan from "pages/deliveryMan-manager/DeliveryMan";
+import ViewDeliveryMan from "pages/deliveryMan-manager/ViewDeliveryMan";
+import Support from "pages/support-manager/Support";
+import ViewSupport from "pages/support-manager/ViewSupport";
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -59,7 +65,6 @@ const AdminRoutes = {
       element: <SubAdmin />,
       name: <UseChange data="SUB_ADMIN_MANAGERS" />,
     },
-
     {
       path: "/sub-admin-manager/add",
       element: (
@@ -116,6 +121,60 @@ const AdminRoutes = {
       name: <UseChange data="SUB_CATEGORY_MANAGER" />,
     },
     {
+      path: "/restaurent-manager",
+      element: (
+        <AuthorizationRoute>
+          <Restaurent />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="RESTAURENT_MANAGER" />,
+    },
+    {
+      path: "/restaurent-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewRestaurent />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="VIEW_RESTAURENT" />,
+    },
+    {
+      path: "/deliveryman-manager",
+      element: (
+        <AuthorizationRoute>
+          <DeliveryMan />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="DELIVERYMAN_MANAGER" />,
+    },
+    {
+      path: "/support-manager",
+      element: (
+        <AuthorizationRoute>
+          <Support />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="SUPPORT_MANAGER" />,
+    },
+    {
+      path: "/support-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewSupport />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="VIEW_SUPPORT" />,
+    },
+    {
+      path: "/deliveryman-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewDeliveryMan />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="VIEW_DELIVERYMAN" />,
+    },
+    {
       path: "/city-manager",
       element: (
         <AuthorizationRoute>
@@ -168,7 +227,7 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="VIEW_CUSTOMER" />,
-    },    
+    },
     {
       path: "/product-manager",
       element: (
@@ -248,7 +307,7 @@ const AdminRoutes = {
       path: "/notification-manager",
       element: (
         <AuthorizationRoute>
-          {" "}
+
           <NotificationManager />
         </AuthorizationRoute>
       ),
@@ -259,7 +318,7 @@ const AdminRoutes = {
       path: "/notification-manager/add",
       element: (
         <AuthorizationRoute>
-          {" "}
+
           <NotificationAdd />
         </AuthorizationRoute>
       ),
@@ -278,7 +337,7 @@ const AdminRoutes = {
       path: "/setting",
       element: (
         <AuthorizationRoute>
-          {" "}
+
           <Settings />
         </AuthorizationRoute>
       ),

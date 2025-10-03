@@ -58,7 +58,6 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
           <tbody>
             {country?.map((item, i) => (
               <tr key={uuidv4()} className={item?.isDeleted === true ? "font-medium bg-white border-b dark:bg-gray-800 dark:border-gray-700 remove-data" : "bg-white border-b dark:bg-gray-800 dark:border-gray-700"}>
-                {" "}
                 <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>
@@ -83,14 +82,12 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
                         type="checkbox"
                       />
                       <div
-                        className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                          helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
-                        }`}
+                        className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                          }`}
                       />
                     </label>
                   )}
                 </td>
-                {/* )} */}
                 <td className="py-2 px-6 border-l">
                   <div className="">
                     <ul className="flex justify-center">
@@ -104,7 +101,7 @@ const CustomerTable = ({ country, allSubAdmin, page, sort, setSort, manager }) =
                           className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
                         >
                           <a>
-                            {" "}
+
                             <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
                           </a>
                         </li>

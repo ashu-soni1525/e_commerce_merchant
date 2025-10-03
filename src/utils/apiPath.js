@@ -76,7 +76,7 @@ const apiPath = Object.freeze({
   earningList: "/v1/admin/earning",
   subscriptionAdd: "/v1/admin/subscription",
   subscriptionList: "/v1/admin/subscription",
-  country:"/v1/admin/country",
+  country: "/v1/admin/country",
   countryStatus: "/v1/admin/country/status-change",
   countryListData: "/v1/admin/city/country-list",
   city: "/v1/admin/city",
@@ -90,7 +90,21 @@ const apiPath = Object.freeze({
   genre: "/v1/admin/genre",
   reOrderGenre: "/v1/admin/genre/re-order",
   genreStatus: "/v1/admin/genre/status-change",
-  changeUserPassword: '/v1/admin/user/change-user-password'
+  changeUserPassword: '/v1/admin/user/change-user-password',
+  restaurent: '/v1/admin/restaurant/restaurant-list',
+  restaurentDetails: 'v1/admin/restaurant/restaurant-detail',
+  restaurentRegStatus: "/v1/admin/restaurant/restaurant-update-status",
+  restaurentActivate: "/v1/admin/restaurant/restaurant-update-status-only",
+  deliveryman: "/v1/admin/delivery-man/list",
+  delveryManDetails: "/v1/admin/delivery-man/delivery-man",
+  deliverymanRegStatus: "/v1/admin/delivery-man/registration-status",
+  deliveryActivate: "/v1/admin/delivery-man/status",
+  support: "/v1/admin/support/admin-support-list",
+  supportDetails: "/v1/admin/support/admin-support-detail",
+  supportStatus: "/v1/admin/support/admin-support-update",
+
+
+
 });
 
 export default apiPath;

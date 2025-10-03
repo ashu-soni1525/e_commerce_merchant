@@ -61,7 +61,7 @@ const CategoryAdd = ({
   };
 
   const handleSlider = (event, value) => {
-    console.log(event ,value,'value')
+    console.log(event, value, 'value')
     setPicture({
       ...picture,
       zoom: value,
@@ -132,33 +132,47 @@ const CategoryAdd = ({
     });
   };
 
+  function buildFormData(data, fileKey, fileValue) {
+    const formData = new FormData();
+
+    // append normal fields
+    Object.entries(data).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        formData.append(key, value);
+      }
+    });
+
+    // append file if exists
+    if (fileValue) {
+      formData.append(fileKey, fileValue);
+    }
+    console.log("formdata", formData)
+
+    return formData;
+  }
+
+
   const onSubmit = async (data) => {
     setAddCategoryLoading(true);
-    let keys = "";
-    if (file && picture?.croppedImg) {
-      if (picture?.croppedImg && file) {
-        try {
-          const { key, url } = await preassignUrlApi(picture?.type);
-          submitImageCategory(file, url);
-          keys = key;
-        } catch (error) {
-          console.error(
-            "error in get category limit edit list==>>>>",
-            error.message
-          );
-        }
-      }
-    }
+    // let keys = "";
+    // if (file && picture?.croppedImg) {
+    //   if (picture?.croppedImg && file) {
+    //     try {
+    //       const { key, url } = await preassignUrlApi(picture?.type);
+    //       submitImageCategory(file, url);
+    //       keys = key;
+    //     } catch (error) {
+    //       console.error(
+    //         "error in get category limit edit list==>>>>",
+    //         error.message
+    //       );
+    //     }
+    //   }
+    // }
     try {
       const res = !isEmpty(selectedItem)
-        ? await apiPut(apiPath.category + "/" + selectedItem?._id, {
-          ...data,
-          file: keys || undefined,
-        })
-        : await apiPost(apiPath.category, {
-          ...data,
-          file: keys || undefined,
-        });
+        ? await apiPut(apiPath.category + "/" + selectedItem?._id, buildFormData(data, "file", file))
+        : await apiPost(apiPath.category, buildFormData(data, "file", file));
       if (res.data.success) {
         handleCategory(false);
         notification.success(res?.data?.message);
@@ -288,7 +302,7 @@ const CategoryAdd = ({
                             alt=""
                             src={picture.croppedImg || "/images/user.png"}
                             style={{ borderRadius: "50%" }}
-                          /> 
+                          />
                           <AiFillCamera
                             className="bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
                             onClick={() => profilePicRef?.current?.click()}

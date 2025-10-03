@@ -9,7 +9,7 @@ import OEmailTableHead from "../../components/reusable/OTableHead";
 import helpers from "utils/helpers";
 import { v4 as uuidv4 } from 'uuid';
 
-const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusChange}) => {
+const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusChange }) => {
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
 
@@ -20,7 +20,6 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
           <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 dark:border-[#ffffff38]">
             <tr>
               <th scope="col" className="py-3 px-6">
-                {" "}
                 {t("S.NO")}
               </th>
               <OEmailTableHead sort={sort} setSort={setSort} name="EMAIL_TEMPLATE_NAME" fieldName="title" />
@@ -56,7 +55,7 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
                       type="checkbox"
                       className="sr-only peer"
                       checked={item?.status === "active"}
-                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked, "active", "inactive")} "${item.title}" template ?`,item, handelStatusChange)}
+                      onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked, "active", "inactive")} "${item.title}" template ?`, item, handelStatusChange)}
                     />
                     <div
                       className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo bg-gray-300 dark:bg-gray-600"

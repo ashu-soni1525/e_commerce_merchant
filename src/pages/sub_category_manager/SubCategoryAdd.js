@@ -22,7 +22,6 @@ import axios from "axios";
 
 
 const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelectedItem, type }) => {
-  console.log(selectedItem,'selectedItem')
   const { t } = useTranslation();
   const profilePicRef = useRef();
 
@@ -98,7 +97,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
   };
 
-  const handleSlider = (event,value) => {
+  const handleSlider = (event, value) => {
     setPicture({
       ...picture,
       zoom: value,
@@ -147,6 +146,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       };
       const path = apiPath.generatePreSignUrl;
       const result1 = await apiPost(path, payloadPre);
+      console.log("preassignUrlApi", result1)
       if (result1?.data?.success) {
         return { key: result1?.data.results.key, url: result1?.data.results.url };
       }
@@ -154,28 +154,42 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       console.error("error in get sub-category limit edit list==>>>>", error1.message);
     }
   };
-  const onSubmit = async (data) => {
-    setAddLoading(true);
-    let keys = "";
-    if (file && picture?.croppedImg) {
-      if (picture?.croppedImg && file) {
-        try {
-          const { key, url } = await preassignUrlApi(picture?.type);
-          submitSubCategoryImage(file, url);
-          keys = key;
-        } catch (error1) {
-          console.error(
-            "error in get sub-category limit edit list==>>>>",
-            error1.message
-          );
-        }
-      }
-    } else if (picture?.deleted) {
-      keys = "deleted";
 
-    }
+
+  const onSubmit = async (data) => {
+    console.log("onsubmmit", data);
+    console.log("file", file)
+    setAddLoading(true);
+    // let keys = "";
+    // if (file && picture?.croppedImg) {
+    //   if (picture?.croppedImg && file) {
+    //     try {
+    //       const { key, url } = await preassignUrlApi(picture?.type);
+    //       submitSubCategoryImage(file, url);
+    //       keys = key;
+    //     } catch (error1) {
+    //       console.error(
+    //         "error in get sub-category limit edit list==>>>>",
+    //         error1.message
+    //       );
+    //     }
+    //   }
+    // } else if (picture?.deleted) {
+    //   keys = "deleted";
+
+    // }
     try {
-      const res = !isEmpty(selectedItem) ? await apiPut(apiPath.subCategory + "/" + selectedItem?._id, { ...data, category: data?.category?.value, file: keys || undefined, }) : await apiPost(apiPath.subCategory, { ...data, category: data?.category?.value, file: keys || undefined, });
+
+      // const res = !isEmpty(selectedItem) ? await apiPut(apiPath.subCategory + "/" + selectedItem?._id,
+      //   { ...data, category: data?.category?.value, file: file }) : await apiPost(apiPath.subCategory,
+      //     { ...data, category: data?.category?.value, file: file });
+      // const payload = { ...data, category: data?.category?.value, file: file }
+      const formData = new FormData();
+      formData.append('name', data?.name)
+      formData.append('category', data?.category?.value)
+      formData.append('file', file)
+      const res = await apiPut(apiPath.subCategory + "/" + selectedItem?._id,
+        formData);
       if (res.data.success) {
         getSubCategory();
         handleCategory(false);
@@ -198,7 +212,6 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
   const getCategories = async () => {
     try {
       const res1 = await apiGet(apiPath.categoryList);
-      console.log(res1 ,'res1')
       if (res1?.data?.success) {
         setOptions(
           res1.data.results.map((item) => {
@@ -222,14 +235,14 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
     getCategories();
   }, []);
-  console.log(options ,'options')
+  console.log(options, 'options')
   return (
     <div>
       <div className="overflow-y-auto justify-center  fixed inset-0 z-50 flex overflow-x-hidden items-center outline-none focus:outline-none">
         <div className="relative max-w-sm my-6 mx-auto  w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0  relative flex flex-col  shadow-lg outline-none rounded-lg w-full bg-white  focus:outline-none">
-              <div className="flex dark:bg-LightBlue border-solid items-center dark:text-white p-5 border-b justify-between border-slate-200 rounded-t">
+              <div className="flex dark:bg-LightBlue border-solid items-center   p-5 border-b justify-between border-slate-200 rounded-t">
                 {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
                 {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY")}</h3>}
                 <button
@@ -244,123 +257,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   </span>
                 </button>
               </div>
-              <div className="p-6 relative dark:bg-gray-800 flex-auto">
-                <div className="">
-                  <div className="px-2 mb-2">
-                    <label className="text-gray-900 block font-medium text-sm mb-2 dark:text-white">
-                      {t("SELECT_CATEGORY")}
-                      <span className="text-red-500">*</span>
-                    </label>
-                    <Controller
-                      name="category"
-                      control={control}
-                      rules={{
-                        required: t("CATEGORY_IS_REQUIRED"),
-                      }}
-                      render={({ field }) => (
-                        <Select
-                          {...field}
-                          className="relative  w-full group"
-                          isDisabled={type === "view"}
-                          placeholder={
-                            <>
-                              {t("SELECT_CATEGORY")}
-                              <span className="text-red-500">*</span>
-                            </>
-                          }
-                          styles={{
-                            control: (baseStyles, state) => ({
-                              ...baseStyles,
-                              // backgroundColor: state.isFocused
-                              //   ? "white"
-                              //   : "#E5E7EB",
-                              // height: "3.40rem",
-                              // width: "200px",
-                              borderRadius: "0.5rem",
-                              height: "8px",
-                              borderWidth: "2px",
-                            }),
-                          }}
-                          options={options}
-                        />
-                      )}
-                    />
-                    <ErrorMessage message={errors?.category?.message} />
-                  </div>
-                  <div className="px-2 mb-2">
-                    <OInputSubCategoryField
-                      name="name"
-                      inputLabel={
-                        <>
-                          {t("SUB_CATEGORY_NAME")}
-                          <span className="text-red-500">*</span>
-                        </>
-                      }
-                      type="text"
-                      disable={type === "view"}
-                      autoFocus
-                      wrapperClassName={"relative z-0 group w-full"}
-                      register={register("name", {
-                        required: t("SUB_CATEGORY_NAME_IS_REQUIRED"),
-                        validate: (val) => helpers.CheckOnlySpace(val),
-                      })}
-                      errors={errors}
-                    />
-                  </div>
-
-                  <div className="flex mb-0 justify-center">
-                    <div className="md:px-8 py-4 px-4">
-                      <div className="relative">
-                        <label className="text-sm text-gray-900 block mb-2 font-medium dark:text-white w-auto">
-                          {t("SUB_CATEGORY_IMAGE")}
-                        </label>
-
-                        <div className="relative">
-                          <input
-                            type="file"
-                            disabled={type === "view"}
-                            name="profilePic"
-                            accept="image/png, image/jpg, image/jpeg"
-                            ref={profilePicRef}
-                            onChange={handleImageChange}
-                            className="hidden"
-                          />
-                          <OSubCategoryImage
-                            className="w-24 h-24"
-                            alt=""
-                            src={picture.croppedImg || "/images/user.png"}
-                            style={{ borderRadius: "50%" }}
-                          />
-                          <AiFillCamera
-                            className="bg-gray-100 absolute w-4 rounded-xl cursor-pointer"
-                            onClick={() => profilePicRef?.current?.click()}
-                            style={{
-                              height: "1.5rem",
-                              background: "",
-                              width: "1.5rem",
-                              right: "24px",
-                              padding: "1px",
-                              bottom: "0px",
-                            }}
-                          />
-
-                          {/* Conditional render for delete icon */}
-                          {picture.croppedImg && (
-                            <AiOutlineDelete
-                              className="bg-red-500 absolute rounded-full top-0 right-0 w-5 h-5 text-white cursor-pointer"
-                              onClick={handleDeleteFile}
-                              style={{
-                                right: "4px",
-                                top: "4px",
-                              }}
-                            />
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+             
               <div className="justify-center dark:bg-LightBlue border-t p-6 border-solid flex items-center border-slate-200 rounded-b">
                 <button
                   title={t("O_BACK")}

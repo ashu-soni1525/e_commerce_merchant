@@ -6,7 +6,6 @@ function getHeaders() {
 }
 const instance = axios.create({
   baseURL: process.env.REACT_APP_API_BASE_URL,
-  // timeout: 1000,
   headers: getHeaders(),
 });
 
@@ -16,7 +15,7 @@ instance.interceptors.request.use((config) => {
   if (!token) {
     return config;
   }
-    document.getElementById("loader").classList.remove("hidden");
+  document.getElementById("loader").classList.remove("hidden");
 
   config = {
     ...config,
@@ -51,8 +50,14 @@ function apiPost(url, body) {
   return instance.post(url, body);
 }
 
+// function apiPut(url, body) {
+//   return instance.put(url, body);
+// }
+
 function apiPut(url, body) {
-  return instance.put(url, body);
+  return instance.put(url, body, {
+    headers: body instanceof FormData ? {} : { "Content-Type": "application/json" },
+  });
 }
 
 function apiDelete(url) {

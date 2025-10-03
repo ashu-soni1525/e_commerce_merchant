@@ -78,7 +78,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
             {products?.map((item, i) => (
               <>
                 <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                  {" "}
+
                   <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
                     {i + 1 + 10 * (page - 1)}
                   </th>
@@ -125,7 +125,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                             className="px-2 py-2 hover:bg-white dark:hover:bg-transparent hover:text-LightBlue "
                           >
                             <a>
-                              {" "}
+
                               <AiFillEdit className="text-slate-600 w-5 h-5 cursor-pointer  " />
                             </a>
                           </li>
@@ -140,7 +140,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                             className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
                           >
                             <a>
-                              {" "}
+
                               <AiFillEye className="text-slate-600 cursor-pointer w-5 h-5 " />
                             </a>
                           </li>

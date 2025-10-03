@@ -169,7 +169,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                     className="px-4 py-2 dark:hover:bg-transparent "
                                   >
                                     <a>
-                                      {" "}
+                                      support
                                       <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
                                     </a>
                                   </li>
@@ -184,7 +184,7 @@ const BannerTable = ({ country, getAllBanners, page, setImageShowModal, setADDSh
                                     className="px-4 py-2 hover:text-LightBlue hover:bg-white  dark:hover:bg-transparent"
                                   >
                                     <a>
-                                      {" "}
+                                      support
                                       <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer" />
                                     </a>
                                   </li>

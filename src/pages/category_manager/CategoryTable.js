@@ -146,15 +146,14 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                     handelStatusChange,
                                     null,
                                     !e.target.checked &&
-                                      "Note: This will also inactive all subcategories associated with this category, and they will not be shown in dropdown lists for corresponding add/edit scenarios for sub-categories and products."
+                                    "Note: This will also inactive all subcategories associated with this category, and they will not be shown in dropdown lists for corresponding add/edit scenarios for sub-categories and products."
                                   )
                                 }
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                                  helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
-                                }`}
+                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
+                                  }`}
                               />
                             </label>
                           </td>
@@ -171,7 +170,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                     className="px-4 py-2 dark:hover:bg-transparent "
                                   >
                                     <a>
-                                      {" "}
+
                                       <AiFillEdit className=" text-slate-600 h-5 w-5 cursor-pointer " />
                                     </a>
                                   </li>
@@ -186,7 +185,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                     className="px-4 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
                                   >
                                     <a>
-                                      {" "}
+
                                       <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer" />
                                     </a>
                                   </li>

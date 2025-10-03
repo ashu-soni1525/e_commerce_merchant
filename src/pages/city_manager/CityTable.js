@@ -32,7 +32,7 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
     }
   };
 
-  const getTableCity = (details) =>{
+  const getTableCity = (details) => {
     return <td className="py-2 px-3 border-r">{details || 'N/A'}</td>
   }
 
@@ -46,8 +46,8 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
                 {t("S.NO")}
               </th>
               <th scope="col" className="py-3 px-6 ">
-                  {t("IMAGE")}
-                </th>
+                {t("IMAGE")}
+              </th>
               <th scope="col" className="py-3 text-left px-3 ">
                 {t("COUNTRY_NAME")}
               </th>
@@ -64,7 +64,7 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
           <tbody>
             {city?.map((item, i) => (
               <tr key={uuidv4()} className="dark:bg-gray-800 bg-white border-b dark:border-gray-700">
-                {" "}
+
                 <th scope="row" className="py-2 px-3 font-medium border-r text-gray-900  dark:text-white">
                   {i + 1 + 10 * (page - 1)}
                 </th>
@@ -117,7 +117,7 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
                           className="px-2 hover:text-LightBlue py-2 dark:hover:bg-transparent hover:bg-white"
                         >
                           <a>
-                            {" "}
+
                             <AiFillEdit className="cursor-pointer text-slate-600 w-5 h-5" />
                           </a>
                         </li>
@@ -132,7 +132,7 @@ const CityTable = ({ city, getSubCategory, page, sort, setSort, setADDShowModal,
                           className="px-2  py-2 hover:bg-white dark:hover:bg-transparent hover:text-LightBlue "
                         >
                           <a>
-                            {" "}
+
                             <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
                           </a>
                         </li>

@@ -169,7 +169,7 @@ const GenreTable = ({ genre, getAllGenre, page, setADDShowModal, setSelectedItem
                                     className="px-4 py-2 dark:hover:bg-transparent "
                                   >
                                     <a>
-                                      {" "}
+
                                       <AiFillEdit className=" text-slate-600 w-5 h-5 cursor-pointer " />
                                     </a>
                                   </li>
@@ -184,7 +184,7 @@ const GenreTable = ({ genre, getAllGenre, page, setADDShowModal, setSelectedItem
                                     className="px-4 py-2 hover:text-LightBlue hover:bg-white dark:hover:bg-transparent"
                                   >
                                     <a>
-                                      {" "}
+
                                       <AiFillEye className="text-slate-600 w-5 h-5  cursor-pointer" />
                                     </a>
                                   </li>
