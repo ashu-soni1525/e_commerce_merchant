@@ -126,7 +126,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                 />
                               </figure>
                               <figcaption className="w-[calc(100%-82px)]">
-                                <strong className="text-black">{helpers?.ternaryCondition(item?.name, item?.name, "N/A")}</strong>
+                                <strong className="">{helpers?.ternaryCondition(item?.name, item?.name, "N/A")}</strong>
                               </figcaption>
                             </div>
                           </td>

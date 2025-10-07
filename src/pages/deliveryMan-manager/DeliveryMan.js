@@ -41,7 +41,6 @@ function DeliveryMan() {
         isFilter: false,
     });
 
-    console.log("filterData", filterData)
     const [sort, setSort] = useState({
         sortKey: "createdAt",
         sortType: "desc",

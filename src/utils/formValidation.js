@@ -270,6 +270,19 @@ const FormValidation = () => {
       },
       validate: (val) => helpers.CheckOnlySpace(val),
     },
+    foodTitle: {
+      required: t("FOOD_TYPE_IS_REQUIRED"),
+
+      maxLength: {
+        value: 15,
+        message: t("MAXIMUM_LENGTH_MUST_BE_15"),
+      },
+      minLength: {
+        value: 2,
+        message: t("MINIMUM_LENGTH_MUST_BE_2"),
+      },
+      validate: (val) => helpers.CheckOnlySpace(val),
+    },
     languageTitle: {
       required: t("LANGUAGE_TITLE_IS_REQUIRED"),
       minLength: {

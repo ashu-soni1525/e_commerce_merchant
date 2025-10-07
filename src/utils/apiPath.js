@@ -102,6 +102,10 @@ const apiPath = Object.freeze({
   support: "/v1/admin/support/admin-support-list",
   supportDetails: "/v1/admin/support/admin-support-detail",
   supportStatus: "/v1/admin/support/admin-support-update",
+  foodTypeList: "/v1/admin/food-type/food-type-list",
+  addFoodType: "/v1/admin/food-type/add-food-type",
+  foodTypeUpate: "/v1/admin/food-type/food-type-update",
+  foodTypeStatus: "/v1/admin/food-type/food-type-status-change"
 
 
 

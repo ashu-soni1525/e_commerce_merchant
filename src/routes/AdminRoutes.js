@@ -1,45 +1,49 @@
-import Home from "pages/Home";
+import React, { lazy } from "react";
 import SharedLayout from "utils/SharedLayout";
 import { useTranslation } from "react-i18next";
-import SubAdmin from "pages/sub_admin/SubAdmin";
-import SubAdd from "pages/sub_admin/SubAdd";
-import StaticContent from "pages/static_Contents/StaticContent";
-import AddStaticContent from "pages/static_Contents/AddStaticContent";
-import EditStaticContent from "pages/static_Contents/EditStaticContent";
-import StaticContentView from "pages/static_Contents/StaticContentView";
-import NotificationManager from "pages/notification_manager/NotificationManager";
-import Profile from "pages/profile/Profile";
-import ChangePassword from "pages/auth/ChangePassword";
-import Sidebar from "components/sidebar/Sidebar";
-import BellNotifications from "pages/notification_manager/BellNotifications";
-import Faq from "pages/faqs/FAQ";
-import EmailTemplate from "pages/email_template_manager/EmailTemplate";
-import AddEditEmail from "pages/email_template_manager/AddEditEmail";
-import Settings from "pages/settings/Settings";
-import Login from "pages/Login";
-import NotificationAdd from "pages/notification_manager/NotificationAdd";
 import AuthorizationRoute from "utils/AuthorizationRoute";
-import Category from "pages/category_manager/Category";
-import SubCategory from "pages/sub_category_manager/SubCategory";
-import Customer from "pages/customer_manager/Customer";
-import ViewCustomer from "pages/customer_manager/ViewCustomer";
-import Product from "pages/product_manager/Product";
-import Earning from "pages/earning_manager/Earning";
-import SubscriptionManager from "pages/subscription/Subscription_manager";
-import SubscriptionAdd from "pages/subscription/SubscriptionAdd";
-import Banner from "pages/banner_manager/Banner";
-import Transaction from "pages/transection_manager/Transaction";
-import Country from "pages/country_manager/Country";
-import City from "pages/city_manager/City";
-import Language from "pages/language_manager/Language";
-import Media from "pages/media-content-manager/Media";
-import Genre from "pages/genre_manager/Genre";
-import Restaurent from "pages/restaurent-manager/Restaurent";
-import ViewRestaurent from "pages/restaurent-manager/ViewRestaurent";
-import DeliveryMan from "pages/deliveryMan-manager/DeliveryMan";
-import ViewDeliveryMan from "pages/deliveryMan-manager/ViewDeliveryMan";
-import Support from "pages/support-manager/Support";
-import ViewSupport from "pages/support-manager/ViewSupport";
+
+const Home = lazy(() => import('pages/Home'))
+const SubAdmin = lazy(() => import("pages/sub_admin/SubAdmin"));
+const SubAdd = lazy(() => import("pages/sub_admin/SubAdd"));
+const StaticContent = lazy(() => import("pages/static_Contents/StaticContent"));
+const AddStaticContent = lazy(() => import("pages/static_Contents/AddStaticContent"));
+const EditStaticContent = lazy(() => import("pages/static_Contents/EditStaticContent"));
+const StaticContentView = lazy(() => import("pages/static_Contents/StaticContentView"));
+const NotificationManager = lazy(() => import("pages/notification_manager/NotificationManager"));
+const Profile = lazy(() => import("pages/profile/Profile"));
+const ChangePassword = lazy(() => import("pages/auth/ChangePassword"));
+const Sidebar = lazy(() => import("components/sidebar/Sidebar"));
+const BellNotifications = lazy(() => import("pages/notification_manager/BellNotifications"));
+const Faq = lazy(() => import("pages/faqs/FAQ"));
+const EmailTemplate = lazy(() => import("pages/email_template_manager/EmailTemplate"));
+const AddEditEmail = lazy(() => import("pages/email_template_manager/AddEditEmail"));
+const Settings = lazy(() => import("pages/settings/Settings"));
+const Login = lazy(() => import("pages/Login"));
+const NotificationAdd = lazy(() => import("pages/notification_manager/NotificationAdd"));
+const Category = lazy(() => import("pages/category_manager/Category"));
+const SubCategory = lazy(() => import("pages/sub_category_manager/SubCategory"));
+const Customer = lazy(() => import("pages/customer_manager/Customer"));
+const ViewCustomer = lazy(() => import("pages/customer_manager/ViewCustomer"));
+const Product = lazy(() => import("pages/product_manager/Product"));
+const Earning = lazy(() => import("pages/earning_manager/Earning"));
+const SubscriptionManager = lazy(() => import("pages/subscription/Subscription_manager"));
+const SubscriptionAdd = lazy(() => import("pages/subscription/SubscriptionAdd"));
+const Banner = lazy(() => import("pages/banner_manager/Banner"));
+const Transaction = lazy(() => import("pages/transection_manager/Transaction"));
+const Country = lazy(() => import("pages/country_manager/Country"));
+const City = lazy(() => import("pages/city_manager/City"));
+const Language = lazy(() => import("pages/language_manager/Language"));
+const Media = lazy(() => import("pages/media-content-manager/Media"));
+const Genre = lazy(() => import("pages/genre_manager/Genre"));
+const Restaurent = lazy(() => import("pages/restaurent-manager/Restaurent"));
+const ViewRestaurent = lazy(() => import("pages/restaurent-manager/ViewRestaurent"));
+const DeliveryMan = lazy(() => import("pages/deliveryMan-manager/DeliveryMan"));
+const ViewDeliveryMan = lazy(() => import("pages/deliveryMan-manager/ViewDeliveryMan"));
+const Support = lazy(() => import("pages/support-manager/Support"));
+const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
+const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
+
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -119,6 +123,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="SUB_CATEGORY_MANAGER" />,
+    },
+    {
+      path: "/food-type-manager",
+      element: (
+        <AuthorizationRoute>
+          <FoodType />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="FOOD_TYPE_MANAGER" />,
     },
     {
       path: "/restaurent-manager",

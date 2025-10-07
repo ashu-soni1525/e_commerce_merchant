@@ -4,7 +4,7 @@ import { useContext } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { permissionsMap } from './checkPermissions'
 
-function AuthorizationRoute (props) {
+function AuthorizationRoute(props) {
   const { user } = useContext(AuthContext)
   const location = useLocation()
 

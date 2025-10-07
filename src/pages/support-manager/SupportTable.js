@@ -43,10 +43,6 @@ const SupportTable = ({ support, allSubAdmin, page, sort, setSort, manager, setS
               <th scope="col" className="py-3 px-3">
                 {t("S.NO")}
               </th>
-              {/* "description": "Hii",
-                "type": "user",
-                "status": "pending",
-                "createdAt": "2025-10-01T06:12:32.369Z", */}
               <OTableHead sort={sort} name={"SUPPORT_DESC"} fieldName={"description"} setSort={setSort} />
               <OTableHead sort={sort} name={"SUPPORT_TYPE"} fieldName={"type"} setSort={setSort} />
               <OTableHead sort={sort} name={"SUPPORT_STATUS"} fieldName={"status"} setSort={setSort} />

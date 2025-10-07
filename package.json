@@ -63,7 +63,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": " react-scripts start",
+    "dev": " react-scripts start",
     "build:development": "rimraf ./build && env-cmd -f .env.development npm run build",
     "build:uat": "rimraf ./build && env-cmd -f .env.uat npm run build",
     "build:production": "rimraf ./build && env-cmd -f .env.production npm run build",

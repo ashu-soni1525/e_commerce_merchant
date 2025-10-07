@@ -187,6 +187,11 @@ const Settings = () => {
       maxLength: { value: 3, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
       min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
     },
+    pricePerKm: {
+      required: { value: false, message: t("PLEASE_ENTER_PRICE_PER_KM") },
+      maxLength: { value: 6, message: t("MAX_LIMIT_IS_3_CHARACTERS") },
+      min: { value: 1, message: t("MINIMUM_VALUE_MUST_IS_1") },
+    },
   };
 
   return (
@@ -207,9 +212,9 @@ const Settings = () => {
               <main className="flex justify-center items-center flex-wrap grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-6"></main>
             </div>
 
-            <div className="relative z-0 mb-6 group mt-4">
+            <div className="relative z-0  mb-6 group mt-4">
               <span className="block text-center p-2 text-sm font-bold bg-gray-100">{t("SUPPLIER_LINK_COMMISSION")}</span>
-              <div className="flex flex-wrap justify-center border border-1 border-[#E1DEDE] rounded-md p-4">
+              <div className="flex flex-wrap  mt-2 justify-center border border-1 border-[#E1DEDE] rounded-md p-4">
                 <div className="w-full md:w-1/2 px-2 mb-4 md:mb-0">
                   <ReusableInputField
                     label={t("ENTER_NO_OF_USERS")}
@@ -327,6 +332,23 @@ const Settings = () => {
                   className="flex-1 min-w-[200px]"
                   inputIcon={true}
                 />
+                {/* <ReusableInputField
+                  label={t("ADMIN_PRICE_PERKM")}
+                  id="priceperkm"
+                  register={register}
+                  errors={errors}
+                  validationRules={getLinkValidation("priceperkm")}
+                  manager={manager}
+                  type={"text"}
+                  labelType={false}
+                  maxLength={inputFieldsLength?.socialMediaLinks}
+                  className="flex-1 min-w-[200px]"
+                  inputIcon={true}
+                /> */}
+                <ReusableInputField type={"text"} label={t("ADMIN_PRICE_PERKM")}
+                  id="pricePerKm" register={register} manager={manager} errors={errors}
+                  validationRules={formValidation?.pricePerKm} />
+
               </div>
             </div>
             {(manager?.add || user?.role === "admin") && (

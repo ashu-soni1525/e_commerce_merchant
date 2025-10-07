@@ -232,7 +232,7 @@ const CategoryAdd = ({
         <div className="my-6 relative max-w-sm w-[90%]  mx-auto">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
             <div className="border-0  focus:outline-none rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none ">
-              <div className="dark:text-white items-center justify-between flex dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
+              <div className=" items-center justify-between flex dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
                 {type === "view" && (
                   <h3 className="text-xl font-semibold">
                     {t("VIEW_CATEGORY")}

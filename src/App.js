@@ -6,7 +6,9 @@ import { AuthProvider } from "./context/AuthContext";
 import { ToastContextProvider } from "./context/ToastContext";
 import CombineRoutes from "routes/CombineRoutes";
 import "react-phone-input-2/lib/style.css";
-import { StrictMode } from "react";
+import { StrictMode, Suspense } from "react";
+import Loader from "layout/Loader";
+import ErrorBoundary from "utils/ErrorBoundary";
 //run build for test
 function App() {
   return (
@@ -14,7 +16,15 @@ function App() {
       <BrowserRouter>
         <ToastContextProvider>
           <AuthProvider>
-            <CombineRoutes />
+            <ErrorBoundary>
+              <Suspense
+                fallback={
+                  <Loader />
+                }
+              >
+                <CombineRoutes />
+              </Suspense>
+            </ErrorBoundary>
           </AuthProvider>
         </ToastContextProvider>
       </BrowserRouter>

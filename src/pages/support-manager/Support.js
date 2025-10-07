@@ -47,7 +47,7 @@ function Support() {
     const notification = useToastContext();
 
     const hanldeStatusUpdte = async (id, payload) => {
-        console.log("restuarnetn status id", id)
+        // console.log("restuarnetn status id", id)
         try {
             const result = await apiPut(`${apiPath.supportStatus}/${id}`, payload);
             notification.success(result.data.message);
@@ -69,7 +69,7 @@ function Support() {
             const payload = {
                 page,
                 pageSize: pageSize,
-                status: category,
+                type: category,
                 startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
                 endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
                 keyword: searchkey,
@@ -83,7 +83,7 @@ function Support() {
             const result = await apiGet(path, payload);
             const response = result?.data?.results;
             const resultStatus = result?.data?.success;
-            console.log("responseee", response)
+            // console.log("responseee", response)
             if (task === "listing") {
                 setSupport(response?.docs);
             } else {
