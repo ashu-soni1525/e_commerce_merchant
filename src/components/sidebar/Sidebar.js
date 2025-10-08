@@ -112,6 +112,8 @@ const Sidebar = () => {
 
             <SidebarNavItem permission="restaurent-manager" path="/restaurent-manager" label="RESTAURENT_MANAGER" imgSrc={subCategory} />
             <SidebarNavItem permission="deliveryman-manager" path="/deliveryman-manager" label="DELIVERYMAN_MANAGER" imgSrc={subCategory} />
+            <SidebarNavItem permission="order-manager" path="/order-manager" label="ORDER_MANAGER" imgSrc={subCategory} />
+
             <SidebarNavItem permission="support-manager" path="/support-manager" label="SUPPORT_MANAGER" imgSrc={subCategory} />
 
             {/* <SidebarNavItem permission="country-manager" path="/country-manager" label="COUNTRY_MANAGER" imgSrc={subCategory} /> */}

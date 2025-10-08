@@ -2,6 +2,9 @@ import React, { lazy } from "react";
 import SharedLayout from "utils/SharedLayout";
 import { useTranslation } from "react-i18next";
 import AuthorizationRoute from "utils/AuthorizationRoute";
+import OrderTable from "pages/order-manager/OrdersTable";
+import Orders from "pages/order-manager/Orders";
+import ViewOrders from "pages/order-manager/ViewOrders";
 
 const Home = lazy(() => import('pages/Home'))
 const SubAdmin = lazy(() => import("pages/sub_admin/SubAdmin"));
@@ -161,6 +164,33 @@ const AdminRoutes = {
       name: <UseChange data="DELIVERYMAN_MANAGER" />,
     },
     {
+      path: "/deliveryman-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewDeliveryMan />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="VIEW_ORDER" />,
+    },
+    {
+      path: "/order-manager",
+      element: (
+        <AuthorizationRoute>
+          <Orders />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="ORDER_MANAGER" />,
+    },
+    {
+      path: "/order-manager/view",
+      element: (
+        <AuthorizationRoute>
+          <ViewOrders />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="VIEW_ORDER" />,
+    },
+    {
       path: "/support-manager",
       element: (
         <AuthorizationRoute>
@@ -178,15 +208,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="VIEW_SUPPORT" />,
     },
-    {
-      path: "/deliveryman-manager/view",
-      element: (
-        <AuthorizationRoute>
-          <ViewDeliveryMan />
-        </AuthorizationRoute>
-      ),
-      name: <UseChange data="VIEW_DELIVERYMAN" />,
-    },
+
     {
       path: "/city-manager",
       element: (
