@@ -15,15 +15,10 @@ const OrderTable = ({ country: orders, allSubAdmin, page, sort, setSort, manager
   const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
-
   const handleViewOrder = (item) => {
-
-    console.log("item", item)
-
     navigate("/order-manager/view", {
       state: item,
     });
-
   }
 
   return (

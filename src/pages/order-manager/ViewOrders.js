@@ -25,12 +25,10 @@ function ViewOrders() {
       setSelectedOrder(state);
     }
   }, [state]);
-  console.log("item state", state)
 
   const getUserDetails = async () => {
     try {
       const res = await apiGet(`${apiPath.delveryManDetails}/${state}`,);
-      console.log("restr", res.data)
       if (res?.data?.success) {
         setSelectedOrder(res?.data.results);
       }
@@ -38,10 +36,6 @@ function ViewOrders() {
   };
 
   const pic = selectedOrder?.restaurantLogo ?? imageDefault;
-
-  selectedOrder.dishes?.map( (i)=> console.log("itemssss>>>>>>", i.name))
-
-  console.log("selectedOrder",selectedOrder.dishes);
 
   return (
     <>
@@ -62,7 +56,7 @@ function ViewOrders() {
         <div className="flex justify-center mb-3 p-6">
           <div className="relative w-24 h-24 mb-4 sm:mb-0">
             <OImage
-              src={selectedOrder?.restaurantLogo}
+              src={pic}
               fallbackUrl="/images/restaurant-placeholder.png"
               className="w-full h-full border rounded-full object-cover"
               alt="restaurant_logo"

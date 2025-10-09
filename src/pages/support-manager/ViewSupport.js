@@ -29,7 +29,6 @@ function ViewSupport() {
   const getUserDetails = async () => {
     try {
       const res = await apiGet(`${apiPath.supportDetails}/${state}`,);
-      console.log("restr", res.data)
       if (res?.data?.success) {
         setSelecetdSupport(res?.data.results);
       }

@@ -26,7 +26,7 @@ const SubCategoryImageModal = ({ selectedItem, setSelectedItem, closeImageModal 
                 </button>
               </div>
               <div className="flex justify-center gap-x-4">
-                {/* <OImage src={selectedItem?.file || "/images/user.png"} className="h-[200px] object-contain m-4 w-full max-w-[300px]" /> */}
+                <OImage src={selectedItem?.file || "/images/user.png"} className="h-[200px] object-contain m-4 w-full max-w-[300px]" />
               </div>
               <div className="dark:bg-LightBlue justify-center flex items-center p-6 border-t border-solid border-slate-200 rounded-b">
                 <button

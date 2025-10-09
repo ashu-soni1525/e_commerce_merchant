@@ -29,7 +29,6 @@ function ViewRestaurent() {
   const getUserDetails = async () => {
     try {
       const res = await apiGet(`${apiPath.restaurentDetails}/${state}`,);
-      console.log("restr", res.data)
       if (res?.data?.success) {
         setSelecetdRestaurent(res?.data.results);
       }

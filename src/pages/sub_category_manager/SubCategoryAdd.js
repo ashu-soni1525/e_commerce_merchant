@@ -7,7 +7,7 @@ import apiPath from "utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputSubCategoryField from "components/reusable/OInputField";
 import Select from "react-select";
-import { isEmpty } from "lodash";
+import { isEmpty, set } from "lodash";
 import helpers from "utils/helpers";
 import OSubCategoryImage from "components/reusable/OImage";
 import { AiFillCamera, AiOutlineDelete } from "react-icons/ai";
@@ -39,6 +39,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
   const notification = useToastContext();
   const [options, setOptions] = useState([]);
   const [addLoading, setAddLoading] = useState(false);
+  const [foodTypes, setFoodTypes] = useState([]);
   const [picture, setPicture] = useState({
     zoom: 2,
     croppedImg: null,
@@ -83,6 +84,8 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     setFile(e.target.files[0]);
   };
 
+
+
   const handleSave = async (e) => {
     if (setEditorRef) {
       const canvasScaled = editor.getImageScaledToCanvas();
@@ -112,53 +115,51 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     });
   };
 
-  const submitSubCategoryImage = async (file, url) => {
-    const filesReader = new FileReader();
-    if (file && picture?.croppedImg) {
-      const response = await fetch(picture.croppedImg);
-      const newData = await response.blob();
-      const file = new File([newData], picture.imageName, {
-        type: newData.type,
-      });
+  // const submitSubCategoryImage = async (file, url) => {
+  //   const filesReader = new FileReader();
+  //   if (file && picture?.croppedImg) {
+  //     const response = await fetch(picture.croppedImg);
+  //     const newData = await response.blob();
+  //     const file = new File([newData], picture.imageName, {
+  //       type: newData.type,
+  //     });
 
-      filesReader.readAsArrayBuffer(file);
-      filesReader.onloadend = async () => {
-        const binaryData = filesReader.result;
-        const contentType = file.type;
-        const resp = await axios.put(url, binaryData, {
-          headers: {
-            "Content-Type": contentType
-              ? contentType
-              : "application/octet-stream",
-          },
-        });
-        if (resp?.status !== 200) {
-          return notification.error("files upload error");
-        }
-      };
-    }
-  };
-  const preassignUrlApi = async (types) => {
-    try {
-      const payloadPre = {
-        contentType: types,
-        folder: "sub-category",
-      };
-      const path = apiPath.generatePreSignUrl;
-      const result1 = await apiPost(path, payloadPre);
-      console.log("preassignUrlApi", result1)
-      if (result1?.data?.success) {
-        return { key: result1?.data.results.key, url: result1?.data.results.url };
-      }
-    } catch (error1) {
-      console.error("error in get sub-category limit edit list==>>>>", error1.message);
-    }
-  };
+  //     filesReader.readAsArrayBuffer(file);
+  //     filesReader.onloadend = async () => {
+  //       const binaryData = filesReader.result;
+  //       const contentType = file.type;
+  //       const resp = await axios.put(url, binaryData, {
+  //         headers: {
+  //           "Content-Type": contentType
+  //             ? contentType
+  //             : "application/octet-stream",
+  //         },
+  //       });
+  //       if (resp?.status !== 200) {
+  //         return notification.error("files upload error");
+  //       }
+  //     };
+  //   }
+  // };
+  // const preassignUrlApi = async (types) => {
+  //   try {
+  //     const payloadPre = {
+  //       contentType: types,
+  //       folder: "sub-category",
+  //     };
+  //     const path = apiPath.generatePreSignUrl;
+  //     const result1 = await apiPost(path, payloadPre);
+  //     console.log("preassignUrlApi", result1)
+  //     if (result1?.data?.success) {
+  //       return { key: result1?.data.results.key, url: result1?.data.results.url };
+  //     }
+  //   } catch (error1) {
+  //     console.error("error in get sub-category limit edit list==>>>>", error1.message);
+  //   }
+  // };
 
 
   const onSubmit = async (data) => {
-    console.log("onsubmmit", data);
-    console.log("file", file)
     setAddLoading(true);
     // let keys = "";
     // if (file && picture?.croppedImg) {
@@ -187,9 +188,10 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       const formData = new FormData();
       formData.append('name', data?.name)
       formData.append('category', data?.category?.value)
+      formData.append('foodTypeId', data?.foodType?.value)
       formData.append('file', file)
-      const res = await apiPut(apiPath.subCategory + "/" + selectedItem?._id,
-        formData);
+      const res = !isEmpty(selectedItem) ? await apiPut(apiPath.subCategory + "/" + selectedItem?._id,
+        formData) : await apiPost(apiPath.subCategory, formData);
       if (res.data.success) {
         getSubCategory();
         handleCategory(false);
@@ -224,18 +226,41 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
     }
   };
 
+  const getAllFoodTypes = async () => {
+    try {
+      const path = apiPath.foodTypeList;
+      const result = await apiGet(path);
+      if (result.data.success) {
+        setFoodTypes(
+          result.data.results.map((item) => {
+            return { label: item.name, value: item._id };
+          })
+        );
+        //  const foodTypes = foodTypes.find((item) => item._id === foodTypeId) 
+      }
+    } catch (error) {
+      console.error("error in get all sub admin list==>>>>", error.message);
+    }
+  };
+
+
+  useEffect(() => {
+    setValue("foodType", foodTypes?.find((item) => item.value === selectedItem.foodTypeId));
+  }, [foodTypes])
+
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
       setValue("category", { label: selectedItem?.categoryDetails?.name, value: selectedItem?.categoryDetails?._id });
       setValue("name", selectedItem?.name);
+
       setPicture({
         ...picture,
         croppedImg: selectedItem?.file,
       });
     }
     getCategories();
+    getAllFoodTypes()
   }, []);
-  console.log(options, 'options')
   return (
     <div>
       <div className="overflow-y-auto justify-center  fixed inset-0 z-50 flex overflow-x-hidden items-center outline-none focus:outline-none">
@@ -259,6 +284,55 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
               </div>
               <div className="p-6 relative dark:bg-gray-800 flex-auto">
                 <div className="">
+
+                  <div className="px-2 mb-2">
+                    {/* Label */}
+                    <label className="text-gray-900 block font-medium text-sm mb-2">
+                      {t("SELECT_FOOD_TYPE")}
+                      <span className="text-red-500">*</span>
+                    </label>
+
+                    {/* Controller for React Hook Form */}
+                    <Controller
+                      name="foodType"
+                      control={control}
+                      rules={{
+                        required: t("FOOD_TYPE_IS_REQUIRED"),
+                      }}
+                      render={({ field }) => (
+                        <Select
+                          {...field}
+                          className="relative w-full group"
+                          isDisabled={type === "view"}
+                          placeholder={
+                            <span className="text-gray-400">
+                              {t("SELECT_FOOD_TYPE")} <span className="text-red-500">*</span>
+                            </span>
+                          }
+                          options={foodTypes}
+                          styles={{
+                            control: (baseStyles, state) => ({
+                              ...baseStyles,
+                              borderRadius: "0.5rem",
+                              borderWidth: "2px",
+                              borderColor: state.isFocused ? "#2563EB" : "#D1D5DB", // Tailwind blue-600 or gray-300
+                              boxShadow: state.isFocused ? "0 0 0 1px #2563EB" : "none",
+                              height: "3.5rem",
+                              minHeight: "3.5rem",
+                            }),
+                            placeholder: (base) => ({
+                              ...base,
+                              color: "#9CA3AF", // Tailwind gray-400
+                            }),
+                          }}
+                        />
+                      )}
+                    />
+
+                    {/* Error message */}
+                    <ErrorMessage message={errors?.category?.message} />
+                  </div>
+
                   <div className="px-2 mb-2">
                     <label className="text-gray-900 block font-medium text-sm mb-2 ">
                       {t("SELECT_CATEGORY")}
@@ -300,6 +374,9 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                     />
                     <ErrorMessage message={errors?.category?.message} />
                   </div>
+
+
+
                   <div className="px-2 mb-2">
                     <OInputSubCategoryField
                       name="name"

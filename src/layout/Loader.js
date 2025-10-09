@@ -11,7 +11,7 @@ const Loader = () => {
         />
       </svg>
 
-      <span className='visually-hidden ml-2'>Loading...</span>
+      <span className='visually-hidden text-white ml-2'>Loading...</span>
     </div>
   )
 }
