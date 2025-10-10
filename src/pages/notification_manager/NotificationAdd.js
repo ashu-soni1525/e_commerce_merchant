@@ -49,31 +49,31 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
 
   // add notification function start
   const onSubmit = async (data) => {
-    if (availableFor === 'specificUser' && selectedUsers=='') {
+    if (availableFor === 'specificUser' && selectedUsers == '') {
       setNotificationUserError(true);
-    }else{
-    try {
-      setLoading(true);
-      const obj = {
-        ...data,
-        sendTo: availableFor,
-        user:helpers.ternaryCondition(availableFor!=='all',selectedUsers?.value,null)
-      };
+    } else {
+      try {
+        setLoading(true);
+        const obj = {
+          ...data,
+          sendTo: availableFor,
+          user: helpers.ternaryCondition(availableFor !== 'all', selectedUsers?.value, null)
+        };
 
-      const res = await apiPost(apiPath.notifications, { ...obj });
-      if (res.data.success) {
-        notification.success(res?.data?.message);
-        handleCategory();
-        getAllNotifications();
-      } else {
-        notification.error(res?.data?.message);
+        const res = await apiPost(apiPath.notifications, { ...obj });
+        if (res.data.success) {
+          notification.success(res?.data?.message);
+          handleCategory();
+          getAllNotifications();
+        } else {
+          notification.error(res?.data?.message);
+        }
+      } catch (err) {
+        console.error("err:", err);
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      console.error("err:", err);
-    } finally {
-      setLoading(false);
     }
-  }
   };
 
 
@@ -84,11 +84,11 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
     const timeoutId = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm?.trim());
     }, 500);
-    if(type === "view") {
+    if (type === "view") {
       setValue("title", item?.title)
       setValue("description", item?.description)
       setAvailableFor(item?.sendTo)
-      setSelectedUsers({label: item?.userData?.firstName +" "+ item?.userData?.lastName, value: ""})
+      setSelectedUsers({ label: item?.userData?.firstName + " " + item?.userData?.lastName, value: "" })
     }
     return () => {
       clearTimeout(timeoutId);
@@ -136,21 +136,21 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="relative my-6 mx-auto">
           <div className="sm:py-4 sm:px-2 py-8 px-7 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:bg-gray-900 flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                <h3 className="text-xl font-semibold dark:text-white">
+            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-bg outline-none focus:outline-none">
+              <div className="bg-bg  flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+                <h3 className="text-xl font-semibold text-text  text-text ">
                   {type !== "view" ? t("SEND_NOTIFICATION") : t("VIEW_NOTIFICATION")}
                 </h3>
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex items-center justify-center  text-text  border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => handleCategory(false)}
                 >
-                  <span className=" text-[#B8BBBF]  text-4xl " title="Close">
+                  <span className=" text-text   text-4xl " title="Close">
                     ×
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="relative p-6 flex-auto  ">
                 <div className="">
                   <div className="px-2">
                     <OInputField
@@ -210,38 +210,38 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                   <div className="px-2">
                     <div className="relative z-0 mb-6 w-full group flex">
                       <div className="flex items-center w-[200px]">
-                      <label
+                        <label
                           htmlFor="default-checkbox"
-                          className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
+                          className="ml-2 text-sm font-medium cursor-pointer text-gray900 dark:text-gray-300"
                         >
-                        <input
-                          id="default-checkbox"
-                          type="radio"
-                          checked={availableFor === "user"}
-                          name="default-radio"
-                          onChange={() => {setAvailableFor("user");setSelectedUsers('')}}
-                          disabled={type === "view"}
-                          className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
-                        />
-                        
+                          <input
+                            id="default-checkbox"
+                            type="radio"
+                            checked={availableFor === "user"}
+                            name="default-radio"
+                            onChange={() => { setAvailableFor("user"); setSelectedUsers('') }}
+                            disabled={type === "view"}
+                            className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-border -300 rounded    "
+                          />
+
                           {t("ALL_USERS")}
                         </label>
                       </div>
                       <div className="flex items-center w-[200px]">
-                      <label
+                        <label
                           htmlFor="default-checkbox1"
-                          className="ml-2 text-sm font-medium cursor-pointer text-gray-900 dark:text-gray-300"
+                          className="ml-2 text-sm font-medium cursor-pointer text-gray900 dark:text-gray-300"
                         >
-                        <input
-                          id="default-checkbox1"
-                          type="radio"
-                          checked={availableFor === "specificUser"}
-                          disabled={type === "view"}
-                          name="default-radio"
-                          onChange={() => {setAvailableFor("specificUser");setSelectedUsers('')}}
-                          className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-gray-300 rounded  dark:bg-gray-700 dark:border-gray-600"
-                        />
-                        
+                          <input
+                            id="default-checkbox1"
+                            type="radio"
+                            checked={availableFor === "specificUser"}
+                            disabled={type === "view"}
+                            name="default-radio"
+                            onChange={() => { setAvailableFor("specificUser"); setSelectedUsers('') }}
+                            className="w-4 cursor-pointer h-4 text-blue-600 bg-gray-100 border-border -300 rounded    "
+                          />
+
                           {t("ANY_PARTICULAR_USERS")}
                         </label>
                       </div>
@@ -263,18 +263,20 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                               {t("SEARCH_USER_BY_NAME")}
                             </>
                           }
-                          options={[{label:t('SEARCH_USER_BY_NAME'),value:''},...usersSuggestion]}
+                          options={[{ label: t('SEARCH_USER_BY_NAME'), value: '' }, ...usersSuggestion]}
                           defaultValue={t("SELECT_USERS")}
                           onChange={(e) => {
-                            if(e?.value==''){
+                            if (e?.value == '') {
                               setSelectedUsers('');
-                            }else{
-                            setSelectedUsers(e);
-                            setNotificationUserError(false);}}}
+                            } else {
+                              setSelectedUsers(e);
+                              setNotificationUserError(false);
+                            }
+                          }}
                           selectStyles={customStyles}
                           value={selectedUsers}
                         />
-                        {selectedUsers=='' && notificationUserError && (
+                        {selectedUsers == '' && notificationUserError && (
                           <ErrorMessage message="Please select users." />
                         )}
 
@@ -283,25 +285,25 @@ const NotificationAdd = ({ getAllNotifications, handleCategory, type, item }) =>
                   </div>
                 </div>
               </div>
-               <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b dark:bg-gray-900">
+              <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b bg-bg ">
                 <button
-                  className="text-black bg-[#E1E1E1] font-normal px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-normal px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => handleCategory(false)}
                   title={t("O_CLOSE")}
                 >
-                   <IoClose size={19}/>{t("O_CLOSE")}
+                  <IoClose size={19} />{t("O_CLOSE")}
                 </button>
                 {type !== "view" &&
-                <OButton
-                extraClasses={'!px-6'}
-                  label={<><IoSendSharp size={16} className="mr-2" />{t("O_SEND")}</>}
-                  type="submit"
-                  title={t("O_SEND")}
-                  onClick={handleSubmit(onSubmit)}
-                  loading={loading}
-                  disabled={loading}
-                />}
+                  <OButton
+                    extraClasses={'!px-6'}
+                    label={<><IoSendSharp size={16} className="mr-2" />{t("O_SEND")}</>}
+                    type="submit"
+                    title={t("O_SEND")}
+                    onClick={handleSubmit(onSubmit)}
+                    loading={loading}
+                    disabled={loading}
+                  />}
               </div>
             </div>
           </div>

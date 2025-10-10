@@ -43,8 +43,8 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
   return (
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
-        <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+        <table className="dark:text-gray400  w-full text-xs text-left text-[#A5A5A5]">
+          <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400 ">
             <tr>
               <th scope="col" className="px-3 py-3">
                 {t("S.NO")}
@@ -77,9 +77,9 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
           <tbody>
             {products?.map((item, i) => (
               <>
-                <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <tr key={uuidv4()} className="bg-bg border-b   dark:border-border -700">
 
-                  <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
+                  <th scope="row" className="py-2 px-3 border-r font-medium text-gray900  text-text ">
                     {i + 1 + 10 * (page - 1)}
                   </th>
                   <td
@@ -108,7 +108,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                           checked={item?.status === "active"}
                           onChange={(e) => helpers.alertFunction(`Are you sure you want to ${e.target.checked ? "active" : "inactive"} "${item.fullName}"`, item, handelStatusChange)}
                         />
-                        <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo" />
+                        <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800   peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo" />
                       </label>
                     </td>
                   )}
@@ -122,7 +122,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                               setType("edit");
                               setADDShowModal(true);
                             }}
-                            className="px-2 py-2 hover:bg-white dark:hover:bg-transparent hover:text-LightBlue "
+                            className="px-2 py-2 hover:bg-bg dark:hover:bg-transparent hover:text-LightBlue "
                           >
                             <a>
 
@@ -137,7 +137,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
                               setADDShowModal(true);
                               setType("view");
                             }}
-                            className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                            className="px-2 py-2 hover:bg-bg hover:text-LightBlue dark:hover:bg-transparent"
                           >
                             <a>
 
@@ -161,7 +161,7 @@ const ProductTable = ({ products, getProducts, page, sort, setSort, setADDShowMo
             ))}
 
             {isEmpty(products) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-bg border-b w-full text-center   dark:border-border -700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

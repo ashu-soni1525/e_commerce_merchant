@@ -2,7 +2,7 @@ import ErrorMessage from 'components/ErrorMessage';
 import React from 'react';
 import { Controller } from 'react-hook-form';
 import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css'; 
+import 'react-quill/dist/quill.snow.css';
 
 const QuillEditor = ({
   name,
@@ -28,7 +28,7 @@ const QuillEditor = ({
         }}
         render={({ field }) => (
           <>
-            <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+            <label className="block mb-2 text-sm font-medium text-gray900 text-text ">
               {name === 'description' ? 'Content' : 'Keyword'}
               {name === 'description' && <span className="text-red-500">*</span>}
             </label>

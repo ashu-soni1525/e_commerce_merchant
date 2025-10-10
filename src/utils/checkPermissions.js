@@ -14,11 +14,16 @@ export const permissionsMap = Object.freeze({
   "category-manager": "/category-manager",
   "sub-category-manager": "/sub-category-manager",
   "customer-manager": "/customer-manager",
+  "food-type-manager": "/food-type-manager",
+  "order-manager": "/order-manager",
+  "support-manager": "/support-manager",
+  "restaurent-manager": "/restaurent-manager",
+  "deliveryman-manager": "/deliveryman-manager",
   "product-manager": "/product-manager",
   "order-manager": "/order-manager",
   "transaction-manager": "/transaction-manager",
-  "media-manager":"/media-manager",
+  "media-manager": "/media-manager",
   "genre-manager": "/genre-manager",
   "country-manager": "/country-manager",
-  "city-manager":"/city-manager"
+  "city-manager": "/city-manager"
 });

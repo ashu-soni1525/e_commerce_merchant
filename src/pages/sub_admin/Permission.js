@@ -14,6 +14,11 @@ const Permission = [
   generateManager("category-manager", { shownAdd: true, shownAll: true }),
   generateManager("sub-category-manager", { shownAdd: true, shownAll: true }),
   generateManager("customer-manager", { shownAdd: true, shownAll: true }),
+  generateManager("support-manager", { shownAdd: true, shownAll: true }),
+  generateManager("order-manager", { shownAdd: true, shownAll: true }),
+  generateManager("delivery-man-manager", { shownAdd: true, shownAll: true }),
+  generateManager("restaurent-manager", { shownAdd: true, shownAll: true }),
+  generateManager("food-type-manager", { shownAdd: true, shownAll: true }),
   generateManager("earning-manager", { shownAdd: true, shownAll: true }),
   generateManager("email-manager", { shownAdd: true, shownAll: true }),
   generateManager("notification-manager", { shownAdd: true, shownAll: true }),
@@ -22,7 +27,9 @@ const Permission = [
   generateManager("banner-manager", { shownAdd: true, shownAll: true }),
   generateManager("settings", { shownAdd: true, shownAll: true }),
   generateManager("FAQ", { shownAdd: true, shownAll: true }),
-  generateManager("transaction-manager", { shownAdd: true, shownAll: true }),
+
+
+
 ];
 
 export default Permission;

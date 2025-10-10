@@ -1,3 +1,58 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light mode (default) */
+:root {
+    --bg: #ffffff;
+    --DarkBlue: rgba(240, 126, 0, 0.95);
+    --gradientTo: #F07E00;
+    --gradpurple: #F07E00;
+    --gradientFrom: #ee3532;
+    --sideBarNavColor: #374151;
+    --sideBarNavActiveColor: #F07E00;
+    --customGray: #fafafa;
+    --text: #000000;
+    --border-color: #fafafa;
+    --gray-400: #000000;
+    --gray-800: #000000;
+    --gray-900: #000000;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.2);
+
+
+}
+
+.dark {
+    --bg: #0f172a;
+    --DarkBlue: rgba(240, 126, 0, 0.95);
+    --gradientTo: #F07E00;
+    --gradpurple: #F07E00;
+    --gradientFrom: #ee3532;
+    --sideBarNavColor: #111827;
+    --sideBarNavActiveColor: #F07E00;
+    --customGray: #1f2937;
+    --text: #ffffff;
+    --border-color: #fafafa;
+    --gray-400: #ffffff;
+    --gray-800: #ffffff;
+    --gray-900: #ffffff;
+    --shadow-color: rgba(255, 255, 255, 0.2);
+    --shadow-color: rgba(255, 255, 255, 0.1);
+
+}
+
+.btn-custom {
+    background-color: var(--gradientTo);
+    color: var(--sideBarNavColor);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+    /* ButtonShadow from config */
+}
+
+.sidebar-gradient {
+    background: linear-gradient(to right, var(--gradientFrom), var(--gradpurple));
+}
+
+.body-bg {
+    background-color: var(--customGray);
+}

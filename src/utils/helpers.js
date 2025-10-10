@@ -120,14 +120,14 @@ const helpers = {
       // title: <h3>{title}</h3>,
       html: (
         <>
-          <div><strong className="">{title}</strong>{note &&<><br/><p className="text-sm text-red-500 ">{note}</p></>}</div>
+          <div><strong className="">{title}</strong>{note && <><br /><p className="text-sm text-red-500 ">{note}</p></>}</div>
         </>
       ),
       icon: deleteIcon ? "error" : "warning",
       showConfirmButton: "Okay",
       showCancelButton: true,
       customClass:
-        "dark:bg-gray-800 border border-white dark:border-[#ffffff38]",
+        "  border border-white dark:border-[#ffffff38]",
       showLoaderOnConfirm: true,
       preConfirm: () => {
         changeFunction(item);
@@ -161,8 +161,8 @@ const helpers = {
     if (!link) {
       window?.alert("Invalid URL");
       return;
-    } 
-    
+    }
+
     const parts = link.split("/");
     const filename = parts[parts.length - 1];
 
@@ -301,12 +301,12 @@ const helpers = {
         return 'text-blue-600 font-bold';
       case 'Not Started':
         return 'text-yellow-400 font-bold';
-      case 'Finished':case 'In Progress':
+      case 'Finished': case 'In Progress':
         return 'text-green-600 font-bold';
       case 'Cancelled':
         return 'text-red-600 font-bold';
-        case 'Delayed':
-          return 'text-[#ec9630] font-bold';
+      case 'Delayed':
+        return 'text-[#ec9630] font-bold';
     }
   },
 
@@ -317,7 +317,7 @@ const helpers = {
   normalizeSpaces: (str) => {
     return str?.replace(/\s+/g, ' ')?.trim();
   },
-  CheckOnlySpace : (value,message) =>{
+  CheckOnlySpace: (value, message) => {
     if (value?.length > 0 && value?.trim().length == 0) {
       return message ?? "This field cannot be only spaces"
     }

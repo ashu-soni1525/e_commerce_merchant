@@ -127,9 +127,9 @@ function NotificationManager() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-slate-900">
+      <div className="bg-bg  bg-bg ">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-gray-800 dark:mt-4">
+          <div className="bg-bg border border-border rounded-lg   dark:mt-4">
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3">
               <div className="col-span-2 flex flex-wrap  items-center">
                 <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
@@ -144,12 +144,12 @@ function NotificationManager() {
                       })
                     }
                     value={filterData?.sendTo}
-                    className="block ml-2 mb-3 p-2 text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
+                    className="block ml-2 mb-3 p-2 text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-border  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                   >
                     <option value="">{t("ALL")}</option>
                     <option value="user">{t("USER")}</option>
                   </select>
-                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}
                   </button>
@@ -157,7 +157,7 @@ function NotificationManager() {
               </div>
 
               <div className="2xl:ml-auto xl:ml-0 lg:pt-0 pt-2">
-                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">
+                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only text-text ">
                   {t("O_SEARCH")}
                 </label>
                 <div className="flex">
@@ -165,7 +165,7 @@ function NotificationManager() {
                     <button
                       title={t("SEND_NOTIFICATION")}
                       type="button"
-                      className="bg-gradientTo flex text-sm px-6 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap"
+                      className="bg-gradientTo flex text-sm px-6 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue whitespace-nowrap"
                       onClick={() => handleCategory()}
                     >
                       <IoIosAdd size={18} />
@@ -175,7 +175,7 @@ function NotificationManager() {
                 </div>
               </div>
             </form>
-            <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} setPageSize= {setPageSize} />
+            <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} setPageSize={setPageSize} />
             {paginationObj?.totalItems !== 0 && <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />}
 
             {categoryAdd && <NotificationAdd categoryAdd={categoryAdd} getAllNotifications={getAllNotifications} handleCategory={handleCategory} />}

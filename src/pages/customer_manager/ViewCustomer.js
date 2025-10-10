@@ -34,16 +34,15 @@ function ViewCustomer() {
       if (res?.data?.success) {
         setSelecetdUser(res?.data.results);
       }
-    } catch (error) {}
+    } catch (error) { }
   };
 
   const getTableData = (details, inputClass, onClick) => {
     return (
       <td
         onClick={onClick}
-        className={`py-2 px-4 border-r border dark:border-[#ffffff38] text-center font-semibold ${
-          inputClass || ""
-        }`}
+        className={`py-2 px-4 border-r border dark:border-[#ffffff38] text-center font-semibold ${inputClass || ""
+          }`}
       >
         {details || "N/A"}
       </td>
@@ -60,7 +59,7 @@ function ViewCustomer() {
       {tab === "view" && (
         <>
           <div>
-            <div className="bg-[#F9F9F9] dark:bg-slate-900">
+            <div className="bg-bg  bg-bg ">
               <div className="px-3 py-4">
                 <div className="flex active mb-5 ml-4 ">
                   <Link aria-current="page" className="" to={-1}>
@@ -68,8 +67,8 @@ function ViewCustomer() {
                   </Link>
                 </div>
                 <div className="border rounded-lg mb-5 ">
-                  <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-                    <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 dark:border-[#ffffff38]">
+                  <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+                    <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400  dark:border-[#ffffff38]">
                       <tr>
                         {getTableHeader("NAME_OF_THE_USER")}
                         {getTableHeader("PROFILE_PIC")}
@@ -80,7 +79,7 @@ function ViewCustomer() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                      <tr className="bg-bg border-b   dark:border-border -700">
                         {getTableData(selectedUser?.fullName)}
                         <td
                           className={`py-2 px-4 border-r border dark:border-[#ffffff38] flex justify-center`}
@@ -93,9 +92,9 @@ function ViewCustomer() {
                         </td>
                         {getTableData(
                           "+" +
-                            (selectedUser?.countryCode
-                              ? selectedUser?.countryCode
-                              : "N/A")
+                          (selectedUser?.countryCode
+                            ? selectedUser?.countryCode
+                            : "N/A")
                         )}
                         {getTableData(selectedUser?.mobile || "N/A")}
                         {getTableData(selectedUser?.email || "N/A")}
@@ -112,7 +111,7 @@ function ViewCustomer() {
           </div>
         </>
       )}
-      {tab === 'changePassword' && <ChangePassword state={state}/>}
+      {tab === 'changePassword' && <ChangePassword state={state} />}
       {tab === 'transaction' && <UserTransaction users={selectedUser} />}
     </>
   );

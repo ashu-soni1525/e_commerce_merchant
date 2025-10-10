@@ -6,12 +6,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { validationRules } from "utils/constants";
 import AuthContext from "../context/AuthContext";
 import Loader from "../layout/Loader";
-import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai"; 
-import { useTranslation } from "react-i18next"; 
+import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
+import { useTranslation } from "react-i18next";
 import FormValidation from "utils/formValidation";
 function Login() {
   const { t } = useTranslation();
-  const [icon, setIcon] = useState(true);  
+  const [icon, setIcon] = useState(true);
   const navigate = useNavigate();
   const { loginUser, user } = useContext(AuthContext);
   const {
@@ -23,7 +23,7 @@ function Login() {
   const [rememberMe, setRememberMe] = useState(
     window?.localStorage.getItem("rememberMe") === "true"
   );
-  const formValidation = FormValidation() 
+  const formValidation = FormValidation()
   const handleRememberMe = (e) => {
     window?.localStorage.setItem("rememberMe", e.target.checked);
     setRememberMe(e.target.checked);
@@ -36,16 +36,16 @@ function Login() {
         password: window?.localStorage.getItem("password"),
       });
     }
-  }, []); 
+  }, []);
   // login function start
-  const onSubmit = async (data) => { 
+  const onSubmit = async (data) => {
     if (rememberMe) {
       window?.localStorage.setItem("email", data.email);
       window?.localStorage.setItem("password", data.password);
     } else {
       window?.localStorage.removeItem("email");
       window?.localStorage.removeItem("password");
-    }   
+    }
     await loginUser(data);
 
 
@@ -78,15 +78,15 @@ function Login() {
     <div className="bg-gradient-to-r from-gradientFrom to-gradientTo h-screen">
       <Loader />
       <div className="p-4">
-        <div className="login-form bg-white max-w-lg m-auto mt-10 sm:mt-16 md:mt-28 rounded-[20px] overflow-hidden">
+        <div className="login-form bg-bg max-w-lg m-auto mt-10 sm:mt-16 md:mt-28 rounded-[20px] overflow-hidden">
           <form
-            className="sm:py-12 sm:px-11 py-8 px-7 dark:bg-slate-900"
+            className="sm:py-12 sm:px-11 py-8 px-7 bg-bg "
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src="/images/waplia-logo.png" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
-            /> 
-            <h1 className="text-center text-[40px] font-bold dark:text-white">
+            <img src="/images/waplia-logo.png" alt="logoImage" className="m-auto py-2 max-w-[267px]"
+            />
+            <h1 className="text-center text-[40px] font-bold text-text ">
               {t("LOGIN_LETS_START")}!
             </h1>
             <h2 className="text-center text-lg text-[#A5A5A5] sm:mb-12 mb-6">
@@ -96,7 +96,7 @@ function Login() {
               <input
                 type="text"
                 id="email"
-                className=" dark:text-white block py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-black dark:border-[#DFDFDF]  focus:outline-none focus:ring-0  peer"
+                className=" text-text  block py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none dark:text-text  dark:border-border  focus:outline-none focus:ring-0  peer"
                 placeholder=" "
                 name="email"
                 onKeyDown={(e) => preventSpace(e)}
@@ -106,7 +106,7 @@ function Login() {
 
               <label
                 htmlFor="email"
-                className=" dark:text-white peer-focus:font-normal absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white dark:bg-slate-900 p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
+                className=" text-text  peer-focus:font-normal absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg bg-bg  p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
               >
                 {t("O_EMAIL_ID")}
                 <span className="text-red-500">*</span>
@@ -119,7 +119,7 @@ function Login() {
                 name="password"
                 id="password"
                 maxLength={40}
-                className="dark:text-white block py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-black dark:border-[#DFDFDF]  focus:outline-none focus:ring-0  peer"
+                className="text-text  block py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none dark:text-text  dark:border-border  focus:outline-none focus:ring-0  peer"
                 placeholder=" "
                 autoComplete="new-password"
                 {...register("password", {
@@ -136,26 +136,26 @@ function Login() {
               />
               <label
                 htmlFor="password"
-                className="dark:bg-slate-900 dark:text-white peer-focus:font-normal absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
+                className="bg-bg  text-text  peer-focus:font-normal absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
               >
                 {t("O_PASSWORD")}
                 <span className="text-red-500">*</span>
               </label>
               {icon ? (
                 <span
-                  className="dark:text-white password_view cursor-pointer absolute top-[18px] right-[20px]"
+                  className="text-text  password_view cursor-pointer absolute top-[18px] right-[20px]"
                   onClick={() => changeIcon()} >
                   <AiFillEyeInvisible />
                 </span>
               ) : (
                 <span
-                  className="dark:text-white password_view absolute top-[18px] right-[20px]"
+                  className="text-text  password_view absolute top-[18px] right-[20px]"
                   onClick={() => changeIcon()}>
                   <AiFillEye />
                 </span>
               )}
               <ErrorMessage message={errors?.password?.message} />
-            </div> 
+            </div>
             <div className="flex items-start mb-8">
               <div className="flex items-center h-5">
                 <div>
@@ -163,13 +163,13 @@ function Login() {
                     id="remember"
                     type="checkbox"
                     checked={!!rememberMe}
-                    className="w-4 h-4 bg-gray-50 rounded border border-[#DFDFDF] focus:ring-3 focus:ring-[#DFDFDF]"
+                    className="w-4 h-4 bg-gray-50 rounded border border-border focus:ring-3 focus:ring-[#DFDFDF]"
                     onChange={(e) => handleRememberMe(e)}
                   />
                 </div>
                 <label
                   htmlFor="remember"
-                  className="ml-2 text-sm text-black dark:text-white"
+                  className="ml-2 text-sm text-text  text-text "
                 >
                   {t("LOGIN_REMEMBER_ME")}
                 </label>

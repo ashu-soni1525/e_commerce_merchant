@@ -59,7 +59,7 @@ function SubscriptionManager() {
         sortType: sort.sortType,
         startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
         endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
-      
+
       };
 
       const path = apiPath.subscriptionList;
@@ -73,7 +73,7 @@ function SubscriptionManager() {
         perPageItem: resultStatus ? response?.docs.length : null,
         totalItems: resultStatus ? response.totalDocs : null,
         pageCount: resultStatus ? response.totalPages : null,
-      
+
       });
     } catch (error) {
       console.error("error in get all sub admin list==>>>>", error.message);
@@ -140,7 +140,7 @@ function SubscriptionManager() {
       isFilter: true,
       startDate: start,
       endDate: end,
-    
+
     });
   };
 
@@ -158,7 +158,7 @@ function SubscriptionManager() {
     }
   }, [debouncedSearchTerm]);
 
- 
+
   useEffect(() => {
     updatePageName(t("SUBSCRIPTION_MANAGER"));
   }, []);
@@ -180,9 +180,9 @@ function SubscriptionManager() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-slate-900">
+      <div className="bg-bg  bg-bg ">
         <div className="px-3 py-4">
-          <div className=" border bg-white border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]">
+          <div className=" border bg-bg border-border rounded-lg   dark:border-[#ffffff38]">
             <form className="border-b border-b-[#E3E3E3] px-4 py-3 2xl:flex gap-2 ">
               <div className="flex flex-wrap  items-center col-span-2">
                 <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
@@ -191,8 +191,9 @@ function SubscriptionManager() {
                       searchTerm={searchTerm}
                       setSearchTerm={setSearchTerm}
                       placeholder={t("SEARCH_NAME")}
-                      inputClass="block w-full p-2 text-sm text-gray-900 2xl:min-w-[350px]  outline-none  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    />
+                      inputClass={
+                        "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
+                      } />
                   </div>
 
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
@@ -201,7 +202,7 @@ function SubscriptionManager() {
                       <select
                         id="countries"
                         type=" password"
-                        className="block p-2 w-full text-sm text-[#A5A5A5]  border-2 rounded-lg bg-transparent border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
+                        className="block p-2 w-full text-sm text-[#A5A5A5]  border-2 rounded-lg bg-transparent border-border  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                         name="floating_password"
                         placeholder=" "
                         value={filterData?.category}
@@ -216,7 +217,7 @@ function SubscriptionManager() {
                     </div>
                   )}
 
-                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo flex gap-2 text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo flex gap-2 text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}
                   </button>
@@ -227,7 +228,7 @@ function SubscriptionManager() {
                   <button
                     title={t("ADD_SUBSCRIPTION")}
                     type="button"
-                    className="bg-gradientTo  text-sm px-4 ml-3 py-2 flex rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap"
+                    className="bg-gradientTo  text-sm px-4 ml-3 py-2 flex rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue whitespace-nowrap"
                     onClick={() => navigate("/subscription-manager/add")}
                   >
                     <IoIosAdd size={20} />
@@ -236,7 +237,7 @@ function SubscriptionManager() {
                 )}
               </div>
             </form>
-            <SubscriptionTable listData={listData?.docs}  handelDelete={handelDelete} page={page} setSort={setSort} sort={sort} manager={manager} handelStatusChange={handelStatusChange} pageSize={pageSize} />
+            <SubscriptionTable listData={listData?.docs} handelDelete={handelDelete} page={page} setSort={setSort} sort={sort} manager={manager} handelStatusChange={handelStatusChange} pageSize={pageSize} />
 
             {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} isDelete={isDelete} page={page} /> : null}
           </div>

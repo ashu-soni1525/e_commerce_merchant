@@ -4,7 +4,7 @@ function OSelect({ id, name, value, onChange, options, placeholder, inputClass, 
     return (
         <select
             id={id}
-            className={`block p-2 w-full text-sm  border-2  ${inputClass ? inputClass : ''} dark:border-[#fff] text-[#A5A5A5] bg-transparent  rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600`}
+            className={`block p-2 w-full text-sm  border-2  ${inputClass ? inputClass : ''} dark:border-[#fff] text-[#A5A5A5] bg-transparent  rounded-lg border-border  dark:text-[#A5A5A5] `}
             placeholder={placeholder}
             name={name}
             onChange={onChange}

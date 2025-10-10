@@ -1,26 +1,26 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { apiGet, apiPut } from '../../utils/apiFetch'
-import apiPath from '../../utils/apiPath' 
+import apiPath from '../../utils/apiPath'
 import StaticContentView from './StaticContentView'
 import StaticContentList from './StaticContentList'
 import AuthContext from 'context/AuthContext'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Buffer } from 'buffer' 
-import useToastContext from 'hooks/useToastContext' 
+import { Buffer } from 'buffer'
+import useToastContext from 'hooks/useToastContext'
 
 const StaticContent = () => {
   const notification = useToastContext()
   const { user, updatePageName } = useContext(AuthContext)
-  const navigate = useNavigate() 
+  const navigate = useNavigate()
   const manager =
     user?.permission?.find(e => e.manager === 'static_page_management') ?? {}
-  const { t } = useTranslation() 
+  const { t } = useTranslation()
 
   const [countryList, setCountryList] = useState([])
   const [countryEdit, setCountryEdit] = useState(false)
   const [currentItem, setCurrentItem] = useState('')
-  const [countryView, setCountryView] = useState(false) 
+  const [countryView, setCountryView] = useState(false)
   const [sort, setSort] = useState({
     sortBy: 'updatedAt',
     sortType: 'desc'
@@ -36,7 +36,7 @@ const StaticContent = () => {
 
     const newData = { ...item, content: newContent }
     navigate('/static-content/edit', { state: newData })
-  } 
+  }
 
   const handleView = item => {
     setCurrentItem(item)
@@ -46,10 +46,10 @@ const StaticContent = () => {
     } else {
       navigate('/static-content/view', { state: item })
     }
-  } 
+  }
 
   const getStaticContent = async () => {
-    try {  
+    try {
       const path = apiPath.getStaticContent
       const result = await apiGet(path)
       const response = result?.data?.results
@@ -62,7 +62,7 @@ const StaticContent = () => {
 
   useEffect(() => {
     getStaticContent()
-  }, []) 
+  }, [])
 
 
   useEffect(() => {
@@ -71,7 +71,7 @@ const StaticContent = () => {
 
   const andOperator = (condition, text) => {
     return condition && text
-  } 
+  }
 
   const handelStatusChangeStatic = async details => {
     try {
@@ -90,9 +90,9 @@ const StaticContent = () => {
     }
   }
   return (
-    <div className='bg-[#F9F9F9] dark:bg-slate-900'>
+    <div className='bg-bg  bg-bg '>
       <div className='px-3 py-4'>
-        <div className='bg-white border border-[#E9EDF9]  dark:border-[#ffffff38] rounded-lg dark:bg-slate-800'>
+        <div className='bg-bg border border-border  dark:border-[#ffffff38] rounded-lg  '>
           <StaticContentList
             countryList={countryList}
             getStaticContent={getStaticContent}

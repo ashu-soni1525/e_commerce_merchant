@@ -12,16 +12,16 @@ const pickerClasses = [
   "flex-row-reverse",
   "border",
   "outline-none",
-  "text-gray-900",
+  "text-gray900",
   "text-sm",
   "rounded-lg",
   "block",
   "w-full",
   "p-2",
-  "dark:bg-gray-700",
-  "dark:placeholder-gray-400",
-  "dark:text-white",
-  "dark:focus:ring-blue-500",
+  "bg-bg",
+  "dark:placeholder-text",
+  "text-text ",
+  " ",
   "dark:focus:border-blue-500",
 ];
 const ODateRangePicker = (props) => {
@@ -65,7 +65,7 @@ const ODateRangePicker = (props) => {
     // <div className='sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5  md:py-5 py-4 md:py-8 border'>
     <>
       <div className=" relative flex items-center mb-3">
-        <label className="mx-2 text-[#B8BBBF] text-xs whitespace-nowrap">{t("O_FROM")}</label>
+        <label className="mx-2 text-text text-xs whitespace-nowrap">{t("O_FROM")}</label>
         <Flatpickr
           className={pickerClasses.join(" ")}
           name="start_date"
@@ -79,7 +79,7 @@ const ODateRangePicker = (props) => {
         />
       </div>
       <div className="relative flex items-center mb-3">
-        <label className="mx-2 text-[#B8BBBF] text-xs whitespace-nowrap">{t("O_TO")}</label>
+        <label className="mx-2 text-text text-xs whitespace-nowrap">{t("O_TO")}</label>
         <Flatpickr
           className={pickerClasses.join(" ")}
           name="end_date"

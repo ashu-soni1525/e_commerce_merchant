@@ -15,7 +15,7 @@ export default class ErrorBoundary extends React.Component {
   }
 
   handleReload = () => {
-    
+
     window.location.replace('/');
   };
 
@@ -41,7 +41,7 @@ export default class ErrorBoundary extends React.Component {
 
             <button
               onClick={this.handleReload}
-              className="mt-6 bg-gradient-to-r from-gradientFrom to-gradientTo text-white px-6 py-2 rounded-xl shadow-md hover:opacity-90 transition-all duration-200"
+              className="mt-6 bg-gradient-to-r from-gradientFrom to-gradientTo text-text  px-6 py-2 rounded-xl shadow-md hover:opacity-90 transition-all duration-200"
             >
               🔄 Home Page
             </button>

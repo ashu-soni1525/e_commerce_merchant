@@ -41,11 +41,11 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
         <form onSubmit={handleSubmit(handleSubmitForm)} method="post">
           <div className="relative w-auto my-6 mx-auto max-w-3xl">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none min-w-[762px]">
+            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-bg outline-none focus:outline-none min-w-[762px]">
               <div className="flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                <h3 className="text-xl font-semibold">{t("FAQS_ADD_FAQS")}</h3>
+                <h3 className="text-xl font-semibold text-text ">{t("FAQS_ADD_FAQS")}</h3>
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex items-center justify-center  text-text  border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => setShowModal(false)}
                 >
                   <a
@@ -54,7 +54,7 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
                     data-bs-toggle="tooltip"
                   >
 
-                    <span className=" text-[#B8BBBF]  text-4xl ">×</span>
+                    <span className=" text-text   text-4xl ">×</span>
                   </a>
                 </button>
               </div>
@@ -103,7 +103,7 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
                           name="content"
                           id="content"
                           maxLength={5000}
-                          className="block py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0  peer"
+                          className="block py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer"
                           placeholder=" "
                           {...register("content", {
                             required: t('PLEASE_ENTER_CONTENT'),
@@ -122,7 +122,7 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
                         />
                         <label
                           for="content"
-                          className="peer-focus:font-normal absolute text-sm text-[#A5A5A5] dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
+                          className="peer-focus:font-normal absolute text-sm text-[#A5A5A5] dark:text-gray400  duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
                         >
                           {t("FAQS_CONTENT")}
                           <span className="text-red-500">*</span>
@@ -136,19 +136,19 @@ const AddFaq = ({ setShowModal, getAllFAQ }) => {
               </div>
               <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
                 <button
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => setShowModal(false)}
                 >
                   {t("CLOSE")}
                 </button>
                 {isLoading ? (
-                  <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container bg-LightBlue text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner" />
                   </div>
                 ) : (
                   <button
-                    className="bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-4 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className="bg-LightBlue text-text  active:bg-emerald-600 font-normal text-sm px-4 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     type="submit"
                   >
                     <IoIosAddCircleOutline size={18} /> Add FAQ

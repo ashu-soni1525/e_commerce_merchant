@@ -19,8 +19,8 @@ const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manag
     <div>
       <div className="p-3">
         <div className="overflow-x-auto relative rounded-lg border">
-          <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 dark:border-[#ffffff38]">
+          <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+            <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400  dark:border-[#ffffff38]">
               <tr>
                 <th scope="col" className="py-3 px-6">
                   {t("S.NO")}
@@ -38,8 +38,8 @@ const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manag
             <tbody>
               {countryList.map((item, i) => {
                 return (
-                  <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                    <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white">
+                  <tr key={uuidv4()} className="bg-bg border-b   dark:border-border -700">
+                    <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray900  text-text ">
                       {i + 1 + 10 * (page - 1)}
                     </th>
                     <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{item?.title || "N/A"}</td>
@@ -49,14 +49,14 @@ const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manag
                       <div className="">
                         <ul className="flex justify-center">
                           {item?.slug !== "faq" && (
-                            <li className="px-2 py-2 hover:bg-white hover:text-gradientTo">
+                            <li className="px-2 py-2 hover:bg-bg hover:text-gradientTo">
                               <NavLink title="view" className="hover:text-blue-700 transition duration-150 ease-in-out" data-bs-toggle="tooltip" to="/static-content/view" state={item}>
                                 <AiFillEye className="cursor-pointer w-5 h-5 text-slate-600" />
                               </NavLink>
                             </li>
                           )}
                           {(manager?.add || user?.role === "admin") && (
-                            <li onClick={() => handleEdit(item)} className="px-2 py-2 hover:bg-white hover:text-gradientTo">
+                            <li onClick={() => handleEdit(item)} className="px-2 py-2 hover:bg-bg hover:text-gradientTo">
                               <a title="Edit" className="hover:text-blue-700 transition duration-150 ease-in-out" data-bs-toggle="tooltip">
                                 <AiFillEdit className="cursor-pointer w-5 h-5 text-slate-600" />
                               </a>
@@ -69,7 +69,7 @@ const StaticContentList = ({ countryList, page, handleEdit, sort, setSort, manag
                 );
               })}
               {isEmpty(countryList) ? (
-                <tr className="bg-white border-b text-center dark:bg-gray-800 dark:border-gray-700">
+                <tr className="bg-bg border-b text-center   dark:border-border -700">
                   <td className="py-2 px-4 border-r dark:border-[#ffffff38]" colSpan={6}>
                     {t("O_NO_RECORD_FOUND")}
                   </td>

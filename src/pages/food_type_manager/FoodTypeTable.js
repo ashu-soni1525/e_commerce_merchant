@@ -44,8 +44,8 @@ const FoodTypeTable = ({ country, getAllFoodTypes, page, setImageShowModal, setA
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
 
-        <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+        <table className="dark:text-gray400  w-full text-xs text-left text-[#A5A5A5]">
+          <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400 ">
             <tr>
               <th scope="col" className="py-3 px-3">
                 {t("S.NO")}
@@ -62,8 +62,8 @@ const FoodTypeTable = ({ country, getAllFoodTypes, page, setImageShowModal, setA
           </thead>
           <tbody>
             {country?.map((item, i) => (
-              <tr key={uuidv4()} className={item?.isDeleted === true ? "font-medium bg-white border-b dark:bg-gray-800 dark:border-gray-700 remove-data" : "bg-white border-b dark:bg-gray-800 dark:border-gray-700"}>
-                <th scope="row" className="py-2 px-3 border-r font-medium text-gray-900  dark:text-white">
+              <tr key={uuidv4()} className={item?.isDeleted === true ? "font-medium bg-bg border-b   dark:border-border -700 remove-data" : "bg-bg border-b   dark:border-border -700"}>
+                <th scope="row" className="py-2 px-3 border-r font-medium text-gray900  text-text ">
                   {i + 1 + 10 * (page - 1)}
                 </th>
                 <td className="py-2 px-3 border-r">{item?.name}</td>
@@ -83,7 +83,7 @@ const FoodTypeTable = ({ country, getAllFoodTypes, page, setImageShowModal, setA
                         type="checkbox"
                       />
                       <div
-                        className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                        className={`peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 w-10 h-5 bg-gray-200 rounded-full   peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
                           }`}
                       />
                     </label>
@@ -100,7 +100,7 @@ const FoodTypeTable = ({ country, getAllFoodTypes, page, setImageShowModal, setA
                             setType("edit");
                             setSelectedItem(item);
                           }}
-                          className="px-2 py-2 hover:bg-white hover:text-LightBlue dark:hover:bg-transparent"
+                          className="px-2 py-2 hover:bg-bg hover:text-LightBlue dark:hover:bg-transparent"
                         >
                           <a>
                             <AiFillEdit className="w-5 h-5 cursor-pointer text-slate-600" />
@@ -114,7 +114,7 @@ const FoodTypeTable = ({ country, getAllFoodTypes, page, setImageShowModal, setA
                             setSelectedItem(item);
                             setType("view");
                           }}
-                          className="px-2 dark:hover:bg-transparent py-2 hover:bg-white hover:text-LightBlue "
+                          className="px-2 dark:hover:bg-transparent py-2 hover:bg-bg hover:text-LightBlue "
                         >
                           <a>
                             <AiFillEye className="w-5 h-5 text-slate-600 cursor-pointer" />
@@ -127,7 +127,7 @@ const FoodTypeTable = ({ country, getAllFoodTypes, page, setImageShowModal, setA
               </tr>
             ))}
             {isEmpty(country) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-bg border-b w-full text-center   dark:border-border -700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

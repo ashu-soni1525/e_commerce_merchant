@@ -3,15 +3,15 @@ import React, { useState, useEffect } from 'react';
 import helpers from 'utils/helpers';
 import { v4 as uuidv4 } from 'uuid';
 
-function SearchableDropdown({ searchTerm, setSearchTerm, setFilteredItems,placeholder, setDropdownVisible,filterData, dropdownVisible, filteredItems, setIsSelected,setFilterData }) {
-//  option click function start
+function SearchableDropdown({ searchTerm, setSearchTerm, setFilteredItems, placeholder, setDropdownVisible, filterData, dropdownVisible, filteredItems, setIsSelected, setFilterData }) {
+    //  option click function start
     const handleItemClick = (item) => {
         setSearchTerm(`${item?.name}`);
         setFilteredItems([]);
         setDropdownVisible(false);
         setIsSelected(true)
         setHighlightedIndex(-1);
-        setFilterData({...filterData, userId: item?._id});
+        setFilterData({ ...filterData, userId: item?._id });
     };
 
     //  option click function end
@@ -33,7 +33,7 @@ function SearchableDropdown({ searchTerm, setSearchTerm, setFilteredItems,placeh
             handleItemClick(filteredItems[highlightedIndex]);
         }
     };
-    
+
     useEffect(() => {
         if (dropdownVisible && highlightedIndex >= 0 && highlightedIndex < filteredItems?.length) {
             const highlightedItem = document.querySelector('.highlighted');
@@ -43,7 +43,7 @@ function SearchableDropdown({ searchTerm, setSearchTerm, setFilteredItems,placeh
         }
     }, [highlightedIndex, dropdownVisible]);
     const handleBlur = () => {
-        setTimeout(() => {setDropdownVisible(false)}, 200);
+        setTimeout(() => { setDropdownVisible(false) }, 200);
     };
 
     //  keyboard navigation end for option 
@@ -78,14 +78,14 @@ function SearchableDropdown({ searchTerm, setSearchTerm, setFilteredItems,placeh
                     onKeyDown={handleKeyDown}
                     onBlur={handleBlur}
                     onChange={(e) => { setSearchTerm(e?.target?.value); setIsSelected(false) }}
-                    className="block w-full p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px] lg:min-w-[280px] sm:min-w-[280px] md:min-w-[280px] xl:min-w-[300px] rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 2xl:min-w-[350px] xl:min-w-[300px]  2xl:min-w-[250px] xl:min-w-[300px]"
+                    className="block w-full p-2 outline-none text-sm text-gray900 2xl:min-w-[250px] lg:min-w-[280px] sm:min-w-[280px] md:min-w-[280px] xl:min-w-[300px] rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500      text-text     2xl:min-w-[350px] xl:min-w-[300px]  2xl:min-w-[250px] xl:min-w-[300px]"
                 />
                 {dropdownVisible && (
-                    <ul className="border border-t-0 absolute bg-white w-full z-10 max-h-80 overflow-auto">
+                    <ul className="border border-t-0 absolute bg-bg w-full z-10 max-h-80 overflow-auto">
                         {filteredItems?.length > 0 ? (
                             filteredItems?.map((item, index) => (
                                 <li key={uuidv4()} className={`p-2 cursor-pointer hover:bg-gray-200 ${highlightedIndex === index ? 'highlighted bg-gray-300' : ''}`}
-                                 onClick={() => {handleItemClick(item)}} ><small> <b className='mb-0'>{startCase(item?.name)}</b> <span className='block'>({item?.email + ',' + item?.mobile})</span></small></li> ))
+                                    onClick={() => { handleItemClick(item) }} ><small> <b className='mb-0'>{startCase(item?.name)}</b> <span className='block'>({item?.email + ',' + item?.mobile})</span></small></li>))
                         ) : (
                             <li className="p-2 text-gray-500 px-2"><small>No results found</small></li>
                         )}

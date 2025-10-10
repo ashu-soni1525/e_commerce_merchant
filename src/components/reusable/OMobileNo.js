@@ -7,20 +7,20 @@ import ErrorMessage from "../ErrorMessage";
 import { useTranslation } from "react-i18next";
 
 const countryMapping = {
-  '44': 'gb',  
-  '353': 'ie',  
+  '44': 'gb',
+  '353': 'ie',
 };
 
 function OMobileNo({ control, disabled, errors, setValue, countryCode, isCountryCodeEditable }) {
   const inputRef = useRef(null);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   const validatePhoneNumber = (fullNumber) => {
     const phoneNumber = parsePhoneNumberFromString(fullNumber);
     if (!phoneNumber) {
       return "Please enter a valid mobile number.";
     }
-    if(fullNumber.slice(countryCode.length+1).length > 15 || fullNumber.slice(countryCode.length+1).length < 7) return "Please enter a mobile number between 7 and 15 chracters." 
+    if (fullNumber.slice(countryCode.length + 1).length > 15 || fullNumber.slice(countryCode.length + 1).length < 7) return "Please enter a mobile number between 7 and 15 chracters."
     if (!isValidPhoneNumber(fullNumber)) {
       return "Based on selected country please enter valid mobile number.";
     }
@@ -67,22 +67,22 @@ function OMobileNo({ control, disabled, errors, setValue, countryCode, isCountry
             }}
             inputStyle={{
               // padding: "12px",   
-              height:"39px",       // py-2 px-3
+              height: "39px",       // py-2 px-3
               width: "100%",                // w-full
               fontSize: "0.875rem",         // text-sm
-              color: "#1f2937",             // text-gray-900
+              color: "#1f2937",             // text-gray900
               backgroundColor: "transparent", // bg-transparent
               borderWidth: "2px",           // border-2
               borderRadius: "0.5rem",       // rounded-lg
-              borderColor: "#DFDFDF",       // border-[#DFDFDF]
+              borderColor: "#DFDFDF",       // border-border
               // appearance: "none",           // appearance-none
               outline: "none",              // focus:outline-none
               zIndex: 2,                    // Ensure the input stays on top
-              position: "relative", 
+              position: "relative",
               // paddingBottom:"39px"        // Keep the input relative to its container
             }}
             style={{ borderRadius: "75px" }}
-            country={countryMapping[countryCode]||"ie"}
+            country={countryMapping[countryCode] || "ie"}
             enableSearch={false}
             countryCodeEditable={isCountryCodeEditable}
             disabled={disabled}

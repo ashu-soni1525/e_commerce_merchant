@@ -82,8 +82,8 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
       <span className="italic text-xs text-left pl-2 text-[#A5A5A5] dark:text-gray-200">Note:You can reorder FAQs rows by dragging and dropping them.</span>
       <div className="overflow-x-auto relative rounded-lg border">
         <DragDropContext onDragEnd={onDragEnd}>
-          <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-            <thead className="text-xs text-gray-900 border border-[#E1E6EE]  bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+          <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+            <thead className="text-xs text-gray900 border border-[#E1E6EE]  bg-bg  dark:text-gray400 ">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -112,11 +112,11 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                   {FAQs?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-bg border-b   dark:border-border -700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900 dark:text-white text-center">
+                          <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray900 text-text  text-center">
                             {i + 1 + pageSize * (paginationObj?.page - 1)}
                           </th>
                           <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">{helpers.orOperator(startCase(item?.title), "N/A")}</td>
@@ -135,9 +135,8 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
                                 onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked, "active", "inactive")} "${item.title}"?`, item, handelStatusChange)}
                               />
                               <div
-                                className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${
-                                  helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
-                                }`}
+                                className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800   peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo ${helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0) ? "bg-gray-300 dark:bg-gray-600" : ""
+                                  }`}
                               />
                             </label>
                           </td>
@@ -170,7 +169,7 @@ const Table = ({ FAQs, getAllFAQ, handelEdit, paginationObj, manager, pageSize, 
 
                   {helpers.andOperator(
                     isEmpty(FAQs),
-                    <tr className="bg-white text-center border-b dark:bg-gray-800 dark:border-gray-700">
+                    <tr className="bg-bg text-center border-b   dark:border-border -700">
                       <td className="py-2 px-4 border-r dark:border-[#ffffff38]" colSpan={7}>
                         {t("O_NO_RECORD_FOUND")}
                       </td>

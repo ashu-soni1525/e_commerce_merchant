@@ -74,9 +74,9 @@ function EmailTemplate() {
   }, [filterData, sort]);
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-slate-900">
+      <div className="bg-bg  bg-bg ">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38] ">
+          <div className="bg-bg border border-border rounded-lg   dark:border-[#ffffff38] ">
             <AnimatedComponent>
               <Table
                 handelStatusChange={handelStatusChange}

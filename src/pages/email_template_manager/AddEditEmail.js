@@ -70,7 +70,7 @@ export default function AddEditEmail() {
 
   let labelName = location?.pathname === '/email-manager/edit' ? 'Edit' : 'Add'
   let submitButton = isLoading ? (
-    <div className='spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150'>
+    <div className='spinner-container bg-LightBlue text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150'>
       <div className='loading-spinner' />
     </div>
   ) : (
@@ -124,7 +124,7 @@ export default function AddEditEmail() {
                   </>
                 }
                 type='text'
-                maxLength={500} 
+                maxLength={500}
                 register={register('subject', formValidation.subject)}
                 errors={errors}
                 disable={type === 'view'}
@@ -143,15 +143,15 @@ export default function AddEditEmail() {
         />
         {helpers.ternaryCondition(editItem?.keywordList?.length, <div className="md:py-5 sm:px-2 sm:py-3 md:px-7 px-2">
           <div className="">
-            <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"></label>
+            <label className="block mb-2 text-sm font-medium text-gray900 text-text "></label>
             <b className='text-sm'>{t('O_KEYWORD')}:</b>
             <div className="grid grid-cols-3 gap-5 mt-3">
               {editItem?.keywordList?.map((info, i) => {
                 return (
-                  <div className="bg-gray-200 border  w-full cursor-pointer rounded-sm w-1/2 grid grid-cols-12 bg-white  p-3 gap-2 items-center" key={uuidv4()}>
+                  <div className="bg-gray-200 border  w-full cursor-pointer rounded-sm w-1/2 grid grid-cols-12 bg-bg  p-3 gap-2 items-center" key={uuidv4()}>
                     <div className="col-span-11">
-                      <p className="text-black-600 font-semibold">{helpers.orOperator(info?.title, 'N/A')}</p>
-                      <p className="text-sm text-gray-800 font-light">{helpers.orOperator(startCase(info?.description), 'N/A')}</p>
+                      <p className="text-text -600 font-semibold">{helpers.orOperator(info?.title, 'N/A')}</p>
+                      <p className="text-sm text-gray800 font-light">{helpers.orOperator(startCase(info?.description), 'N/A')}</p>
                     </div>
                   </div>
                 )
@@ -164,11 +164,11 @@ export default function AddEditEmail() {
         <div className='flex items-center justify-center p-3 mt-3 border bg-[#cbd5e13a]  rounded-b'>
           <Link to='/email-manager'>
             <button
-              className='text-black bg-[#E1E1E1] font-normal px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150'
+              className='text-text  bg-[#E1E1E1] font-normal px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150'
               type='button'
               title={t('O_BACK')}
             >
-               <IoCaretBackCircleOutline size={18}/>{t('O_BACK')}
+              <IoCaretBackCircleOutline size={18} />{t('O_BACK')}
             </button>
           </Link>
 

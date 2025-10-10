@@ -170,9 +170,9 @@ function Banner() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-LightBlue">
+      <div className="bg-bg  dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
+          <div className="bg-bg rounded-lg border border-border   ">
             {/* filter section */}
             <form className="border-b 2xl:flex gap-2 border-b-[#E3E3E3] px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 items-center flex flex-wrap">
@@ -187,12 +187,12 @@ function Banner() {
                   <ODateBannerRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
-                    setIsReset={setFilterData} 
+                    setIsReset={setFilterData}
                   />
                   <div className="flex items-center  ml-3 mb-3">
                     <select
                       id=""
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-border  dark:text-[#A5A5A5] "
                       type="text "
                       placeholder=" "
                       name="category"
@@ -210,7 +210,7 @@ function Banner() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -220,7 +220,7 @@ function Banner() {
               <div className="lg:pt-0 pt-2">
                 <label
                   htmlFor="default-search"
-                  className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
+                  className="mb-2 text-sm font-medium text-gray900 sr-only text-text "
                 >
                   {t("O_SEARCH")}
                 </label>
@@ -229,7 +229,7 @@ function Banner() {
                     <button
                       title={t("ADD_BANNER")}
                       type="button"
-                      className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setType("add");
                         setADDShowModal(true);

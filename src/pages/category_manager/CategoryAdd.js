@@ -231,33 +231,33 @@ const CategoryAdd = ({
       <div className="flex overflow-x-hidden overflow-y-auto fixed  items-center inset-0 z-50 outline-none focus:outline-none justify-center">
         <div className="my-6 relative max-w-sm w-[90%]  mx-auto">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0  focus:outline-none rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none ">
+            <div className="border-0  focus:outline-none rounded-lg shadow-lg relative flex flex-col w-full bg-bg outline-none ">
               <div className=" items-center justify-between flex dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
                 {type === "view" && (
-                  <h3 className="text-xl font-semibold">
+                  <h3 className="text-xl font-semibold text-text ">
                     {t("VIEW_CATEGORY")}
                   </h3>
                 )}
                 {type !== "view" && (
-                  <h3 className="text-xl font-semibold">
+                  <h3 className="text-xl font-semibold text-text ">
                     {isEmpty(selectedItem)
                       ? t("ADD_CATEGORY")
                       : t("EDIT_CATEGORY")}
                   </h3>
                 )}
                 <button
-                  className=" ml-auto flex  text-black border-2 items-center justify-center h-8 w-8 rounded-full float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex  text-text  border-2 items-center justify-center h-8 w-8 rounded-full float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
                   }}
                 >
-                  <span className=" text-[#B8BBBF]  text-4xl " title="Close">
+                  <span className=" text-text   text-4xl " title="Close">
                     ×
                   </span>
                 </button>
               </div>
-              <div className="relative dark:bg-gray-800 p-6 flex-auto ">
+              <div className="relative   p-6 flex-auto ">
                 <div className="">
 
                   <div className="px-2">
@@ -283,7 +283,7 @@ const CategoryAdd = ({
                   <div className="flex justify-center mb-0">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative ">
-                        <label className="text-gray-900 block mb-2 text-sm font-medium dark:text-white w-auto">
+                        <label className="text-gray900 block mb-2 text-sm font-medium  w-auto">
                           {t("CATEGORY_IMAGE")}{" "}
                         </label>
 
@@ -327,7 +327,7 @@ const CategoryAdd = ({
               <div className="border-solid dark:bg-LightBlue border-slate-200 flex items-center justify-center p-6 border-t rounded-b">
                 <button
                   title={t("O_BACK")}
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm  focus:outline-none outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm  focus:outline-none outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
                     setSelectedItem({});
                     handleCategory(false);
@@ -337,14 +337,14 @@ const CategoryAdd = ({
                   {t("O_BACK")}
                 </button>
                 {addCategoryLoading ? (
-                  <div className="spinner-container font-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container font-normal active:bg-emerald-600 bg-LightBlue text-text   text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
                   type !== "view" && (
                     <button
                       title={t("O_SUBMIT")}
-                      className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                      className="bg-gradientTo text-text   font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
                       onClick={handleSubmit(onSubmit)}
                     >
@@ -367,7 +367,7 @@ const CategoryAdd = ({
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
-              <div className="shadow-lg pb-0 bg-white mt-[30px]">
+              <div className="shadow-lg pb-0 bg-bg mt-[30px]">
                 <AvatarEditor
                   ref={setEditorRef}
                   height={200}
@@ -391,14 +391,14 @@ const CategoryAdd = ({
                 />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
                   <button
-                    className="text-black px-12 outline-none  py-2.5 text-smfocus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
+                    className="text-text  px-12 outline-none  py-2.5 text-smfocus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
                     type="button"
                     onClick={handleCancel}
                   >
                     {t("CANCEL")}
                   </button>
                   <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className=" bg-gradientTo cursor-pointer  text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     onClick={handleSave}
                     type="submit"
                   >

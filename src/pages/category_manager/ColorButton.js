@@ -9,8 +9,8 @@ function ColorButton({ viewType, setColor, color }) {
     <div>
       <button style={{ height: "46px" }} onClick={() => !viewType && colorPickerRef.current.openModal()} type="button" className="w-full text-center focus:outline-none mr-1  ease-linear transition-all duration-150 ">
         <div className="flex gap-2 items-center   ">
-          <div className="w-[35px] h-[35px] border-1 border-gray-500 " style={{ background: color, borderRadius: "10px" }}></div>
-          <span className="text-black">Pick Color</span>
+          <div className="w-[35px] h-[35px] border-1 border-border -500 " style={{ background: color, borderRadius: "10px" }}></div>
+          <span className="text-text ">Pick Color</span>
         </div>
       </button>
 

@@ -156,9 +156,9 @@ function Category() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-LightBlue">
+      <div className="bg-bg  dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800">
+          <div className="bg-bg border border-border rounded-lg  ">
             {/* filter section */}
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
@@ -172,7 +172,7 @@ function Category() {
                       id=""
                       type="text "
                       name="category"
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-border  dark:text-[#A5A5A5] "
                       placeholder=" "
                       onChange={(e) => statusPage(e)}
                       value={filterData?.category}
@@ -184,14 +184,14 @@ function Category() {
                       <option value="inactive">{t("O_INACTIVE")}</option>
                     </select>
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                 </div>
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">
+                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only">
                   {t("O_SEARCH")}
                 </label>
                 <div className="flex">
@@ -199,7 +199,7 @@ function Category() {
                     <button
                       title={t("ADD_CATEGORY")}
                       type="button"
-                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");
@@ -233,9 +233,9 @@ function Category() {
           </div>
         </div>
       </div>
-      
+
       {addShowModal && <CategoryAdd allCountry={getAllCategory} handleCategory={setADDShowModal} selectedItem={selectedItem} setSelectedItem={setSelectedItem} type={type} />}
-      
+
       {imageShowModal && <CategoryImageModal selectedItem={selectedItem} setSelectedItem={setSelectedItem} closeImageModal={setImageShowModal} />}
     </div>
   );

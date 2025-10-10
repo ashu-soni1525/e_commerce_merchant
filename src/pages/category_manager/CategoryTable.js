@@ -16,6 +16,8 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
   const notification = useToastContext();
   const [firstId, setFirstId] = useState();
 
+
+
   const handelStatusChange = async (item) => {
     try {
       const payload = {
@@ -77,8 +79,8 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
         <DragDropContext onDragEnd={onDraggEnd}>
-          <table className="dark:text-gray-400 text-[#A5A5A5]  w-full text-xs text-left ">
-            <thead className="text-xs text-gray-900 border  bg-[#E1E6EE] dark:bg-gray-700 border-[#E1E6EE] dark:text-gray-400">
+          <table className="dark:text-gray400  text-[#A5A5A5]  w-full text-xs text-left ">
+            <thead className="text-xs text-gray900 border  bg-bg border-[#E1E6EE] dark:text-gray400 ">
               <tr>
                 <th scope="col" className="py-3 text-center px-6">
                   {t("DRAG_ROW")}
@@ -103,11 +105,11 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                   {country?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="bg-white border-b dark:border-gray-700 dark:bg-gray-800" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="bg-bg border-b dark:border-border -700  " ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 px-4  font-medium border-r text-gray-900  dark:text-white">
+                          <th scope="row" className="py-2 px-4  font-medium border-r text-gray900   ">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">
@@ -152,7 +154,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
+                                className={`w-10 h-5 bg-gray-200  peer peer-focus:ring-0  dark:peer-focus:ring-blue-800 peer-focus:ring-blue-300 rounded-full   peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
                                   }`}
                               />
                             </label>
@@ -182,7 +184,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                                       setADDShowModal(true);
                                       setSelectedItem(item);
                                     }}
-                                    className="px-4 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
+                                    className="px-4 py-2 dark:hover:bg-transparent hover:bg-bg hover:text-LightBlue"
                                   >
                                     <a>
 
@@ -198,7 +200,7 @@ const CategoryTable = ({ country, getAllCategory, page, setImageShowModal, setAD
                     </Draggable>
                   ))}
                   {isEmpty(country) ? (
-                    <tr className="bg-whitedark:bg-gray-800 dark:border-gray-700 text-center border-b w-full ">
+                    <tr className="bg-white  dark:border-border -700 text-center border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

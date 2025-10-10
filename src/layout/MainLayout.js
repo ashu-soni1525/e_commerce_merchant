@@ -5,14 +5,14 @@ import Toast from './Toast'
 import AuthContext from 'context/AuthContext'
 import helpers from 'utils/helpers'
 
-function MainLayout ({ children, type }) {
-  const { sidebarStatus,user } = useContext(AuthContext)
+function MainLayout({ children, type }) {
+  const { sidebarStatus, user } = useContext(AuthContext)
   return (
     <div className='main_wrap'>
       <Loader />
       <Toast />
       {type}
-      <div className={`right_panel ${user?.isPasswordSet?helpers.ternaryCondition(sidebarStatus === 'open' ,'xl:ml-[280px] lg:ml-[220px] ml-0', ''):'' }  `}>
+      <div className={`right_panel ${user?.isPasswordSet ? helpers.ternaryCondition(sidebarStatus === 'open', 'xl:ml-[280px] lg:ml-[220px] ml-0', '') : ''}  `}>
         <TopNavBar />
         {children}
       </div>

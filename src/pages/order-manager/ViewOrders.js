@@ -40,7 +40,7 @@ function ViewOrders() {
   return (
     <>
 
-      <div className="bg-[#F9F9F9] dark:bg-slate-900 min-h-screen px-4 py-6">
+      <div className="bg-bg  bg-bg  min-h-screen px-4 py-6">
         {/* 🔙 Back Button */}
         <div className="flex mb-6">
           <Link aria-current="page" className="" to={-1}>
@@ -48,8 +48,8 @@ function ViewOrders() {
           </Link>
         </div>
 
-        <header className="border-b py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800 p-6">
-          <div className="font-semibold dark:text-white">Order Details</div>
+        <header className="border-b py-2 px-4 bg-gray-100 rounded-t-md   p-6">
+          <div className="font-semibold text-text ">Order Details</div>
         </header>
 
         {/* 🛍️ Restaurant Logo */}
@@ -186,7 +186,7 @@ function ViewOrders() {
         <div className="p-4 rounded-md text-gray-50">
           <div className="font-semibold mb-2">Ordered Items</div>
           <table className="w-full text-xs border">
-            <thead className="bg-gray-100 text-gray-800  ">
+            <thead className="bg-gray-100 text-gray800  ">
               <tr>
                 <th className="px-3 py-2 text-left">#</th>
                 <th className="px-3 py-2 text-left">Dish Name</th>

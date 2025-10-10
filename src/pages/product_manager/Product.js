@@ -192,9 +192,9 @@ function Product() {
   };
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-LightBlue">
+      <div className="bg-bg  dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white border rounded-lg dark:bg-slate-800 border-[#E9EDF9]">
+          <div className="bg-bg border rounded-lg   border-[#E9EDF9]">
             {/* filter section */}
             <form className="border-b 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between border-b-[#E3E3E3] ">
               <div className="col-span-2 flex flex-wrap  items-center">
@@ -205,7 +205,7 @@ function Product() {
                       placeholder={t("SEARCH_BY_PRODUCT_NAME")}
                       setSearchTerm={setSearchTerm}
                       inputClass={
-                        "block w-[220px] p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        "block w-[220px] p-2 outline-none text-sm text-gray900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500      text-text    "
                       }
                     />
                   </div>
@@ -216,7 +216,7 @@ function Product() {
                       id="status"
                       type=" password"
                       name="floating_password"
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
+                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-border  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                       placeholder=" "
                       value={filterData?.status}
                       onChange={(e) => adminStatusPage(e)}
@@ -263,14 +263,14 @@ function Product() {
                       value={selectedSubCategory}
                     />
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                 </div>
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">
+                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only text-text ">
                   {t("O_SEARCH")}
                 </label>
                 <div className="flex">
@@ -278,7 +278,7 @@ function Product() {
                     <button
                       title={t("ADD_PRODUCT")}
                       type="button"
-                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");

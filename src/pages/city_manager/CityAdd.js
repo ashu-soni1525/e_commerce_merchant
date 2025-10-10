@@ -49,7 +49,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
   });
   const [file, setFile] = useState(null);
   const [open, setOpen] = useState(false);
- 
+
   let editor = "";
 
   const handleFileChange = (e) => {
@@ -79,7 +79,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
     setFile(e.target.files[0]);
   };
 
- 
+
   const handleSlider = (event, value) => {
     setPicture({
       ...picture,
@@ -228,26 +228,26 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
       <div className="items-center justify-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
         <div className="relative my-6 mx-auto max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg flex-col relative flex w-full bg-white outline-none focus:outline-none">
-              <div className="dark:bg-LightBlue dark:text-white justify-between flex items-center p-5 border-b border-solid border-slate-200 rounded-t">
-                {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_CITY") : t("EDIT_CITY")}</h3>}
-                {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_CITY")}</h3>}
+            <div className="border-0 rounded-lg shadow-lg flex-col relative flex w-full bg-bg outline-none focus:outline-none">
+              <div className="dark:bg-LightBlue text-text  justify-between flex items-center p-5 border-b border-solid border-slate-200 rounded-t">
+                {type !== "view" && <h3 className="text-xl font-semibold text-text ">{isEmpty(selectedItem) ? t("ADD_CITY") : t("EDIT_CITY")}</h3>}
+                {type === "view" && <h3 className="text-xl font-semibold text-text ">{t("VIEW_CITY")}</h3>}
                 <button
-                  className=" ml-auto justify-center font-extralight flex items-center text-black border-2 rounded-full h-8 w-8 float-right text-3xl leading-none  outline-none focus:outline-none"
+                  className=" ml-auto justify-center font-extralight flex items-center text-text  border-2 rounded-full h-8 w-8 float-right text-3xl leading-none  outline-none focus:outline-none"
                   onClick={() => {
                     handleCity(false);
                     setSelectedItem({});
                   }}
                 >
-                  <span className=" text-[#B8BBBF]  text-4xl " title="Close">
+                  <span className=" text-text   text-4xl " title="Close">
                     ×
                   </span>
                 </button>
               </div>
-              <div className="relative p-6 flex-auto dark:bg-gray-800">
+              <div className="relative p-6 flex-auto  ">
                 <div className="">
                   <div className="px-2 mb-2">
-                    <label className="block mb-2 font-medium text-sm dark:text-white text-gray-900">
+                    <label className="block mb-2 font-medium text-sm text-text  text-gray900">
                       {t("SELECT_COUNTRY")}
                       <span className="text-red-500">*</span>
                     </label>
@@ -311,7 +311,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                   <div className="flex justify-center mb-0">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative">
-                        <label className="block mb-2 text-sm text-gray-900 font-medium dark:text-white w-auto">
+                        <label className="block mb-2 text-sm text-gray900 font-medium text-text  w-auto">
                           {t("CITY_IMAGE")}
                         </label>
 
@@ -347,7 +347,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                           {/* Conditional render for delete icon */}
                           {picture.croppedImg && (
                             <AiOutlineDelete
-                              className="bg-red-500 absolute top-0 right-0 w-5 h-5 rounded-full text-white cursor-pointer"
+                              className="bg-red-500 absolute top-0 right-0 w-5 h-5 rounded-full text-text  cursor-pointer"
                               onClick={handleDeleteImage}
                               style={{
                                 right: "4px",
@@ -364,7 +364,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
               <div className="justify-center p-6 border-t border-solid flex  dark:bg-LightBlue items-center border-slate-200 rounded-b">
                 <button
                   title={t("O_BACK")}
-                  className="text-black bg-[#E1E1E1] px-12 py-2.5 font-normal text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] px-12 py-2.5 font-normal text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => {
                     handleCity(false);
@@ -374,14 +374,14 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                   {t("O_BACK")}
                 </button>
                 {addLoading ? (
-                  <div className="spinner-container bg-LightBlue text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container bg-LightBlue text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
                   type !== "view" && (
                     <button
                       title={t("O_SUBMIT")}
-                      className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                      className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
                       onClick={handleSubmit(onSubmit)}
                     >
@@ -406,7 +406,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
+              <div className="pb-0 bg-bg shadow-lg mt-[30px]">
                 <AvatarEditor
                   ref={setEditorRef}
                   height={200}
@@ -431,14 +431,14 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                 />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
                   <button
-                    className="text-black    px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
+                    className="text-text     px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
                     type="button"
                     onClick={handleCancel}
                   >
                     {t("CANCEL")}
                   </button>
                   <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className=" bg-gradientTo cursor-pointer  text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     onClick={handleSave}
                     type="submit"
                   >

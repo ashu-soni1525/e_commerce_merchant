@@ -42,8 +42,8 @@ const BellNotifications = () => {
       const payload = {
         page,
         pageSize,
-        startDate: helper.ternaryCondition(startDate, dayjs(startDate).format('YYYY-MM-DD') , null),
-        endDate: helper.ternaryCondition(endDate , dayjs(endDate).format('YYYY-MM-DD') , null),
+        startDate: helper.ternaryCondition(startDate, dayjs(startDate).format('YYYY-MM-DD'), null),
+        endDate: helper.ternaryCondition(endDate, dayjs(endDate).format('YYYY-MM-DD'), null),
         sortBy: sort.sortKey,
         sortType: sort.sortType
       }
@@ -68,7 +68,7 @@ const BellNotifications = () => {
     }
   }
 
-    // get all notification function end
+  // get all notification function end
 
   const handlePageClick = event => {
     const newPage = event.selected + 1
@@ -89,11 +89,11 @@ const BellNotifications = () => {
     <>
       <div className='p-3'>
         <div className='overflow-x-auto relative rounded-lg border'>
-          <table className='w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 '>
-            <thead className='text-xs text-gray-900 border border-[#E1E6EE] uppercase bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400'>
+          <table className='w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  '>
+            <thead className='text-xs text-gray900 border border-[#E1E6EE] uppercase bg-bg  dark:text-gray400 '>
               <tr>
                 <th scope='col' className='py-3 px-6'>
-                {t('S.NO')}
+                  {t('S.NO')}
                 </th>
                 <ONotificationTableHead sort={sort} setSort={setSort} name='O_TITLE' fieldName='title' />
                 <ONotificationTableHead sort={sort} setSort={setSort} name='O_MESSAGE' fieldName='message' />
@@ -105,11 +105,11 @@ const BellNotifications = () => {
                 users?.map((item, i) => (
                   <tr
                     key={uuidv4()}
-                    className='even:bg-gray-50 odd:bg-white bg-white border-b dark:bg-gray-800 dark:border-gray-700'
+                    className='even:bg-gray-50 odd:bg-bg bg-bg border-b   dark:border-border -700'
                   >
                     <th
                       scope='row'
-                      className='py-4 px-6 border-r font-medium text-gray-900  dark:text-white'
+                      className='py-4 px-6 border-r font-medium text-gray900  text-text '
                     >
                       {i + 1 + 10 * (paginationObj?.page - 1)}
                     </th>
@@ -123,7 +123,7 @@ const BellNotifications = () => {
                   </tr>
                 ))}
               {isEmpty(users) && (
-                <tr className='bg-white text-center border-b dark:bg-gray-800 dark:border-gray-700'>
+                <tr className='bg-bg text-center border-b   dark:border-border -700'>
                   <td className='py-4 px-6 border-r' colSpan={4}>
                     {t('O_NO_RECORD_FOUND')}
                   </td>
@@ -134,16 +134,16 @@ const BellNotifications = () => {
         </div>
       </div>
       <div className='flex justify-between'>
-              <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
-              {helper.ternaryCondition(paginationObj?.totalItems , (
-                <Pagination
-                  handlePageClick={handlePageClick}
-                  options={paginationObj}
-                  isDelete={isDelete}
-                  page={page}
-                />
-              ) , null)}
-            </div>
+        <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
+        {helper.ternaryCondition(paginationObj?.totalItems, (
+          <Pagination
+            handlePageClick={handlePageClick}
+            options={paginationObj}
+            isDelete={isDelete}
+            page={page}
+          />
+        ), null)}
+      </div>
 
 
     </>

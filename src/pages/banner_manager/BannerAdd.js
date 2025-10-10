@@ -53,7 +53,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
     });
     setOpen(false);
   };
- 
+
   const handleSlider = (event, value) => {
     setPicture({
       ...picture,
@@ -119,7 +119,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
     }
   };
 
-  const submitImage = async(file, url) => {
+  const submitImage = async (file, url) => {
     const filesReader = new FileReader();
     if (file && picture?.croppedImg) {
       const response = await fetch(picture.croppedImg);
@@ -149,11 +149,11 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
         message: "Please select banner image.",
       });
     }
-    
+
     setAddLoading(true);
     try {
       let keys = "";
-    
+
       if (file && picture?.croppedImg) {
         try {
           const { key, url } = await preassignUrl(picture?.type);
@@ -162,7 +162,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
         } catch (error) {
           console.error("Error during image upload:", error.message);
           notification.error("Failed to upload image. Please try again.");
-          return; 
+          return;
         }
       }
       const payload = { ...data, file: keys || undefined };
@@ -170,7 +170,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
       const apiCall = !isEmpty(selectedItem)
         ? apiPut(`${apiPath.banner}/${selectedItem?._id}`, payload)
         : apiPost(apiPath.banner, payload);
-  
+
       const res = await apiCall;
 
       if (res.data.success) {
@@ -187,7 +187,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
       setAddLoading(false);
     }
   };
-  
+
 
   useEffect(() => {
     if (!isEmpty(selectedItem)) {
@@ -196,7 +196,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
         ...picture,
         croppedImg: selectedItem?.file,
       });
-     
+
     }
   }, []);
 
@@ -205,23 +205,23 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
       <div className="flex overflow-y-auto  overflow-x-hidden justify-center fixed items-center outline-none inset-0 z-50 focus:outline-none">
         <div className="my-6 mx-auto relative max-w-sm w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-              <div className="dark:text-white justify-between flex items-center dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
-                {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_BANNER")}</h3>}
-                {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_BANNER") : t("EDIT_BANNER")}</h3>}
+            <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-bg outline-none focus:outline-none">
+              <div className="text-text  justify-between flex items-center dark:bg-LightBlue p-5 border-b border-solid border-slate-200 rounded-t">
+                {type === "view" && <h3 className="text-xl font-semibold text-text ">{t("VIEW_BANNER")}</h3>}
+                {type !== "view" && <h3 className="text-xl font-semibold text-text ">{isEmpty(selectedItem) ? t("ADD_BANNER") : t("EDIT_BANNER")}</h3>}
                 <button
-                  className=" ml-auto flex rounded-full items-center justify-center  text-black border-2   h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex rounded-full items-center justify-center  text-text  border-2   h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
                   }}
                 >
-                  <span className=" text-[#B8BBBF]  text-4xl " title="Close">
+                  <span className=" text-text   text-4xl " title="Close">
                     ×
                   </span>
                 </button>
               </div>
-              <div className="dark:bg-gray-800 relative p-6 flex-auto">
+              <div className="  relative p-6 flex-auto">
                 <div className="">
                   <div className="px-2">
                     <OInputBannerField
@@ -255,7 +255,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                   <div className="flex justify-center mb-0">
                     <div className="py-4 px-4 md:px-8">
                       <div className="relative ">
-                        <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-auto">
+                        <label className="block mb-2 text-sm font-medium text-gray900 text-text  w-auto">
                           {t("BANNER_IMAGE")} <span className="text-red-500">*</span>
                         </label>
 
@@ -286,7 +286,7 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
               <div className="border-solid border-slate-200 dark:bg-LightBlue flex items-center justify-center p-6 border-t rounded-b">
                 <button
                   title={t("O_BACK")}
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
@@ -296,14 +296,14 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
                   {t("O_BACK")}
                 </button>
                 {addLoading ? (
-                  <div className="spinner-container  font-normal active:bg-emerald-600 bg-LightBlue text-white  text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container  font-normal active:bg-emerald-600 bg-LightBlue text-text   text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
                   type !== "view" && (
                     <button
                       title={t("O_SUBMIT")}
-                      className="bg-gradientTo text-white  font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                      className="bg-gradientTo text-text   font-normal text-sm px-6 flex gap-2 py-2.5 active:bg-emerald-600 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
                       onClick={handleSubmit(onSubmit, () => {
                         if (isEmpty(picture?.croppedImg)) {
@@ -324,19 +324,19 @@ const BannerAdd = ({ allCountry, handleCategory, selectedItem, setSelectedItem, 
         </div>
       </div>
       <div className="opacity-25 fixed inset-0 z-40 bg-black" />
-      <Dialog onClose={() => setOpen(false)}  open={open} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
+      <Dialog onClose={() => setOpen(false)} open={open} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
+              <div className="pb-0 bg-bg shadow-lg mt-[30px]">
                 <AvatarEditor ref={setBannerEditorRef} height={200} border={50} image={picture.img} width={200} color={[255, 255, 255, 0.6]} rotate={0} scale={picture.zoom} sc className="m-auto mb-4" />
                 <Slider aria-label="raceSlider" min={1} max={10} value={picture.zoom} step={0.1} onChange={handleSlider} />
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
-                  <button className="text-black px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
+                  <button className="text-text  px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150" type="button" onClick={handleCancel}>
                     {t("CANCEL")}
                   </button>
                   <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className=" bg-gradientTo cursor-pointer  text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     type="submit"
                     onClick={handleSave}
                   >

@@ -80,8 +80,8 @@ const ChangePassword = () => {
   return (
     <div className="sm:px-8 px-4 py-4 ">
       <div className="border  xl:w-full">
-        <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800" style={{ height: '40px' }}>
-          <div className="font-semibold dark:text-white"></div>
+        <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md  " style={{ height: '40px' }}>
+          <div className="font-semibold text-text "></div>
         </header>
         <form onSubmit={handleSubmit(handleSubmitForm)} method="post">
           <div className="grid md:grid-cols-3 sm:grid-cols-2">
@@ -122,14 +122,14 @@ const ChangePassword = () => {
                     className="password_view absolute top-[41px] right-[20px]"
                     onClick={() => changeIcon()}
                   >
-                    <AiFillEyeInvisible className="dark:text-white" />
+                    <AiFillEyeInvisible className="text-text " />
                   </span>
                 ) : (
                   <span
                     className="password_view absolute top-[41px] right-[20px]"
                     onClick={() => changeIcon()}
                   >
-                    <AiFillEye className="dark:text-white" />
+                    <AiFillEye className="text-text " />
                   </span>
                 )}
               </div>
@@ -163,14 +163,14 @@ const ChangePassword = () => {
                     className="password_view absolute top-[41px] right-[20px]"
                     onClick={() => changeIcon2()}
                   >
-                    <AiFillEyeInvisible className="dark:text-white" />
+                    <AiFillEyeInvisible className="text-text " />
                   </span>
                 ) : (
                   <span
                     className="password_view absolute top-[41px] right-[20px]"
                     onClick={() => changeIcon2()}
                   >
-                    <AiFillEye className="dark:text-white" />
+                    <AiFillEye className="text-text " />
                   </span>
                 )}
               </div>
@@ -210,14 +210,14 @@ const ChangePassword = () => {
                     className="password_view absolute top-[41px] right-[20px]"
                     onClick={() => changeIcon3()}
                   >
-                    <AiFillEyeInvisible className="dark:text-white" />
+                    <AiFillEyeInvisible className="text-text " />
                   </span>
                 ) : (
                   <span
                     className="password_view absolute top-[41px] right-[20px]"
                     onClick={() => changeIcon3()}
                   >
-                    <AiFillEye className="dark:text-white" />
+                    <AiFillEye className="text-text " />
                   </span>
                 )}
               </div>
@@ -225,7 +225,7 @@ const ChangePassword = () => {
           </div>
           <div className="flex justify-center mt-4 mb-4">
             {changePasswordLoading ? (
-              <button className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+              <button className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                 <div className="spinner-container">
                   <div className="loading-spinner" />
                 </div>

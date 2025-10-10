@@ -5,7 +5,7 @@ import AuthContext from "context/AuthContext";
 import { isEmpty, startCase } from "lodash";
 import { useNavigate } from "react-router-dom";
 import helpers from "../../utils/helpers";
-import OSubadminTableHead from "../../components/reusable/OTableHead"; 
+import OSubadminTableHead from "../../components/reusable/OTableHead";
 import { v4 as uuidv4 } from 'uuid';
 
 const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, pageSize }) => {
@@ -22,18 +22,18 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
     return prmissionAssigned?.filter((pManager) => pManager.view)?.length;
   };
 
-  const navigatTo = (item, type) =>{
+  const navigatTo = (item, type) => {
     navigate(`/sub-admin-manager/${type}`, {
       state: { item, type: type },
     });
   }
-   
+
 
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
-        <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 dark:border-[#ffffff38]">
+        <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+          <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400  dark:border-[#ffffff38]">
             <tr>
               <th scope="col" className="py-3 px-6">
                 {t("S.NO")}
@@ -49,7 +49,7 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
                 {t("ROLE_ASSIGNED")}
               </th>
               <OSubadminTableHead name="O_CREATED_AT" sort={sort} setSort={setSort} fieldName="createdAt" />
-              {(manager?.add || manager?.edit || user?.role === "admin") && <th className = "py-3 px-6 text-center"> {t("O_STATUS")}</th> }
+              {(manager?.add || manager?.edit || user?.role === "admin") && <th className="py-3 px-6 text-center"> {t("O_STATUS")}</th>}
               <th scope="col" className="py-3 px-6 text-center">
                 {t("O_ACTION")}
               </th>
@@ -57,8 +57,8 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
           </thead>
           <tbody>
             {subAdmin?.map((item, i) => (
-              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white">
+              <tr key={uuidv4()} className="bg-bg border-b   dark:border-border -700">
+                <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray900  text-text ">
                   {i + 1 + pageSize * (page - 1)}
                 </th>
 
@@ -66,11 +66,11 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
 
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{startCase(item?.firstName + " " + item?.lastName)}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900 font-bold">{item?.email || "N/A"}</td>
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-text font-bold">{item?.email || "N/A"}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">{"+" + item?.countryCode || "N/A"}</td>
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-text">{"+" + item?.countryCode || "N/A"}</td>
 
-                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-slate-900">{item?.mobile || "N/A"}</td>
+                <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-text">{item?.mobile || "N/A"}</td>
 
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38] hover:underline cursor-pointer font-bold text-slate-600 text-center" onClick={() => navigatTo(item, "view")}>
                   {getRoleAssigned(item)}
@@ -80,7 +80,7 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
                   <td className="py-2 px-4 border-r dark:border-[#ffffff38] text-center">
                     <label className="inline-flex relative items-center cursor-pointer" title={`${helpers.ternaryCondition(item?.status === "active", "Active", "Inactive")}`}>
                       <input type="checkbox" className="sr-only peer" checked={item?.status === "active"} onChange={(e) => helpers.alertFunction(`${t("ARE_YOU_SURE_YOU_WANT_TO")} ${helpers.ternaryCondition(e.target.checked, "active", "inactive")} '${item.name}'?`, item, handelStatusChange)} />
-                      <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo" />
+                      <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800   peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo" />
                     </label>
                   </td>
                 )}
@@ -105,7 +105,7 @@ const SubTable = ({ subAdmin, page, sort, setSort, manager, handelStatusChange, 
               </tr>
             ))}
             {isEmpty(subAdmin) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-bg border-b w-full text-center   dark:border-border -700">
                 <td className="py-4 px-6" colSpan={9}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

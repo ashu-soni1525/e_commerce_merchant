@@ -12,7 +12,7 @@ const StaticContentView = () => {
   const location = useLocation();
   const { updatePageName } = useContext(AuthContext);
   const navigate = useNavigate();
-  const [content,setContent]=useState()
+  const [content, setContent] = useState()
   useEffect(() => {
     updatePageName(t("VIEW_STATIC_CONTENT"));
   }, []);
@@ -25,17 +25,17 @@ const StaticContentView = () => {
     setContent(newContent)
   }
 
-  useEffect(()=>{
-    if(location?.state?.content) getContent()
-  },[location])
+  useEffect(() => {
+    if (location?.state?.content) getContent()
+  }, [location])
 
   return (
     <>
       <div>
-      <OBack/>
-        <div className="bg-[#F9F9F9]">
+        <OBack />
+        <div className="bg-bg ">
           <div className="px-3 py-4">
-            <div className="bg-white border border-[#E9EDF9] rounded-lg">
+            <div className="bg-bg border border-border rounded-lg">
               <div className="2xl:grid-cols-3 xl:grid-cols-2 border-b-[#E3E3E3] grid  lg:grid lg:grid-cols-1 gap-2 px-4 ">
                 <div className="col-span-3 items-center flex flex-wrap " />
               </div>
@@ -61,7 +61,7 @@ const StaticContentView = () => {
                       </h6>
                     </div>
                   </div>
-                 
+
                   <div className="sm:py-4 sm:px-2 py-8 px-7 col-span-3 max-h-[540px] overflow-y-auto">
                     <div className="relative z-0 w-full group">
                       <strong>Description:</strong>
@@ -81,12 +81,12 @@ const StaticContentView = () => {
       </div>
       <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
         <button
-          className="text-black bg-[#E1E1E1] font-normal px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+          className="text-text  bg-[#E1E1E1] font-normal px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
           type="button"
           onClick={() => navigate("/static-content")}
           title={t("O_BACK")}
         >
-           <IoCaretBackCircleOutline size={18}/>{t("O_BACK")}
+          <IoCaretBackCircleOutline size={18} />{t("O_BACK")}
         </button>
       </div>
     </>

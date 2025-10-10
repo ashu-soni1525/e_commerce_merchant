@@ -171,9 +171,9 @@ function Faq() {
 
   return (
     <div>
-      <div className='bg-[#F9F9F9] dark:bg-slate-900'>
+      <div className='bg-bg  bg-bg '>
         <div className='px-3 py-4'>
-          <div className='bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]'>
+          <div className='bg-bg border border-border rounded-lg   dark:border-[#ffffff38]'>
             <div className='border-b border-b-[#E3E3E3]  gap-2 px-4 py-3'>
               <div className='2xl:ml-auto xl:ml-0 lg:pt-0 pt-2'>
                 <div className='mt-2'>
@@ -188,7 +188,7 @@ function Faq() {
                           id="countries"
                           type="password"
                           name="floating_password"
-                          className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
+                          className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 rounded-lg border-border  dark:text-[#A5A5A5] focus:outline-none focus:ring-0  peer"
                           placeholder=" "
                           value={filterData?.status}
                           onChange={statusPage}
@@ -203,7 +203,7 @@ function Faq() {
                       <button
                         type="button"
                         onClick={() => handleResetDashboard()}
-                        className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                        className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                         title={t("O_RESET")}
                       >
                         <BiReset size={18} /> {t("O_RESET")}
@@ -213,7 +213,7 @@ function Faq() {
                       {(manager?.add || user?.role === 'admin') && (
                         <button
                           title={t('ADD_FAQS')}
-                          className='bg-gradientTo mb-0 flex text-sm px-4 flex gap-2 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue whitespace-nowrap'
+                          className='bg-gradientTo mb-0 flex text-sm px-4 flex gap-2 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue whitespace-nowrap'
                           onClick={() => { setItem(''); setEditShowModal(true); setEditView('add') }}
                         >
                           <IoIosAdd size={20} /> {t('ADD_FAQS')}

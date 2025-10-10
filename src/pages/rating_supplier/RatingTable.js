@@ -10,8 +10,8 @@ const RatingTable = ({ rating, page, sort, setSort }) => {
   return (
     <div className="p-3">
       <div className="overflow-x-auto rounded-lg border relative">
-        <table className="dark:text-gray-400 w-full text-xs text-left text-[#A5A5A5]">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+        <table className="dark:text-gray400  w-full text-xs text-left text-[#A5A5A5]">
+          <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400 ">
             <tr>
               <th scope="col" className="py-3 px-6">
                 {t("S.NO")}
@@ -25,9 +25,9 @@ const RatingTable = ({ rating, page, sort, setSort }) => {
           </thead>
           <tbody>
             {rating?.map((item, i) => (
-              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr key={uuidv4()} className="bg-bg border-b   dark:border-border -700">
 
-                <th scope="row" className="py-2 px-4 border-r font-medium text-gray-900  dark:text-white">
+                <th scope="row" className="py-2 px-4 border-r font-medium text-gray900  text-text ">
                   {i + 1 + 10 * (page - 1)}
                 </th>
                 <td className="py-2 px-4 border-r">{item?.name}</td>
@@ -38,7 +38,7 @@ const RatingTable = ({ rating, page, sort, setSort }) => {
               </tr>
             ))}
             {isEmpty(rating) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-bg border-b w-full text-center   dark:border-border -700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

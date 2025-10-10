@@ -9,7 +9,7 @@ import useToastContext from "hooks/useToastContext";
 import OButton from "components/reusable/OButton";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { validationRules } from "utils/constants";
-import { useTranslation } from "react-i18next"; 
+import { useTranslation } from "react-i18next";
 
 
 function ResetPassword() {
@@ -52,13 +52,13 @@ function ResetPassword() {
     <div className="bg-gradient-to-r from-gradientFrom to-gradientTo h-full">
       <Loader />
       <div className="p-4">
-        <div className="login-form bg-white max-w-lg m-auto mt-10 sm:mt-16 md:mt-28 rounded-[20px]">
+        <div className="login-form bg-bg max-w-lg m-auto mt-10 sm:mt-16 md:mt-28 rounded-[20px]">
           <form
             className="sm:py-12 sm:px-11 py-8 px-7"
             onSubmit={handleSubmit(onSubmit)}
             method="post"
           >
-            <img src="/images/waplia-logo.png" alt="logoImage" className="m-auto py-2 max-w-[267px]"  
+            <img src="/images/waplia-logo.png" alt="logoImage" className="m-auto py-2 max-w-[267px]"
             />
             <h1 className="text-center text-[40px] font-bold mb-6">
               {t("RESET_PASSWORD")}
@@ -68,7 +68,7 @@ function ResetPassword() {
                 type={icon ? "password" : "text"}
                 name="password"
                 id="password"
-                className="block py-4 px-3 w-full password-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0  peer"
+                className="block py-4 px-3 w-full password-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer"
                 {...register("password", {
                   required: "Password is required.",
                   pattern: {
@@ -81,7 +81,7 @@ function ResetPassword() {
 
               <label
                 for="password"
-                className="peer-focus:font-normal absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
+                className="peer-focus:font-normal absolute text-sm text-gray-500 dark:text-gray400  duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
               >
                 {t("O_PASSWORD")}
               </label>
@@ -108,7 +108,7 @@ function ResetPassword() {
                 type={icon2 ? "password" : "text"}
                 name="confirm_password"
                 id="confirm_password"
-                className="block py-4 px-3 w-full password-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0  peer"
+                className="block py-4 px-3 w-full password-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer"
                 {...register("confirm_password", {
                   required: "Confirm password is required.",
                   validate: (val) => {
@@ -121,7 +121,7 @@ function ResetPassword() {
 
               <label
                 for="confirm_password"
-                className="peer-focus:font-normal absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
+                className="peer-focus:font-normal absolute text-sm text-gray-500 dark:text-gray400  duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
               >
                 {t("O_CONFIRM_PASSWORD")}
               </label>

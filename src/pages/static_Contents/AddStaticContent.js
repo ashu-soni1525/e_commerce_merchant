@@ -58,27 +58,27 @@ const AddStaticContent = () => {
   return (
     <>
       <div>
-     
-        <div className="bg-[#F9F9F9] dark:bg-slate-900">
+
+        <div className="bg-bg  bg-bg ">
           <div className="px-3 py-4">
-            <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]">
+            <div className="bg-bg border border-border rounded-lg   dark:border-[#ffffff38]">
               <div className=" border-b-[#E3E3E3] grid 2xl:grid-cols-3 xl:grid-cols-2 lg:grid lg:grid-cols-1 gap-2 px-4 ">
                 <div className="col-span-3 flex flex-wrap  items-center" />
               </div>
               <div className="flex   pl-5 pt-4">
-                <strong className="dark:text-white">
+                <strong className="text-text ">
                   {t("O_ADMIN_BLOG_IMAGE_SIZE_SUGGESTION")}
                 </strong>
               </div>
               <div className="pl-5 pt-4 flex">
-                <label className="mb-2 block pr-1 dark:text-white">
+                <label className="mb-2 block pr-1 text-text ">
                   <strong>{t("UPLOAD_IMAGE")}</strong>
                 </label>
                 <input
                   type="file"
                   name="photo"
                   placeholder="Photo "
-                  className="form-control dark:text-white"
+                  className="form-control text-text "
                   accept="image/png,image/jpeg,image/jpg"
                   onChange={(event) => {
                     setPhoto(event?.target?.files[0]);
@@ -121,7 +121,7 @@ const AddStaticContent = () => {
       </div>
       <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
         <button
-          className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+          className="text-text  bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
           type="button"
           onClick={() => navigate("/static-content")}
         >
@@ -129,7 +129,7 @@ const AddStaticContent = () => {
         </button>
 
         <button
-          className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+          className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
           type="submit"
           onClick={handleSubmit(onSubmit)}
         >

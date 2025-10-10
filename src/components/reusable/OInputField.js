@@ -22,7 +22,7 @@ const OInputField = props => {
     inputClass,
     ...rest
   } = props
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   switch (type) {
     case 'hidden':
       return (
@@ -43,7 +43,7 @@ const OInputField = props => {
         <div className={wrapperClassName || 'relative z-0 mb-6 w-full group'}>
           <label
             htmlFor={name}
-            className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'
+            className='block mb-2 text-sm font-medium   '
           >
             {inputLabel}
             {labelType && <span className='text-red-500'>*</span>}
@@ -51,7 +51,7 @@ const OInputField = props => {
           <input
             name={name}
             type={type}
-            className={` border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 `}
+            className={` border border-border bg-bg text-text text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 `}
             placeholder={placeholder || ' '}
             maxLength={maxLength}
             id={name}
@@ -69,7 +69,7 @@ const OInputField = props => {
         <div className={wrapperClassName || 'relative z-0 mb-6 w-full group'}>
           <label
             htmlFor={name}
-            className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'
+            className='block mb-2 text-sm font-medium  text-text '
           >
             {inputLabel}
             {labelType && <span className='text-red-500'>*</span>}
@@ -78,7 +78,7 @@ const OInputField = props => {
             type={type}
             name={name}
             id={name}
-            className={`block py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0  peer ${disable ? 'bg-customGray' : ''}`}
+            className={`block py-4 px-3 w-full b-bg text-sm  bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer ${disable ? 'bg-bg' : ''}`}
             placeholder={placeholder || ' '}
             maxLength={maxLength}
             {...register}
@@ -93,24 +93,24 @@ const OInputField = props => {
     case 'select':
       return (
         <>
-          <div className={helpers.orOperator(wrapperClassName , 'relative z-0 mb-6 w-full group')}>
+          <div className={helpers.orOperator(wrapperClassName, 'relative z-0 mb-6 w-full group')}>
             <select
               id={name}
-              className={`${helpers.orOperator(inputClass, 'block py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0  peer')}`}
+              className={`${helpers.orOperator(inputClass, 'block py-4  px-3 w-full text-sm  bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer')}`}
               placeholder=' '
               {...register}
               {...rest}
               disabled={disable}
-            > 
+            >
               <option value={""}>{t("SELECT")}{" "}{capitalize(name)}</option>
               {selectOptions?.map(item => (
-               <option key={uuidv4()} value={item}>{item}</option>
+                <option key={uuidv4()} value={item}>{item}</option>
               ))}
             </select>
             {helpers.andOperator(inputLabel,
               <label
                 htmlFor={name}
-                className='peer-focus:font-normal absolute text-sm text-[#A5A5A5] dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8'
+                className='peer-focus:font-normal absolute text-sm text-[#A5A5A5]   duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8'
               >
                 {inputLabel}
                 {labelType && <span className='text-red-500'>*</span>}
@@ -127,7 +127,7 @@ const OInputField = props => {
           <div className={wrapperClassName || 'relative z-0 mb-6 w-full group'}>
             <label
               htmlFor={name}
-              className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'
+              className='block mb-2 text-sm font-medium  text-text '
             >
               {inputLabel}
               {labelType && <span className='text-red-500'>*</span>}
@@ -136,7 +136,7 @@ const OInputField = props => {
               type={type}
               id={name}
               maxLength={maxLength}
-              className=' border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500'
+              className='text-text border bg-bg border-border -300  text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5'
               placeholder={placeholder || ' '}
               {...register}
               {...rest}
@@ -155,7 +155,7 @@ const OInputField = props => {
           <div className={wrapperClassName || ''}>
             {inputLabel && <label
               htmlFor={name}
-              className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'
+              className='block mb-2 bg-bg text-sm font-medium  text-text '
             >
               {inputLabel}
               {labelType && <span className='text-red-500'>*</span>}

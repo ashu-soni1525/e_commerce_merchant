@@ -61,7 +61,9 @@ const SubAdd = () => {
   const [permissionJons, setPermission] = useState(helpers.ternaryCondition(item?.type, getValues("permission"), Permission));
   const formValidation = FormValidation();
 
-  const [countryCode] = useState("gb");
+
+
+  const [countryCode] = useState("in");
   const [isSelectAll, setIsSelectAll] = useState(false);
   const [isCheckAll, setIsCheckAll] = useState(false);
 
@@ -211,7 +213,7 @@ const SubAdd = () => {
   );
   return (
     <>
-      <div className="relative p-6 flex-auto">
+      <div className="relative p-6 flex-auto bg-bg">
         <div className="flex active mb-5 ml-4 ">
           <Link aria-current="page" className="" to={-1}>
             <FaCircleArrowLeft size={27} />
@@ -259,7 +261,7 @@ const SubAdd = () => {
                       style={{ borderRadius: "20px" }}
                       country={countryCode}
                       enableSearch={false}
-                      onlyCountries={["ie", "gb"]}
+                      onlyCountries={["ie", "gb", "in"]}
                       countryCodeEditable={false}
                       disabled={item?.type === "view"}
                     />
@@ -286,8 +288,8 @@ const SubAdd = () => {
           </div>
           <div className="">
             <div className="overflow-x-auto  overflow-y-auto relative rounded-lg border">
-              <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-                <thead className="text-xs text-gray-900 border  border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+              <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+                <thead className="text-xs text-gray900 border  border-[#E1E6EE] bg-bg  dark:text-gray400 ">
                   <tr>
                     <th scope="col" className="py-3 px-6 ">
                       {t("SUB_ADMIN_MODULES")}
@@ -309,7 +311,7 @@ const SubAdd = () => {
                 </thead>
                 <tbody>
                   {permissionJons?.map((data, i) => (
-                    <tr key={uuidv4()} className="bg-white border-b  dark:bg-gray-800 dark:border-gray-700">
+                    <tr key={uuidv4()} className="bg-bg border-b    dark:border-border -700">
                       <td className="py-2 px-4 border-r dark:border-[#ffffff38] ">{helpers.ternaryCondition(data.manager === "FAQ", "FAQ", capitalize(startCase(data.manager)))}</td>
                       <td className="py-2 px-4 border-r dark:border-[#ffffff38] ">
                         {helpers.andOperator(data?.shownView, <input type="checkbox" name={data?.manager} id="view" checked={data.view} onChange={onChange} disabled={item?.type === "view"} />)}
@@ -333,7 +335,7 @@ const SubAdd = () => {
       </div>
       <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
         <button
-          className="text-black bg-[#E1E1E1] font-normal px-6 gap-2 flex py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+          className="text-text  bg-[#E1E1E1] font-normal px-6 gap-2 flex py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
           type="button"
           title={t("O_BACK")}
           onClick={() => navigate("/sub-admin-manager")}
@@ -344,7 +346,7 @@ const SubAdd = () => {
 
         {helpers.ternaryCondition(
           loader,
-          <button className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+          <button className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
             <div className="spinner-container">
               <div className="loading-spinner" />
             </div>
@@ -352,7 +354,7 @@ const SubAdd = () => {
           helpers.ternaryCondition(
             item?.type !== "view",
             <button
-              className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+              className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
               type="submit"
               title={t(itemType)}
               onClick={handleSubmit(onSubmit)}

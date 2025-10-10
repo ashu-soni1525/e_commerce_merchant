@@ -22,6 +22,7 @@ import Swal from "sweetalert2";
 
 import helpers from "utils/helpers";
 import AnimatedComponent from "components/reusable/AnimatedComponent";
+import { TbActivityHeartbeat } from "react-icons/tb";
 
 const classNames = require("classnames");
 
@@ -30,21 +31,25 @@ const Sidebar = () => {
   const { logoutUser, user, sidebarStatus, updatePageName } = useContext(AuthContext);
 
   const generateNavLink = (to, label, icon) => (
+
     <NavLink
       to={to}
       className={({ isActive }) =>
-        classNames("flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo", {
-          "bg-white": isActive,
-          "text-black": isActive,
+        classNames("flex items-center px-4 lg:px-7  py-4 hover:bg-bg hover:text-text", {
+          "bg-bg": isActive,
+          "text-text": isActive,
           active: isActive,
         })
       }
       onClick={() => updatePageName(t(label))}
     >
+
       {icon && <span className="mr-2">{icon}</span>}
+      {TbActivityHeartbeat}
       {t(label)}
     </NavLink>
   );
+
 
   const handleLogout = () => {
     Swal.fire({
@@ -83,6 +88,9 @@ const Sidebar = () => {
   };
 
   const SidebarNavItem = ({ permission, path, label, imgSrc, icon }) => {
+    console.log("imgSrc", imgSrc);
+
+
     const navLink = generateNavLink(path, label, helpers.orOperator(icon, <img src={imgSrc} className="max-w-[18px]" title={t(label)} alt="" />));
 
     if (permission) {
@@ -119,7 +127,7 @@ const Sidebar = () => {
             {/* <SidebarNavItem permission="country-manager" path="/country-manager" label="COUNTRY_MANAGER" imgSrc={subCategory} /> */}
             {/* <SidebarNavItem permission="city-manager" path="/city-manager" label="CITY_MANAGER" imgSrc={subCategory} /> */}
             <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} />
-            <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} />
+            {/* <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} /> */}
             <SidebarNavItem permission="email-manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} />
             {/* <SidebarNavItem permission="transaction-manager" path="/transaction-manager" label="TRANSACTION_MANAGER" imgSrc={transactionManager} /> */}
             <SidebarNavItem permission="notification-manager" path="/notification-manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />

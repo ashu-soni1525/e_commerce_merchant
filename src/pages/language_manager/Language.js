@@ -45,7 +45,7 @@ function Language() {
     isReset: false,
     isFilter: false,
   });
- 
+
   const getAllLangauge = async (data) => {
     try {
       const { category, startDate, endDate, searchkey, isFilter } = filterData;
@@ -109,7 +109,7 @@ function Language() {
       isReset: true,
       isFilter: false,
     });
-  
+
   };
 
   const handlePageClick = (event) => {
@@ -171,9 +171,9 @@ function Language() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-LightBlue">
+      <div className="bg-bg  dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
+          <div className="bg-bg rounded-lg border border-border   ">
             {/* filter section */}
             <form className="border-b 2xl:flex gap-2 px-4 border-b-[#E3E3E3] py-3 justify-between flex-wrap">
               <div className="col-span-2 flex flex-wrap items-center">
@@ -193,7 +193,7 @@ function Language() {
                   <div className="flex items-center  ml-3 mb-3">
                     <select
                       id=""
-                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-[#DFDFDF]  dark:text-[#A5A5A5] dark:border-gray-600"
+                      className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-border  dark:text-[#A5A5A5] "
                       placeholder=" "
                       type="text "
                       name="category"
@@ -211,7 +211,7 @@ function Language() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo px-6 flex gap-2 text-sm ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="bg-gradientTo px-6 flex gap-2 text-sm ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -224,7 +224,7 @@ function Language() {
                     <button
                       title={t("ADD_LANGUAGE")}
                       type="button"
-                      className="bg-gradientTo ml-3 text-sm flex gap-2 px-6 mb-3 py-2 items-center rounded-lg border text-white hover:bg-DarkBlue border-transparent sm:w-auto w-1/2"
+                      className="bg-gradientTo ml-3 text-sm flex gap-2 px-6 mb-3 py-2 items-center rounded-lg border text-text  hover:bg-DarkBlue border-transparent sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");

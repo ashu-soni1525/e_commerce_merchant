@@ -2,7 +2,7 @@ import React from "react";
 
 const DynamicLabel = (props) => {
   return (
-    <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+    <label className="block mb-2 text-sm font-medium text-gray900 ">
       {props?.name}
       {props?.type && <span className="text-red-500">*</span>}
     </label>

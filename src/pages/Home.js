@@ -236,14 +236,14 @@ function Home() {
 
   return (
     <>
-      <div className="py-4 px-4 md:px-8 dark:bg-slate-900">
+      <div className="py-4 px-4 md:px-8 bg-bg ">
         <div className="flex flex-wrap items-center mt-3 mb-3">
           <div className="flex flex-wrap items-center lg:pt-0 pt-3 justify-center">
             <ODateRangePicker handleDateChange={handleDashboardDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
             <button
               type="button"
               onClick={() => handleResetDashboard()}
-              className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+              className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
               title={t("O_RESET")}
             >
               <BiReset size={18} /> {t("O_RESET")}
@@ -269,13 +269,13 @@ function Home() {
                 whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className="bg-white rounded-lg shadow p-4 w-full">
+                <div className="bg-bg rounded-lg shadow border-border p-4 w-full">
                   <Link to="/customer-manager">
                     <div className="flex justify-between items-center mb-2">
-                      <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</h2>
-                      <span className="text-gray-400 text-2xl filter brightness-0"><img src={Customer} alt="" /></span>
+                      <h2 className="text-lg font-semibold text-gray900">{t("TOTAL_NUMBER_OF_CUSTOMERS")}</h2>
+                      <span className="text-gray400 text-2xl filter brightness-0"><img src={Customer} alt="" /></span>
                     </div>
-                    <p className="text-3xl font-bold text-gray-900">
+                    <p className="text-3xl font-bold text-gray900">
                       <OCountUp value={dashboardDetails?.totalNumberOfCustomers} />
                     </p>
                     <p className="text-sm mt-4">
@@ -299,13 +299,13 @@ function Home() {
                 whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className="bg-white rounded-lg shadow p-4 w-full">
+                <div className="bg-bg rounded-lg shadow p-4 w-full">
                   <Link to="/sub-admin-manager">
                     <div className="flex justify-between items-center mb-2">
-                      <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
-                      <span className="text-gray-400 text-2xl filter brightness-0"><img src={Subadmin} alt="" /></span>
+                      <h2 className="text-lg font-semibold text-gray800">{t("TOTAL_NO_OF_SUBADMIN")}</h2>
+                      <span className="text-gray400  text-2xl filter brightness-0"><img src={Subadmin} alt="" /></span>
                     </div>
-                    <p className="text-3xl font-bold text-gray-900">
+                    <p className="text-3xl font-bold text-gray900">
                       <OCountUp value={dashboardDetails?.totalNumberOfSubAdmins} />
                     </p>
                     <p className="text-sm mt-4">
@@ -329,13 +329,13 @@ function Home() {
                 whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className="bg-white rounded-lg shadow p-4 w-full">
+                <div className="bg-bg rounded-lg shadow p-4 w-full">
                   <Link to="/category-manager">
                     <div className="flex justify-between items-center mb-2">
-                      <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_CATEGORY")}</h2>
-                      <span className="text-gray-400 text-2xl filter brightness-0"><img src={Category} alt="" /></span>
+                      <h2 className="text-lg font-semibold text-gray800">{t("TOTAL_NUMBER_OF_CATEGORY")}</h2>
+                      <span className="text-gray400  text-2xl filter brightness-0"><img src={Category} alt="" /></span>
                     </div>
-                    <p className="text-3xl font-bold text-gray-900">
+                    <p className="text-3xl font-bold text-gray900">
                       <OCountUp value={dashboardDetails?.totalNumberOfCategory} />
                     </p>
                     <p className="text-sm mt-4">
@@ -359,13 +359,13 @@ function Home() {
                 whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className="bg-white rounded-lg shadow p-4 w-full">
+                <div className="bg-bg rounded-lg shadow p-4 w-full">
                   <Link to="/sub-category-manager">
                     <div className="flex justify-between items-center mb-2">
-                      <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_NUMBER_OF_SUB_CATEGORY")}</h2>
-                      <span className="text-gray-400 text-2xl filter brightness-0"><img src={SubCategory} alt="" /></span>
+                      <h2 className="text-lg font-semibold text-gray800">{t("TOTAL_NUMBER_OF_SUB_CATEGORY")}</h2>
+                      <span className="text-gray400  text-2xl filter brightness-0"><img src={SubCategory} alt="" /></span>
                     </div>
-                    <p className="text-3xl font-bold text-gray-900">
+                    <p className="text-3xl font-bold text-gray900">
                       <OCountUp value={dashboardDetails?.totalNumberOfSubCategory} />
                     </p>
                     <p className="text-sm mt-4">
@@ -389,13 +389,13 @@ function Home() {
                 whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className="bg-white rounded-lg shadow p-4">
+                <div className="bg-bg rounded-lg shadow p-4">
                   <Link to="/earning-manager">
                     <div className="flex justify-between items-center mb-2">
-                      <h2 className="text-lg font-semibold text-gray-800">{t("TOTAL_EARNINGS_IN_GBP")}</h2>
-                      <span className="text-gray-400 filter brightness-0"><img src={Earning} alt="" /></span>
+                      <h2 className="text-lg font-semibold text-gray800">{t("TOTAL_EARNINGS_IN_GBP")}</h2>
+                      <span className="text-gray400  filter brightness-0"><img src={Earning} alt="" /></span>
                     </div>
-                    <p className="text-3xl font-bold text-gray-900"> {helpers.formattedAmount(dashboardDetails?.totalEarningsInGBP || 0)}</p>
+                    <p className="text-3xl font-bold text-gray900"> {helpers.formattedAmount(dashboardDetails?.totalEarningsInGBP || 0)}</p>
                   </Link>
                 </div>
               </motion.div>
@@ -407,8 +407,8 @@ function Home() {
 
       </div>
       <AnimatedComponent>
-        <div className="dark:bg-gray-800 py-7 px-4 md:px-8 bg-[#F9F9F9] border-solid border-2 border-gray m-10 rounded-md">
-          <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border dark:bg-slate-900">
+        <div className="  py-7   md:px-8 bg-bg  border-solid border-2 border-border  p-10 rounded-md">
+          <div className="sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5 py-4 md:py-8 border bg-bg ">
 
             <div className="sm:w-1/6 w-full mb-4 mr-3 sm:mb-0">
               <label className="mx-2 text-[#7e8083] whitespace-nowrap">{t("YEAR")}</label>
@@ -424,19 +424,19 @@ function Home() {
               type="button"
               onClick={handleGraphApiCall}
               disabled={isSearchButtonDisabled}
-              className="bg-gradientTo text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+              className="bg-gradientTo text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
             >
               <BiSearch size={18} /> {t("O_SEARCH")}
             </button>
-            <button type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mt-5 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2">
+            <button type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mt-5 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
               <BiReset size={18} /> {t("O_RESET")}
             </button>
           </div>
 
-          <div className="dark:bg-gray-900 dark:border sale_report grid grid-cols-1 gap-5 mb-7 bg-white p-4">
+          <div className="bg-bg   sale_report grid grid-cols-1 gap-5 mb-7 p-4">
             <div className="">
               <div className="col-span-1">
-                <h4 className="font-medium text-lg dark:text-white">{t("EXPENDITURE_BY_TOURIST")}</h4>
+                <h4 className="font-medium text-lg text-text ">{t("EXPENDITURE_BY_TOURIST")}</h4>
                 <Chart options={userRegistrationGraph.options} series={userRegistrationGraph.series} type="line" height="600" />
               </div>
             </div>

@@ -108,7 +108,7 @@ const Profile = () => {
       }
     }
   };
- console.log("change")
+  console.log("change")
   const handleFileChange = (e) => {
     clearErrors();
     const inputFile = e.target.files[0];
@@ -181,15 +181,15 @@ const Profile = () => {
   return (
     <div className="sm:px-8 px-4 py-4 ">
       <div className="border  xl:w-full">
-        <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800" style={{ height: "40px" }}>
-          <div className="font-semibold dark:text-white"></div>
+        <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md  " style={{ height: "40px" }}>
+          <div className="font-semibold text-text "></div>
         </header>
         <form onSubmit={handleSubmit(handleSubmitForm)} method="post">
           <div className="grid lg:grid-cols-3 sm:grid-cols-2">
             <div>
               <div className="py-2 px-4 md:px-8">
                 <div className="relative w-24 h-24 ">
-                  <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white w-28">
+                  <label className="block mb-2 text-sm font-medium text-gray900 text-text  w-28">
                     {t("PROFILE_PICTURE")}
                   </label>
                   <input
@@ -272,7 +272,7 @@ const Profile = () => {
           </div>
           <div className="flex justify-center mt-4 mb-3">
             {updateProfileLoading ? (
-              <button className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+              <button className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                 <div className="spinner-container">
                   <div className="loading-spinner" />
                 </div>
@@ -280,7 +280,7 @@ const Profile = () => {
             ) : (
               <>
                 <button
-                  className="text-black bg-[#E1E1E1] font-bold px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-bold px-6 flex gap-2 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 ease-linear transition-all duration-150"
                   type="button"
                   title={t("O_BACK")}
                   onClick={() => navigate("/dashboard")}
@@ -316,7 +316,7 @@ const Profile = () => {
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
+              <div className="pb-0 bg-bg shadow-lg mt-[30px]">
                 <AvatarEditor
                   ref={setEditorRef}
                   image={picture.img}
@@ -340,14 +340,14 @@ const Profile = () => {
                 />
                 <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b ">
                   <button
-                    className="text-black bg-[#E1E1E1] font-normal   px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                    className="text-text  bg-[#E1E1E1] font-normal   px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                     type="button"
                     onClick={handleCancel}
                   >
                     {t("CANCEL")}
                   </button>
                   <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className=" bg-gradientTo cursor-pointer  text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     type="submit"
                     onClick={handleSave}
                   >

@@ -46,7 +46,7 @@ const OReactSelect = props => {
         onInputChange={onInputChange}
         options={options}
         placeholder={placeholder}
-        className='border-1 rounded-lg border-[#DFDFDF]'
+        className='border-1 rounded-lg border-border'
         value={value}
         onChange={item => {
           onChange(item)

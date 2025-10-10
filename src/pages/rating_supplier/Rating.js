@@ -1,22 +1,22 @@
-import React, {useEffect, useState } from 'react'
-import { apiGet } from '../../utils/apiFetch' 
+import React, { useEffect, useState } from 'react'
+import { apiGet } from '../../utils/apiFetch'
 import Pagination from '../Pagination'
 import dayjs from 'dayjs'
 import ODateRangePicker from 'components/shared/datePicker/ODateRangePicker'
-import { useTranslation } from 'react-i18next'  
-import apiPath from 'utils/apiPath' 
+import { useTranslation } from 'react-i18next'
+import apiPath from 'utils/apiPath'
 import { BiReset } from 'react-icons/bi'
-import RatingTable from './RatingTable' 
+import RatingTable from './RatingTable'
 
-function Rating ({state, rating}) {
-  const { t } = useTranslation()    
+function Rating({ state, rating }) {
+  const { t } = useTranslation()
   const [ratings, setRating] = useState([])
   const [page, setPage] = useState(1)
-  const [pageSize] = useState(10) 
+  const [pageSize] = useState(10)
   const [isDelete, setIsDelete] = useState(false)
-  const [searchTerm, setSearchTerm] = useState('') 
+  const [searchTerm, setSearchTerm] = useState('')
   const [isInitialized, setIsInitialized] = useState(false)
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('') 
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('')
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -33,7 +33,7 @@ function Rating ({state, rating}) {
   const [sort, setSort] = useState({
     sortKey: 'createdAt',
     sortType: 'desc'
-  }) 
+  })
 
   const getRating = async data => {
     try {
@@ -62,10 +62,10 @@ function Rating ({state, rating}) {
       }
 
       const path = state && apiPath[rating] + '/' + state
-      
+
       const result = await apiGet(path, payload)
       const response = result?.data?.results
-      const resultStatus = result?.data?.success 
+      const resultStatus = result?.data?.success
       setRating(response?.docs)
       setPaginationObj({
         ...paginationObj,
@@ -82,7 +82,7 @@ function Rating ({state, rating}) {
   const handlePageClick = event => {
     const newPage = event.selected + 1
     setPage(newPage)
-  } 
+  }
 
   useEffect(() => {
     getRating()
@@ -110,7 +110,7 @@ function Rating ({state, rating}) {
       endDate: end,
       isFilter: true
     })
-  } 
+  }
   useEffect(() => {
     if (!isInitialized) {
       setIsInitialized(true)
@@ -132,26 +132,26 @@ function Rating ({state, rating}) {
     return () => {
       clearTimeout(timeoutId)
     }
-  }, [searchTerm]) 
+  }, [searchTerm])
 
   return (
     <div>
-      <div className='bg-[#F9F9F9] dark:bg-LightBlue'>
+      <div className='bg-bg  dark:bg-LightBlue'>
         <div className='px-3 py-4'>
-          <div className='bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800'> 
+          <div className='bg-bg border border-border rounded-lg  '>
             <form className='border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between'>
               <div className='col-span-2 flex flex-wrap  items-center'>
-                <div className='flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0'> 
+                <div className='flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0'>
                   <ODateRangePicker
                     handleDateChange={handleDateChange}
                     isReset={filterData?.isReset}
                     setIsReset={setFilterData}
-                  /> 
+                  />
                   <button
                     title={t('O_RESET')}
                     type='button'
                     onClick={handleReset}
-                    className='bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2'
+                    className='bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2'
                   >
                     <BiReset size={18} /> {t('O_RESET')}
                   </button>
@@ -161,17 +161,17 @@ function Rating ({state, rating}) {
               <div className='lg:pt-0 pt-2'>
                 <label
                   htmlFor='default-search'
-                  className='mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white'
+                  className='mb-2 text-sm font-medium text-gray900 sr-only text-text '
                 >
                   {t('O_SEARCH')}
-                </label> 
+                </label>
               </div>
             </form>
             <RatingTable
-              rating={ratings}  
+              rating={ratings}
               page={page}
               setSort={setSort}
-              sort={sort} 
+              sort={sort}
             />
             {paginationObj?.totalItems ? (
               <Pagination
@@ -183,7 +183,7 @@ function Rating ({state, rating}) {
             ) : null}
           </div>
         </div>
-      </div> 
+      </div>
     </div>
   )
 }

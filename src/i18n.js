@@ -8,14 +8,14 @@ i18n.use(initReactI18next).init({
     en: {
       translations: require('./i18n/locales/en/translations.json')
     },
-    al: {
-      translations: require('./i18n/locales/al/translations.json')
+    hi: {
+      translations: require('./i18n/locales/hi/translations.json')
     }
   },
   ns: ['translations'],
   defaultNS: 'translations'
 })
 
-i18n.languages = ['en', 'al']
+i18n.languages = ['en', 'hi']
 
 export default i18n

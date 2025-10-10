@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useLocation } from "react-router-dom";
-import { apiPost} from "../../utils/apiFetch";
+import { apiPost } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import AuthContext from "context/AuthContext";
 import OInputField from "components/reusable/OInputField";
@@ -94,7 +94,7 @@ const SubscriptionAddEdit = () => {
     <>
       <div className="relative p-6 flex-auto">
         <div className="flex active mb-5 ml-4">
-          <button className="text-black" onClick={() => navigate(-1)}>
+          <button className="text-text " onClick={() => navigate(-1)}>
             <FaCircleArrowLeft size={27} />
           </button>
         </div>
@@ -151,7 +151,7 @@ const SubscriptionAddEdit = () => {
                 disable={isView}
                 onKeyPress={(e) => {
                   // Prevent non-numeric inputs and additional symbols
-                  if (!/\d/.test(e.key)) { 
+                  if (!/\d/.test(e.key)) {
                     e.preventDefault();
                   }
                 }}
@@ -168,7 +168,7 @@ const SubscriptionAddEdit = () => {
                 <span className="block text-gray-700 font-medium mb-1">{t("DURATION")}</span>
                 <select
                   {...register("duration", { required: t("DURATION_REQUIRED") })}
-                  className={`w-full p-2 border rounded ${isView ? "bg-customGray" : ""}`} 
+                  className={`w-full p-2 border rounded ${isView ? "bg-customGray" : ""}`}
                   disabled={isView}
                 >
                   <option value="monthly">{t("MONTHLY")}</option>
@@ -185,7 +185,7 @@ const SubscriptionAddEdit = () => {
                   {...register("months", {
                     required: t("MONTHS_REQUIRED"),
                   })}
-                  className={`w-full p-2 border rounded ${selectedDuration === "yearly" || isView ? "bg-customGray" : ""}`} 
+                  className={`w-full p-2 border rounded ${selectedDuration === "yearly" || isView ? "bg-customGray" : ""}`}
                   disabled={selectedDuration === "yearly" || isView} // Disable if yearly is selected
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => (
@@ -219,7 +219,7 @@ const SubscriptionAddEdit = () => {
 
           <div className="flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
             <button
-              className="text-black bg-[#E1E1E1] font-normal px-6 gap-2 flex py-2.5 text-sm outline-none focus:outline-none rounded mr-6 ease-linear transition-all duration-150"
+              className="text-text  bg-[#E1E1E1] font-normal px-6 gap-2 flex py-2.5 text-sm outline-none focus:outline-none rounded mr-6 ease-linear transition-all duration-150"
               type="button"
               onClick={() => navigate(-1)}
             >
@@ -227,7 +227,7 @@ const SubscriptionAddEdit = () => {
             </button>
             {!isView && (
               <button
-                className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 ease-linear transition-all duration-150"
+                className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 ease-linear transition-all duration-150"
                 type="submit"
                 disabled={loader}
               >

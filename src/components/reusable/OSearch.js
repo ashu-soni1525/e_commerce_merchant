@@ -1,7 +1,7 @@
 import React from 'react'
 import helpers from 'utils/helpers'
 
-function OSearch({ searchTerm, setSearchTerm, placeholder,inputClass }) {
+function OSearch({ searchTerm, setSearchTerm, placeholder, inputClass }) {
   return (
     <>
       <div className='absolute inset-y-0 right-0 flex items-center pl-3 mr-3 pointer-events-none'>
@@ -28,7 +28,7 @@ function OSearch({ searchTerm, setSearchTerm, placeholder,inputClass }) {
       <input
         type="search"
         id="default-search"
-        className={inputClass || `block w-full p-2 outline-none text-sm text-gray-900 2xl:min-w-[250px]  rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 `}
+        className={inputClass || `block bg-bg text-text  w-full border-2 p-2 outline-none text-sm border-border  2xl:min-w-[250px]  rounded-lg  focus:ring-customGray focus:border-border         `}
         placeholder={placeholder}
         value={searchTerm}
         title=""

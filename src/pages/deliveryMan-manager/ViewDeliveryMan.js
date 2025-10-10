@@ -41,7 +41,7 @@ function ViewDeliveryMan() {
     <>
 
       <>
-        <div className="bg-[#F9F9F9] dark:bg-slate-900 min-h-screen px-4 py-6">
+        <div className="bg-bg  bg-bg  min-h-screen px-4 py-6">
           <div className="flex mb-6">
             <Link aria-current="page" className="" to={-1}>
               <FaCircleArrowLeft color='white' size={27} />
@@ -49,12 +49,12 @@ function ViewDeliveryMan() {
           </div>
           <div className="border  xl:w-full">
 
-            <div className=" dark:bg-gray-800 rounded-lg shadow ">
-              <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800  p-6">
-                <div className="font-semibold dark:text-white"> {t("DELIVERYMAN_DETAILS")}</div>
+            <div className="   rounded-lg shadow ">
+              <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md    p-6">
+                <div className="font-semibold text-text "> {t("DELIVERYMAN_DETAILS")}</div>
               </header>
 
-              <div className="bg-white py-6 px-4  rounded-b-md dark:bg-gray-800 dark:text-white">
+              <div className="bg-bg py-6 px-4  rounded-b-md   text-text ">
 
 
                 {/* <div className="flex justify-center mb-3 p-6">
@@ -145,7 +145,7 @@ function ViewDeliveryMan() {
                       value={selectedRestaurent?.fssaiLicenseNumber}
                       readOnly
                     /> */}
-                    
+
 
                     <ReusableInputField
                       label={t("CREATED_DATE")}

@@ -16,8 +16,8 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
-        <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400 dark:border-[#ffffff38]">
+        <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+          <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400  dark:border-[#ffffff38]">
             <tr>
               <th scope="col" className="py-3 px-6">
                 {t("S.NO")}
@@ -39,8 +39,8 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
           </thead>
           <tbody>
             {emailTemplate?.map((item, i) => (
-              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray-900  dark:text-white">
+              <tr key={uuidv4()} className="bg-bg border-b   dark:border-border -700">
+                <th scope="row" className="py-2 px-4 border-r dark:border-[#ffffff38] font-medium text-gray900  text-text ">
                   {i + 1 + 10 * (page - 1)}
                 </th>
                 <td className="py-2 px-4 border-r dark:border-[#ffffff38]">{item?.title}</td>
@@ -58,7 +58,7 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
                       onChange={(e) => helpers.alertFunction(`Are you sure you want to ${helpers.ternaryCondition(e.target.checked, "active", "inactive")} "${item.title}" template ?`, item, handelStatusChange)}
                     />
                     <div
-                      className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo bg-gray-300 dark:bg-gray-600"
+                      className={`w-10 h-5 bg-gray-200 rounded-full peer peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800   peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo bg-gray-300 dark:bg-gray-600"
                         }`}
                     />
                   </label>
@@ -81,7 +81,7 @@ const Table = ({ emailTemplate, page = 1, manager, sort, setSort, handelStatusCh
               </tr>
             ))}
             {isEmpty(emailTemplate) ? (
-              <tr className="bg-white border-b w-full text-center dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-bg border-b w-full text-center   dark:border-border -700">
                 <td className="py-4 px-6" colSpan={12}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

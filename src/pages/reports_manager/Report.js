@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { apiGet  } from '../../utils/apiFetch'
+import { apiGet } from '../../utils/apiFetch'
 import apiPath from '../../utils/apiPath'
 import ReportsTable from './ReportsTable'
 import Pagination from '../Pagination'
@@ -11,9 +11,9 @@ import PageSizeList from 'components/PageSizeList'
 import helpers from 'utils/helpers'
 import OSearch from 'components/reusable/OSearch'
 
-function Report () {
+function Report() {
   const { t } = useTranslation()
-  const { logoutUser,  updatePageName } = useContext(AuthContext)
+  const { logoutUser, updatePageName } = useContext(AuthContext)
   const [paginationObj, setPaginationObj] = useState({
     page: 1,
     pageCount: 1,
@@ -70,8 +70,8 @@ function Report () {
         setAllUser(response?.docs)
         const resultStatus = result?.data?.success
         setPaginationObj({
-          ...paginationObj,page: helpers.ternaryCondition(resultStatus , response.page , null), perPageItem: helpers.ternaryCondition(resultStatus , response?.docs.length , null),
-          totalItems: helpers.ternaryCondition(resultStatus , response.totalDocs , null),pageCount: helpers.ternaryCondition(resultStatus , response.totalPages , null)
+          ...paginationObj, page: helpers.ternaryCondition(resultStatus, response.page, null), perPageItem: helpers.ternaryCondition(resultStatus, response?.docs.length, null),
+          totalItems: helpers.ternaryCondition(resultStatus, response.totalDocs, null), pageCount: helpers.ternaryCondition(resultStatus, response.totalPages, null)
         })
       }
     } catch (error) {
@@ -144,24 +144,24 @@ function Report () {
   }, [searchTerm])
   return (
     <div>
-      <div className='bg-[#F9F9F9] dark:bg-slate-900'>
+      <div className='bg-bg  bg-bg '>
         <div className='px-3 py-4'>
           <div className='flex justify-center items-center grid grid-cols-2 w-[500px]'>
-            <button   type='button' title= {t('FOREIGN_TOURIST')}  className={`pr-6 bg-white border border-1 border-[#000] text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center  text-black  sm:w-auto w-1/2 ${userType==='tourist' && 'bg-[#000!important] text-white'}`} onClick={() => {setUserType('tourist');handleReset()}}
+            <button type='button' title={t('FOREIGN_TOURIST')} className={`pr-6 bg-bg border border-1 border-[#000] text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center  text-text   sm:w-auto w-1/2 ${userType === 'tourist' && 'bg-[#000!important] text-text '}`} onClick={() => { setUserType('tourist'); handleReset() }}
             >
-            {t('FOREIGN_TOURIST')}
+              {t('FOREIGN_TOURIST')}
             </button>
-            <button type='button'  title= {t('THAI_LOCAL')} className={` pr-6 bg-white border border-1 border-[#000] text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center  text-black  sm:w-auto w-1/2 ${userType==='local'&& 'bg-[#000!important] text-white'}`} onClick={() => {setUserType('local');handleReset()}}
+            <button type='button' title={t('THAI_LOCAL')} className={` pr-6 bg-bg border border-1 border-[#000] text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center  text-text   sm:w-auto w-1/2 ${userType === 'local' && 'bg-[#000!important] text-text '}`} onClick={() => { setUserType('local'); handleReset() }}
             >
-            {t('THAI_LOCAL')}
+              {t('THAI_LOCAL')}
             </button>
           </div>
-          <div className='bg-white border border-[#E9EDF9] rounded-lg dark:bg-slate-800 dark:border-[#ffffff38]'>
+          <div className='bg-bg border border-border rounded-lg   dark:border-[#ffffff38]'>
             <form className='border-b border-b-[#E3E3E3]  px-4 py-3 pt-5 flex flex-wrap justify-between'>
               <div className='flex flex-wrap items-center'>
                 <div className='flex items-center lg:pt-0 pt-3 justify-center'>
-                  <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData}/>
-                  <button type='button' onClick={() => handleReset()}  className='bg-gradientTo text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2' title= {t('O_RESET')}
+                  <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
+                  <button type='button' onClick={() => handleReset()} className='bg-gradientTo text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2' title={t('O_RESET')}
                   >
                     {t('O_RESET')}
                   </button>
@@ -169,20 +169,20 @@ function Report () {
               </div>
               <div className='flex items-center md:justify-end px-4'>
                 <label
-                  htmlFor='default-search' className='mb-2 font-medium text-sm  text-gray-900 sr-only'
+                  htmlFor='default-search' className='mb-2 font-medium text-sm  text-gray900 sr-only'
                 >  {t('O_SEARCH')}
                 </label>
                 <div className='flex'>
                   <div className='relative'>
-                  <OSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} placeholder={t('SEARCH_BY_KEYWORD')}/>
+                    <OSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} placeholder={t('SEARCH_BY_KEYWORD')} />
                   </div>
                 </div>
               </div>
             </form>
-            <ReportsTable users={users} page={page} pageSize={pageSize} userType={userType}/>
+            <ReportsTable users={users} page={page} pageSize={pageSize} userType={userType} />
             <div className='flex justify-between'>
-            <PageSizeList  dynamicPage={dynamicPage} pageSize={pageSize}/>
-              {paginationObj?.totalItems ? ( <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page}/>) : null}
+              <PageSizeList dynamicPage={dynamicPage} pageSize={pageSize} />
+              {paginationObj?.totalItems ? (<Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} />) : null}
             </div>
           </div>
         </div>

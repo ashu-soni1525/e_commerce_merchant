@@ -266,28 +266,28 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       <div className="overflow-y-auto justify-center  fixed inset-0 z-50 flex overflow-x-hidden items-center outline-none focus:outline-none">
         <div className="relative max-w-sm my-6 mx-auto  w-[90%]">
           <div className="sm:py-4 sm:px-2 py-8 px-8 ">
-            <div className="border-0  relative flex flex-col  shadow-lg outline-none rounded-lg w-full bg-white  focus:outline-none">
+            <div className="border-0  relative flex flex-col  shadow-lg outline-none rounded-lg w-full bg-bg  focus:outline-none">
               <div className="flex dark:bg-LightBlue border-solid items-center  p-5 border-b justify-between border-slate-200 rounded-t">
-                {type !== "view" && <h3 className="text-xl font-semibold">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
-                {type === "view" && <h3 className="text-xl font-semibold">{t("VIEW_SUB_CATEGORY")}</h3>}
+                {type !== "view" && <h3 className="text-xl font-semibold text-text ">{isEmpty(selectedItem) ? t("ADD_SUB_CATEGORY") : t("EDIT_SUB_CATEGORY")}</h3>}
+                {type === "view" && <h3 className="text-xl font-semibold text-text ">{t("VIEW_SUB_CATEGORY")}</h3>}
                 <button
-                  className=" ml-auto justify-center text-black border-2 items-center h-8 w-8  float-right flex rounded-full text-3xl leading-none outline-none font-extralight focus:outline-none"
+                  className=" ml-auto justify-center text-text  border-2 items-center h-8 w-8  float-right flex rounded-full text-3xl leading-none outline-none font-extralight focus:outline-none"
                   onClick={() => {
                     handleCategory(false);
                     setSelectedItem({});
                   }}
                 >
-                  <span className=" text-[#B8BBBF]  text-4xl " title="Close">
+                  <span className=" text-text   text-4xl " title="Close">
                     ×
                   </span>
                 </button>
               </div>
-              <div className="p-6 relative dark:bg-gray-800 flex-auto">
+              <div className="p-6 relative   flex-auto">
                 <div className="">
 
                   <div className="px-2 mb-2">
                     {/* Label */}
-                    <label className="text-gray-900 block font-medium text-sm mb-2">
+                    <label className="text-gray900 block font-medium text-sm mb-2">
                       {t("SELECT_FOOD_TYPE")}
                       <span className="text-red-500">*</span>
                     </label>
@@ -305,7 +305,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                           className="relative w-full group"
                           isDisabled={type === "view"}
                           placeholder={
-                            <span className="text-gray-400">
+                            <span className="text-gray400 ">
                               {t("SELECT_FOOD_TYPE")} <span className="text-red-500">*</span>
                             </span>
                           }
@@ -334,7 +334,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   </div>
 
                   <div className="px-2 mb-2">
-                    <label className="text-gray-900 block font-medium text-sm mb-2 ">
+                    <label className="text-gray900 block font-medium text-sm mb-2 ">
                       {t("SELECT_CATEGORY")}
                       <span className="text-red-500">*</span>
                     </label>
@@ -401,7 +401,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   <div className="flex mb-0 justify-center">
                     <div className="md:px-8 py-4 px-4">
                       <div className="relative">
-                        <label className="text-sm text-gray-900 block mb-2 font-medium w-auto">
+                        <label className="text-sm text-gray900 block mb-2 font-medium w-auto">
                           {t("SUB_CATEGORY_IMAGE")}
                         </label>
 
@@ -437,7 +437,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                           {/* Conditional render for delete icon */}
                           {picture.croppedImg && (
                             <AiOutlineDelete
-                              className="bg-red-500 absolute rounded-full top-0 right-0 w-5 h-5 text-white cursor-pointer"
+                              className="bg-red-500 absolute rounded-full top-0 right-0 w-5 h-5 text-text  cursor-pointer"
                               onClick={handleDeleteFile}
                               style={{
                                 right: "4px",
@@ -454,7 +454,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
               <div className="justify-center dark:bg-LightBlue border-t p-6 border-solid flex items-center border-slate-200 rounded-b">
                 <button
                   title={t("O_BACK")}
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => {
                     handleCategory(false);
@@ -464,14 +464,14 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                   {t("O_BACK")}
                 </button>
                 {addLoading ? (
-                  <div className="spinner-container  active:bg-emerald-600 bg-LightBlue text-white font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                  <div className="spinner-container  active:bg-emerald-600 bg-LightBlue text-text  font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                     <div className="loading-spinner"></div>
                   </div>
                 ) : (
                   type !== "view" && (
                     <button
                       title={t("O_SUBMIT")}
-                      className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                      className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                       type="submit"
                       onClick={handleSubmit(onSubmit)}
                     >
@@ -495,7 +495,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {picture.cropperOpen && (
-              <div className="pb-0 bg-white shadow-lg mt-[30px]">
+              <div className="pb-0 bg-bg shadow-lg mt-[30px]">
                 <AvatarEditor
                   ref={setEditorRef}
                   height={200}
@@ -520,13 +520,13 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                 <div className="flex items-center justify-center  border-solid border-slate-200 rounded-b p-6 border-t ">
                   <button
                     type="button"
-                    className="text-black px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
+                    className="text-text  px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6 bg-[#E1E1E1] font-normal  ease-linear transition-all duration-150"
                     onClick={handleCancel}
                   >
                     {t("CANCEL")}
                   </button>
                   <button
-                    className=" bg-gradientTo cursor-pointer  text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className=" bg-gradientTo cursor-pointer  text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     onClick={handleSave}
                     type="submit"
                   >

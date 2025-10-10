@@ -196,13 +196,13 @@ const Settings = () => {
 
   return (
     <section className="">
-      <div className="sm:px-8 px-4 py-4 ">
+      <div className="sm:px-8 px-4 py-4 bg-bg text-text">
         <div className="border  xl:w-full">
-          <header className="border-b  py-2 px-4 bg-gray-100 rounded-t-md dark:bg-gray-800 ">
-            <div className="font-semibold dark:text-white">{t("SETTINGS")}</div>
+          <header className="border-b  py-2 px-4 bg-bg rounded-t-md   ">
+            <div className="font-semibold text-text ">{t("SETTINGS")}</div>
           </header>
-          <div className="bg-white py-6 px-4  rounded-b-md dark:bg-gray-800 dark:text-white">
-            <div className="bg-white rounded-b-md dark:bg-gray-800 dark:text-white mt-4">
+          <div className="bg-bg py-6 px-4  rounded-b-md   text-text ">
+            <div className="bg-bg rounded-b-md   text-text  mt-4">
               <div className="flex justify-center mb-3">
                 <div className="relative w-24 h-24 mb-4 sm:mb-0">
                   <OImage src={pic} fallbackUrl="/images/user.png" className="w-full h-full border rounded-full" alt="" />
@@ -213,7 +213,7 @@ const Settings = () => {
             </div>
 
             <div className="relative z-0  mb-6 group mt-4">
-              <span className="block text-center p-2 text-sm font-bold bg-gray-100">{t("SUPPLIER_LINK_COMMISSION")}</span>
+              <span className="block text-center p-2 text-sm font-bold bg-bg">{t("SUPPLIER_LINK_COMMISSION")}</span>
               <div className="flex flex-wrap  mt-2 justify-center border border-1 border-[#E1DEDE] rounded-md p-4">
                 <div className="w-full md:w-1/2 px-2 mb-4 md:mb-0">
                   <ReusableInputField
@@ -381,7 +381,7 @@ const Settings = () => {
 export default Settings;
 
 const ReusableInputField = ({ label, id, register, errors, validationRules, manager, type, maxLength, labelType, inputIcon }) => (
-  <div className="relative z-0 mb-6 w-full group">
+  <div className="relative z-0 mb-6 w-full text-text group">
     <OInputField
       type={type || "number"}
       wrapperClassName="relative z-0  w-full group"

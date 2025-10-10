@@ -14,8 +14,8 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
   return (
     <div className="p-3">
       <div className="overflow-x-auto relative rounded-lg border">
-        <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400 ">
-          <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+        <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400  ">
+          <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400 ">
             <tr>
               <th scope="col" className="py-3 px-6">
                 {t("S.NO")}
@@ -30,8 +30,8 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
           </thead>
           <tbody>
             {notifications?.map((item, i) => (
-              <tr key={uuidv4()} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                <th scope="row" className="py-4 px-6 border-r font-medium text-gray-900  dark:text-white">
+              <tr key={uuidv4()} className="bg-bg border-b   dark:border-border -700">
+                <th scope="row" className="py-4 px-6 border-r font-medium text-gray900  text-text ">
                   {i + 1 + pageSize * (paginationObj?.page - 1)}
                 </th>
                 <td className="py-2 px-6 border-r text-center">{startCase(item?.title) || "N/A"}</td>
@@ -39,7 +39,7 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
                 <td className="py-2 px-6 border-r text-center">{startCase(item?.description) || "N/A"}</td>
                 <td className="py-2 px-6 border-r w-60 text-center">
                   {helpers.ternaryCondition(item?.sendTo == "all", "All Users", startCase(item?.sendTo)) || "N/A"}{" "}
-                  {item?.sendTo !== "all" && !isEmpty(item?.userData) && <span className="font-bold text-slate-600">{"("+startCase(item?.userData?.firstName || "N/A") + " " + startCase(item?.userData?.lastName)+")"+ ` (${item?.userData?.userType})` || ""}</span>}
+                  {item?.sendTo !== "all" && !isEmpty(item?.userData) && <span className="font-bold text-slate-600">{"(" + startCase(item?.userData?.firstName || "N/A") + " " + startCase(item?.userData?.lastName) + ")" + ` (${item?.userData?.userType})` || ""}</span>}
                 </td>
                 <td className="py-2 px-4 border-l">
                   <div className="">
@@ -61,7 +61,7 @@ const NotificationTable = ({ notifications, paginationObj, sort, setSort, pageSi
               </tr>
             ))}
             {isEmpty(notifications) && (
-              <tr className="bg-white text-center border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr className="bg-bg text-center border-b   dark:border-border -700">
                 <td className="py-4 px-6 border-r" colSpan={6}>
                   {t("O_NO_RECORD_FOUND")}
                 </td>

@@ -170,9 +170,9 @@ function Genre() {
 
   return (
     <div>
-      <div className="bg-[#F9F9F9] dark:bg-LightBlue">
+      <div className="bg-bg  dark:bg-LightBlue">
         <div className="px-3 py-4">
-          <div className="bg-white rounded-lg border border-[#E9EDF9]  dark:bg-slate-800">
+          <div className="bg-bg rounded-lg border border-border   ">
             {/* filter section */}
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
               <div className="col-span-2 flex flex-wrap  items-center">
@@ -203,7 +203,7 @@ function Genre() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 items-center mb-3 py-2 rounded-lg border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 items-center mb-3 py-2 rounded-lg border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -216,7 +216,7 @@ function Genre() {
                     <button
                       title={t("ADD_GENRE")}
                       type="button"
-                      className="bg-gradientTo py-2 rounded-lg flex gap-2 ml-3 text-sm px-6 mb-3 items-center border border-transparent text-white hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo py-2 rounded-lg flex gap-2 ml-3 text-sm px-6 mb-3 items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
                       onClick={() => {
                         setType("add");
                         setADDShowModal(true);

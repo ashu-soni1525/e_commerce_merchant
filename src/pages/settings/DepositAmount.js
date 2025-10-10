@@ -37,13 +37,13 @@ const DepositAmount = ({ setIsAmountModal, getSettings }) => {
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
         <form onSubmit={handleSubmit(handleSubmitForm)} method="post">
           <div className="relative w-auto my-6 mx-auto max-w-3xl">
-            <div className="overflow-hidden border border-white dark:border-[#ffffff38] rounded-lg shadow-lg relative flex flex-col min-w-[502px] bg-white outline-none focus:outline-none">
-              <div className=" flex items-center justify-between p-5 border-b dark:border-[#ffffff38] border-solid border-slate-200 rounded-t dark:bg-slate-900">
-                <h3 className="text-xl font-semibold dark:text-white flex items-center">
+            <div className="overflow-hidden border border-white dark:border-[#ffffff38] rounded-lg shadow-lg relative flex flex-col min-w-[502px] bg-bg outline-none focus:outline-none">
+              <div className=" flex items-center justify-between p-5 border-b dark:border-[#ffffff38] border-solid border-slate-200 rounded-t bg-bg ">
+                <h3 className="text-xl font-semibold text-text  text-text  flex items-center">
                   {t("DEPOSIT_AMOUNT_IN_ADMIN_WALLET")}
                 </h3>
                 <button
-                  className=" ml-auto flex items-center justify-center  text-black border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
+                  className=" ml-auto flex items-center justify-center  text-text  border-2 rounded-full  h-8 w-8 float-right text-3xl leading-none font-extralight outline-none focus:outline-none"
                   onClick={() => setIsAmountModal(false)}
                 >
                   <button
@@ -52,12 +52,12 @@ const DepositAmount = ({ setIsAmountModal, getSettings }) => {
                     title={t("CLOSE")}
                     data-bs-toggle="tooltip"
                   >
-                    <span className=" text-[#B8BBBF]  text-4xl ">×</span>
+                    <span className=" text-text   text-4xl ">×</span>
                   </button>
                 </button>
               </div>
 
-              <div className="relative p-6 flex-auto dark:bg-slate-800">
+              <div className="relative p-6 flex-auto  ">
                 <div className="grid grid-cols-1">
                   <div className="w-full">
                     <div
@@ -70,7 +70,7 @@ const DepositAmount = ({ setIsAmountModal, getSettings }) => {
                           type="number"
                           id="amount"
                           name="amount"
-                          className="py-4 px-3 w-full text-sm text-gray-900 bg-transparent border-2 rounded-lg border-[#DFDFDF] appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0  peer"
+                          className="py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer"
                           autoFocus
                           step="any"
                           placeholder=" "
@@ -97,7 +97,7 @@ const DepositAmount = ({ setIsAmountModal, getSettings }) => {
                         <label
                           for="amount"
                           maxLength={200}
-                          className="dark:bg-slate-800 peer-focus:font-normal absolute text-sm text-[#A5A5A5] dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-white p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
+                          className="  peer-focus:font-normal absolute text-sm text-[#A5A5A5] dark:text-gray400  duration-300 transform -translate-y-6 scale-75 top-3 left-3 bg-bg p-2 z-10 origin-[2] peer-focus:left-0 peer-focus:text-[#A5A5A5] peer-focus:text-lg peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8"
                         >
                           {t("ADD_AMOUNT")}
                           <span className="text-red-500">*</span>
@@ -109,16 +109,16 @@ const DepositAmount = ({ setIsAmountModal, getSettings }) => {
                   <div />
                 </div>
               </div>
-              <div className="dark:border-[#ffffff38] dark:bg-slate-900 flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
+              <div className="dark:border-[#ffffff38] bg-bg  flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">
                 <button
-                  className="text-black bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
+                  className="text-text  bg-[#E1E1E1] font-normal px-12 py-2.5 text-sm outline-none focus:outline-none rounded mr-6  ease-linear transition-all duration-150"
                   type="button"
                   onClick={() => setIsAmountModal(false)}
                 >
                   {t("CLOSE")}
                 </button>
                 <button
-                  className="bg-gradientTo text-white active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                  className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                   type="submit"
                 >
                   {t("O_ADD")}

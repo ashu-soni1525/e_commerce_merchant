@@ -11,27 +11,29 @@ module.exports = {
     },
     extend: {
       colors: {
-        DarkBlue: "rgba(240, 126, 0, 0.95)", // Buttons Hover
-        gradientTo: "#F07E00", //  Buttons
-        gradpurple: "#F07E00", // Sidebar Gradiant
-        gradientFrom: "#ee3532", // Sidebar Gradiant
-        sideBarNavColor: "#ffffff",
-        sideBarNavActiveColor: "#ffffff",
-        customGray: '#fafafa',
+        bg: "var(--bg)",
+        text: "var(--text)",
+        border: "var(--border-color)",
+        DarkBlue: "var(--DarkBlue)",
+        gradientTo: "var(--gradientTo)",
+        gradpurple: "var(--gradpurple)",
+        gradientFrom: "var(--gradientFrom)",
+        sideBarNavColor: "var(--sideBarNavColor)",
+        sideBarNavActiveColor: "var(--sideBarNavActiveColor)",
+        customGray: "var(--customGray)",
+        gray400: "var(--gray-400)",
+        gray800: "var(--gray-800)",
+        gray900: "var(--gray-900)",
+        shadowClr: ("Var(--shadow-color)")
       },
 
       backgroundImage: {
         calendar: "url('../public/images/calendar.png')",
         calendarDark: "url('../public/images/calander-dark-mode.png')",
       },
-      filterImage: {
-        filter: "brightness(0) invert(1)",
-      },
-      // filter: {
-      //   "brightness-0": "brightness(0) invert(1)",
-      // },
-      ButtonShadow: {
-        shadow: "0 4px 12px 0 rgba(0, 0, 0, 0.1)",
+
+      boxShadow: {
+        ButtonShadow: "0 4px 12px 0 rgba(0, 0, 0, 0.1)",
       },
     },
     listStyleType: {

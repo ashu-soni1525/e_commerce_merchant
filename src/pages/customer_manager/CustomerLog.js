@@ -9,7 +9,7 @@ import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
 import { isEmpty } from "lodash";
 import helpers from "utils/helpers";
 
-function UserLog({selectedUser}) {
+function UserLog({ selectedUser }) {
   const { t } = useTranslation();
   const [logs, setLogs] = useState([]);
   const [page, setPage] = useState(1);
@@ -40,7 +40,7 @@ function UserLog({selectedUser}) {
       const response = result?.data?.results?.docs;
       const resultStatus = result?.data?.success;
 
-      if(resultStatus){
+      if (resultStatus) {
         setLogs(response);
         setPaginationObj({
           ...paginationObj,
@@ -51,7 +51,7 @@ function UserLog({selectedUser}) {
         });
       }
 
-     
+
     } catch (error) {
       console.error("Error fetching user logs:", error.message);
     }
@@ -87,13 +87,13 @@ function UserLog({selectedUser}) {
   };
 
   useEffect(() => {
-    if(selectedUser?._id){
-        fetchUserLogs();
+    if (selectedUser?._id) {
+      fetchUserLogs();
     }
   }, [filterData, page, pageSize, selectedUser]);
   return (
-    <div className="bg-[#F9F9F9] dark:bg-slate-900 p-4">
-      <div className="bg-white border border-[#E9EDF9] rounded-lg dark:bg-gray-800">
+    <div className="bg-bg  bg-bg  p-4">
+      <div className="bg-bg border border-border rounded-lg  ">
         <form className="border-b border-b-[#E3E3E3] px-4 py-3">
           <div className="flex items-center gap-4">
             <ODateRangePicker
@@ -104,7 +104,7 @@ function UserLog({selectedUser}) {
             <button
               type="button"
               onClick={handleReset}
-              className="bg-gradientTo text-sm px-8 py-2 rounded-lg text-white hover:bg-DarkBlue"
+              className="bg-gradientTo text-sm px-8 py-2 rounded-lg text-text  hover:bg-DarkBlue"
             >
               {t("O_RESET")}
             </button>
@@ -113,8 +113,8 @@ function UserLog({selectedUser}) {
 
         <div className="p-3">
           <div className="overflow-x-auto relative rounded-lg border">
-            <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray-400">
-              <thead className="text-xs text-gray-900 border border-[#E1E6EE] bg-[#E1E6EE] dark:bg-gray-700 dark:text-gray-400">
+            <table className="w-full text-xs text-left text-[#A5A5A5] dark:text-gray400 ">
+              <thead className="text-xs text-gray900 border border-[#E1E6EE] bg-bg  dark:text-gray400 ">
                 <tr>
                   <th className="px-5 py-3">#</th>
                   <th className="px-5 py-3">{t("USER_NAME")}</th>
@@ -127,7 +127,7 @@ function UserLog({selectedUser}) {
                 {logs?.map((log, index) => (
                   <tr
                     key={log._id}
-                    className="bg-white border-b dark:bg-gray-800 dark:border-gray-700"
+                    className="bg-bg border-b   dark:border-border -700"
                   >
                     <td className="px-5 py-3">{index + 1 + pageSize * (page - 1)}</td>
                     <td className="px-5 py-3">{log.fullName || "N/A"}</td>

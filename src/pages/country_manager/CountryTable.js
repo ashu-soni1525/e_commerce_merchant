@@ -79,8 +79,8 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
     <div className="p-3">
       <div className="overflow-x-auto border relative rounded-lg">
         <DragDropContext onDragEnd={onDragEnd}>
-          <table className="dark:text-gray-400 w-full text-xs  text-[#A5A5A5] text-left ">
-            <thead className="text-xs text-gray-900 border  bg-[#E1E6EE] dark:bg-gray-700 border-[#E1E6EE] dark:text-gray-400">
+          <table className="dark:text-gray400  w-full text-xs  text-[#A5A5A5] text-left ">
+            <thead className="text-xs text-gray900 border  bg-bg  border-[#E1E6EE] dark:text-gray400 ">
               <tr>
                 <th scope="col" className="py-3 px-6 text-center">
                   {t("DRAG_ROW")}
@@ -105,11 +105,11 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                   {country?.map((item, i) => (
                     <Draggable key={item?.id} draggableId={item?.id} index={i}>
                       {(provides) => (
-                        <tr key={item?.id} className="dark:bg-gray-800 bg-white border-b dark:border-gray-700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
+                        <tr key={item?.id} className="  bg-bg border-b dark:border-border -700" ref={provides?.innerRef} {...provides?.draggableProps} {...provides?.dragHandleProps}>
                           <td className="py-4 px-6 border-r h-4 w-4">
                             <img src={movePng} alt="" style={{ height: "20px" }} />
                           </td>
-                          <th scope="row" className="py-2 font-medium px-4 border-r text-gray-900  dark:text-white">
+                          <th scope="row" className="py-2 font-medium px-4 border-r text-gray900  text-text ">
                             {i + 1 + 10 * (page - 1)}
                           </th>
                           <td className="py-2 px-3 border-r">
@@ -128,7 +128,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 />
                               </figure>
                               <figcaption className="w-[calc(100%-82px)]">
-                                <strong className="text-black">{helpers?.ternaryCondition(item?.name, item?.name, "N/A")}</strong>
+                                <strong className="text-text ">{helpers?.ternaryCondition(item?.name, item?.name, "N/A")}</strong>
                               </figcaption>
                             </div>
                           </td>
@@ -154,7 +154,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                 checked={item?.status === "active"}
                               />
                               <div
-                                className={`w-10 h-5 peer peer-focus:ring-0 bg-gray-200 dark:peer-focus:ring-blue-800 rounded-full peer-focus:ring-blue-300  dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
+                                className={`w-10 h-5 peer peer-focus:ring-0 bg-gray-200 dark:peer-focus:ring-blue-800 rounded-full peer-focus:ring-blue-300    peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all  peer-checked:bg-gradientTo ${helpers.ternaryCondition(helpers.ternaryCondition(!isEmpty(manager), !manager?.add, !user?.permission?.length == 0), "bg-gray-300 dark:bg-gray-600", "")
                                   }`}
                               />
                             </label>
@@ -184,7 +184,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                                       setADDShowModal(true);
                                       setType("view");
                                     }}
-                                    className="px-4 py-2 dark:hover:bg-transparent hover:bg-white hover:text-LightBlue"
+                                    className="px-4 py-2 dark:hover:bg-transparent hover:bg-bg hover:text-LightBlue"
                                   >
                                     <a>
 
@@ -200,7 +200,7 @@ const CountryTable = ({ country, getAllCountry, page, setImageShowModal, setADDS
                     </Draggable>
                   ))}
                   {isEmpty(country) ? (
-                    <tr className="dark:border-gray-700 bg-whitedark:bg-gray-800 text-center border-b w-full ">
+                    <tr className="dark:border-border -700 bg-white  text-center border-b w-full ">
                       <td colSpan={12} className="py-4 px-6">
                         {t("O_NO_RECORD_FOUND")}
                       </td>

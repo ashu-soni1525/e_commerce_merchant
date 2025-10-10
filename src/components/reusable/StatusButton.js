@@ -25,7 +25,7 @@ const StatusToggle = ({ manager, user, item, handleStatusChange }) => {
                         )
                     }
                 />
-                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-400 dark:bg-gray-700 relative transition-all duration-500 ease-in-out after:absolute after:top-1 after:left-1 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-transform after:duration-500 after:ease-in-out after:shadow-md dark:border-gray-600 peer-checked:bg-gradient-to-r peer-checked:from-orange-400 peer-checked:to-orange-600 peer-checked:after:translate-x-6 peer-checked:after:border-white group-hover:scale-110" />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-400   relative transition-all duration-500 ease-in-out after:absolute after:top-1 after:left-1 after:bg-bg after:border-border -300 after:border after:rounded-full after:h-4 after:w-4 after:transition-transform after:duration-500 after:ease-in-out after:shadow-md  peer-checked:bg-gradient-to-r peer-checked:from-orange-400 peer-checked:to-orange-600 peer-checked:after:translate-x-6 peer-checked:after:border-white group-hover:scale-110" />
             </label>
         </td>
     );
