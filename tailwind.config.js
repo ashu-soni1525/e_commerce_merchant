@@ -24,7 +24,8 @@ module.exports = {
         gray400: "var(--gray-400)",
         gray800: "var(--gray-800)",
         gray900: "var(--gray-900)",
-        shadowClr: ("Var(--shadow-color)")
+        shadowClr: ("Var(--shadow-color)"),
+        btnBg: ("var(--btn-bg)")
       },
 
       backgroundImage: {

@@ -35,10 +35,10 @@ const Sidebar = () => {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        classNames("flex items-center px-4 lg:px-7  py-4 hover:bg-bg hover:text-text", {
-          "bg-bg": isActive,
-          "text-text": isActive,
-          active: isActive,
+        classNames("flex items-center px-4 lg:px-7  py-4  text-white", {
+          "bg-sideBarNavActiveColor": isActive,
+          "text-white": isActive,
+          // active: isActive,
         })
       }
       onClick={() => updatePageName(t(label))}
@@ -101,12 +101,12 @@ const Sidebar = () => {
   };
 
   return (
-    <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-gradient-to-t from-gradpurple to-gradientFrom w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
-      <div className="text-sideBarNavColor">
+    <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
+      <div className="">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
           <img src={"https://waplia.com/image/logo.png"} className="inline max-w-[187px]" alt="dashboard_logo" />
         </Link>
-        <div className="profile text-center">
+        <div className="profile text-center text-white">
           <small className="block text-sm">Welcome</small>
           <strong className="block text-lg overflow-hidden text-ellipsis px-2 whitespace-nowrap ">{user?.firstName + " " + user?.lastName}</strong>
         </div>
@@ -139,9 +139,9 @@ const Sidebar = () => {
             {/* <SidebarNavItem permission="genre-manager" path="/genre-manager" label="GENRE_MANAGER" imgSrc={bannerManager} /> */}
             <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} />
             <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} />
-            <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 hover:bg-sideBarNavActiveColor hover:text-gradientTo">
+            <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4  text-white">
               <span className="mr-2">
-                <img src={Logout} className="max-w-[18px]" title={t("NAV_LOGOUT")} alt="logout" />
+                <img src={Logout} className="max-w-[18px] " title={t("NAV_LOGOUT")} alt="logout" />
               </span>
               {t("NAV_LOGOUT")}
             </Link>
