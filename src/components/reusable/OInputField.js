@@ -51,7 +51,7 @@ const OInputField = props => {
           <input
             name={name}
             type={type}
-            className={` border border-border bg-bg text-text text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 `}
+            className={` border-2   bg-bg text-text text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 `}
             placeholder={placeholder || ' '}
             maxLength={maxLength}
             id={name}

@@ -94,7 +94,7 @@ const RestaurentStatus = ({
                                 <button
                                     title={t("O_SAVE")}
                                     onClick={handleSave}
-                                    className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                                    className="bg-btnBg text-text   active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
 
                                 >
                                     {t("O_SAVE")}

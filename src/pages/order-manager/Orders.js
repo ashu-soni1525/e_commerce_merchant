@@ -16,7 +16,7 @@ import OrderTable from "./OrdersTable";
 function Orders() {
     const { t } = useTranslation();
     const { user } = useContext(AuthContext);
-    const manager = user?.permission?.find((e) => e.manager === "orders-manager") ?? {};
+    const manager = user?.permission?.find((e) => e.manager === "order-manager") ?? {};
     const [Orders, setOrders] = useState([]);
     const [page, setPage] = useState(1);
     const [pageSize] = useState(10);
@@ -160,9 +160,9 @@ function Orders() {
                                             searchTerm={searchTerm}
                                             placeholder={t("SEARCH_BY_ORDER")}
                                             setSearchTerm={setSearchTerm}
-                                            inputClass={
-                                                "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
-                                            }
+                                        // inputClass={
+                                        //     "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
+                                        // }
                                         />
                                     </div>
                                     <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
@@ -184,13 +184,13 @@ function Orders() {
                                             <option value="deleted">{t("DELETED")}</option>
                                         </select>
                                     </div> */}
-                                    <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+                                    <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                                         <BiReset size={18} /> {t("O_RESET")}
                                     </button>
                                     <button
                                         type="button"
                                         title={t("EXPORT_CSV")}
-                                        className="bg-gradientTo text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto "
+                                        className="bg-btnBg text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto  "
                                         onClick={() => allSubAdmin("export")}
                                     >
                                         <BiSolidFileExport size={18} />
@@ -199,11 +199,11 @@ function Orders() {
                                 </div>
                             </div>
 
-                            <div className="lg:pt-0 pt-2">
+                            {/* <div className="lg:pt-0 pt-2">
                                 <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only text-text ">
                                     {t("O_SEARCH")}
                                 </label>
-                            </div>
+                            </div> */}
                         </form>
                         <AnimatedComponent>
                             <OrderTable setSelectedItem={setSelectedItem} country={Orders} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} manager={manager} />

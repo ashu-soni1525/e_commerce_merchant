@@ -149,7 +149,7 @@ function NotificationManager() {
                     <option value="">{t("ALL")}</option>
                     <option value="user">{t("USER")}</option>
                   </select>
-                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}
                   </button>
@@ -165,7 +165,7 @@ function NotificationManager() {
                     <button
                       title={t("SEND_NOTIFICATION")}
                       type="button"
-                      className="bg-gradientTo flex text-sm px-6 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue whitespace-nowrap"
+                      className="bg-btnBg flex text-sm px-6 ml-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 whitespace-nowrap"
                       onClick={() => handleCategory()}
                     >
                       <IoIosAdd size={18} />

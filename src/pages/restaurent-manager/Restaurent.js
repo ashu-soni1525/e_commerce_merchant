@@ -178,9 +178,9 @@ function Restaurent() {
                                             searchTerm={searchTerm}
                                             placeholder={t("SEARCH_BY_RESTATURENT_NAME")}
                                             setSearchTerm={setSearchTerm}
-                                            inputClass={
-                                                "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
-                                            }
+                                            // inputClass={
+                                            //     "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
+                                            // }
                                         />
                                     </div>
                                     <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
@@ -202,13 +202,13 @@ function Restaurent() {
                                             <option value="deleted">{t("DELETED")}</option>
                                         </select>
                                     </div>
-                                    <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+                                    <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                                         <BiReset size={18} /> {t("O_RESET")}
                                     </button>
                                     <button
                                         type="button"
                                         title={t("EXPORT_CSV")}
-                                        className="bg-gradientTo text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto "
+                                        className="bg-btnBg text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto  "
                                         onClick={() => allSubAdmin("export")}
                                     >
                                         <BiSolidFileExport size={18} />

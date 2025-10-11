@@ -184,9 +184,10 @@ function SubAdmin() {
                       searchTerm={searchTerm}
                       setSearchTerm={setSearchTerm}
                       placeholder={t("EMAIL_USERNAME_MOBILE_NUMBER")}
-                      inputClass={
-                        "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
-                      } />
+                      // inputClass={
+                      //   "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
+                      // }
+                       />
                   </div>
 
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
@@ -210,7 +211,7 @@ function SubAdmin() {
                     </div>
                   )}
 
-                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-gradientTo flex gap-2 text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-btnBg flex gap-2  text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}
                   </button>
@@ -221,7 +222,7 @@ function SubAdmin() {
                   <button
                     title={t("ADD_SUB_ADMIN")}
                     type="button"
-                    className="bg-gradientTo flex text-sm px-4 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue whitespace-nowrap"
+                    className="bg-btnBg flex text-sm px-4 ml-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 whitespace-nowrap"
                     onClick={() => navigate("/sub-admin-manager/add")}
                   >
                     <IoIosAdd size={20} />

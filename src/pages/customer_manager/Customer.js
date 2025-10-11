@@ -179,13 +179,13 @@ function Customer() {
                       <option value="deleted">{t("DELETED")}</option>
                     </select>
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                   <button
                     type="button"
                     title={t("EXPORT_CSV")}
-                    className="bg-gradientTo text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto "
+                    className="bg-btnBg text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto  "
                     onClick={() => allSubAdmin("export")}
                   >
                     <BiSolidFileExport size={18} />

@@ -194,7 +194,7 @@ function Country() {
                       <option value="inactive">{t("O_INACTIVE")}</option>
                     </select>
                   </div>
-                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="gap-2 ml-3 mb-3 py-2 rounded-lg bg-gradientTo text-sm px-6 flex  items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+                  <button title={t("O_RESET")} type="button" onClick={handleReset} className="gap-2 ml-3 mb-3 py-2 rounded-lg bg-btnBg text-sm px-6 flex  items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
                 </div>
@@ -209,7 +209,7 @@ function Country() {
                     <button
                       title={t("ADD_COUNTRY")}
                       type="button"
-                      className="bg-gradientTo mb-3 py-2 rounded-lg items-center border text-sm px-6 flex gap-2 ml-3  border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo mb-3 py-2 rounded-lg items-center border text-sm px-6 flex gap-2 ml-3  border-transparent text-text  hover:bg-btnBg/30 sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");

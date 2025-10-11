@@ -211,7 +211,7 @@ function Language() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo px-6 flex gap-2 text-sm ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="bg-gradientTo px-6 flex gap-2 text-sm ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>

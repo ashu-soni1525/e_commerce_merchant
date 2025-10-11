@@ -75,7 +75,7 @@ function Login() {
 
 
   return (
-    <div className="bg-gradient-to-r from-gradientFrom to-gradientTo h-screen">
+    <div className="bg-sideBarNavColor h-screen">
       <Loader />
       <div className="p-4">
         <div className="login-form bg-bg max-w-lg m-auto mt-10 sm:mt-16 md:mt-28 rounded-[20px] overflow-hidden">

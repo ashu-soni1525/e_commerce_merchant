@@ -243,7 +243,7 @@ function Home() {
             <button
               type="button"
               onClick={() => handleResetDashboard()}
-              className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+              className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2"
               title={t("O_RESET")}
             >
               <BiReset size={18} /> {t("O_RESET")}
@@ -424,11 +424,11 @@ function Home() {
               type="button"
               onClick={handleGraphApiCall}
               disabled={isSearchButtonDisabled}
-              className="bg-gradientTo text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+              className="bg-btnBg text-sm px-6 flex gap-2 mt-5 ml-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2"
             >
               <BiSearch size={18} /> {t("O_SEARCH")}
             </button>
-            <button type="button" onClick={handleReset} className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mt-5 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2">
+            <button type="button" onClick={handleReset} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mt-5 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
               <BiReset size={18} /> {t("O_RESET")}
             </button>
           </div>

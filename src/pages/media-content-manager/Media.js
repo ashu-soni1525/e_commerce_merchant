@@ -206,7 +206,7 @@ function Media() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="text-sm px-6 bg-gradientTo flex gap-2 ml-3 mb-3 py-2 rounded-lg border border-transparent items-center text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="text-sm px-6 bg-btnBg flex gap-2  ml-3 mb-3 py-2 rounded-lg border border-transparent items-center text-text  hover:bg-btnBg/30 sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -225,7 +225,7 @@ function Media() {
                     <button
                       title={t("ADD_MEDIA")}
                       type="button"
-                      className="bg-gradientTo  ml-3 text-sm px-6 flex gap-2 mb-3 py-2 rounded-lg items-center border text-text  border-transparent hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo  ml-3 text-sm px-6 flex gap-2 mb-3 py-2 rounded-lg items-center border text-text  border-transparent hover:bg-btnBg/30 sm:w-auto w-1/2"
                       onClick={() => {
                         setADDShowModal(true);
                         setType("add");

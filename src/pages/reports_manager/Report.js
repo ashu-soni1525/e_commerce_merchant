@@ -161,7 +161,7 @@ function Report() {
               <div className='flex flex-wrap items-center'>
                 <div className='flex items-center lg:pt-0 pt-3 justify-center'>
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
-                  <button type='button' onClick={() => handleReset()} className='bg-gradientTo text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2' title={t('O_RESET')}
+                  <button type='button' onClick={() => handleReset()} className='bg-gradientTo text-sm px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2' title={t('O_RESET')}
                   >
                     {t('O_RESET')}
                   </button>

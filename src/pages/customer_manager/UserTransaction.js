@@ -152,7 +152,7 @@ const UserTransaction = ({ users }) => {
                     type="button"
                     title={t("O_RESET")}
                     onClick={handleReset}
-                    className="bg-buttongradient text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-buttongradient sm:w-auto w-1/2"
+                    className="bg-buttongradient text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-buttongradient sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>

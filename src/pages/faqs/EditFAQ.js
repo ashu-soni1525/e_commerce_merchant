@@ -136,13 +136,13 @@ const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType }) => {
                   <IoClose size={19} /> {t("CLOSE")}
                 </button>
 
-                {helpers.ternaryCondition(loader, <button className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
+                {helpers.ternaryCondition(loader, <button className="bg-btnBg text-text   active:bg-emerald-600 font-normal text-sm px-8 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150">
                   <div className="spinner-container">
                     <div className="loading-spinner" />
                   </div>
                 </button>, helpers.ternaryCondition(viewType === "view", null, (
                   <button
-                    className="bg-gradientTo text-text  active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className="bg-btnBg text-text   active:bg-emerald-600 font-normal text-sm px-6 flex gap-2 py-2.5 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     type="submit"
                     title={helpers.ternaryCondition(viewType == "add", t("O_ADD"), t("O_EDIT"))}>
                     {helpers.ternaryCondition(viewType == "add", <>  <IoIosAddCircleOutline size={18} />{t("O_ADD")} </>, <><FaEdit size={16} />{t("O_EDIT")}</>)}

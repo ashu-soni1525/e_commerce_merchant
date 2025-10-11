@@ -203,7 +203,7 @@ function Genre() {
                     title={t("O_RESET")}
                     type="button"
                     onClick={handleReset}
-                    className="bg-gradientTo flex gap-2 ml-3 text-sm px-6 items-center mb-3 py-2 rounded-lg border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+                    className="bg-btnBg flex gap-2  ml-3 text-sm px-6 items-center mb-3 py-2 rounded-lg border border-transparent text-text  hover:bg-btnBg/30 sm:w-auto w-1/2"
                   >
                     <BiReset size={18} /> {t("O_RESET")}
                   </button>
@@ -216,7 +216,7 @@ function Genre() {
                     <button
                       title={t("ADD_GENRE")}
                       type="button"
-                      className="bg-gradientTo py-2 rounded-lg flex gap-2 ml-3 text-sm px-6 mb-3 items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+                      className="bg-gradientTo py-2 rounded-lg flex gap-2 ml-3 text-sm px-6 mb-3 items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2"
                       onClick={() => {
                         setType("add");
                         setADDShowModal(true);

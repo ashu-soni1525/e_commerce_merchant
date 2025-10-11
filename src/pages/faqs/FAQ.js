@@ -203,7 +203,7 @@ function Faq() {
                       <button
                         type="button"
                         onClick={() => handleResetDashboard()}
-                        className="bg-gradientTo text-sm px-6 flex gap-2 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue sm:w-auto w-1/2"
+                        className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2"
                         title={t("O_RESET")}
                       >
                         <BiReset size={18} /> {t("O_RESET")}
@@ -213,7 +213,7 @@ function Faq() {
                       {(manager?.add || user?.role === 'admin') && (
                         <button
                           title={t('ADD_FAQS')}
-                          className='bg-gradientTo mb-0 flex text-sm px-4 flex gap-2 ml-3 py-2 rounded-lg items-center border border-transparent text-text  hover:bg-DarkBlue whitespace-nowrap'
+                          className='bg-btnBg mb-0 flex text-sm px-4 flex gap-2 ml-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 whitespace-nowrap'
                           onClick={() => { setItem(''); setEditShowModal(true); setEditView('add') }}
                         >
                           <IoIosAdd size={20} /> {t('ADD_FAQS')}

@@ -189,7 +189,7 @@ const TopNavBar = () => {
                     {({ active }) => (
                       <Link
                         to="/profile"
-                        className={`${active ? "bg-gradientTo text-text" : "text-gray900"
+                        className={`${active ? "bg-btnBg text-text " : "text-gray900"
                           } group flex w-full items-center px-4 py-2 text-sm gap-2`}
                       >
                         <LiaUserEditSolid size={20} />
@@ -201,7 +201,7 @@ const TopNavBar = () => {
                     {({ active }) => (
                       <Link
                         to="/change-password"
-                        className={`${active ? "bg-gradientTo text-text" : "text-gray900"
+                        className={`${active ? "bg-btnBg text-text " : "text-gray900"
                           } group flex w-full items-center px-4 py-2 text-sm gap-2`}
                       >
                         <TbPasswordUser size={20} />
@@ -215,7 +215,7 @@ const TopNavBar = () => {
                     {({ active }) => (
                       <button
                         onClick={handleLogout}
-                        className={`${active ? "bg-gradientTo text-text" : "text-gray900"
+                        className={`${active ? "bg-btnBg text-text " : "text-gray900"
                           } group flex w-full items-center px-4 py-2 text-sm gap-2`}
                       >
                         <TbLogout2 size={20} />
