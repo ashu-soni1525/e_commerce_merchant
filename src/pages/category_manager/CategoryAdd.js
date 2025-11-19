@@ -534,32 +534,26 @@ const CategoryAdd = ({
     }));
   };
 
-  function buildFormData(data, fileKey, fileValue) {
-    const formData = new FormData();
-console.log("data",data,fileKey,fileValue);
-    // append normal fields
-    Object.entries(data).forEach(([key, value]) => {
-      if (value !== undefined && value !== null) {
-        // for arrays/objects stringify if necessary
-        if (typeof value === "object" && !(value instanceof File)) {
-          formData.append(key, JSON.stringify(value));
-        } else {
-          formData.append(key, value);
-        }
+function buildFormData(data, fileKey, fileValue) {
+  const formData = new FormData();
+
+  Object.entries(data).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) {
+      if (typeof value === "object" && !(value instanceof File)) {
+        formData.append(key, JSON.stringify(value));
+      } else {
+        formData.append(key, value);
       }
-    });
-
-    // append parentId if provided (for subcategory creation)
-    if (parentId) {
-      formData.append("parentId", parentId);
     }
+  });
 
-    // append file if exists
-    if (fileValue) {
-      formData.append(fileKey, fileValue);
-    }
-    return formData;
+  if (fileValue) {
+    formData.append(fileKey, fileValue);
   }
+
+  return formData;
+}
+
 
   const onSubmit = async (data) => {
     setAddCategoryLoading(true);
@@ -571,7 +565,7 @@ console.log("data",data,fileKey,fileValue);
 
       const res =
         type === "edit" && selectedItem?._id
-          ? await apiPut(apiPath.category + "/" + selectedItem?._id, payload)
+          ? await apiPut(apiPath.updateCategory + "/" + selectedItem?._id, payload)
           : await apiPost(apiPath.addCategory, payload);
 
       if (res.data.success) {

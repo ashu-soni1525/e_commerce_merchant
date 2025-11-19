@@ -471,13 +471,12 @@
 
 // export default CategoryManager;
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import apiPath from "utils/apiPath";
 import CategoryTreeItem from "../category_manager/CategoryTreeItem";
 import CategoryAdd from "./CategoryAdd";
 import useToastContext from "hooks/useToastContext";
 import { useTranslation } from "react-i18next";
-import { apiGet } from "utils/apiFetch";
+import { apiGet, apiDelete } from "utils/apiFetch";
 
 const CategoryManager = () => {
   const { t } = useTranslation();
@@ -487,6 +486,7 @@ const CategoryManager = () => {
   const [loading, setLoading] = useState(false);
 
   const [viewingNode, setViewingNode] = useState(null);
+  console.log("viewingmode", viewingNode);
   const [openAddModal, setOpenAddModal] = useState(false);
   const [modalType, setModalType] = useState("create");
   const [selectedItem, setSelectedItem] = useState({});
@@ -531,7 +531,7 @@ const CategoryManager = () => {
 
   const handleDeleteNode = async (nodeId) => {
     try {
-      const res = await axios.delete(`${apiPath.category}/${nodeId}`);
+      const res = await apiDelete(`${apiPath.deleteCategory}/${nodeId}`);
       if (res?.data?.success) {
         notification.success(res.data.message || t("DELETED"));
         fetchCategories();
@@ -557,7 +557,7 @@ const CategoryManager = () => {
         </h2>
 
         <button
-          className="px-5 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium rounded-xl shadow hover:shadow-lg transition-all duration-200"
+          className="px-5 py-2 bg-btnBg text-white font-medium rounded-xl shadow hover:shadow-lg transition-all duration-200"
           onClick={handleCreateTopLevel}
         >
           ➕ {t("ADD_CATEGORY")}
@@ -593,7 +593,9 @@ const CategoryManager = () => {
             <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl p-6 border border-gray-200 animate-scaleIn">
 
               {/* MODAL HEADER */}
+
               <div className="flex justify-between items-center border-b pb-3 mb-4">
+
                 <h3 className="text-xl font-semibold  text-gray-800">
                   📁 {viewingNode.name}
                 </h3>
@@ -604,7 +606,15 @@ const CategoryManager = () => {
                   ×
                 </button>
               </div>
+              <div className="w-full mx-auto">
+                <div className="w-full flex justify-center">
+                  <img
+                    src={viewingNode?.image}
+                    className="mb-3 max-h-48 object-cover rounded-xl"
+                  />
+                </div>
 
+              </div>
               {/* ACTION BUTTONS */}
               <div className="flex gap-3 mb-4">
                 <button

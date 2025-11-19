@@ -2,6 +2,8 @@ const apiPath = Object.freeze({
   loginUser: "/v1/admin/login",
   addCategory :"/v1/admin/category/create",
   getCategory :"/v1/admin/category/tree",
+  updateCategory :"/v1/admin/category/update",
+  deleteCategory :"/v1/admin/category/delete",
   getUsers: "/v1/admin/user",
   getUserDetails: "/v1/admin/user/details",
   acceptRewardRequest: "v1/admin/rewardRequest/accept",
