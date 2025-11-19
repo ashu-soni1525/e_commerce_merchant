@@ -279,6 +279,7 @@ const CityAdd = ({ getSubCategory, handleCity, selectedItem, setSelectedItem, ty
                               height: "8px",
                               borderRadius: "0.5rem",
                               borderWidth: "2px",
+                              backgroundColor: "var(--bg)",
                             }),
                           }}
                           options={options}

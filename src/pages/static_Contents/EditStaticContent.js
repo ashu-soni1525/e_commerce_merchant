@@ -14,7 +14,7 @@ import { FaCircleArrowLeft } from "react-icons/fa6";
 import { FaEdit } from "react-icons/fa";
 import { IoCaretBackCircleOutline } from "react-icons/io5";
 
-const EditStaticContent = () => {
+const EditStaticContent = ({userTypes}) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -67,6 +67,10 @@ const EditStaticContent = () => {
     setContent(code);
   };
 
+
+  const userTypeOptions = userTypes.map(v => ({ value: v, label: v }));
+
+
   return (
     <>
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -76,7 +80,7 @@ const EditStaticContent = () => {
               <FaCircleArrowLeft size={27} />
             </Link>
           </div>
-          <div className="bg-bg  bg-bg ">
+          <div className="bg-bg ">
             <div className="px-3 py-4">
               <div className="bg-bg border border-border rounded-lg   dark:border-[#ffffff38]">
                 <div className=" border-b-[#E3E3E3] grid 2xl:grid-cols-3 xl:grid-cols-2 lg:grid lg:grid-cols-1 gap-2 px-4 ">
@@ -143,7 +147,7 @@ const EditStaticContent = () => {
                   </div>
 
                   <div className="max-h-[540px] overflow-y-auto">
-                    <label className="block mb-2 text-sm font-medium text-gray900 text-text ">{t("DESCRIPTION")}</label>
+                    <label className="block mb-2 text-sm font-medium text-gray900  ">{t("DESCRIPTION")}</label>
                     <ReactQuill theme="snow" value={content} onChange={handleProcedureContentChange} placeholder="Description" />
                   </div>
                 </div>

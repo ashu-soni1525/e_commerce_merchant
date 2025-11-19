@@ -221,6 +221,7 @@ function SubCategory() {
                           borderWidth: "2px",
                           height: "8px",
                           borderRadius: "0.5rem",
+                          backgroundColor: "var(--bg)",
                         }),
                       }}
                       value={selectedCategory}
@@ -233,7 +234,7 @@ function SubCategory() {
               </div>
 
               <div className="lg:pt-0 pt-2">
-                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only text-text ">
+                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only ">
                   {t("O_SEARCH")}
                 </label>
                 <div className="flex">

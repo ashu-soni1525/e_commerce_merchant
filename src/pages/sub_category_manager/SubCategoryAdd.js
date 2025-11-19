@@ -186,9 +186,9 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
       //     { ...data, category: data?.category?.value, file: file });
       // const payload = { ...data, category: data?.category?.value, file: file }
       const formData = new FormData();
-      formData.append('name', data?.name)
-      formData.append('category', data?.category?.value)
-      formData.append('foodTypeId', data?.foodType?.value)
+      formData.append('name', data?.name);
+      formData.append('category', data?.category?.value);
+      formData.append('foodTypeId', data?.foodType?.value);
       formData.append('file', file)
       const res = !isEmpty(selectedItem) ? await apiPut(apiPath.subCategory + "/" + selectedItem?._id,
         formData) : await apiPost(apiPath.subCategory, formData);
@@ -366,6 +366,7 @@ const SubCategoryAdd = ({ getSubCategory, handleCategory, selectedItem, setSelec
                               borderRadius: "0.5rem",
                               height: "8px",
                               borderWidth: "2px",
+                              backgroundColor: "var(--bg)",
                             }),
                           }}
                           options={options}

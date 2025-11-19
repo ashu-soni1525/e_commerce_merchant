@@ -1,17 +1,18 @@
 import React, { useState, useEffect, useContext } from "react";
 import useToastContext from "hooks/useToastContext";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { apiPost } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
 import { useTranslation } from "react-i18next";
 import OInputField from "components/reusable/OInputField";
 import formValidation from "utils/formValidation";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import AuthContext from "context/AuthContext";
 import ReactQuill from "react-quill";
 import { isEmpty } from "lodash";
 import OImage from "components/reusable/OImage";
 import noImageFound from "../../assets/images/No-image-found.jpg";
+import Select from "react-select";
 
 const AddStaticContent = () => {
   const { t } = useTranslation();
@@ -19,16 +20,26 @@ const AddStaticContent = () => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm({
     mode: "onChange",
     shouldFocusError: true,
   });
+
+
   const notification = useToastContext();
   const [content, setContent] = useState("");
   const [photo, setPhoto] = useState("");
-
   const { updatePageName } = useContext(AuthContext);
+  const { state } = useLocation();
+  const userTypes = state?.userTypes ?? [];
+  const slugTypes = state?.slugTypes;
+
+  const userTypeOptions = userTypes?.map(v => ({ value: v, label: v }));
+  const slugTypeOptions = slugTypes?.map(v => ({ value: v, label: v }));
+
+
 
   const onSubmit = async (data) => {
     try {
@@ -36,8 +47,11 @@ const AddStaticContent = () => {
         const formData = new FormData();
         formData.append("title", data?.title);
         formData.append("description", content);
-        formData.append("StaticContentImage", photo);
-        const res = await apiPost(apiPath.getStaticContent, formData);
+        // formData.append("StaticContentImage", photo);
+        formData.append("type", 'user');
+        formData.append("slug", 'terms-&-conditions');
+
+        const res = await apiPost(apiPath.createStaticContent, formData);
         if (res?.data?.success === true) {
           navigate("/static-content");
           notification.success(res.data?.message);
@@ -52,14 +66,16 @@ const AddStaticContent = () => {
     }
   };
 
+
   useEffect(() => {
     updatePageName(t("ADD_STATIC_CONTENT"));
   }, []);
+
   return (
     <>
       <div>
 
-        <div className="bg-bg  bg-bg ">
+        <div className="bg-bg  ">
           <div className="px-3 py-4">
             <div className="bg-bg border border-border rounded-lg   dark:border-[#ffffff38]">
               <div className=" border-b-[#E3E3E3] grid 2xl:grid-cols-3 xl:grid-cols-2 lg:grid lg:grid-cols-1 gap-2 px-4 ">
@@ -88,6 +104,7 @@ const AddStaticContent = () => {
 
               <div className="pl-5 pt-4 ">
                 <OImage
+                  className='w-30 h-30'
                   src={
                     typeof photo === "object"
                       ? URL.createObjectURL(photo)
@@ -115,6 +132,116 @@ const AddStaticContent = () => {
                   <ReactQuill value={content} onChange={setContent} />
                 </div>
               </div>
+              {/* Controller for React Hook Form */}
+              <div className='flex flex-row justify-between items-center gap-6 p-5'>
+                <Controller
+                  name="type"
+                  control={control}
+                  rules={{
+                    required: t("USER_TYPE_REQUIRED"),
+                  }}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      className="relative w-full group text-text"
+                      // isDisabled={viewType === "view"}
+                      placeholder={
+                        <span className="text-gray900 ">
+                          {t("SELECT_USER_TYPE")} <span className="text-red-500">*</span>
+                        </span>
+                      }
+                      options={userTypeOptions}
+                      onChange={(selected) => field.onChange(selected.value)}
+                      value={userTypeOptions?.find((opt) => opt.value === field.value)}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderRadius: "0.5rem",
+                          borderWidth: "2px",
+                          borderColor: state.isFocused ? "var(--border)" : "var(--border)",
+                          // boxShadow: state.isFocused ? "0 0 0 1px #2563EB" : "none",                            height: "3.5rem",
+                          minHeight: "3.5rem",
+                          backgroundColor: "var(--bg)",
+                        }),
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "var(--gray900)",
+                        }),
+                        singleValue: (base) => ({
+                          ...base,
+                          color: "var(--gray900)",
+                        }),
+                        menu: (base) => ({
+                          ...base,
+                          backgroundColor: "var(--bg)",
+
+                        }),
+                        menuList: (base) => ({
+                          ...base,
+                          backgroundColor: "var(--bg)",
+                        }),
+
+                      }}
+
+                    />
+                  )}
+                />
+
+
+                <Controller
+                  name="slug"
+                  control={control}
+                  rules={{
+                    required: t("SLUG_TYPE_REQUIRED"),
+                  }}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      className="relative w-full group text-text"
+                      // isDisabled={viewType === "view"}
+                      placeholder={
+                        <span className="text-gray900 ">
+                          {t("SELECT_SLUG_TYPE")} <span className="text-red-500">*</span>
+                        </span>
+                      }
+                      options={slugTypeOptions}
+                      onChange={(selected) => field.onChange(selected.value)}
+                      value={slugTypeOptions?.find((opt) => opt.value === field.value)}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderRadius: "0.5rem",
+                          borderWidth: "2px",
+                          borderColor: state.isFocused ? "var(--border)" : "var(--border)",
+                          // boxShadow: state.isFocused ? "0 0 0 1px #2563EB" : "none",                            height: "3.5rem",
+                          minHeight: "3.5rem",
+                          backgroundColor: "var(--bg)",
+                        }),
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "var(--gray900)",
+                        }),
+                        singleValue: (base) => ({
+                          ...base,
+                          color: "var(--gray900)",
+                        }),
+                        menu: (base) => ({
+                          ...base,
+                          backgroundColor: "var(--bg)",
+
+                        }),
+                        menuList: (base) => ({
+                          ...base,
+                          backgroundColor: "var(--bg)",
+                        }),
+
+                      }}
+
+                    />
+                  )}
+                />
+              </div>
+
             </div>
           </div>
         </div>

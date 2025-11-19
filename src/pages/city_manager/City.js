@@ -221,6 +221,7 @@ function City() {
                           height: "8px",
                           borderWidth: "2px",
                           borderRadius: "0.5rem",
+                          backgroundColor: "var(--bg)",
                         }),
                       }}
                       value={selectedCategory}

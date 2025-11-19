@@ -1,5 +1,7 @@
 const apiPath = Object.freeze({
   loginUser: "/v1/admin/login",
+  addCategory :"/v1/admin/category/create",
+  getCategory :"/v1/admin/category/tree",
   getUsers: "/v1/admin/user",
   getUserDetails: "/v1/admin/user/details",
   acceptRewardRequest: "v1/admin/rewardRequest/accept",
@@ -19,6 +21,7 @@ const apiPath = Object.freeze({
   userVerify: "/v1/admin/user/verify",
   editProfile: "/v1/admin/edit-profile",
   getStaticContent: "/v1/admin/static-content",
+  createStaticContent: "/v1/admin/static-page/create",
   updateSettings: "/v1/admin/setting",
   emailTemplate: "/v1/admin/email-template",
   emailStatus: "/v1/admin/email-template/change-status",

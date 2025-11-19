@@ -88,9 +88,6 @@ const Sidebar = () => {
   };
 
   const SidebarNavItem = ({ permission, path, label, imgSrc, icon }) => {
-    console.log("imgSrc", imgSrc);
-
-
     const navLink = generateNavLink(path, label, helpers.orOperator(icon, <img src={imgSrc} className="max-w-[18px]" title={t(label)} alt="" />));
 
     if (permission) {

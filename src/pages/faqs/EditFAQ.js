@@ -1,6 +1,6 @@
 import { apiPost, apiPut } from "../../utils/apiFetch";
 import apiPath from "../../utils/apiPath";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import ErrorMessage from "components/ErrorMessage";
 import useToastContext from "hooks/useToastContext";
 import { useTranslation } from "react-i18next";
@@ -9,20 +9,27 @@ import helpers from "utils/helpers";
 import { FaEdit } from "react-icons/fa";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
+import Select from "react-select";
 
-const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType }) => {
+const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType, userTypes }) => {
   const { t } = useTranslation();
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm({
     shouldFocusError: true,
     defaultValues: {
       title: item?.title,
       content: item?.content,
+      type: item?.type
+        ? item.type
+        : null,
     },
   });
+
+  const userTypeOptions = userTypes.map(v => ({ value: v, label: v }));
   const notification = useToastContext();
   const [loader, setLoader] = useState(false)
 
@@ -57,7 +64,7 @@ const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType }) => {
           >
             <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-bg outline-none focus:outline-none min-w-[502px]">
               <div className="bg-bg  flex items-center justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                <h3 className="text-xl font-semibold text-text  text-text ">
+                <h3 className="text-xl font-semibold text-text  ">
                   {viewType == "add" ? t('FAQS_ADD_FAQS') : helpers.ternaryCondition(viewType == "view", "View FAQs", t("FAQS_EDIT_FAQS"))}
                 </h3>
                 <button type='button'
@@ -75,7 +82,7 @@ const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType }) => {
                       name="title"
                       id="title"
                       autoFocus
-                      className=" py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer"
+                      className=" py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none focus:outline-none focus:ring-0  peer"
                       placeholder=" "
                       maxLength={100}
                       {...register("title", {
@@ -106,7 +113,7 @@ const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType }) => {
                       name="content"
                       id="content"
                       maxLength={200}
-                      className="block py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer"
+                      className="block py-4 px-3 w-full text-sm text-gray900 bg-transparent border-2 rounded-lg border-border appearance-none focus:outline-none focus:ring-0  peer"
                       placeholder=" "
                       {...register("content", {
                         required: t('PLEASE_ENTER_CONTENT'),
@@ -125,6 +132,61 @@ const EditFAQ = ({ setEditShowModal, getAllFAQ, item, viewType }) => {
                     </label>
                     <ErrorMessage message={errors?.content?.message} />
                   </div>
+
+                  {/* Controller for React Hook Form */}
+                  <Controller
+                    name="type"
+                    control={control}
+                    rules={{
+                      required: t("USER_TYPE_REQUIRED"),
+                    }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        className="relative w-full group text-text"
+                        isDisabled={viewType === "view"}
+                        placeholder={
+                          <span className="text-gray900 ">
+                            {t("SELECT_USER_TYPE")} <span className="text-red-500">*</span>
+                          </span>
+                        }
+                        options={userTypeOptions}
+                        onChange={(selected) => field.onChange(selected.value)}
+                        value={userTypeOptions.find((opt) => opt.value === field.value)}
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderRadius: "0.5rem",
+                            borderWidth: "2px",
+                            borderColor: state.isFocused ? "var(--border)" : "var(--border)",
+                            // boxShadow: state.isFocused ? "0 0 0 1px #2563EB" : "none",                            height: "3.5rem",
+                            minHeight: "3.5rem",
+                            backgroundColor: "var(--bg)",
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "var(--gray900)",
+                          }),
+                          singleValue: (base) => ({
+                            ...base,
+                            color: "var(--gray900)",
+                          }),
+                          menu: (base) => ({
+                            ...base,
+                            backgroundColor: "var(--bg)",
+
+                          }),
+                          menuList: (base) => ({
+                            ...base,
+                            backgroundColor: "var(--bg)",
+                          }),
+
+                        }}
+
+                      />
+                    )}
+                  />
+
                 </div>
               </div>
               <div className="bg-bg  flex items-center justify-center p-6 border-t border-solid border-slate-200 rounded-b">

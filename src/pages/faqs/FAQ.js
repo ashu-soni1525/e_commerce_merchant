@@ -131,6 +131,8 @@ function Faq() {
   };
 
 
+  const userTypes = ['user', 'restaurantOwner', 'deliveryPartner']
+
 
 
   // debounce search start
@@ -252,6 +254,7 @@ function Faq() {
       </div>
       {editShowModal && (
         <AddEditFAQ
+          userTypes={userTypes}
           setEditShowModal={setEditShowModal}
           getAllFAQ={getAllFAQ}
           item={item}
