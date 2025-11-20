@@ -19,7 +19,7 @@ const Pagination = (props) => {
           pageCount={options.pageCount}
           previousLabel={t('O_PREVIOUS')}
           renderOnZeroPageCount='null'
-          className='inline-flex -space-x-px pt-5 pb-5 pr-5 flex-wrap justify-center '
+          className='inline-flex -space-x-px pt-5 pb-5 pr-5 flex-wrap justify-center'
           activeClassName='pagination-active'
           previousLinkClassName='px-3 py-2 ml-0 leading-tight text-gray-500 bg-bg border border-border -300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700   dark:border-border -700 dark:text-gray400  dark:hover:bg-gray-700 dark:hover:text-text '
           nextLinkClassName='px-3 py-2 leading-tight text-gray-500 bg-bg border border-border -300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700   dark:border-border -700 dark:text-gray400  dark:hover:bg-gray-700 dark:hover:text-text '

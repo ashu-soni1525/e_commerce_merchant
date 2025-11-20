@@ -46,6 +46,7 @@ const ViewDeliveryMan = lazy(() => import("pages/deliveryMan-manager/ViewDeliver
 const Support = lazy(() => import("pages/support-manager/Support"));
 const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
 const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
+const Brand =lazy(()=>import("pages/brand_manager/Brand.js"));
 
 
 const UseChange = ({ data }) => {
@@ -126,6 +127,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="SUB_CATEGORY_MANAGER" />,
+    },
+     {
+      path: "/brand-manager",
+      element: (
+        <AuthorizationRoute>
+          <Brand />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="BRAND_MANAGER" />,
     },
     {
       path: "/food-type-manager",

@@ -18,6 +18,8 @@ import transactionManager from "../../assets/images/transaction-manager.svg";
 import Logout from "../../assets/images/logout.svg";
 import { useTranslation } from "react-i18next";
 import Swal from "sweetalert2";
+import { IoDiamondOutline } from "react-icons/io5";
+
 
 
 import helpers from "utils/helpers";
@@ -112,6 +114,8 @@ const Sidebar = () => {
             <SidebarNavItem path="/dashboard" label="NAV_DASHBOARD" imgSrc={Dashboard} />
             <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
             <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
+            <SidebarNavItem permission="brand-manager" path="/brand-manager" label="Brand Manager" imgSrc={Category} />
+
             <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
             <SidebarNavItem permission="food-type-manager" path="/food-type-manager" label="FOOD_TYPE_MANAGER" imgSrc={Category} />
 

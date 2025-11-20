@@ -9,8 +9,10 @@ import "react-phone-input-2/lib/style.css";
 import { StrictMode, Suspense } from "react";
 import Loader from "layout/Loader";
 import ErrorBoundary from "utils/ErrorBoundary";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 //run build for test
 function App() {
+  const queryClient = new QueryClient();
   return (
     <StrictMode>
       <BrowserRouter>

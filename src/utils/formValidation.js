@@ -268,7 +268,11 @@ const FormValidation = () => {
         value: 2,
         message: t("MINIMUM_LENGTH_MUST_BE_2"),
       },
-      validate: (val) => helpers.CheckOnlySpace(val),
+      validate: {
+        noOnlySpaces: (val) => helpers.CheckOnlySpace(val),
+        onlyAlphabets: (value) =>
+          /^[A-Za-z ]+$/.test(value) || t("ONLY_ALPHABETS_ARE_ALLOWED"),
+      },
     },
     foodTitle: {
       required: t("FOOD_TYPE_IS_REQUIRED"),

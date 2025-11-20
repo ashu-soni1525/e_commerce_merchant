@@ -1123,5 +1123,6 @@
   "NAME_MIN_LENGTH": "Name can only contain letters and single spaces. Numbers, special characters, and consecutive spaces are not allowed.",
   "PERSONAL_DETAILS": "Personal Details",
   "TRANSACTION_HISTORY": "Transaction",
-  "WALLET_BALANCE": "Wallet Balance"
+  "WALLET_BALANCE": "Wallet Balance",
+  "ADD_BRANND":"Add Brand"
 }

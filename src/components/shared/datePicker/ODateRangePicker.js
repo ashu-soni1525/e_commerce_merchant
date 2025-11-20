@@ -84,7 +84,7 @@ const ODateRangePicker = (props) => {
           className={pickerClasses.join(" ")}
           name="end_date"
           placeholder={t("O_END_DATE")}
-          value={endDate}
+          value={endDate}x
           options={{
             minDate: startDate,
             dateFormat: "d-m-Y",

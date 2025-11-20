@@ -4,6 +4,12 @@ const apiPath = Object.freeze({
   getCategory :"/v1/admin/category/tree",
   updateCategory :"/v1/admin/category/update",
   deleteCategory :"/v1/admin/category/delete",
+brandList :"/v1/admin/brand/list",
+addBrand:"/v1/admin/brand/create",
+updateBrand:"/v1/admin/brand/update",
+deleteBrand:"/v1/admin/brand/delete",
+brandStatus:"/v1/admin/brand/update",
+
   getUsers: "/v1/admin/user",
   getUserDetails: "/v1/admin/user/details",
   acceptRewardRequest: "v1/admin/rewardRequest/accept",
