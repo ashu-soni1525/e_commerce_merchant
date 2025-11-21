@@ -19,6 +19,7 @@ import Logout from "../../assets/images/logout.svg";
 import { useTranslation } from "react-i18next";
 import Swal from "sweetalert2";
 import { IoDiamondOutline } from "react-icons/io5";
+import Attribute from "pages/attribute_manager/Attribute";
 
 
 
@@ -98,12 +99,11 @@ const Sidebar = () => {
 
     return navLink;
   };
-
   return (
     <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
       <div className="">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
-          <img src={"https://waplia.com/image/logo.png"} className="inline max-w-[187px]" alt="dashboard_logo" />
+          <img src={"https://plus.unsplash.com/premium_photo-1666739387925-5841368970a7?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZWNvbW1lcmNlJTIwbG9nb3xlbnwwfHwwfHx8MA%3D%3D"} className="inline w-[50px] h-[50px] rounded-full" alt="dashboard_logo" />
         </Link>
         <div className="profile text-center text-white">
           <small className="block text-sm">Welcome</small>
@@ -115,6 +115,8 @@ const Sidebar = () => {
             <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
             <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
             <SidebarNavItem permission="brand-manager" path="/brand-manager" label="Brand Manager" imgSrc={Category} />
+            <SidebarNavItem permission="attribute-manager" path="/attribute-manager" label="Attribute Manager" imgSrc={Category} />
+
 
             <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
             <SidebarNavItem permission="food-type-manager" path="/food-type-manager" label="FOOD_TYPE_MANAGER" imgSrc={Category} />

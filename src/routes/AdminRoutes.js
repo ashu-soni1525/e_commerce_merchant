@@ -47,7 +47,7 @@ const Support = lazy(() => import("pages/support-manager/Support"));
 const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
 const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
 const Brand =lazy(()=>import("pages/brand_manager/Brand.js"));
-
+const Attribute =lazy(()=>import("pages/attribute_manager/Attribute.js"));
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -136,6 +136,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="BRAND_MANAGER" />,
+    },
+       {
+      path: "/attribute-manager",
+      element: (
+        <AuthorizationRoute>
+          <Attribute />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="ATTRIBUTE_MANAGER" />,
     },
     {
       path: "/food-type-manager",

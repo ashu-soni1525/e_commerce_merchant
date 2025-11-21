@@ -178,9 +178,7 @@ function DeliveryMan() {
                                             searchTerm={searchTerm}
                                             placeholder={t("SEARCH_BY_DELIVERYMAN_NAME")}
                                             setSearchTerm={setSearchTerm}
-                                            // inputClass={
-                                            //     "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
-                                            // }
+                                            
                                         />
                                     </div>
                                     <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />

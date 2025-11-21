@@ -18,6 +18,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 function Brand() {
     const { t } = useTranslation();
     const { user } = useContext(AuthContext);
+    console.log("user",user);
     const notification = useToastContext();
     const queryClient = useQueryClient();
 
