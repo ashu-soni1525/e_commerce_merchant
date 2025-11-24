@@ -8,17 +8,17 @@
     --gradientTo: #F07E00;
     --gradpurple: #F07E00;
     --gradientFrom: #ee3532;
-    --sideBarNavColor: #374151;
-    --sideBarNavActiveColor: #475569;
+    --sideBarNavColor: #262d34;
+    --sideBarNavActiveColor: #1f2224;
     --customGray: #fafafa;
-    --text: #000000;
+    --text: #9097a7;
     --border-color: #fafafa;
     --gray-400: #000000;
     --gray-800: #000000;
     --gray-900: #000000;
     --shadow-color: rgba(0, 0, 0, 0.1);
     --shadow-hover: rgba(0, 0, 0, 0.2);
-    --btn-bg: #64748b
+    --btn-bg: #ff6c2f
 }
 
 .dark {

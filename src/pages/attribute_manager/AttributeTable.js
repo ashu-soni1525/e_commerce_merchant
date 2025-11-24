@@ -78,7 +78,7 @@ const AttributeTable = ({
                                     ) : a.inputType === "boolean" ? (
                                         a.validation?.booleanValue ? "True" : "False"
                                     ) : a.inputType === "text" || a.inputType === "textarea" ? (
-                                        a.validation?.textValue || "—"
+                                        a.validation?.textValue || "Free Input"
                                     ) : (
                                         <>
                                             {a.values?.slice(0, 3).map(v => v.label || v.value).join(", ")}

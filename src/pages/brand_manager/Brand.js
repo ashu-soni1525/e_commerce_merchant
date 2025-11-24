@@ -233,7 +233,7 @@ function Brand() {
                     <div className="bg-bg border border-border rounded-lg ">
                         <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
                             <div className="col-span-2 flex flex-wrap items-center">
-                                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
+                                <div className="md:flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
                                     <div className="relative flex items-center mb-3">
                                         <OSearch
                                             searchTerm={searchTerm}
@@ -248,11 +248,11 @@ function Brand() {
                                         setIsReset={setFilterData}
                                     />
 
-                                    <div className="flex items-center ml-3 mb-3">
+                                    <div className="flex mt-3 md:mt-auto items-center ml-3 mb-3">
                                         <select
                                             id=""
                                             name="category"
-                                            className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-border dark:text-[#A5A5A5] "
+                                            className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border border-black dark:text-[#A5A5A5] "
                                             value={filterData?.status}
                                             onChange={(e) => statusPage(e)}
                                         >

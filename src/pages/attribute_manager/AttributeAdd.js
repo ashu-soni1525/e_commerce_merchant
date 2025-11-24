@@ -88,10 +88,19 @@ const AttributeAdd = ({
             reset(defaultValues);
         }
     }, [selectedItem, type]);
+    useEffect(() => {
+        if (watch("inputType") === "Dimension") {
+            setValue("validation.required", true);
+            setValue("validation.dimensionFields", ["length", "width", "height"]);
+            setValue("validation.allowedUnits", ["cm", "inch"]); // default checked
+        }
+    }, [watch("inputType")]);
+
 
 
     // Submit Handler
     const onSubmit = (data) => {
+        console.log("data", data);
         const payload = {
             name: data.name,
             type: data.type,
@@ -107,11 +116,25 @@ const AttributeAdd = ({
                     : [],
             validation: {
                 required: data.validation.required,
-                min: data.validation.min || null,
-                max: data.validation.max || null,
-                minLength: data.validation.minLength || null,
-                maxLength: data.validation.maxLength || null,
+                ...(data.inputType !== "Dimension" && {
+                    min: data.validation.min || null,
+                    max: data.validation.max || null,
+                    minLength: data.validation.minLength || null,
+                    maxLength: data.validation.maxLength || null,
+                }),
+
+                // ADD THESE FOR DIMENSION
+                dimensionFields:
+                    data.inputType === "Dimension"
+                        ? ["length", "width", "height"]
+                        : undefined,
+
+                allowedUnits:
+                    data.inputType === "Dimension"
+                        ? data.validation.allowedUnits || []
+                        : undefined,
             },
+
             scope: data.scope,
             categories:
                 data.scope === "category"
@@ -126,18 +149,52 @@ const AttributeAdd = ({
     // -------- Dynamic Input Renderer -------- //
     const renderDynamicInputs = () => {
         switch (inputType) {
-            case "text":
+            case "Dimension":
                 return (
-                    <div className="col-span-2">
-                        <label className="block font-medium">Text Value</label>
-                        <input
-                            {...register("validation.textValue")}
-                            disabled={type === "view"}
-                            className="p-2 border rounded w-full"
-                            placeholder="Enter text..."
-                        />
+                    <div className="col-span-2 grid gap-4 border p-3 rounded bg-gray-50">
+
+                        <h3 className="font-semibold text-sm">Dimension Settings</h3>
+
+                        {/* Dimension Fields */}
+                        <div>
+                            <label className="block font-medium mb-1">Dimension Fields</label>
+                            <div className="flex gap-4">
+                                {["length", "width", "height"].map((field) => (
+                                    <label key={field} className="flex items-center gap-2">
+                                        <input
+                                            type="checkbox"
+                                            checked={true}
+                                            disabled
+                                        />
+                                        {field}
+                                    </label>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Allowed Units */}
+                        {/* Allowed Units */}
+                        <div>
+                            <label className="block font-medium mb-1">Allowed Units</label>
+                            <div className="flex gap-4">
+                                {["cm", "inch"].map((unit) => (
+                                    <label key={unit} className="flex items-center gap-2">
+                                        <input
+                                            type="checkbox"
+                                            value={unit}
+                                            {...register("validation.allowedUnits")}
+                                            disabled={type === "view"}
+                                        />
+                                        {unit}
+                                    </label>
+                                ))}
+                            </div>
+                        </div>
+
+
                     </div>
                 );
+
 
             case "number":
                 return (
@@ -165,19 +222,19 @@ const AttributeAdd = ({
                     </div>
                 );
 
-            case "textarea":
-                return (
-                    <div className="col-span-2">
-                        <label className="block font-medium">Textarea</label>
-                        <textarea
-                            {...register("validation.textValue")}
-                            disabled={type === "view"}
-                            className="p-2 border rounded w-full"
-                            rows={4}
-                            placeholder="Enter detailed text..."
-                        />
-                    </div>
-                );
+            // case "textarea":
+            //     return (
+            //         <div className="col-span-2">
+            //             <label className="block font-medium">Textarea</label>
+            //             <textarea
+            //                 {...register("validation.textValue")}
+            //                 disabled={type === "view"}
+            //                 className="p-2 border rounded w-full"
+            //                 rows={4}
+            //                 placeholder="Enter detailed text..."
+            //             />
+            //         </div>
+            //     );
 
             case "boolean":
                 return (
@@ -314,10 +371,10 @@ const AttributeAdd = ({
                         >
                             ×
                         </button>
-              
+
                     </div>
                     <div className="text-xs p-2">
-                         Note :-       <span className="text-red-500 text-xs">  If you not understanding how to fill this form you can see the example.</span>
+                        Note :-       <span className="text-red-500 text-xs">  If you not understanding how to fill this form you can see the example.</span>
                     </div>
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="grid grid-cols-2 gap-4 p-4">
@@ -356,7 +413,7 @@ const AttributeAdd = ({
                                     <option value="select">Select</option>
                                     <option value="multi-select">Multi Select</option>
                                     <option value="boolean">Boolean</option>
-                                    {/* <option value="textarea">Textarea</option> */}
+                                    <option value="Dimension">Dimension</option>
                                     {/* <option value="color-picker">Color Picker</option> */}
                                     {/* <option value="date">Date</option> */}
                                     {/* <option value="range">Range</option> */}
@@ -384,12 +441,14 @@ const AttributeAdd = ({
                                         name="categories"
                                         control={control}
                                         render={({ field }) => (
+                                            console.log("fieldd",field),
                                             <ReactSelect
                                                 {...field}
                                                 isMulti
                                                 options={categoryOptions}
                                                 isDisabled={type === "view"}
                                             />
+                                            
                                         )}
                                     />
                                 </div>

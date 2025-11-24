@@ -125,6 +125,11 @@ export const AuthProvider = ({ children }) => {
     notification.success('Logout Successfully.')
 
   }
+  const updateSidebarStatus = (value) => {
+  window?.localStorage.setItem('sidebar', value);
+  setSidebarStatus(value);
+};
+
 
   const filterUpdate = data => {
     setPageFilter({
@@ -149,6 +154,7 @@ export const AuthProvider = ({ children }) => {
     loginMessage,
     pageFilter,
     filterUpdate,
+    updateSidebarStatus
   }), [
     user,
     loginUser,
@@ -161,6 +167,7 @@ export const AuthProvider = ({ children }) => {
     loginMessage,
     pageFilter,
     filterUpdate,
+    updateSidebarStatus
   ]);
   return (
     <AuthContext.Provider value={contextData}>{children}</AuthContext.Provider>

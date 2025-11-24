@@ -6,6 +6,7 @@ import OrderTable from "pages/order-manager/OrdersTable";
 import Orders from "pages/order-manager/Orders";
 import ViewOrders from "pages/order-manager/ViewOrders";
 
+
 const Home = lazy(() => import('pages/Home'))
 const SubAdmin = lazy(() => import("pages/sub_admin/SubAdmin"));
 const SubAdd = lazy(() => import("pages/sub_admin/SubAdd"));
@@ -48,6 +49,9 @@ const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
 const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
 const Brand =lazy(()=>import("pages/brand_manager/Brand.js"));
 const Attribute =lazy(()=>import("pages/attribute_manager/Attribute.js"));
+const Merchant=lazy(()=>import("pages/merchant_manager/Merchant.js"));
+const MerchanView=lazy(()=>import("pages/merchant_manager/MerchantView.js"));
+const ProductView=lazy(()=>import("pages/product_manager/ProductView.js"));
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -145,6 +149,33 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="ATTRIBUTE_MANAGER" />,
+    },
+           {
+      path: "/merchant-manager",
+      element: (
+        <AuthorizationRoute>
+          <Merchant />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="MERCHANT_MANAGER" />,
+    },
+          {
+      path: "/merchant-view/:id",
+      element: (
+        <AuthorizationRoute>
+          <MerchanView />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="MERCHANT_VIEW" />,
+    },
+            {
+      path: "/product-view/:id",
+      element: (
+        <AuthorizationRoute>
+          <ProductView />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_VIEW" />,
     },
     {
       path: "/food-type-manager",

@@ -9,11 +9,23 @@ const apiPath = Object.freeze({
   updateBrand: "/v1/admin/brand/update",
   deleteBrand: "/v1/admin/brand/delete",
   brandStatus: "/v1/admin/brand/update",
-  attributeList :"/v1/admin/attributes/list",
-  addAttribute:"/v1/admin/attributes/create",
-  deleteAttribute :"/v1/admin/attributes/delete",
-  updateAttribute:"/v1/admin/attributes/update",
-  getSingleAttribute:"/v1/admin/attributes/details",
+  attributeList: "/v1/admin/attributes/list",
+  addAttribute: "/v1/admin/attributes/create",
+  deleteAttribute: "/v1/admin/attributes/delete",
+  updateAttribute: "/v1/admin/attributes/update",
+  getSingleAttribute: "/v1/admin/attributes/details",
+  merchantList: "/v1/admin/merchant/list",
+  merchantSingle: "/v1/admin/merchant/details",
+  merchantApproval: "/v1/admin/merchant/approval",
+  productList: "/v1/admin/product/approval/list",
+  getSingleProduct: "/v1/admin/product/approval/details",
+  productbulkApprove :"/v1/admin/product/approval/bulk-approve",
+  productApprove:"/v1/admin/product/approval/approve",
+  productReject:"/v1/admin/product/approval/reject",
+  updateProductStatus:"v1/admin/product/approval/change-status",
+
+  
+
 
   getUsers: "/v1/admin/user",
   getUserDetails: "/v1/admin/user/details",

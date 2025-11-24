@@ -92,8 +92,8 @@ const Attribute = () => {
             if (!res?.data?.success) throw new Error(res?.data?.message || "Delete failed");
             return res.data;
         },
-        onSuccess: () => {
-            notification.success(t("DELETED") || "Deleted");
+        onSuccess: (res) => {
+            notification.success(res?.message);
             queryClient.invalidateQueries({ queryKey: ["attributes"] });
         },
         onError: (err) => notification.error(err.message || t("DELETE_FAILED")),
@@ -124,6 +124,7 @@ const Attribute = () => {
     };
 
     const onCategorySelect = (option) => {
+        console.log("optioon", option);
         setSelectedCategory(option || { label: t("SELECT_CATEGORY"), value: "" });
         setFilterData((prev) => ({ ...prev, category: option?.value || "" }));
         setPage(1);
@@ -148,15 +149,15 @@ const Attribute = () => {
             </div>
 
             <div className="bg-bg p-4 rounded shadow-sm">
-                                    <div className="relative flex gap-3 items-center mb-3">
-                                    <div className="relative flex items-center">
-                                        <OSearch
-                                            searchTerm={searchTerm}
-                                            placeholder={"Search by attribute"}
-                                            setSearchTerm={setSearchTerm}
-                                            
-                                        />
-                                    </div>                    <ODateRangePicker handleDateChange={(s, e) => setFilterData((p) => ({ ...p, startDate: s, endDate: e }))} isReset={filterData.isReset} setIsReset={setFilterData} />
+                <div className="relative flex gap-3 items-center mb-3">
+                    <div className="relative flex items-center">
+                        <OSearch
+                            searchTerm={searchTerm}
+                            placeholder={"Search by attribute"}
+                            setSearchTerm={setSearchTerm}
+
+                        />
+                    </div>                    <ODateRangePicker handleDateChange={(s, e) => setFilterData((p) => ({ ...p, startDate: s, endDate: e }))} isReset={filterData.isReset} setIsReset={setFilterData} />
                     <select value={filterData.status} onChange={(e) => setFilterData(p => ({ ...p, status: e.target.value }))} className="p-2 border rounded">
                         <option value="">{t("O_ALL")}</option>
                         <option value="active">{t("O_ACTIVE")}</option>
@@ -170,28 +171,28 @@ const Attribute = () => {
                     <button className="ml-auto bg-gray-200 px-3 py-1 rounded" onClick={handleReset}><span>{t("O_RESET")}</span></button>
                 </div>
 
-              <AttributeTable
-    attributes={attributesData?.docs || []}
-    page={attributesData?.page || 1}   // 👈 REQUIRED
-    setType={setType}
-    setSelectedItem={setSelectedItem}
-    setADDShowModal={setADDShowModal}
-    fetchSingleAttribute={fetchSingleAttribute}
-    onDelete={(id) => deleteMutation.mutate(id)}
-/>
+                <AttributeTable
+                    attributes={attributesData?.docs || []}
+                    page={attributesData?.page || 1}   // 👈 REQUIRED
+                    setType={setType}
+                    setSelectedItem={setSelectedItem}
+                    setADDShowModal={setADDShowModal}
+                    fetchSingleAttribute={fetchSingleAttribute}
+                    onDelete={(id) => deleteMutation.mutate(id)}
+                />
 
-            {attributesData?.totalDocs > 0 && (
-    <Pagination
-        handlePageClick={handlePageClick}
-        page={attributesData.page}
-        options={{
-            page: attributesData.page,
-            pageCount: attributesData.totalPages,
-            totalItems: attributesData.totalDocs,
-            perPageItem: attributesData.docs.length,
-        }}
-    />
-)}
+                {attributesData?.totalDocs > 0 && (
+                    <Pagination
+                        handlePageClick={handlePageClick}
+                        page={attributesData.page}
+                        options={{
+                            page: attributesData.page,
+                            pageCount: attributesData.totalPages,
+                            totalItems: attributesData.totalDocs,
+                            perPageItem: attributesData.docs.length,
+                        }}
+                    />
+                )}
             </div>
 
             {addShowModal && (
@@ -204,10 +205,10 @@ const Attribute = () => {
                     categoryOptions={categoryOptions}
                 />
             )}
-           
-   <AttributeExampleTables/>
+
+            <AttributeExampleTables />
         </div>
-     
+
     );
 };
 

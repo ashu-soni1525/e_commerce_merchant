@@ -77,7 +77,7 @@ const TopNavBar = () => {
   }, []);
 
   return (
-    <div className="linHeader border-b py-4 px-4 md:px-8 bg-bg relative">
+    <div className="linHeader border-b py-4 px-2 md:px-8 bg-bg relative">
       <header className="bg-bg flex items-center justify-between">
         {/* Left side - Menu and Page Title */}
         <div className="flex items-center">
@@ -102,13 +102,13 @@ const TopNavBar = () => {
             </svg>
           </div>
 
-          <h1 className="flex items-center text-lg text-text font-medium">
+          <h1 className="flex hidden items-center text-sm text-text font-medium">
             {pageName}
           </h1>
         </div>
 
         {/* Right side */}
-        <div className="flex items-center gap-4 relative">
+        <div className="flex items-center md:gap-4  relative">
           {/* 🌐 Language Dropdown */}
           <div className="relative" ref={langMenuRef}>
             <button

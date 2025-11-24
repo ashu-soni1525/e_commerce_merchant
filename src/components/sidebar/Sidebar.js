@@ -3,6 +3,9 @@ import { Link, NavLink } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 import Dashboard from "../../assets/images/sidebar_icon1.svg";
 import SubAdmin from "../../assets/images/subadmin.png";
+import UserManager from "../../assets/images/user-manager.svg";
+import Product from "../../assets/images/product.png";
+
 import Category from "../../assets/images/category.png";
 import subCategory from "../../assets/images/subcategory.png";
 import customer from "../../assets/images/customer.png";
@@ -28,10 +31,15 @@ import AnimatedComponent from "components/reusable/AnimatedComponent";
 import { TbActivityHeartbeat } from "react-icons/tb";
 
 const classNames = require("classnames");
+// const closeSidebarOnMobile = () => {
+//   if (window.innerWidth < 1024) {  
+//     sidebarStatus === "open" && user.updateSidebarStatus("close");
+//   }
+// };
 
 const Sidebar = () => {
   const { t } = useTranslation();
-  const { logoutUser, user, sidebarStatus, updatePageName } = useContext(AuthContext);
+  const { logoutUser, user, sidebarStatus, updatePageName,updateSidebarStatus } = useContext(AuthContext);
 
   const generateNavLink = (to, label, icon) => (
 
@@ -44,7 +52,14 @@ const Sidebar = () => {
           // active: isActive,
         })
       }
-      onClick={() => updatePageName(t(label))}
+      // onClick={() => updatePageName(t(label))}
+      onClick={() => {
+  updatePageName(t(label));
+
+  if (window.innerWidth < 1024) {
+    updateSidebarStatus("close");
+  }
+}}
     >
 
       {icon && <span className="mr-2">{icon}</span>}
@@ -116,6 +131,10 @@ const Sidebar = () => {
             <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
             <SidebarNavItem permission="brand-manager" path="/brand-manager" label="Brand Manager" imgSrc={Category} />
             <SidebarNavItem permission="attribute-manager" path="/attribute-manager" label="Attribute Manager" imgSrc={Category} />
+            <SidebarNavItem permission="merchant-manager" path="/merchant-manager" label="Merchant Manager" imgSrc={UserManager} />
+            <SidebarNavItem permission="product-manager" path="/product-manager" label="Product Manager" imgSrc={Product} />
+
+
 
 
             <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
