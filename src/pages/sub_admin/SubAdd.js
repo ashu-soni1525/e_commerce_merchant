@@ -31,6 +31,7 @@ const SubAdd = () => {
   const { user, updatePageName } = useContext(AuthContext);
   const manager = user?.permission?.find((e) => e.manager === "subAdmin_manager") ?? {};
   const item = location.state;
+  console.log("item",item);
   const {
     register,
     handleSubmit,

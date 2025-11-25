@@ -64,7 +64,7 @@ const ODateRangePicker = (props) => {
   return (
     // <div className='sm:flex items-center text-center sm:text-left px-3 md:px-4 xl:px-7 lg:px-5  md:py-5 py-4 md:py-8 border'>
     <>
-      <div className=" relative mb-2 md:mb-auto flex items-center ">
+      <div className=" relative   flex items-center ">
         <label className="mx-2 text-text text-xs whitespace-nowrap">{t("O_FROM")}</label>
         <Flatpickr
           className={pickerClasses.join(" ")}

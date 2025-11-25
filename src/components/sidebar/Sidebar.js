@@ -5,6 +5,7 @@ import Dashboard from "../../assets/images/sidebar_icon1.svg";
 import SubAdmin from "../../assets/images/subadmin.png";
 import UserManager from "../../assets/images/user-manager.svg";
 import Product from "../../assets/images/product.png";
+import { useEffect } from "react";
 
 import Category from "../../assets/images/category.png";
 import subCategory from "../../assets/images/subcategory.png";
@@ -40,6 +41,13 @@ const classNames = require("classnames");
 const Sidebar = () => {
   const { t } = useTranslation();
   const { logoutUser, user, sidebarStatus, updatePageName,updateSidebarStatus } = useContext(AuthContext);
+useEffect(() => {
+  if (window.innerWidth >= 1024) {
+    updateSidebarStatus("open");     // Laptop → open
+  } else {
+    updateSidebarStatus("close");    // Phone → closed
+  }
+}, []);
 
   const generateNavLink = (to, label, icon) => (
 
@@ -115,7 +123,11 @@ const Sidebar = () => {
     return navLink;
   };
   return (
-    <div className={`sidebar lg:block z-10   ${sidebarStatus === "open" ? "block" : "sidebarHide"} bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto`}>
+<div
+  className={`sidebar z-10 bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto
+    ${window.innerWidth >= 1024 ? "block" : sidebarStatus === "open" ? "block" : "sidebarHide"}`}
+>
+
       <div className="">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
           <img src={"https://plus.unsplash.com/premium_photo-1666739387925-5841368970a7?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZWNvbW1lcmNlJTIwbG9nb3xlbnwwfHwwfHx8MA%3D%3D"} className="inline w-[50px] h-[50px] rounded-full" alt="dashboard_logo" />

@@ -178,8 +178,8 @@ function SubAdmin() {
           <div className="bg-bg border border-border rounded-lg   dark:border-[#ffffff38]">
             <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3">
               <div className="col-span-2 flex flex-wrap  items-center">
-                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
-                  <div className="relative flex items-center mb-3">
+                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center  2xl:mb-0">
+                  <div className="relative flex items-center">
                     <OSearch
                       searchTerm={searchTerm}
                       setSearchTerm={setSearchTerm}
@@ -192,7 +192,7 @@ function SubAdmin() {
 
                   <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
                   {(manager?.add || manager?.edit || user?.role === "admin") && (
-                    <div className="flex items-center mb-3 ml-3">
+                    <div className="flex items-center  ml-3">
                       <select
                         id="countries"
                         type=" password"
@@ -211,7 +211,7 @@ function SubAdmin() {
                     </div>
                   )}
 
-                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-btnBg flex gap-2  text-sm px-6 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
+                  <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-btnBg mt-2 flex gap-2  text-sm px-6 ml-3  py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}
                   </button>

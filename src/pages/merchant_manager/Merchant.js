@@ -172,7 +172,7 @@ console.log("attributedata",attributesData);
                 </div>
 
                 <MerchantTable
-                    attributes={attributesData?.rows || []}
+                    attributes={attributesData?.docs || []}
                     page={attributesData?.page || 1}   // 👈 REQUIRED
                     setType={setType}
                     setSelectedItem={setSelectedItem}

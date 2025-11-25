@@ -488,7 +488,7 @@ console.log("productdata",productdata);
                 </div>
 
                 <ProductTable
-                    attributes={productdata?.rows || []}
+                    attributes={productdata?.docs || []}
                     page={productdata?.page || 1}   // 👈 REQUIRED
                     setType={setType}
                     setSelectedItem={setSelectedItem}
@@ -504,8 +504,8 @@ console.log("productdata",productdata);
                         options={{
                             page: productdata.page,
                             pageCount: productdata.totalPages,
-                            totalItems: productdata.total,
-                            perPageItem: productdata.docs.length,
+                            totalItems: productdata.totalDocs,
+                            perPageItem: productdata.limit,
                         }}
                     />
                 )}
