@@ -127,7 +127,7 @@ const OInputField = props => {
           <div className={wrapperClassName || 'relative z-0 mb-6 w-full group'}>
             <label
               htmlFor={name}
-              className='block mb-2 text-sm font-medium  text-text '
+              className='block mb-2 text-sm font-medium   text-text '
             >
               {inputLabel}
               {labelType && <span className='text-red-500'>*</span>}
@@ -136,7 +136,7 @@ const OInputField = props => {
               type={type}
               id={name}
               maxLength={maxLength}
-              className='text-text border bg-bg border-border -300  text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5'
+              className='text-text border bg-bg border-border-300  text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5'
               placeholder={placeholder || ' '}
               {...register}
               {...rest}

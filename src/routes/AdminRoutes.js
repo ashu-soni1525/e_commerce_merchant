@@ -47,11 +47,12 @@ const ViewDeliveryMan = lazy(() => import("pages/deliveryMan-manager/ViewDeliver
 const Support = lazy(() => import("pages/support-manager/Support"));
 const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
 const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
-const Brand =lazy(()=>import("pages/brand_manager/Brand.js"));
-const Attribute =lazy(()=>import("pages/attribute_manager/Attribute.js"));
-const Merchant=lazy(()=>import("pages/merchant_manager/Merchant.js"));
-const MerchanView=lazy(()=>import("pages/merchant_manager/MerchantView.js"));
-const ProductView=lazy(()=>import("pages/product_manager/ProductView.js"));
+const Brand = lazy(() => import("pages/brand_manager/Brand.js"));
+const Attribute = lazy(() => import("pages/attribute_manager/Attribute.js"));
+const Merchant = lazy(() => import("pages/merchant_manager/Merchant.js"));
+const MerchanView = lazy(() => import("pages/merchant_manager/MerchantView.js"));
+const ProductView = lazy(() => import("pages/product_manager/ProductView.js"));
+const ProductAdd = lazy(() => import("pages/product_manager/productadd/ProductFormStepper"));
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -132,7 +133,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="SUB_CATEGORY_MANAGER" />,
     },
-     {
+    {
       path: "/brand-manager",
       element: (
         <AuthorizationRoute>
@@ -141,7 +142,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="BRAND_MANAGER" />,
     },
-       {
+    {
       path: "/attribute-manager",
       element: (
         <AuthorizationRoute>
@@ -150,7 +151,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="ATTRIBUTE_MANAGER" />,
     },
-           {
+    {
       path: "/merchant-manager",
       element: (
         <AuthorizationRoute>
@@ -159,7 +160,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="MERCHANT_MANAGER" />,
     },
-          {
+    {
       path: "/merchant-view/:id",
       element: (
         <AuthorizationRoute>
@@ -168,7 +169,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="MERCHANT_VIEW" />,
     },
-            {
+    {
       path: "/product-view/:id",
       element: (
         <AuthorizationRoute>
@@ -176,6 +177,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="PRODUCT_VIEW" />,
+    },
+    {
+      path: "/product-add",
+      element: (
+        <AuthorizationRoute>
+          <ProductAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_ADD" />,
     },
     {
       path: "/food-type-manager",

@@ -9,7 +9,7 @@ export default function CombineRoutes () {
   const { user } = useContext(AuthContext)
 
   const checkRoles = {
-    admin: AdminRoutes,
+    merchant: AdminRoutes,
     subAdmin: AdminRoutes
     // "company": CompanyRoutes
   }

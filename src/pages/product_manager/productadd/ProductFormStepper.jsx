@@ -1,0 +1,268 @@
+
+// import { useState, useEffect, useMemo } from "react";
+// import { Box, Stepper, Step, StepLabel, Button, Paper } from "@mui/material";
+// import { FormProvider, useForm, useWatch } from "react-hook-form";
+// import useToastContext from "hooks/useToastContext";
+
+
+
+// import StepBasicInfo from "./steps/StepBasicInfo";
+// import StepMedia from "./steps/StepMedia";
+// import StepPricing from "./steps/ StepPricing";
+// // import StepAdditionalDetails from "./steps/StepAdditionalDetails";
+
+// import { useAddProduct } from "./hooks/useAddProduct";
+// import Toast from "layout/Toast";
+
+// export default function ProductFormStepper({ defaultValues }) {
+//   const methods = useForm({ defaultValues });
+//   const { control } = methods;
+//   const notification = useToastContext();
+//   const addProduct = useAddProduct(); // 🔥 React Query Mutation
+
+//   const productType = useWatch({ control, name: "type" });
+
+//   /** ⭐ STEP LABELS BASED ON TYPE */
+//   const steps = useMemo(() => {
+//     if (productType === "variant") {
+//       return ["Basic Info", "Additional Information"];
+//     }
+
+//     return ["Basic Info", "Price & Stock", "Additional Details"];
+//   }, [productType]);
+
+//   const [activeStep, setActiveStep] = useState(0);
+
+//   /** Reset step on product type change */
+//   useEffect(() => {
+//     setActiveStep(0);
+//   }, [productType]);
+
+
+//   /** ⭐ SUBMIT HERE — NOT IN PROPS */
+//   const onFinalSubmit = async () => {
+//     const values = methods.getValues();
+
+//     addProduct.mutate(values, {
+//       onSuccess: (res) => {
+//         notification.success(res?.data?.message || "product created successfully");
+//       },
+//       onError: (err) => {
+//         notification.success(err?.response?.data?.message || "product creating error");
+
+//       },
+//     });
+//   };
+
+
+//   /** NEXT BUTTON HANDLER */
+//   const handleNext = async () => {
+//     const valid = await methods.trigger();
+//     if (!valid) return;
+
+//     // Last Step → Submit
+//     if (activeStep === steps.length - 1) {
+//       onFinalSubmit(); // 🔥 FINAL SUBMIT
+//       return;
+//     }
+
+//     setActiveStep((prev) => prev + 1);
+//   };
+
+//   const handleBack = () => setActiveStep((prev) => prev - 1);
+
+
+//   /** ⭐ RENDER STEP UI */
+//   const renderStep = () => {
+//     if (productType === "variant") {
+//       switch (activeStep) {
+//         case 0: return <StepBasicInfo />;
+//         case 1: return <StepPricing />;
+//         default: return null;
+//       }
+//     }
+
+//     switch (activeStep) {
+//       case 0: return <StepBasicInfo />;
+//       case 1: return <StepMedia />;
+//       case 2: return <StepPricing />;
+
+//       default: return null;
+//     }
+//   };
+
+
+//   return (
+//     <FormProvider {...methods}>
+//       <Paper sx={{ p: 4 }}>
+
+//         {/* Stepper Header */}
+//         <Stepper activeStep={activeStep} alternativeLabel>
+//           {steps.map((label, index) => (
+//             <Step key={index}>
+//               <StepLabel>{label}</StepLabel>
+//             </Step>
+//           ))}
+//         </Stepper>
+
+//         {/* Step Body */}
+//         <Box mt={4}>{renderStep()}</Box>
+
+//         {/* Navigation Buttons */}
+//         <Box display="flex" justifyContent="space-between" mt={4}>
+//           <Button disabled={activeStep === 0} onClick={handleBack}>
+//             Back
+//           </Button>
+
+//           <Button
+//             variant="contained"
+//             onClick={handleNext}
+//             disabled={addProduct.isLoading}
+//           >
+//             {activeStep === steps.length - 1
+//               ? (addProduct.isLoading ? "Submitting..." : "Submit")
+//               : "Next"}
+//           </Button>
+//         </Box>
+//       </Paper>
+//     </FormProvider>
+//   );
+// }
+
+
+
+
+import { useState, useEffect, useMemo } from "react";
+import { Box, Stepper, Step, StepLabel, Button, Paper } from "@mui/material";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
+
+import useToastContext from "hooks/useToastContext";
+import StepBasicInfo from "./steps/StepBasicInfo";
+import StepMedia from "./steps/StepMedia";
+import StepPricing from "./steps/ StepPricing";
+// import StepAdditionalDetails from "./steps/StepAdditionalDetails";
+
+import { useAddProduct } from "./hooks/useAddProduct";
+
+const STORAGE_KEY = "product_form_draft";
+
+export default function ProductFormStepper({ defaultValues }) {
+
+  /** ---- LOAD SAVED DRAFT SAFELY ---- */
+  let savedDraft = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+  // REMOVE BAD VALUES
+  if (!savedDraft.type) delete savedDraft.type;
+
+  const methods = useForm({
+    defaultValues: {
+      ...defaultValues,
+      ...savedDraft,
+    },
+  });
+
+  const { control } = methods;
+  const notification = useToastContext();
+  const addProduct = useAddProduct();
+
+  /** ---- AUTO SAVE TO LOCALSTORAGE ---- */
+  const watched = useWatch({ control });
+
+  useEffect(() => {
+    const safe = { ...watched };
+    delete safe.images;
+    delete safe.videos;
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(safe));
+  }, [watched]);
+
+
+  /** ---- STEP LOGIC ---- */
+  const productType = useWatch({ control, name: "type" });
+
+  const steps = useMemo(() => {
+    if (productType === "variant") {
+      return ["Basic Info", "price & Stock"];
+    }
+    return ["Basic Info", "Price & Stock","Additional details"];
+  }, [productType]);
+
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => setActiveStep(0), [productType]);
+
+
+  /** ---- FINAL SUBMIT ---- */
+  const onFinalSubmit = () => {
+    const values = methods.getValues();
+    console.log("SUBMIT PAYLOAD:", values);
+
+    addProduct.mutate(values, {
+      onSuccess: (res) => {
+        notification.success(res?.data?.message || "Product added");
+        localStorage.removeItem(STORAGE_KEY);
+      },
+      onError: (err) => {
+        notification.error(err?.response?.data?.message || "Error");
+      },
+    });
+  };
+
+
+  /** ---- NEXT BUTTON ---- */
+  const handleNext = async () => {
+    console.log("het");
+    // const valid = await methods.trigger();
+    // if (!valid) return;
+
+    if (activeStep === steps.length - 1) {
+      onFinalSubmit();
+      return;
+    }
+
+    setActiveStep((p) => p + 1);
+  };
+
+
+  /** ---- RENDER STEP ---- */
+  const renderStep = () => {
+    if (productType === "variant") {
+      switch (activeStep) {
+        case 0: return <StepBasicInfo />;
+        case 1: return <StepPricing />;
+        default: return null;
+      }
+    }
+
+    switch (activeStep) {
+      case 0: return <StepBasicInfo />;
+      case 1: return <StepMedia />;
+      case 2: return <StepPricing />;
+      // case 3: return <StepAdditionalDetails />;
+      default: return null;
+    }
+  };
+
+
+  return (
+    <FormProvider {...methods}>
+      <Paper sx={{ p: 4 }}>
+        <Stepper activeStep={activeStep} alternativeLabel>
+          {steps.map((label, idx) => (
+            <Step key={idx}><StepLabel>{label}</StepLabel></Step>
+          ))}
+        </Stepper>
+
+        <Box mt={4}>{renderStep()}</Box>
+
+        <Box display="flex" justifyContent="space-between" mt={4}>
+          <Button disabled={activeStep === 0} onClick={() => setActiveStep(p => p - 1)}>Back</Button>
+
+          <Button variant="contained" onClick={handleNext} disabled={addProduct.isLoading}>
+            {activeStep === steps.length - 1 ? "Submit" : "Next"}
+          </Button>
+        </Box>
+      </Paper>
+    </FormProvider>
+  );
+}

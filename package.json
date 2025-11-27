@@ -57,6 +57,7 @@
     "react-router-dom": "^6.4.3",
     "react-scripts": "5.0.1",
     "react-select": "^5.7.4",
+    "react-select-country-list": "^2.2.3",
     "react-tag-input-component": "^2.0.2",
     "rimraf": "^3.0.2",
     "sweetalert2": "^11.11.1",
