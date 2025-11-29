@@ -29,6 +29,9 @@ const apiPath = Object.freeze({
 productAttributes:"v1/merchant/product/attributes",
 addProduct:"v1/merchant/product/create",
 addvarient:"v1/merchant/variant/create",
+variantList:"/v1/merchant/variant/list",
+toggleVariant:"v1/merchant/variant/change-status",
+productVariantDetail:"v1/merchant/variant/details",
 
   
 

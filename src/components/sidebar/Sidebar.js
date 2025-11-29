@@ -145,6 +145,8 @@ useEffect(() => {
             <SidebarNavItem permission="attribute-manager" path="/attribute-manager" label="Attribute Manager" imgSrc={Category} />
             <SidebarNavItem permission="merchant-manager" path="/merchant-manager" label="Merchant Manager" imgSrc={UserManager} />
             <SidebarNavItem permission="product-manager" path="/product-manager" label="Product Manager" imgSrc={Product} />
+            <SidebarNavItem permission="product-Variant" path="/product/variants" label="Product Variant" imgSrc={Product} />
+
 
 
 
