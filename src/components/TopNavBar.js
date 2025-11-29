@@ -167,7 +167,7 @@ const TopNavBar = () => {
                     />
                   </figure>
                   <small className="block text-sm ml-2 md:block hidden text-text">
-                    {user?.firstName + " " + user?.lastName}
+                    {user?.ownerName}
                   </small>
                 </div>
                 <IoIosArrowDown className="ml-1" />

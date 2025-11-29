@@ -24,7 +24,7 @@
 
 //   /** ⭐ STEP LABELS BASED ON TYPE */
 //   const steps = useMemo(() => {
-//     if (productType === "variant") {
+//     if (productType === "variable") {
 //       return ["Basic Info", "Additional Information"];
 //     }
 
@@ -74,7 +74,7 @@
 
 //   /** ⭐ RENDER STEP UI */
 //   const renderStep = () => {
-//     if (productType === "variant") {
+//     if (productType === "variable") {
 //       switch (activeStep) {
 //         case 0: return <StepBasicInfo />;
 //         case 1: return <StepPricing />;
@@ -115,7 +115,7 @@
 //           </Button>
 
 //           <Button
-//             variant="contained"
+//             variable="contained"
 //             onClick={handleNext}
 //             disabled={addProduct.isLoading}
 //           >
@@ -129,17 +129,15 @@
 //   );
 // }
 
-
-
-
 import { useState, useEffect, useMemo } from "react";
 import { Box, Stepper, Step, StepLabel, Button, Paper } from "@mui/material";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import useToastContext from "hooks/useToastContext";
 import StepBasicInfo from "./steps/StepBasicInfo";
-import StepMedia from "./steps/StepMedia";
-import StepPricing from "./steps/ StepPricing";
+import StepMedia from "./steps/StepSecond";
+import StepPricing from "./steps/StepThird";
 // import StepAdditionalDetails from "./steps/StepAdditionalDetails";
 
 import { useAddProduct } from "./hooks/useAddProduct";
@@ -149,7 +147,13 @@ const STORAGE_KEY = "product_form_draft";
 export default function ProductFormStepper({ defaultValues }) {
 
   /** ---- LOAD SAVED DRAFT SAFELY ---- */
-  let savedDraft = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  let savedDraft = {};
+  try {
+    savedDraft = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    savedDraft = {};
+  }
+  const navigate = useNavigate();
 
   // REMOVE BAD VALUES
   if (!savedDraft.type) delete savedDraft.type;
@@ -181,10 +185,10 @@ export default function ProductFormStepper({ defaultValues }) {
   const productType = useWatch({ control, name: "type" });
 
   const steps = useMemo(() => {
-    if (productType === "variant") {
+    if (productType === "variable") {
       return ["Basic Info", "price & Stock"];
     }
-    return ["Basic Info", "Price & Stock","Additional details"];
+    return ["Basic Info", "Price & Stock", "Additional details"];
   }, [productType]);
 
   const [activeStep, setActiveStep] = useState(0);
@@ -201,6 +205,8 @@ export default function ProductFormStepper({ defaultValues }) {
       onSuccess: (res) => {
         notification.success(res?.data?.message || "Product added");
         localStorage.removeItem(STORAGE_KEY);
+        // navigate("/product-manager");
+
       },
       onError: (err) => {
         notification.error(err?.response?.data?.message || "Error");
@@ -226,7 +232,7 @@ export default function ProductFormStepper({ defaultValues }) {
 
   /** ---- RENDER STEP ---- */
   const renderStep = () => {
-    if (productType === "variant") {
+    if (productType === "variable") {
       switch (activeStep) {
         case 0: return <StepBasicInfo />;
         case 1: return <StepPricing />;
@@ -258,7 +264,7 @@ export default function ProductFormStepper({ defaultValues }) {
         <Box display="flex" justifyContent="space-between" mt={4}>
           <Button disabled={activeStep === 0} onClick={() => setActiveStep(p => p - 1)}>Back</Button>
 
-          <Button variant="contained" onClick={handleNext} disabled={addProduct.isLoading}>
+          <Button variable="contained" onClick={handleNext} disabled={addProduct.isLoading}>
             {activeStep === steps.length - 1 ? "Submit" : "Next"}
           </Button>
         </Box>

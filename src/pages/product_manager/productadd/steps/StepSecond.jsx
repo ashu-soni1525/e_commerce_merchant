@@ -82,7 +82,7 @@ export default function StepPriceStock() {
           name="barcode"
           type="text"
           inputLabel="Barcode (Optional)"
-          placeholder="8909991182033"
+          placeholder="ex:- jlklkl899999jfkdjks"
           register={register("barcode", {
             onChange: () => clearErrors("barcode"),
           })}

@@ -4,6 +4,8 @@ import { useFormContext } from "react-hook-form";
 import { useCategoryAttributes } from "../hooks/useCategoryAttributes";
 
 export default function ProductAttributesSection({ categoryId }) {
+  console.log("categoryid",categoryId);
+
   const { setValue } = useFormContext();
   const { data: attributes } = useCategoryAttributes(categoryId);
 
@@ -88,10 +90,10 @@ export default function ProductAttributesSection({ categoryId }) {
         a.inputType === "select"
           ? a.selectedValue?.value
           : a.inputType === "boolean"
-          ? a.boolean
-          : a.inputType === "Dimension"
-          ? a.dimension
-          : a.selectedValue || null,
+            ? a.boolean
+            : a.inputType === "Dimension"
+              ? a.dimension
+              : a.selectedValue || null,
     }));
 
     setValue("attributes", payload);
@@ -129,146 +131,146 @@ export default function ProductAttributesSection({ categoryId }) {
 
       {/* ATTRIBUTE CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-      {selectedAttrs.map((attr, index) => {
-        const full = attributes.find((a) => a.id === attr.attrId);
+        {selectedAttrs.map((attr, index) => {
+          const full = attributes.find((a) => a.id === attr.attrId);
 
-        return (
-          <div
-            key={index}
-            className="w-full border border-gray-200 rounded-xl bg-white p-6 
+          return (
+            <div
+              key={index}
+              className="w-full border border-gray-200 rounded-xl bg-white p-6 
                        shadow-sm hover:shadow-md transition-all relative"
-          >
-            {/* DELETE */}
-            <button
-              onClick={() => removeAttribute(index)}
-              className="absolute top-3 right-3 text-gray-400 hover:text-red-600 text-lg font-bold"
             >
-              ×
-            </button>
+              {/* DELETE */}
+              <button
+                onClick={() => removeAttribute(index)}
+                className="absolute top-3 right-3 text-gray-400 hover:text-red-600 text-lg font-bold"
+              >
+                ×
+              </button>
 
-            {/* CARD CONTENT */}
-            <div className="grid grid-cols-2 gap-6">
+              {/* CARD CONTENT */}
+              <div className="grid grid-cols-2 gap-6">
 
-              {/* ATTRIBUTE NAME */}
-              <div className="w-full">
-                <label className="text-sm font-medium text-gray-600">Attribute Name</label>
-                <Select
-                  options={attributeOptions}
-                  value={attributeOptions.find((o) => o.value === attr.attrId)}
-                  onChange={(opt) => selectAttributeName(index, opt)}
-                  className="mt-1"
-                  styles={{
-                    control: (base) => ({
-                      ...base,
-                      borderRadius: "8px",
-                      borderColor: "#d1d5db",
-                      padding: "2px",
-                      boxShadow: "none",
-                      "&:hover": { borderColor: "#9ca3af" },
-                    }),
-                  }}
-                />
-              </div>
+                {/* ATTRIBUTE NAME */}
+                <div className="w-full">
+                  <label className="text-sm font-medium text-gray-600">Attribute Name</label>
+                  <Select
+                    options={attributeOptions}
+                    value={attributeOptions.find((o) => o.value === attr.attrId)}
+                    onChange={(opt) => selectAttributeName(index, opt)}
+                    className="mt-1"
+                    styles={{
+                      control: (base) => ({
+                        ...base,
+                        borderRadius: "8px",
+                        borderColor: "#d1d5db",
+                        padding: "2px",
+                        boxShadow: "none",
+                        "&:hover": { borderColor: "#9ca3af" },
+                      }),
+                    }}
+                  />
+                </div>
 
-              {/* DYNAMIC INPUT FIELD */}
-              <div className="w-full">
-                {attr.inputType === "select" && (
-                  <>
-                    <label className="text-sm font-medium text-gray-600">Select Value</label>
-                    <Select
-                      options={full?.values || []}
-                      value={attr.selectedValue}
-                      className="mt-1"
-                      onChange={(val) => updateValue(index, val)}
-                      styles={{
-                        control: (base) => ({
-                          ...base,
-                          borderRadius: "8px",
-                          padding: "2px",
-                          borderColor: "#d1d5db",
-                          boxShadow: "none",
-                          "&:hover": { borderColor: "#9ca3af" },
-                        }),
-                      }}
-                    />
-                  </>
-                )}
+                {/* DYNAMIC INPUT FIELD */}
+                <div className="w-full">
+                  {attr.inputType === "select" && (
+                    <>
+                      <label className="text-sm font-medium text-gray-600">Select Value</label>
+                      <Select
+                        options={full?.values || []}
+                        value={attr.selectedValue}
+                        className="mt-1"
+                        onChange={(val) => updateValue(index, val)}
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            borderRadius: "8px",
+                            padding: "2px",
+                            borderColor: "#d1d5db",
+                            boxShadow: "none",
+                            "&:hover": { borderColor: "#9ca3af" },
+                          }),
+                        }}
+                      />
+                    </>
+                  )}
 
-                {attr.inputType === "text" && (
-                  <>
-                    <label className="text-sm font-medium text-gray-600">Enter Text</label>
-                    <input
-                      type="text"
-                      className="border rounded-lg p-3 w-full mt-1 text-sm focus:outline-none focus:ring focus:ring-gray-200"
-                      placeholder="Enter value…"
-                      onChange={(e) => updateValue(index, e.target.value)}
-                    />
-                  </>
-                )}
+                  {attr.inputType === "text" && (
+                    <>
+                      <label className="text-sm font-medium text-gray-600">Enter Text</label>
+                      <input
+                        type="text"
+                        className="border rounded-lg p-3 w-full mt-1 text-sm focus:outline-none focus:ring focus:ring-gray-200"
+                        placeholder="Enter value…"
+                        onChange={(e) => updateValue(index, e.target.value)}
+                      />
+                    </>
+                  )}
 
-                {attr.inputType === "number" && (
-                  <>
-                    <label className="text-sm font-medium text-gray-600">Enter Number</label>
-                    <input
-                      type="number"
-                      className="border rounded-lg p-3 w-full mt-1 text-sm focus:outline-none focus:ring focus:ring-gray-200"
-                      onChange={(e) => updateValue(index, e.target.value)}
-                    />
-                  </>
-                )}
+                  {attr.inputType === "number" && (
+                    <>
+                      <label className="text-sm font-medium text-gray-600">Enter Number</label>
+                      <input
+                        type="number"
+                        className="border rounded-lg p-3 w-full mt-1 text-sm focus:outline-none focus:ring focus:ring-gray-200"
+                        onChange={(e) => updateValue(index, e.target.value)}
+                      />
+                    </>
+                  )}
 
-                {attr.inputType === "boolean" && (
-                  <div className="flex items-center gap-2 mt-7">
-                    <input
-                      type="checkbox"
-                      checked={attr.boolean}
-                      onChange={() => updateBoolean(index)}
-                      className="w-4 h-4"
-                    />
-                    <span className="text-sm text-gray-700">Enable</span>
-                  </div>
-                )}
-
-                {attr.inputType === "Dimension" && (
-                  <div>
-                    <label className="text-sm font-medium text-gray-600">Dimensions</label>
-
-                    <div className="grid grid-cols-3 gap-3 mt-2">
-                      {full.validation.dimensionFields.map((field) => (
-                        <input
-                          key={field}
-                          type="number"
-                          placeholder={field}
-                          className="border rounded-lg p-2 text-sm focus:outline-none 
-                                     focus:ring focus:ring-gray-200"
-                          onChange={(e) =>
-                            updateDimension(index, field, e.target.value)
-                          }
-                        />
-                      ))}
+                  {attr.inputType === "boolean" && (
+                    <div className="flex items-center gap-2 mt-7">
+                      <input
+                        type="checkbox"
+                        checked={attr.boolean}
+                        onChange={() => updateBoolean(index)}
+                        className="w-4 h-4"
+                      />
+                      <span className="text-sm text-gray-700">Enable</span>
                     </div>
+                  )}
 
-                    <label className="text-sm font-medium mt-3 block text-gray-600">Unit</label>
-                    <select
-                      className="border p-2 rounded-lg w-full mt-1 text-sm"
-                      onChange={(e) =>
-                        updateDimension(index, "unit", e.target.value)
-                      }
-                    >
-                      <option value="">Select Unit</option>
-                      {full.validation.allowedUnits.map((unit) => (
-                        <option key={unit} value={unit}>
-                          {unit}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
+                  {attr.inputType === "Dimension" && (
+                    <div>
+                      <label className="text-sm font-medium text-gray-600">Dimensions</label>
+
+                      <div className="grid grid-cols-3 gap-3 mt-2">
+                        {full.validation.dimensionFields.map((field) => (
+                          <input
+                            key={field}
+                            type="number"
+                            placeholder={field}
+                            className="border rounded-lg p-2 text-sm focus:outline-none 
+                                     focus:ring focus:ring-gray-200"
+                            onChange={(e) =>
+                              updateDimension(index, field, e.target.value)
+                            }
+                          />
+                        ))}
+                      </div>
+
+                      <label className="text-sm font-medium mt-3 block text-gray-600">Unit</label>
+                      <select
+                        className="border p-2 rounded-lg w-full mt-1 text-sm"
+                        onChange={(e) =>
+                          updateDimension(index, "unit", e.target.value)
+                        }
+                      >
+                        <option value="">Select Unit</option>
+                        {full.validation.allowedUnits.map((unit) => (
+                          <option key={unit} value={unit}>
+                            {unit}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
       </div>
     </div>
   );

@@ -38,13 +38,14 @@ const Profile = () => {
   const [url, setURL] = useState("");
   const [updateProfileLoading, setUpdateProfileLoading] = useState(false);
   const { updateProfile, user, updatePageName } = useContext(AuthContext);
+  console.log("user",user);
   const FormValidation = formValidation();
   const profilePicRef = useRef();
   const navigate = useNavigate();
 
   useEffect(() => {
     reset({
-      fullName: user.fullName,
+      fullName: user.ownerName,
       email: user.email,
       profilePic: user.profilePic,
     });

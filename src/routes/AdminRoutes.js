@@ -53,6 +53,7 @@ const Merchant = lazy(() => import("pages/merchant_manager/Merchant.js"));
 const MerchanView = lazy(() => import("pages/merchant_manager/MerchantView.js"));
 const ProductView = lazy(() => import("pages/product_manager/ProductView.js"));
 const ProductAdd = lazy(() => import("pages/product_manager/productadd/ProductFormStepper"));
+const AddVariant = lazy(()=>import("pages/product_manager/productadd/useablecomponents/AddVariant"));
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -186,6 +187,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="PRODUCT_ADD" />,
+    },
+      {
+      path: "/product/add-variant/:id",
+      element: (
+        <AuthorizationRoute>
+          <AddVariant />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="ADD_VARIENT" />,
     },
     {
       path: "/food-type-manager",

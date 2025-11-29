@@ -17,7 +17,8 @@ const apiPath = Object.freeze({
   merchantList: "/v1/admin/merchant/list",
   merchantSingle: "/v1/admin/merchant/details",
   merchantApproval: "/v1/admin/merchant/approval",
-  productList: "/v1/admin/product/approval/list",
+  productList: "/v1/merchant/product/list",
+  getParticularProduct:"/v1/merchant/product/details",
   getSingleProduct: "/v1/admin/product/approval/details",
   productbulkApprove :"/v1/admin/product/approval/bulk-approve",
   productApprove:"/v1/admin/product/approval/approve",
@@ -27,6 +28,7 @@ const apiPath = Object.freeze({
   categoryListForProduct:"v1/merchant/product/categories",
 productAttributes:"v1/merchant/product/attributes",
 addProduct:"v1/merchant/product/create",
+addvarient:"v1/merchant/variant/create",
 
   
 

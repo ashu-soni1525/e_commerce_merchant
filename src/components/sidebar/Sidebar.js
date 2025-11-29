@@ -134,7 +134,7 @@ useEffect(() => {
         </Link>
         <div className="profile text-center text-white">
           <small className="block text-sm">Welcome</small>
-          <strong className="block text-lg overflow-hidden text-ellipsis px-2 whitespace-nowrap ">{user?.firstName + " " + user?.lastName}</strong>
+          <strong className="block text-lg overflow-hidden text-ellipsis px-2 whitespace-nowrap ">{user?.ownerName}</strong>
         </div>
         <AnimatedComponent>
           <nav className="pt-4 pb-5 flex flex-col justify-center font-normal text-xs overflow-y-auto">
