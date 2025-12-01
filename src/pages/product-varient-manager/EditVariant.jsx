@@ -42,7 +42,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
 
   const variantDetails = variantData?.data?.results;
 
-  const catId = variantDetails?.categoryId;
+  const catId = variantDetails?.productInfo?.categoryId;
 
   // Update the defaultValues to include skuType
   const methods = useForm({
@@ -111,7 +111,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
     if (variantDetails) {
       // Format dates for date inputs
       const formatDateForInput = (dateString) => {
-        
+
         if (!dateString) return '';
         const date = new Date(dateString);
         return date.toISOString().split('T')[0];
@@ -187,6 +187,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
         value && value.length > 0 || "At least one attribute is required"
     });
   }, [register]);
+  
 
   // React Query mutation
   const mutation = useMutation({
