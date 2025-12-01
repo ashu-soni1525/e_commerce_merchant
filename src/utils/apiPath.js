@@ -32,6 +32,7 @@ addvarient:"v1/merchant/variant/create",
 variantList:"/v1/merchant/variant/list",
 toggleVariant:"v1/merchant/variant/change-status",
 productVariantDetail:"v1/merchant/variant/details",
+updateVariant:"v1/merchant/variant/update",
 
   
 

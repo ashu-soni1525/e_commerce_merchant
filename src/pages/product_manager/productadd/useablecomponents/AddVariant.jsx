@@ -965,12 +965,12 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
     const notification = useToastContext();
     const queryClient = useQueryClient();
     const { id: productId } = useParams();
-    const [showAdvanced, setShowAdvanced] = useState(false);
+    const [showAdvanced, setShowAdvanced] = useState(true);
     const [showColorPicker, setShowColorPicker] = useState(false);
     const [selectedColor, setSelectedColor] = useState('#000000');
     const countries = useMemo(() => countryList().getData(), []);
     const navigate = useNavigate();
-    
+
     // Load saved form data from localStorage
     const savedFormData = localStorageUtils.getItem(`productVariantForm_${productId}`);
 
@@ -1028,6 +1028,12 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
         });
         return () => subscription.unsubscribe();
     }, [watch, isDirty, productId]);
+    useEffect(() => {
+        register("attributes", {
+            validate: (value) =>
+                value && value.length > 0 || "At least one attribute is required"
+        });
+    }, [register]);
 
     // React Query mutation
     const mutation = useMutation({
@@ -1046,6 +1052,12 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
             console.error('Error creating variant:', error);
         }
     });
+    useEffect(() => {
+        register("images", {
+            validate: value =>
+                value && value.length > 0 || "At least one image is required"
+        });
+    }, [register]);
 
     const onSubmit = (data) => {
         const formData = new FormData();
@@ -1154,13 +1166,13 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
     // Enhanced number input validation
     const handleNumberInput = (e, maxDigits = 7) => {
         let value = e.target.value;
-        
+
         // Remove negative signs
         if (value < 0) {
             value = 0;
             e.target.value = 0;
         }
-        
+
         // Limit to max digits for integer parts
         if (maxDigits) {
             const parts = value.toString().split('.');
@@ -1175,24 +1187,24 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
     // Enhanced prevent negative and limit digits
     const preventNegativeAndLimit = (e, maxDigits = 7) => {
         const key = e.key;
-        
+
         // Prevent negative, 'e', 'E'
         if (key === '-' || key === 'e' || key === 'E') {
             e.preventDefault();
         }
-        
+
         // Allow only one decimal point
         if (key === '.' && e.target.value.includes('.')) {
             e.preventDefault();
         }
-        
+
         // Limit total digits for integer part
         if (maxDigits && /^\d$/.test(key)) {
             const currentValue = e.target.value;
             const cursorPosition = e.target.selectionStart;
             const newValue = currentValue.substring(0, cursorPosition) + key + currentValue.substring(cursorPosition);
             const integerPart = newValue.split('.')[0];
-            
+
             if (integerPart.length > maxDigits) {
                 e.preventDefault();
             }
@@ -1208,12 +1220,20 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
         switch (fieldName) {
             case 'sku':
                 baseRules.required = 'SKU is required';
+
                 baseRules.pattern = {
                     value: /^[A-Za-z0-9-]+$/,
                     message: 'SKU can only contain letters, numbers, and hyphens'
                 };
+                baseRules.onChange = (e) => {
+                    e.target.value = e.target.value.toUpperCase();
+                };
+                baseRules.pattern = {
+                    value: /^[A-Z0-9-]+$/,   // ⬅ Prevent special characters
+                    message: 'Seller SKU can only contain letters, numbers, and hyphens'
+                };
                 break;
-                
+
             case 'mrp':
                 baseRules.required = 'MRP is required';
                 baseRules.min = { value: 0, message: 'MRP cannot be negative' };
@@ -1227,7 +1247,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                 };
                 baseRules.setValueAs = (value) => value === "" ? "" : parseFloat(value);
                 break;
-                
+
             case 'price':
                 baseRules.required = 'Price is required';
                 baseRules.min = { value: 0, message: 'Price cannot be negative' };
@@ -1248,7 +1268,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                 };
                 baseRules.setValueAs = (value) => value === "" ? "" : parseFloat(value);
                 break;
-                
+
             // case 'stock':
             // case 'maxOrderQty':
             // case 'procurementSLA':
@@ -1264,29 +1284,29 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
             //     };
             //     baseRules.setValueAs = (value) => value === "" ? "" : parseInt(value);
             //     break;
-                
+
             case 'weight':
             case 'packageWeight':
-                    baseRules.required = 'weight is required';
+                baseRules.required = 'weight is required';
                 baseRules.min = { value: 0, message: 'Cannot be negative' };
                 baseRules.validate = {
                     maxDigits: value => {
                         if (value && value.toString().split('.')[0].length > 7) {
                             return 'Cannot exceed 7 digits';
                         }
-                
+
                         return true;
                     }
                 };
                 baseRules.setValueAs = (value) => value === "" ? "" : parseFloat(value);
                 break;
-                
+
             case 'discountPercent':
                 baseRules.min = { value: 0, message: 'Discount cannot be negative' };
                 baseRules.max = { value: 100, message: 'Discount cannot exceed 100%' };
                 baseRules.setValueAs = (value) => value === "" ? "" : parseFloat(value);
                 break;
-                
+
             default:
                 if (type === 'number') {
                     baseRules.min = { value: 0, message: 'Cannot be negative' };
@@ -1363,29 +1383,49 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                                     name="sku"
                                     type="text"
                                     inputLabel="SKU"
+                                    maxLength={15}
                                     placeholder="VARIANT-SKU-001"
                                     register={register('sku', getValidationRules('sku'))}
                                     errors={errors}
                                     labelType={true}
+
                                 />
 
                                 <OInputField
                                     name="sellerSKU"
                                     type="text"
+                                    maxLength={15}
                                     inputLabel="Seller SKU"
                                     placeholder="SELLER-SKU-001"
-                                    register={register('sellerSKU')}
+                                    register={register('sellerSKU', {
+                                        onChange: (e) => {
+                                            let value = e.target.value.toUpperCase();
+
+                                            // Remove special characters: allow only A–Z, 0–9, hyphen
+                                            value = value.replace(/[^A-Z0-9-]/g, '');
+
+                                            // Assign cleaned value back
+                                            e.target.value = value;
+                                        }
+                                    })}
                                     errors={errors}
                                 />
+
 
                                 <OInputField
                                     name="barcode"
                                     type="text"
                                     inputLabel="Barcode"
                                     placeholder="123456789012"
-                                    register={register('barcode')}
+                                    register={register('barcode', {
+                                        onChange: (e) => {
+                                            // Keep only numbers
+                                            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                                        }
+                                    })}
                                     errors={errors}
                                 />
+
 
                                 <OInputField
                                     name="skuType"
@@ -1396,7 +1436,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                                     errors={errors}
                                 />
 
-                                <ProductMediaUpload 
+                                <ProductMediaUpload
                                     register={register}
                                     errors={errors}
                                     setValue={setValue}
@@ -1677,6 +1717,12 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
 
                         {/* Product Attributes Section */}
                         {catId && <ProductAttributesSection categoryId={catId} />}
+                        {errors?.attributes && (
+                            <p className="text-red-500 text-sm mt-2">
+                                {errors.attributes.message}
+                            </p>
+                        )}
+
 
                         {/* Advanced Options Toggle */}
                         <div className="text-center">
@@ -1740,7 +1786,9 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                                         type="text"
                                         inputLabel="HSN Code"
                                         placeholder="1234"
-                                        register={register('hsnCode')}
+                                        register={register('hsnCode', {
+                                            required: "hsn code is required"
+                                        })}
                                         errors={errors}
                                     />
 
@@ -1774,7 +1822,18 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                                         type="text"
                                         inputLabel="Batch Number"
                                         placeholder="BATCH-2024"
-                                        register={register('batchNumber')}
+                                        register={register('batchNumber', {
+                                            onChange: (e) => {
+                                                // Keep only numbers
+                                                let value = e.target.value.toUpperCase();
+
+                                                // Remove special characters: allow only A–Z, 0–9, hyphen
+                                                value = value.replace(/[^A-Z0-9-]/g, '');
+
+                                                // Assign cleaned value back
+                                                e.target.value = value;
+                                            }
+                                        })}
                                         errors={errors}
                                     />
 
@@ -1783,7 +1842,18 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                                         type="text"
                                         inputLabel="Model Number"
                                         placeholder="MODEL-X1"
-                                        register={register('modelNumber')}
+                                        register={register('modelNumber', {
+                                            onChange: (e) => {
+                                                // Keep only numbers
+                                                let value = e.target.value.toUpperCase();
+
+                                                // Remove special characters: allow only A–Z, 0–9, hyphen
+                                                value = value.replace(/[^A-Z0-9-]/g, '');
+
+                                                // Assign cleaned value back
+                                                e.target.value = value;
+                                            }
+                                        })}
                                         errors={errors}
                                     />
 
@@ -1792,7 +1862,18 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
                                         type="text"
                                         inputLabel="Serial Number"
                                         placeholder="SERIAL-001"
-                                        register={register('serialNumber')}
+                                        register={register('serialNumber', {
+                                            onChange: (e) => {
+                                                // Keep only numbers
+                                                let value = e.target.value.toUpperCase();
+
+                                                // Remove special characters: allow only A–Z, 0–9, hyphen
+                                                value = value.replace(/[^A-Z0-9-]/g, '');
+
+                                                // Assign cleaned value back
+                                                e.target.value = value;
+                                            }
+                                        })}
                                         errors={errors}
                                     />
 

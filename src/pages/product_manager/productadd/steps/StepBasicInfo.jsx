@@ -598,14 +598,14 @@ export default function StepBasicInfo() {
         // Convert tags from string to array before submitting
         const processedData = {
             ...data,
-            tags: typeof data.tags === 'string' 
+            tags: typeof data.tags === 'string'
                 ? data.tags.split(",").map(t => t.trim()).filter(t => t.length > 0)
                 : data.tags,
             keyFeatures: typeof data.keyFeatures === 'string'
                 ? data.keyFeatures.split("\n").map(line => line.trim()).filter(line => line.length > 0)
                 : data.keyFeatures
         };
-        
+
         // Submit processedData instead of raw data
         return processedData;
     };
@@ -639,7 +639,7 @@ export default function StepBasicInfo() {
         value: item._id,
         fullPath: item.fullPath,
     }));
-    
+
     const { data: brands } = useBrands();
     const brandOptions = brands?.docs?.map((item) => {
         return {
@@ -647,7 +647,7 @@ export default function StepBasicInfo() {
             value: item._id,
         };
     })
-    
+
     console.log("brandsdata", brands);
     const categoryId = watch("categoryId");
 
@@ -676,6 +676,7 @@ export default function StepBasicInfo() {
                     <OInputField
                         name="description"
                         type="textarea"
+                        maxLength={1000}
                         inputLabel="Description"
                         placeholder="Write product description..."
                         register={register("description", {
@@ -686,11 +687,12 @@ export default function StepBasicInfo() {
                         }}
                         errors={errors}
                     />
-                    
+
                     {/* Short Description */}
                     <OInputField
                         name="shortDescription"
                         type="textarea"
+                        maxLength={100}
                         inputLabel="Short Description"
                         placeholder="Soft cotton tee suitable for all seasons."
                         register={register("shortDescription")}
@@ -724,7 +726,7 @@ export default function StepBasicInfo() {
                             />
                             <p className="text-red-500 text-xs">{errors.categoryId?.message}</p>
                         </div>
-                        
+
                         <div>
                             <label className="text-sm font-medium mb-2">Brand</label>
                             <Controller
@@ -749,7 +751,7 @@ export default function StepBasicInfo() {
                             />
                             <p className="text-red-500 text-xs">{errors.brandId?.message}</p>
                         </div>
-                        
+
                         <div>
                             <OInputField
                                 name="tags"
@@ -760,7 +762,7 @@ export default function StepBasicInfo() {
                                 onBlur={handleTagsBlur} // Convert to array on blur
                             />
                         </div>
-                        
+
                         <div>
                             <OInputField
                                 name="keyFeatures"
@@ -800,7 +802,12 @@ export default function StepBasicInfo() {
                 </div>
             </div>
 
-            <ProductAttributesSection categoryId={watch("categoryId")} />
+            {
+                productType !== "variable" &&
+                (
+                    <ProductAttributesSection categoryId={watch("categoryId")} />
+                )
+            }
         </>
     );
 }

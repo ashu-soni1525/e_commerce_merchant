@@ -96,7 +96,8 @@ export default function ProductAttributesSection({ categoryId }) {
               : a.selectedValue || null,
     }));
 
-    setValue("attributes", payload);
+setValue("attributes", payload, { shouldValidate: true });
+
   };
 
   if (!attributes) return null;

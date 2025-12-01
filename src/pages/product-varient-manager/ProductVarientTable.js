@@ -380,7 +380,7 @@ const ProductVarientTable = ({
     };
 
     const handleEdit = (item) => {
-        navigate(`/product-edit/${item._id}`);
+        navigate(`/product/edit-variant/${item?._id}`);
 
     };
 

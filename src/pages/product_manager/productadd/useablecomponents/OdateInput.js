@@ -51,50 +51,64 @@ const ODateInput = ({ name, inputLabel, control, errors }) => {
 
     return options;
   };
-  const formatDate = (date) => {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}/${m}/${d}`;
+
+  // Format date to YYYY-MM-DD for payload
+  const formatDateForPayload = (date) => {
+    if (!date) return '';
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   };
 
-  const handleDateChange = (dates, currentDate, self, onChange) => {
-    const selectedDate = dates[0];
+  // Format date for display (DD-MM-YYYY)
+  const formatDateForDisplay = (dateString) => {
+    if (!dateString) return '';
+    // If it's already in YYYY-MM-DD format, convert to DD-MM-YYYY
+    if (dateString.includes('-') && dateString.split('-')[0].length === 4) {
+      const [year, month, day] = dateString.split('-');
+      return `${day}-${month}-${year}`;
+    }
+    return dateString;
+  };
 
+  const handleDateChange = (dates, onChange) => {
+    const selectedDate = dates[0];
+    
     if (!selectedDate) {
-      onChange(null);
+      onChange('');
       return;
     }
 
-    // Validation for expiry date
-    if (name === "expiryDate") {
+    // Additional validation for expiry date
+    if (name === 'expiryDate' && selectedDate) {
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       tomorrow.setHours(0, 0, 0, 0);
-
+      
       if (selectedDate < tomorrow) {
-        self.setDate(tomorrow, true);
-        onChange(formatDate(tomorrow)); // <-- format when sending
+        // Format the corrected date for payload
+        onChange(formatDateForPayload(tomorrow));
         return;
       }
     }
-
-    // Validation for manufactured date
-    if (name === "manufacturedDate") {
+    
+    // Additional validation for manufactured date
+    if (name === 'manufacturedDate' && selectedDate) {
       const today = new Date();
       today.setHours(23, 59, 59, 999);
-
+      
       if (selectedDate > today) {
-        self.setDate(today, true);
-        onChange(formatDate(today)); // <-- format when sending
+        // Format the corrected date for payload
+        onChange(formatDateForPayload(today));
         return;
       }
     }
-
-    // Send formatted date to React Hook Form
-    onChange(formatDate(selectedDate));
+    
+    // Format the selected date for payload (YYYY-MM-DD)
+    onChange(formatDateForPayload(selectedDate));
   };
-
 
   // Validation rules
   const getValidationRules = () => {
@@ -149,8 +163,8 @@ const ODateInput = ({ name, inputLabel, control, errors }) => {
             className={pickerClasses.join(" ")}
             placeholder={`Select ${inputLabel.toLowerCase()}`}
             options={getDateOptions()}
-            value={value || ''}
-            onChange={(dates, currentDate, self) => handleDateChange(dates, currentDate, self, onChange)}
+            value={formatDateForDisplay(value) || ''} // Convert to display format
+            onChange={(dates) => handleDateChange(dates, onChange)}
             onBlur={onBlur}
           />
         )}
