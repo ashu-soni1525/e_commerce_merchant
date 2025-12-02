@@ -298,6 +298,7 @@ const ProductVarientTable = ({
     onDelete,
     fetchSingleAttribute
 }) => {
+    console.log("attributes",attributes);
     const { user } = useContext(AuthContext);
     const notification = useToastContext();
     const queryClient = useQueryClient();

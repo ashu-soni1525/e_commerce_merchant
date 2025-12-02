@@ -53,10 +53,13 @@ const Merchant = lazy(() => import("pages/merchant_manager/Merchant.js"));
 const MerchanView = lazy(() => import("pages/merchant_manager/MerchantView.js"));
 const ProductView = lazy(() => import("pages/product_manager/ProductView.js"));
 const ProductAdd = lazy(() => import("pages/product_manager/productadd/ProductFormStepper"));
+const ProductEdit = lazy(()=>import("pages/product_manager/productedit/ProductFormStepper"));
 const AddVariant = lazy(()=>import("pages/product_manager/productadd/useablecomponents/AddVariant"));
 const ProductVarient =lazy(()=>import("pages/product-varient-manager/ProductVarient.js"));
 const ProductVariantView =lazy(()=>import("pages/product-varient-manager/ProductVariantView"));
 const EditVariant=lazy(()=>import("pages/product-varient-manager/EditVariant"));
+const VariantDetailByProduct=lazy(()=>import("pages/product_manager/VariantDetailByProduct"));
+
 
 const UseChange = ({ data }) => {
   const { t } = useTranslation();
@@ -191,6 +194,15 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_ADD" />,
     },
+     {
+      path: "/product/edit/:id",
+      element: (
+        <AuthorizationRoute>
+          <ProductEdit />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_ADD" />,
+    },
       {
       path: "/product/add-variant/:id",
       element: (
@@ -223,6 +235,15 @@ const AdminRoutes = {
       element: (
         <AuthorizationRoute>
           <EditVariant />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_VARIENT" />,
+    },
+      {
+      path: "/product/variants/:id",
+      element: (
+        <AuthorizationRoute>
+          <VariantDetailByProduct />
         </AuthorizationRoute>
       ),
       name: <UseChange data="PRODUCT_VARIENT" />,

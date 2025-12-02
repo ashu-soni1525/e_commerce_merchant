@@ -14,6 +14,7 @@ import helpers from "utils/helpers";
 import OImage from "components/reusable/OImage";
 import OButton from "components/reusable/OButton";
 import { Button } from "@mui/material";
+import { AiFillAppstore } from "react-icons/ai";
 
 
 const ProductTable = ({
@@ -34,6 +35,10 @@ const ProductTable = ({
   const [selectAll, setSelectAll] = React.useState(false);
 
 
+  const handleEdit = (item) => {
+    navigate(`/product/edit/${item?._id}`);
+
+  };
 
   const toggleRow = (id) => {
     setSelectedRows((prev) =>
@@ -222,17 +227,19 @@ const ProductTable = ({
                 <td className="py-2 px-3 text-center">
                   <div className="flex justify-center items-center space-x-3">
 
-                    {/* <AiFillEdit
-                      className="w-5 h-5 cursor-pointer text-slate-600"
+                    <AiFillEdit
+                      className="w-4 h-4 cursor-pointer text-slate-600"
                       onClick={() => {
-                        setSelectedItem(a);
-                        setType("edit");
-                        setADDShowModal(true);
-                      }}
-                    /> */}
+
+                        handleEdit(a)
+                      }
+                      }
+                    />
 
                     <AiFillEye
-                      className="w-5 h-5 cursor-pointer text-slate-600"
+                      className="w-4 h-4 cursor-pointer text-slate-600"
+                    
+                      
                       // onClick={async () => {
                       //     const fullData = await fetchSingleAttribute(a._id);
                       //     if (!fullData) return;
@@ -247,14 +254,24 @@ const ProductTable = ({
                       }
                       }
                     />
+                    {
+                      a.type === "variable" &&
+                      (
+                        <AiFillAppstore   onClick={()=>
+                      {
+                        navigate(`/product/variants/${a._id}`)
+                      }
+                      }    className="w-4 h-4 cursor-pointer text-slate-600"  />
+                      )
+                    }
 
                     {
                       a.type === "variable" &&
                       (
 
-                      <button onClick={()=>navigate(`/product/add-variant/${a._id}`)} className="px-4 py-2 bg-btnBg text-text cursor-pointer rounded-md text-[10px]">
-                        Add Variant
-                      </button>
+                        <button onClick={() => navigate(`/product/add-variant/${a._id}`)} className="px-4 py-2 bg-btnBg text-text cursor-pointer rounded-md text-[10px]">
+                          Add Variant
+                        </button>
 
 
                       )

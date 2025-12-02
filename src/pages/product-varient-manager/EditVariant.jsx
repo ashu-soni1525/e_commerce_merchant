@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { apiGet, apiPut } from 'utils/apiFetch';
 import apiPath from 'utils/apiPath';
-import ProductAttributesSection from '../product_manager/productadd/useablecomponents/ProductAttributesSection';
+import ProductAttributesSection from '../product-varient-manager/useableComponents/ProductAttributesSection';
 import { useQuery } from '@tanstack/react-query';
 import { FormProvider } from 'react-hook-form';
 import ProductMediaUpload from '../product_manager/productadd/useablecomponents/ProductMediaUpload';
@@ -42,7 +42,9 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
 
   const variantDetails = variantData?.data?.results;
 
+console.log("variantdetails",variantDetails);
   const catId = variantDetails?.productInfo?.categoryId;
+  console.log("catid",catId);
 
   // Update the defaultValues to include skuType
   const methods = useForm({
@@ -106,6 +108,7 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
   } = methods;
   // Populate form when variant data is fetched
   // Add this useEffect to debug form values
+  // Add these at the top of your component
 
   useEffect(() => {
     if (variantDetails) {
@@ -181,13 +184,13 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
   //   });
   //   return () => subscription.unsubscribe();
   // }, [watch, isDirty, productId]);
-  useEffect(() => {
-    register("attributes", {
-      validate: (value) =>
-        value && value.length > 0 || "At least one attribute is required"
-    });
-  }, [register]);
-  
+  // useEffect(() => {
+  //   register("attributes", {
+  //     validate: (value) =>
+  //       value && value.length > 0 || "At least one attribute is required"
+  //   });
+  // }, [register]);
+
 
   // React Query mutation
   const mutation = useMutation({
@@ -907,12 +910,13 @@ export default function ProductVariantForm({ onSuccess, onBack }) {
             </div>
 
             {/* Product Attributes Section */}
-            {catId && <ProductAttributesSection categoryId={catId} />}
-            {errors?.attributes && (
-              <p className="text-red-500 text-sm mt-2">
-                {errors.attributes.message}
-              </p>
+            {catId && (
+              <ProductAttributesSection
+                categoryId={catId}
+                preloadedAttributes={variantDetails?.attributesDetailed || []}
+              />
             )}
+
 
 
             {/* Advanced Options Toggle */}

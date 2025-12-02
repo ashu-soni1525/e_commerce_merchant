@@ -252,6 +252,7 @@ export default function ProductFormStepper({ defaultValues }) {
 
   return (
     <FormProvider {...methods}>
+      <button onClick={()=>navigate(-1)} className="bg-gray-300 rounded mt-3 ml-3 py-1 px-3">Back</button>
       <Paper sx={{ p: 4 }}>
         <Stepper activeStep={activeStep} alternativeLabel>
           {steps.map((label, idx) => (

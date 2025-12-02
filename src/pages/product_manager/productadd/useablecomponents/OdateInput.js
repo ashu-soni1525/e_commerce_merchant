@@ -111,42 +111,42 @@ const ODateInput = ({ name, inputLabel, control, errors }) => {
   };
 
   // Validation rules
-  const getValidationRules = () => {
-    const rules = {
-      required: name === 'expiryDate' ? 'Expiry date is required' : false,
-    };
+  // const getValidationRules = () => {
+  //   const rules = {
+  //     required: name === 'expiryDate' ? 'Expiry date is required' : false,
+  //   };
 
-    if (name === 'expiryDate') {
-      rules.validate = {
-        validExpiry: (value) => {
-          if (value) {
-            const selectedDate = new Date(value);
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            tomorrow.setHours(0, 0, 0, 0);
-            return selectedDate >= tomorrow || 'Expiry date must be after today';
-          }
-          return true;
-        }
-      };
-    }
+  //   if (name === 'expiryDate') {
+  //     rules.validate = {
+  //       validExpiry: (value) => {
+  //         if (value) {
+  //           const selectedDate = new Date(value);
+  //           const tomorrow = new Date();
+  //           tomorrow.setDate(tomorrow.getDate() + 1);
+  //           tomorrow.setHours(0, 0, 0, 0);
+  //           return selectedDate >= tomorrow || 'Expiry date must be after today';
+  //         }
+  //         return true;
+  //       }
+  //     };
+  //   }
 
-    if (name === 'manufacturedDate') {
-      rules.validate = {
-        validManufacture: (value) => {
-          if (value) {
-            const selectedDate = new Date(value);
-            const today = new Date();
-            today.setHours(23, 59, 59, 999);
-            return selectedDate <= today || 'Manufactured date cannot be in the future';
-          }
-          return true;
-        }
-      };
-    }
+  //   if (name === 'manufacturedDate') {
+  //     rules.validate = {
+  //       validManufacture: (value) => {
+  //         if (value) {
+  //           const selectedDate = new Date(value);
+  //           const today = new Date();
+  //           today.setHours(23, 59, 59, 999);
+  //           return selectedDate <= today || 'Manufactured date cannot be in the future';
+  //         }
+  //         return true;
+  //       }
+  //     };
+  //   }
 
-    return rules;
-  };
+  //   return rules;
+  // };
 
   return (
     <div>
@@ -157,7 +157,7 @@ const ODateInput = ({ name, inputLabel, control, errors }) => {
       <Controller
         name={name}
         control={control}
-        rules={getValidationRules()}
+        // rules={getValidationRules()}
         render={({ field: { onChange, value, onBlur } }) => (
           <Flatpickr
             className={pickerClasses.join(" ")}
