@@ -80,9 +80,9 @@ export default function StepPriceStock() {
 
         <OInputField
           name="barcode"
-          type="text"
+          type="number"
           inputLabel="Barcode (Optional)"
-          placeholder="ex:- jlklkl899999jfkdjks"
+          placeholder="ex:- 8799798767899"
           register={register("barcode", {
             onChange: () => clearErrors("barcode"),
           })}

@@ -205,7 +205,7 @@ export default function ProductFormStepper({ defaultValues }) {
       onSuccess: (res) => {
         notification.success(res?.data?.message || "Product added");
         localStorage.removeItem(STORAGE_KEY);
-        // navigate("/product-manager");
+        navigate("/product-manager");
 
       },
       onError: (err) => {

@@ -57,7 +57,7 @@ export default function ProductFormStepper({ defaultValues = {} }) {
             discountPercent: product.discountPercent ?? "",
             stockType: product.stockType || "",
             stock: product.stock ?? "",
- countryOfOrigin: product.countryOfOrigin || "",
+            countryOfOrigin: product.countryOfOrigin || "",
             sellerSKU: product.sellerSKU || "",
             barcode: product.barcode || "",
             hsnCode: product.hsnCode || "",
@@ -159,7 +159,24 @@ export default function ProductFormStepper({ defaultValues = {} }) {
         //         notification.error(err?.response?.data?.message || "Error updating product");
         //     },
         // });
-        editProduct.mutate({ id: productId, ...processedData });
+        editProduct.mutate(
+            { id: productId, ...processedData },
+            {
+                onSuccess: (res) => {
+                    notification.success(res?.data?.message || "Product updated successfully");
+
+                    // clear stored draft if needed
+                    localStorage.removeItem(`productVariantForm_${productId}`);
+
+                    // navigate to product list page
+                    navigate("/product-manager");  // or "/product"
+                },
+                onError: (err) => {
+                    notification.error(err?.response?.data?.message || "Error updating product");
+                }
+            }
+        );
+
 
     };
 
