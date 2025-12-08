@@ -1,3 +1,5 @@
+import { update } from "lodash";
+
 const apiPath = Object.freeze({
   loginUser: "/v1/merchant/user/login",
   addCategory: "/v1/admin/category/create",
@@ -18,26 +20,32 @@ const apiPath = Object.freeze({
   merchantSingle: "/v1/admin/merchant/details",
   merchantApproval: "/v1/admin/merchant/approval",
   productList: "/v1/merchant/product/list",
-  getParticularProduct:"/v1/merchant/product/details",
+  getParticularProduct: "/v1/merchant/product/details",
   getSingleProduct: "/v1/admin/product/approval/details",
-  productbulkApprove :"/v1/admin/product/approval/bulk-approve",
-  productApprove:"/v1/admin/product/approval/approve",
-  productReject:"/v1/admin/product/approval/reject",
-  updateProductStatus:"v1/admin/product/approval/change-status",
-  brandListForProduct:"v1/merchant/product/brands",
-  categoryListForProduct:"v1/merchant/product/categories",
-productAttributes:"v1/merchant/product/attributes",
-addProduct:"v1/merchant/product/create",
-updateProduct:"",
-addvarient:"v1/merchant/variant/create",
-variantList:"/v1/merchant/variant/list",
-toggleVariant:"v1/merchant/variant/change-status",
-productVariantDetail:"v1/merchant/variant/details",
-updateVariant:"v1/merchant/variant/update",
-updateProduct:"v1/merchant/product/update",
+  productbulkApprove: "/v1/admin/product/approval/bulk-approve",
+  productApprove: "/v1/admin/product/approval/approve",
+  productReject: "/v1/admin/product/approval/reject",
+  updateProductStatus: "v1/admin/product/approval/change-status",
+  brandListForProduct: "v1/merchant/product/brands",
+  categoryListForProduct: "v1/merchant/product/categories",
+  productAttributes: "v1/merchant/product/attributes",
+  addProduct: "v1/merchant/product/create",
+  updateProduct: "",
+  addvarient: "v1/merchant/variant/create",
+  variantList: "/v1/merchant/variant/list",
+  toggleVariant: "v1/merchant/variant/change-status",
+  productVariantDetail: "v1/merchant/variant/details",
+  updateVariant: "v1/merchant/variant/update",
+  updateProduct: "v1/merchant/product/update",
+  warehouseList: "v1/merchant/warehouse/list",
+  warehouseUpdateStatus: "v1/merchant/warehouse/change-status",
+  addWarehouse: "v1/merchant/warehouse/create",
+  deleteWarehouse: "v1/merchant/warehouse/delete",
+  getWarehouseById: "v1/merchant/warehouse/details",
+  updateWarehouse: "v1/merchant/warehouse/edit",
 
 
-  
+
 
 
   getUsers: "/v1/admin/user",

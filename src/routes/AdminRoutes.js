@@ -59,6 +59,11 @@ const ProductVarient =lazy(()=>import("pages/product-varient-manager/ProductVari
 const ProductVariantView =lazy(()=>import("pages/product-varient-manager/ProductVariantView"));
 const EditVariant=lazy(()=>import("pages/product-varient-manager/EditVariant"));
 const VariantDetailByProduct=lazy(()=>import("pages/product_manager/VariantDetailByProduct"));
+const Warehouse =lazy(()=>import("pages/warehouse/Warehouse"));
+const WarehouseAdd =lazy(()=>import("pages/warehouse/WarehouseAdd"));
+const WarehouseEdit =lazy(()=>import("pages/warehouse/WarehouseEdit"));
+
+
 
 
 const UseChange = ({ data }) => {
@@ -150,6 +155,15 @@ const AdminRoutes = {
       name: <UseChange data="BRAND_MANAGER" />,
     },
     {
+      path: "/warehouses",
+      element: (
+        <AuthorizationRoute>
+          <Warehouse />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="WAREHOUSE" />,
+    },
+    {
       path: "/attribute-manager",
       element: (
         <AuthorizationRoute>
@@ -190,6 +204,24 @@ const AdminRoutes = {
       element: (
         <AuthorizationRoute>
           <ProductAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_ADD" />,
+    },
+    {
+      path: "/warehouse-add",
+      element: (
+        <AuthorizationRoute>
+          <WarehouseAdd />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="PRODUCT_ADD" />,
+    },
+    {
+      path: "/warehouse-edit/:id",
+      element: (
+        <AuthorizationRoute>
+          <WarehouseEdit />
         </AuthorizationRoute>
       ),
       name: <UseChange data="PRODUCT_ADD" />,

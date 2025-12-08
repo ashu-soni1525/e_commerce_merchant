@@ -27,6 +27,7 @@ import Attribute from "pages/attribute_manager/Attribute";
 
 
 
+
 import helpers from "utils/helpers";
 import AnimatedComponent from "components/reusable/AnimatedComponent";
 import { TbActivityHeartbeat } from "react-icons/tb";
@@ -40,14 +41,14 @@ const classNames = require("classnames");
 
 const Sidebar = () => {
   const { t } = useTranslation();
-  const { logoutUser, user, sidebarStatus, updatePageName,updateSidebarStatus } = useContext(AuthContext);
-useEffect(() => {
-  if (window.innerWidth >= 1024) {
-    updateSidebarStatus("open");     // Laptop → open
-  } else {
-    updateSidebarStatus("close");    // Phone → closed
-  }
-}, []);
+  const { logoutUser, user, sidebarStatus, updatePageName, updateSidebarStatus } = useContext(AuthContext);
+  useEffect(() => {
+    if (window.innerWidth >= 1024) {
+      updateSidebarStatus("open");     // Laptop → open
+    } else {
+      updateSidebarStatus("close");    // Phone → closed
+    }
+  }, []);
 
   const generateNavLink = (to, label, icon) => (
 
@@ -62,12 +63,12 @@ useEffect(() => {
       }
       // onClick={() => updatePageName(t(label))}
       onClick={() => {
-  updatePageName(t(label));
+        updatePageName(t(label));
 
-  if (window.innerWidth < 1024) {
-    updateSidebarStatus("close");
-  }
-}}
+        if (window.innerWidth < 1024) {
+          updateSidebarStatus("close");
+        }
+      }}
     >
 
       {icon && <span className="mr-2">{icon}</span>}
@@ -123,10 +124,10 @@ useEffect(() => {
     return navLink;
   };
   return (
-<div
-  className={`sidebar z-10 bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto
+    <div
+      className={`sidebar z-10 bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto
     ${window.innerWidth >= 1024 ? "block" : sidebarStatus === "open" ? "block" : "sidebarHide"}`}
->
+    >
 
       <div className="">
         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
@@ -140,19 +141,21 @@ useEffect(() => {
           <nav className="pt-4 pb-5 flex flex-col justify-center font-normal text-xs overflow-y-auto">
             <SidebarNavItem path="/dashboard" label="NAV_DASHBOARD" imgSrc={Dashboard} />
             <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} />
-            <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} />
-            <SidebarNavItem permission="brand-manager" path="/brand-manager" label="Brand Manager" imgSrc={Category} />
-            <SidebarNavItem permission="attribute-manager" path="/attribute-manager" label="Attribute Manager" imgSrc={Category} />
-            <SidebarNavItem permission="merchant-manager" path="/merchant-manager" label="Merchant Manager" imgSrc={UserManager} />
+            {/* <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} /> */}
+            {/* <SidebarNavItem permission="brand-manager" path="/brand-manager" label="Brand Manager" imgSrc={Category} /> */}
+            {/* <SidebarNavItem permission="attribute-manager" path="/attribute-manager" label="Attribute Manager" imgSrc={Category} /> */}
+            {/* <SidebarNavItem permission="merchant-manager" path="/merchant-manager" label="Merchant Manager" imgSrc={UserManager} /> */}
             <SidebarNavItem permission="product-manager" path="/product-manager" label="Product Manager" imgSrc={Product} />
             <SidebarNavItem permission="product-Variant" path="/product/variants" label="Product Variant" imgSrc={Product} />
+            <SidebarNavItem permission="warehouse" path="/warehouses" label="Warehouse" imgSrc={Product} />
 
 
 
 
 
-            <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} />
-            <SidebarNavItem permission="food-type-manager" path="/food-type-manager" label="FOOD_TYPE_MANAGER" imgSrc={Category} />
+
+            {/* <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} /> */}
+            {/* <SidebarNavItem permission="food-type-manager" path="/food-type-manager" label="FOOD_TYPE_MANAGER" imgSrc={Category} / */}
 
             <SidebarNavItem permission="restaurent-manager" path="/restaurent-manager" label="RESTAURENT_MANAGER" imgSrc={subCategory} />
             <SidebarNavItem permission="deliveryman-manager" path="/deliveryman-manager" label="DELIVERYMAN_MANAGER" imgSrc={subCategory} />

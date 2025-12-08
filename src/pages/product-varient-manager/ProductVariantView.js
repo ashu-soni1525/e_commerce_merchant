@@ -598,7 +598,7 @@ export default function ProductVariantView() {
                                 <>
                                     {/* Main Image */}
                                     <div className="mb-6">
-                                        <div className="relative bg-gray-50 rounded-xl overflow-hidden aspect-square">
+                                        <div className="relative bg-gray-50 rounded-xl overflow-hidden w-[300px] mx-auto">
                                             <img
                                                 src={variant.images[selectedImageIndex]}
                                                 alt={`Variant image ${selectedImageIndex + 1}`}

@@ -1124,5 +1124,6 @@
   "PERSONAL_DETAILS": "Personal Details",
   "TRANSACTION_HISTORY": "Transaction",
   "WALLET_BALANCE": "Wallet Balance",
-  "ADD_BRANND":"Add Brand"
+  "ADD_BRANND":"Add Brand",
+  "ADD_WAREHOUSE":"Add Warehouse"
 }

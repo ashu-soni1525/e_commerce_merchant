@@ -505,7 +505,7 @@ export default function ProductView() {
               {p.images && p.images.length > 0 ? (
                 <>
                   {/* Main Image */}
-                  <div className="mb-6">
+                  {/* <div className="mb-6">
                     <div className="relative bg-gray-50 rounded-xl overflow-hidden aspect-square">
                       <img
                         src={p.images[selectedImageIndex]}
@@ -517,7 +517,20 @@ export default function ProductView() {
                         }}
                       />
                     </div>
-                  </div>
+                  </div> */}
+<div className="mb-6">
+  <div className="relative bg-gray-50 rounded-xl overflow-hidden">
+    <img
+      src={p.images[selectedImageIndex]}
+      alt={`Product image ${selectedImageIndex + 1}`}
+      className="w-full max-w-[320px] h-auto object-contain mx-auto p-2 cursor-pointer"
+      onClick={() => {
+        setSelectedImage(p.images[selectedImageIndex]);
+        setImageModalOpen(true);
+      }}
+    />
+  </div>
+</div>
 
                   {/* Thumbnail Grid */}
                   <div className="grid grid-cols-4 md:grid-cols-6 gap-3">
@@ -762,7 +775,7 @@ export default function ProductView() {
                 <h3 className="text-lg font-semibold text-gray-900 mb-6">Product Variants</h3>
                 <p className="text-gray-600 text-sm mb-4">This product has {p.variants.length} variant(s)</p>
                 <button
-                  onClick={() => navigate(`/products/${id}/variants`)}
+                  onClick={() => navigate(`/product/variants/${id}`)}
                   className="w-full px-4 py-3 bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 rounded-xl hover:from-blue-100 hover:to-blue-200 transition-all duration-200 font-medium border border-blue-200"
                 >
                   View All Variants →
