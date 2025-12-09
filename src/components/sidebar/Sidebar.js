@@ -148,6 +148,9 @@ const Sidebar = () => {
             <SidebarNavItem permission="product-manager" path="/product-manager" label="Product Manager" imgSrc={Product} />
             <SidebarNavItem permission="product-Variant" path="/product/variants" label="Product Variant" imgSrc={Product} />
             <SidebarNavItem permission="warehouse" path="/warehouses" label="Warehouse" imgSrc={Product} />
+            {/* <SidebarNavItem permission="warehouse" path="/warehouses" label="Warehouse" imgSrc={Product} /> */}
+            <SidebarNavItem permission="inventory-manager" path="/inventories" label="INVENTORY_MANAGER" imgSrc={SubAdmin} />
+
 
 
 

@@ -43,6 +43,8 @@ const apiPath = Object.freeze({
   deleteWarehouse: "v1/merchant/warehouse/delete",
   getWarehouseById: "v1/merchant/warehouse/details",
   updateWarehouse: "v1/merchant/warehouse/edit",
+  inventoryList:"v1/merchant/warehouse/stock-list",
+  updateStock:"v1/merchant/inventory/update",
 
 
 

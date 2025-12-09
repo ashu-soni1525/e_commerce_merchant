@@ -62,6 +62,7 @@ const VariantDetailByProduct=lazy(()=>import("pages/product_manager/VariantDetai
 const Warehouse =lazy(()=>import("pages/warehouse/Warehouse"));
 const WarehouseAdd =lazy(()=>import("pages/warehouse/WarehouseAdd"));
 const WarehouseEdit =lazy(()=>import("pages/warehouse/WarehouseEdit"));
+const Inventory =lazy(()=>import("pages/inventory-manager/Inventory"));
 
 
 
@@ -162,6 +163,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="WAREHOUSE" />,
+    },
+        {
+      path: "/inventories",
+      element: (
+        <AuthorizationRoute>
+          <Inventory />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="INVENTORY" />,
     },
     {
       path: "/attribute-manager",

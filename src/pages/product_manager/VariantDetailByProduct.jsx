@@ -33,6 +33,7 @@ import { useParams } from "react-router-dom";
 import apiPath from "utils/apiPath";
 import useToastContext from "hooks/useToastContext";
 import AuthContext from "context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 
 
@@ -41,7 +42,8 @@ const ProductVarient = () => {
     const notification = useToastContext();
     const queryClient = useQueryClient();
     const { user } = useContext(AuthContext);
-const { id } = useParams();
+    const { id } = useParams();
+    const navigate = useNavigate();
     const [page, setPage] = useState(1);
     const [pageSize] = useState(10);
     const [searchTerm, setSearchTerm] = useState("");
@@ -75,7 +77,7 @@ const { id } = useParams();
                 keyword: searchTerm,
                 startDate: filterData.startDate,
                 endDate: filterData.endDate,
-                productId:id
+                productId: id
             };
             const res = await apiGet(apiPath.variantList, payload);
             if (!res?.data?.success) throw new Error(res?.data?.message || "Error fetching attributes");
@@ -136,9 +138,14 @@ const { id } = useParams();
 
     return (
         <div className="md:p-4 p-2">
+            <button onClick={() => {
+                navigate(-1)
+            }
+            } className="bg-gray-300 py-1 px-3 rounded mb-6">Back</button>
             <div className="flex justify-between items-center mb-4">
+
                 <h2 className="text-2xl font-semibold">Variants List</h2>
-           
+
             </div>
 
             <div className="bg-bg p-4 rounded shadow-sm">
@@ -157,7 +164,7 @@ const { id } = useParams();
                         <option value="inactive">{t("O_INACTIVE")}</option>
                     </select>
 
-          
+
 
                     <button className="ml-auto bg-gray-200 px-3 py-1 rounded" onClick={handleReset}><span>{t("O_RESET")}</span></button>
                 </div>

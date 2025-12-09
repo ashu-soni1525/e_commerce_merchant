@@ -214,13 +214,14 @@ const WarehouseAdd = ({ selectedItem, type }) => {
                     <OInputField name="longitude" type="text" inputLabel="Longitude" disable register={register("longitude")} errors={errors} />
 
                     {/* ✅ SEARCH */}
-                    <div className="md:col-span-2 relative">
+                    <div className="md:col-span-2 mb-6 relative">
                         <input
                             type="text"
                             className="w-full px-5 py-3 border rounded-xl"
                             placeholder="Search Jaipur, Rambagh..."
                             value={searchText}
                             onChange={(e) => handleLiveSearch(e.target.value)}
+                          
                         />
 
                         {suggestions.length > 0 && (

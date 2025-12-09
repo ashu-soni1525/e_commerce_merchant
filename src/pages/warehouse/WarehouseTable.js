@@ -29,7 +29,7 @@ const WarehouseTable = ({
     const notification = useToastContext();
     const queryClient = useQueryClient();
     console.log("brands", brands);
-const navigate=useNavigate();
+    const navigate = useNavigate();
     // ======================================
     // 🔄 STATUS UPDATE MUTATION
     // ======================================
@@ -119,7 +119,7 @@ const navigate=useNavigate();
                                 {TableCell(item?.country)}
                                 {TableCell(item?.pincode)}
                                 {TableCell(item?.managerName)}
-                                {TableCell(item?.managerPhone)}   
+                                {TableCell(item?.managerPhone)}
 
 
 
@@ -165,7 +165,7 @@ const navigate=useNavigate();
                                         <AiFillEdit
                                             className="w-5 h-5 cursor-pointer text-slate-600"
                                             onClick={() => {
-                                             navigate(`/warehouse-edit/${item._id}`);
+                                                navigate(`/warehouse-edit/${item._id}`);
                                             }}
                                         />
 

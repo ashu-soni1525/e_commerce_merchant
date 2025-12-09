@@ -1,7 +1,7 @@
 
 import React, { useContext } from "react";
-import { AiFillEdit, AiFillEye } from "react-icons/ai";
-import { MdDelete } from "react-icons/md";
+import { AiFillEdit, AiFillEye, AiOutlinePlusCircle, AiOutlineShoppingCart } from "react-icons/ai";
+import { MdAddBox, MdDelete } from "react-icons/md";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiPut, apiPost } from "utils/apiFetch";
 import apiPath from "utils/apiPath";
@@ -15,6 +15,8 @@ import OImage from "components/reusable/OImage";
 import OButton from "components/reusable/OButton";
 import { Button } from "@mui/material";
 import { AiFillAppstore } from "react-icons/ai";
+import AddStockModal from "pages/inventory-manager/AddStockModal";
+import { useState } from "react";
 
 
 const ProductTable = ({
@@ -33,6 +35,10 @@ const ProductTable = ({
   const navigate = useNavigate();
   const [selectedRows, setSelectedRows] = React.useState([]);
   const [selectAll, setSelectAll] = React.useState(false);
+  const [addStockModal, setAddStockModal] = useState(false);
+  const [selectedItems, setSelectedItems] = useState(null);
+  console.log("selectedItems", selectedItems);
+
 
 
   const handleEdit = (item) => {
@@ -227,59 +233,77 @@ const ProductTable = ({
                 <td className="py-2 px-3 text-center">
                   <div className="flex justify-center items-center space-x-3">
 
-                    <AiFillEdit
-                      className="w-4 h-4 cursor-pointer text-slate-600"
-                      onClick={() => {
+                    <div className="tooltip">
+                      <AiFillEdit
+                        className="w-4 h-4 cursor-pointer text-slate-600"
+                        onClick={() => handleEdit(a)}
+                      />
+                      <span className="tooltip-text">Edit Product</span>
 
-                        handleEdit(a)
-                      }
-                      }
-                    />
+                    </div>
 
-                    <AiFillEye
-                      className="w-4 h-4 cursor-pointer text-slate-600"
-                    
-                      
-                      // onClick={async () => {
-                      //     const fullData = await fetchSingleAttribute(a._id);
-                      //     if (!fullData) return;
+                    <div className="tooltip">
+                      <AiFillEye
+                        className="w-4 h-4 cursor-pointer text-slate-600"
+                        onClick={() => navigate(`/product-view/${a._id}`)}
+                      />
+                      <span className="tooltip-text">View Product Detail</span>
 
-                      //     setSelectedItem(fullData);
-                      //     setType("view");
-                      //     setADDShowModal(true);
-                      // }}
+                    </div>
+                    {a.type === "variable" && (
+                      <div className="tooltip">
+                        <AiFillAppstore
+                          onClick={() => navigate(`/product/variants/${a._id}`)}
+                          className="w-4 h-4 cursor-pointer text-slate-600"
+                        />
+                        <span className="tooltip-text">View Variants</span>
+                      </div>
+                    )}
 
-                      onClick={() => {
-                        navigate(`/product-view/${a._id}`);
-                      }
-                      }
-                    />
+
+                    {/* ADD VARIANT ICON WITH TOOLTIP */}
+                    {a.type === "variable" && (
+                      <div className="tooltip">
+                        <AiOutlinePlusCircle
+                          onClick={() => navigate(`/product/add-variant/${a._id}`)}
+                          className="w-4 h-4 cursor-pointer text-green-600"
+                        />
+                        <span className="tooltip-text">Add Variant</span>
+                      </div>
+                    )}
+
+                    {/* ADD STOCK ICON WITH TOOLTIP — DIFFERENT ICON */}
                     {
-                      a.type === "variable" &&
-                      (
-                        <AiFillAppstore   onClick={()=>
-                      {
-                        navigate(`/product/variants/${a._id}`)
-                      }
-                      }    className="w-4 h-4 cursor-pointer text-slate-600"  />
-                      )
+                      a.type === "simple" &&
+                      <div>
+                        <div className="tooltip">
+                          <MdAddBox
+                            onClick={() => {
+                              setSelectedItems(a);
+                              setAddStockModal(true);
+                            }}
+                            className="w-5 h-5 cursor-pointer text-blue-600"
+                          />
+                          <span className="tooltip-text">Add Stock</span>
+                        </div>
+                      </div>
                     }
 
-                    {
-                      a.type === "variable" &&
-                      (
 
-                        <button onClick={() => navigate(`/product/add-variant/${a._id}`)} className="px-4 py-2 bg-btnBg text-text cursor-pointer rounded-md text-[10px]">
-                          Add Variant
-                        </button>
-
-
-                      )
-                    }
                   </div>
+
                 </td>
               </tr>
             ))}
+
+
+            <AddStockModal
+              flag={0}
+              open={addStockModal}
+              onClose={() => setAddStockModal(false)}
+              productId={selectedItems?.type === "simple" ? selectedItems?._id : null}
+            />
+
 
             {/* EMPTY ROW */}
             {isEmpty(attributes) && (
