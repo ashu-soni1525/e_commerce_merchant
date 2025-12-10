@@ -45,6 +45,8 @@ const apiPath = Object.freeze({
   updateWarehouse: "v1/merchant/warehouse/edit",
   inventoryList:"v1/merchant/warehouse/stock-list",
   updateStock:"v1/merchant/inventory/update",
+  orderList: "/v1/merchant/order",
+  orderDetails: "/v1/merchant/order",
 
 
 
@@ -157,7 +159,7 @@ const apiPath = Object.freeze({
   addFoodType: "/v1/admin/food-type/add-food-type",
   foodTypeUpate: "/v1/admin/food-type/food-type-update",
   foodTypeStatus: "/v1/admin/food-type/food-type-status-change",
-  orderList: "/v1/admin/order",
+  // orderList: "/v1/admin/order",
 
 
 

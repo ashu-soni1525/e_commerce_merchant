@@ -1,220 +1,569 @@
 
-import React, { useContext, useEffect, useState } from "react";
-import { apiGet, apiPut } from "../../utils/apiFetch";
-import Pagination from "../Pagination";
-import dayjs from "dayjs";
-import ODateRangePicker from "components/shared/datePicker/ODateRangePicker";
-import { useTranslation } from "react-i18next";
-import AuthContext from "context/AuthContext";
-import OSearch from "components/reusable/OSearch";
-import apiPath from "utils/apiPath";
-import { BiReset, BiSolidFileExport } from "react-icons/bi";
-import helpers from "utils/helpers";
-import AnimatedComponent from "components/reusable/AnimatedComponent";
-import OrderTable from "./OrdersTable";
+import { useState, useMemo, useEffect } from 'react';
+import { useOrders } from './hooks/useOrders';
+import OrdersTable from './components/OrderTable';
+import StatusBadge from './components/StatusBadge';
+import { statusLabels, statusColors } from './utils/allowedStatusMap';
+import { FiSearch, FiFilter, FiDownload, FiRefreshCw, FiPackage, FiCheckCircle, FiTruck, FiXCircle, FiChevronLeft, FiChevronRight, FiChevronsLeft, FiChevronsRight } from 'react-icons/fi';
+import { BiCalendar } from 'react-icons/bi';
+import dayjs from 'dayjs';
+import ODateRangePicker from 'components/shared/datePicker/ODateRangePicker';
+import OrderDetailsModal from './components/OrderDetailsModal';
 
-function Orders() {
-    const { t } = useTranslation();
-    const { user } = useContext(AuthContext);
-    const manager = user?.permission?.find((e) => e.manager === "order-manager") ?? {};
-    const [Orders, setOrders] = useState([]);
+const OrdersPage = () => {
+    // State for filters
+    const [searchTerm, setSearchTerm] = useState('');
+    const [statusFilter, setStatusFilter] = useState('all');
+    const [dateRange, setDateRange] = useState({ start: null, end: null });
     const [page, setPage] = useState(1);
-    const [pageSize] = useState(10);
-    const [searchTerm, setSearchTerm] = useState("");
-    const [isInitialized, setIsInitialized] = useState(false);
-    const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-    const [selectedItem, setSelectedItem] = useState({})
-    const [paginationObj, setPaginationObj] = useState({
-        page: 1,
-        pageCount: 1,
-        pageRangeDisplayed: 10,
-    });
-    const [filterData, setFilterData] = useState({
-        category: "",
-        searchkey: "",
-        startDate: "",
-        endDate: "",
-        isReset: false,
-        isFilter: false,
-    });
+    const [pageSize, setPageSize] = useState(10);
+const [selectedOrderId, setSelectedOrderId] = useState(null);
+const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const [sort, setSort] = useState({
-        sortKey: "createdAt",
-        sortType: "desc",
-    });
+const handleOrderSelect = (orderId) => {
+    setSelectedOrderId(orderId);
+    setIsModalOpen(true);
+};
 
-    const allSubAdmin = async (task = "listing") => {
-        try {
-            const { category, startDate, endDate, searchkey } = filterData;
+    // Debounced search term
+    const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
 
-            const payload = {
-                page,
-                pageSize: pageSize,
-                status: category,
-                startDate: startDate ? dayjs(startDate).format("YYYY-MM-DD") : null,
-                endDate: endDate ? dayjs(endDate).format("YYYY-MM-DD") : null,
-                keyword: searchkey,
-                sortKey: sort.sortKey,
-                sortType: sort.sortType,
-                timezone: new Date().getTimezoneOffset(),
-            };
+    // Prepare filters object to pass to API
+    const filters = useMemo(() => {
+        const filterObj = {};
 
-            const path = apiPath.orderList;
-
-            const result = await apiGet(path, payload);
-            const response = result?.data?.results;
-            const resultStatus = result?.data?.success;
-            if (task === "listing") {
-                setOrders(response?.docs);
-            } else {
-                helpers.downloadFile(response?.csvFilePath);
-            }
-            setPaginationObj({
-                ...paginationObj,
-                page: resultStatus ? response.page : null,
-                pageCount: resultStatus ? response.totalPages : null,
-                perPageItem: resultStatus ? response?.docs.length : null,
-                totalItems: resultStatus ? response.totalDocs : null,
-            });
-        } catch (error) {
-            console.error("error in get all sub admin list==>>>>", error.message);
+        // Add status filter (if not 'all')
+        if (statusFilter && statusFilter !== 'all') {
+            filterObj.status = statusFilter;
         }
-    };
 
-    const handlePageClick = (event) => {
-        const newPage = event.selected + 1;
-        setPage(newPage);
-    };
-
-    useEffect(() => {
-        allSubAdmin("listing");
-    }, [filterData, page, sort]);
-
-    const handleReset = () => {
-        setSearchTerm("");
-        setFilterData({
-            category: "",
-            searchkey: "",
-            startDate: "",
-            endDate: "",
-            isReset: true,
-            isFilter: false,
-        });
-        setPage(1);
-    };
-
-    const handleDateChange = (start, end) => {
-        setPage(1);
-        setFilterData({
-            ...filterData,
-            isReset: false,
-            startDate: start,
-            endDate: end,
-            isFilter: true,
-        });
-    };
-    const statusPage = (e) => {
-        setPage(1);
-        setFilterData({
-            ...filterData,
-            isReset: false,
-            category: e.target.value,
-            isFilter: true,
-        });
-    };
-    useEffect(() => {
-        if (!isInitialized) {
-            setIsInitialized(true);
-        } else if (searchTerm || !filterData?.isReset) {
-            setFilterData({
-                ...filterData,
-                isReset: false,
-                searchkey: debouncedSearchTerm ? debouncedSearchTerm : "",
-                isFilter: debouncedSearchTerm ? true : false,
-            });
-            setPage(1);
+        // Add date range filter
+        if (dateRange.start && dateRange.end) {
+            filterObj.startDate = dayjs(dateRange.start).format('YYYY-MM-DD');
+            filterObj.endDate = dayjs(dateRange.end).format('YYYY-MM-DD');
         }
-    }, [debouncedSearchTerm]);
 
-    useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            setDebouncedSearchTerm(searchTerm.trim());
-        }, 500);
-        return () => {
-            clearTimeout(timeoutId);
+        // Add search filter
+        if (debouncedSearchTerm.trim()) {
+            filterObj.keyword = debouncedSearchTerm.trim();
+        }
+
+        return filterObj;
+    }, [statusFilter, dateRange, debouncedSearchTerm]);
+
+    // Use the orders hook with filters
+    const {
+        data: ordersData,
+        isLoading,
+        error,
+        refetch
+    } = useOrders({
+        page,
+        pageSize,
+        filters
+    });
+
+    // Extract orders from response
+    const orders = useMemo(() => {
+        return ordersData?.orders || ordersData?.results || [];
+    }, [ordersData]);
+
+    // Extract pagination info
+    const paginationInfo = useMemo(() => {
+        return {
+            currentPage: page,
+            totalPages: ordersData?.totalPages || 1,
+            totalItems: ordersData?.total || 0,
+            itemsPerPage: pageSize,
+            hasNextPage: page < (ordersData?.totalPages || 1),
+            hasPreviousPage: page > 1,
+            startItem: ((page - 1) * pageSize) + 1,
+            endItem: Math.min(page * pageSize, ordersData?.total || 0)
         };
+    }, [page, pageSize, ordersData]);
+
+    // Debounce search input
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearchTerm(searchTerm);
+            setPage(1); // Reset to first page when search changes
+        }, 500);
+
+        return () => clearTimeout(timer);
     }, [searchTerm]);
 
+    console.log("Current filters:", filters);
+    console.log("Pagination info:", paginationInfo);
+    console.log("ordersdata", ordersData);
+    console.log("orders", orders);
+
+    // Handle page change
+    const handlePageChange = (newPage) => {
+        if (newPage >= 1 && newPage <= paginationInfo.totalPages) {
+            setPage(newPage);
+            // Scroll to top when page changes
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    };
+
+    // Handle page size change
+    const handlePageSizeChange = (e) => {
+        const newSize = parseInt(e.target.value);
+        setPageSize(newSize);
+        setPage(1); // Reset to first page when page size changes
+    };
+
+    // Handle date range change
+    const handleDateRangeChange = (start, end) => {
+        setDateRange({ start, end });
+        setPage(1); // Reset to first page when date filter changes
+    };
+
+    // Handle status filter change
+    const handleStatusFilterChange = (value) => {
+        setStatusFilter(value);
+        setPage(1); // Reset to first page when status filter changes
+    };
+
+    // Generate page numbers for pagination buttons
+// Simple and reliable version
+const generatePageNumbers = () => {
+    const totalPages = paginationInfo.totalPages;
+    const currentPage = page;
+    
+    if (totalPages <= 5) {
+        // Show all pages if 5 or less
+        return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    
+    const pages = [1];
+    
+    if (currentPage > 3) {
+        pages.push('...');
+    }
+    
+    // Calculate which pages to show around current page
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    
+    for (let i = start; i <= end; i++) {
+        pages.push(i);
+    }
+    
+    if (currentPage < totalPages - 2) {
+        pages.push('...');
+    }
+    
+    if (totalPages > 1) {
+        pages.push(totalPages);
+    }
+    
+    // Remove duplicates
+    return [...new Set(pages)];
+};
+
+    // Calculate stats
+    const stats = useMemo(() => {
+        const total = orders.length;
+        const totalAmount = orders.reduce((sum, order) => sum + (order.totalAmount || 0), 0);
+        const paidOrders = orders.filter(o => o.paymentStatus === 'paid').length;
+        const pendingOrders = orders.filter(o => o.paymentStatus === 'pending').length;
+
+        const statusCounts = {};
+        orders.forEach(order => {
+            statusCounts[order.status] = (statusCounts[order.status] || 0) + 1;
+        });
+
+        return { total, totalAmount, paidOrders, pendingOrders, statusCounts };
+    }, [orders]);
+
+    // if (isLoading) {
+    //     return (
+    //         <div className="flex items-center justify-center min-h-screen">
+    //             <div className="text-center">
+    //                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+    //                 <p className="mt-4 text-gray-600">Loading orders...</p>
+    //             </div>
+    //         </div>
+    //     );
+    // }
+
+    if (error) {
+        return (
+            <div className="text-center py-12">
+                <div className="text-red-600 mb-4">Error loading orders</div>
+                <button
+                    onClick={() => refetch()}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                >
+                    Retry
+                </button>
+            </div>
+        );
+    }
 
     return (
-        <div>
-            <div className="bg-bg  dark:bg-LightBlue">
-                <div className="px-3 py-4">
-                    <div className="bg-bg border border-border rounded-lg  ">
-                        {/* filter section */}
-                        <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
-                            <div className="col-span-2 flex flex-wrap  items-center">
-                                <div className="flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
-                                    <div className="relative flex items-center mb-3">
-                                        <OSearch
-                                            searchTerm={searchTerm}
-                                            placeholder={t("SEARCH_BY_ORDER")}
-                                            setSearchTerm={setSearchTerm}
-                                        // inputClass={
-                                        //     "block w-[400px] p-2 text-text outline-none text-sm text-gray900 2xl:min-w-[250px] border-border border-2  rounded-lg bg-bg focus:ring-blue-500 focus:border-border  "
-                                        // }
-                                        />
-                                    </div>
-                                    <ODateRangePicker handleDateChange={handleDateChange} isReset={filterData?.isReset} setIsReset={setFilterData} />
-                                    {/* <div className="flex items-center ml-3 mb-3">
-                                        <select
-                                            id=""
-                                            type="text "
-                                            name="category"
-                                            className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border-border  dark:text-[#A5A5A5] "
-                                            placeholder=" "
-                                            onChange={(e) => statusPage(e)}
-                                            value={filterData?.category}
-                                        >
-                                            <option defaultValue value="">
-                                                {t("O_ALL")}
-                                            </option>
-                                            <option value="active">{t("O_ACTIVE")}</option>
-                                            <option value="inactive">{t("O_INACTIVE")}</option>
-                                            <option value="deleted">{t("DELETED")}</option>
-                                        </select>
-                                    </div> */}
-                                    <button title={t("O_RESET")} type="button" onClick={handleReset} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
-                                        <BiReset size={18} /> {t("O_RESET")}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        title={t("EXPORT_CSV")}
-                                        className="bg-btnBg text-sm flex gap-2 px-8 ml-3 mb-3 py-2 rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto  "
-                                        onClick={() => allSubAdmin("export")}
-                                    >
-                                        <BiSolidFileExport size={18} />
-                                        {t("EXPORT_CSV")}
-                                    </button>
-                                </div>
-                            </div>
+        <>
+        <div className="min-h-screen bg-gray-50 p-4 md:p-6">
+            <div className="max-w-7xl mx-auto">
+                {/* Header */}
+                <div className="mb-8">
+                    <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Order Management</h1>
+                    <p className="text-gray-600 mt-2">Manage and track all customer orders</p>
+                </div>
 
-                            {/* <div className="lg:pt-0 pt-2">
-                                <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only text-text ">
-                                    {t("O_SEARCH")}
-                                </label>
-                            </div> */}
-                        </form>
-                        <AnimatedComponent>
-                            <OrderTable setSelectedItem={setSelectedItem} country={Orders} allSubAdmin={allSubAdmin} page={page} setSort={setSort} sort={sort} manager={manager} />
-                        </AnimatedComponent>
-                        {paginationObj?.totalItems ? <Pagination handlePageClick={handlePageClick} options={paginationObj} page={page} /> : null}
+                {/* Stats Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm text-gray-600">Total Orders</p>
+                                <p className="text-2xl font-bold text-gray-900">{paginationInfo.totalItems.toLocaleString()}</p>
+                            </div>
+                            <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+                                <FiPackage className="w-6 h-6 text-blue-600" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm text-gray-600">Page Results</p>
+                                <p className="text-2xl font-bold text-gray-900">{orders.length}</p>
+                            </div>
+                            <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+                                <FiCheckCircle className="w-6 h-6 text-green-600" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm text-gray-600">Current Page</p>
+                                <p className="text-2xl font-bold text-gray-900">{page}</p>
+                            </div>
+                            <div className="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center">
+                                <FiTruck className="w-6 h-6 text-yellow-600" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm text-gray-600">Total Pages</p>
+                                <p className="text-2xl font-bold text-gray-900">{paginationInfo.totalPages}</p>
+                            </div>
+                            <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                                <FiXCircle className="w-6 h-6 text-red-600" />
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                {/* Filters Bar */}
+                <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm border mb-6">
+                      <div className="relative flex-1 max-w-md mb-4">
+                            <FiSearch className="absolute left-1 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <input
+                                type="text"
+                                placeholder="Search orders by ID, customer, product..."
+                                className="w-full pl-6 pr-4 py-2 border placeholder:text-xs border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        {/* Search */}
+                      
+
+                        {/* Filters */}
+                        <div className="flex flex-wrap items-center gap-3">
+                            {/* Status Filter */}
+                            <div className="relative">
+                                <select
+                                    className="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    value={statusFilter}
+                                    onChange={(e) => handleStatusFilterChange(e.target.value)}
+                                >
+                                    <option value="all">All Status</option>
+                                    {Object.keys(statusLabels).map(status => (
+                                        <option key={status} value={status}>
+                                            {statusLabels[status]}
+                                        </option>
+                                    ))}
+                                </select>
+                                <FiFilter className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
+                            </div>
+
+                            {/* Date Range */}
+                            <div className="flex items-center gap-2">
+                                {/* <input
+                                    type="date"
+                                    value={dateRange.start || ''}
+                                    onChange={(e) => handleDateRangeChange(e.target.value, dateRange.end)}
+                                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    placeholder="Start Date"
+                                />
+                                <span className="text-gray-500">to</span>
+                                <input
+                                    type="date"
+                                    value={dateRange.end || ''}
+                                    onChange={(e) => handleDateRangeChange(dateRange.start, e.target.value)}
+                                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    placeholder="End Date"
+                                /> */}
+                                <ODateRangePicker
+                                    handleDateChange={handleDateRangeChange}
+                                    startDate={dateRange.start}
+                                    endDate={dateRange.end}
+                                />
+                            </div>
+
+                            {/* Page Size Selector */}
+                            <div className="relative">
+                                <select
+                                    className="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    value={pageSize}
+                                    onChange={handlePageSizeChange}
+                                >
+                                    <option value="5">5 per page</option>
+                                    <option value="10">10 per page</option>
+                                    <option value="20">20 per page</option>
+                                    <option value="50">50 per page</option>
+                                    <option value="100">100 per page</option>
+                                </select>
+                            </div>
+
+                            {/* Export Button */}
+                            {/* <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                <FiDownload className="w-5 h-5" />
+                                <span>Export</span>
+                            </button> */}
+
+                            {/* Refresh Button */}
+                            <button
+                                onClick={() => refetch()}
+                                className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                                title="Refresh"
+                            >
+                                <FiRefreshCw className="w-5 h-5" />
+                            </button>
+
+                            {/* Reset Filters Button */}
+                            <button
+                                onClick={() => {
+                                    setSearchTerm('');
+                                    setStatusFilter('all');
+                                    setDateRange({ start: null, end: null });
+                                    setPage(1);
+                                }}
+                                className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                            >
+                                <FiRefreshCw className="w-4 h-4" />
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Status Quick Filters */}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                        <button
+                            onClick={() => handleStatusFilterChange('all')}
+                            className={`px-3 py-1 rounded-full text-sm ${statusFilter === 'all' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                        >
+                            All ({paginationInfo.totalItems})
+                        </button>
+                        {Object.entries(stats.statusCounts).map(([status, count]) => (
+                            <button
+                                key={status}
+                                onClick={() => handleStatusFilterChange(status)}
+                                className={`px-3 py-1 rounded-full text-sm ${statusFilter === status ? statusColors[status] : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                            >
+                                {statusLabels[status]} ({count})
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* Active Filters Display */}
+                    {(statusFilter !== 'all' || dateRange.start || searchTerm) && (
+                        <div className="mt-4 pt-4 border-t border-gray-200">
+                            <div className="flex items-center gap-2 text-sm">
+                                <span className="font-medium">Active Filters:</span>
+                                {statusFilter !== 'all' && (
+                                    <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">
+                                        Status: {statusLabels[statusFilter] || statusFilter}
+                                    </span>
+                                )}
+                                {dateRange.start && dateRange.end && (
+                                    <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">
+                                        Date: {dayjs(dateRange.start).format('MMM D')} - {dayjs(dateRange.end).format('MMM D')}
+                                    </span>
+                                )}
+                                {searchTerm && (
+                                    <span className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">
+                                        Search: "{searchTerm}"
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Orders Table */}
+                <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm border mb-6">
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-lg font-semibold text-gray-900">Orders</h2>
+                        <div className="text-sm text-gray-500">
+                            Showing {paginationInfo.startItem} to {paginationInfo.endItem} of {paginationInfo.totalItems} orders
+                            {paginationInfo.totalItems === 0 && ' - No orders found'}
+                        </div>
+                    </div>
+
+                    <OrdersTable
+                        orders={orders}
+                        isLoading={isLoading}
+                          onOrderSelect={handleOrderSelect}
+                    />
+                </div>
+
+                {/* Pagination Component */}
+                {paginationInfo.totalPages > 1 && (
+                    <div className="bg-white rounded-xl p-4 shadow-sm border">
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            {/* Page Info */}
+                            <div className="text-sm text-gray-700">
+                                Showing <span className="font-semibold">{paginationInfo.startItem}-{paginationInfo.endItem}</span> of{' '}
+                                <span className="font-semibold">{paginationInfo.totalItems.toLocaleString()}</span> orders
+                            </div>
+
+                            {/* Pagination Controls */}
+                            <div className="flex items-center space-x-1">
+                                {/* First Page */}
+                                <button
+                                    onClick={() => handlePageChange(1)}
+                                    disabled={page === 1}
+                                    className="p-2 rounded-lg border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 disabled:hover:bg-transparent"
+                                    title="First Page"
+                                >
+                                    <FiChevronsLeft className="w-4 h-4" />
+                                </button>
+
+                                {/* Previous Page */}
+                                <button
+                                    onClick={() => handlePageChange(page - 1)}
+                                    disabled={page === 1}
+                                    className="p-2 rounded-lg border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 disabled:hover:bg-transparent"
+                                    title="Previous Page"
+                                >
+                                    <FiChevronLeft className="w-4 h-4" />
+                                </button>
+
+                                {/* Page Numbers */}
+                                <div className="flex items-center space-x-1">
+                                    {generatePageNumbers().map((pageNum, index) => (
+                                        pageNum === '...' ? (
+                                            <span key={`ellipsis-${index}`} className="px-3 py-2 text-gray-500">
+                                                ...
+                                            </span>
+                                        ) : (
+                                            <button
+                                                key={pageNum}
+                                                onClick={() => handlePageChange(pageNum)}
+                                                className={`w-10 h-10 flex items-center justify-center rounded-lg border ${page === pageNum
+                                                        ? 'bg-blue-600 border-blue-600 text-white'
+                                                        : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                                                    }`}
+                                            >
+                                                {pageNum}
+                                            </button>
+                                        )
+                                    ))}
+                                </div>
+
+                                {/* Next Page */}
+                                <button
+                                    onClick={() => handlePageChange(page + 1)}
+                                    disabled={page === paginationInfo.totalPages}
+                                    className="p-2 rounded-lg border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 disabled:hover:bg-transparent"
+                                    title="Next Page"
+                                >
+                                    <FiChevronRight className="w-4 h-4" />
+                                </button>
+
+                                {/* Last Page */}
+                                <button
+                                    onClick={() => handlePageChange(paginationInfo.totalPages)}
+                                    disabled={page === paginationInfo.totalPages}
+                                    className="p-2 rounded-lg border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 disabled:hover:bg-transparent"
+                                    title="Last Page"
+                                >
+                                    <FiChevronsRight className="w-4 h-4" />
+                                </button>
+                            </div>
+
+                            {/* Page Size Selector (Mobile friendly) */}
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm text-gray-700">Show:</span>
+                                <select
+                                    className="border border-gray-300 rounded-lg px-3 py-1 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    value={pageSize}
+                                    onChange={handlePageSizeChange}
+                                >
+                                    <option value="5">5</option>
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                </select>
+                                <span className="text-sm text-gray-700">per page</span>
+                            </div>
+                        </div>
+
+                        {/* Jump to Page (Desktop only) */}
+                        {/* <div className="hidden md:flex items-center justify-center mt-4 pt-4 border-t border-gray-100">
+                            <span className="text-sm text-gray-700 mr-3">Go to page:</span>
+                            <div className="flex items-center space-x-2">
+                                <input
+                                    type="number"
+                                    min="1"
+                                    max={paginationInfo.totalPages}
+                                    value={page}
+                                    onChange={(e) => {
+                                        const value = parseInt(e.target.value);
+                                        if (!isNaN(value) && value >= 1 && value <= paginationInfo.totalPages) {
+                                            handlePageChange(value);
+                                        }
+                                    }}
+                                    className="w-20 px-3 py-1 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                />
+                                <span className="text-sm text-gray-500">
+                                    of {paginationInfo.totalPages}
+                                </span>
+                            </div>
+                        </div> */}
+                    </div>
+                )}
+
+                {/* Status Legend */}
+                {/* <div className="mt-6 bg-white rounded-xl p-4 shadow-sm border">
+                    <h3 className="text-sm font-medium text-gray-900 mb-3">Order Status Legend</h3>
+                    <div className="flex flex-wrap gap-2">
+                        {Object.keys(statusLabels).map(status => (
+                            <div key={status} className="flex items-center gap-2">
+                                <StatusBadge status={status} />
+                                <span className="text-sm text-gray-600">{statusLabels[status]}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div> */}
             </div>
-
+         
         </div>
+           
+    </>
     );
-}
+};
 
-export default Orders;
+export default OrdersPage;

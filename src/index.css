@@ -83,3 +83,37 @@
   visibility: visible;
   opacity: 1;
 }
+
+
+
+/* Prevent body scroll when menu is open */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Animation classes for smooth dropdown */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Ensure table container doesn't clip dropdowns */
+.table-container {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Higher z-index for modal backdrops */
+.z-\[9999\] {
+  z-index: 9999 !important;
+}
