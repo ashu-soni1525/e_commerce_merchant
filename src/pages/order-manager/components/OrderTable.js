@@ -71,7 +71,7 @@ const OrdersTable = ({
 
     return (
         <div className={`bg-white rounded-xl border border-gray-200 overflow-visible ${className}`}>
-   <div className="overflow-x-auto relative overflow-visible">{/* Add relative here */}
+   <div className="overflow-x-auto  overflow-visible">{/* Add relative here */}
                 <table className="min-w-full divide-y divide-gray-200">
                     <thead className="bg-gray-50">
                         <tr>
@@ -100,7 +100,7 @@ const OrdersTable = ({
                         {orders.map((order) => (
                             <tr
                                 key={order._id}
-                                className="hover:bg-gray-50 transition-colors group"
+                                className="hover:bg-gray-50 relative transition-colors group"
                             >
                                 {/* Order Details */}
                                 <td className="px-6 py-4">

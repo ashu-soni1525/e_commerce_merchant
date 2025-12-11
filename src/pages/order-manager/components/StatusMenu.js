@@ -15,8 +15,9 @@ const StatusMenu = ({ order }) => {
     });
     setIsOpen(false);
   };
-
+console.log("order.status",order.status);
   const availableStatuses = allowed[order.status] || [];
+  console.log("availableStatuses",availableStatuses);
 
   if (availableStatuses.length === 0) {
     return (
@@ -42,7 +43,7 @@ const StatusMenu = ({ order }) => {
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border z-[9999] py-1">
+          <div className="absolute right-0 bottom-25 mt-2 w-48 bg-white rounded-lg shadow-lg border z-[9999] py-1">
             <div className="px-4 py-2 text-xs font-medium text-gray-500 border-b">
               Update Status
             </div>

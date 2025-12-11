@@ -13,7 +13,7 @@ export const fetchOrders = async () => {
 
 // Update order status
 export const updateOrderStatus = async ({ orderId, status, comment }) => {
-  const response = await apiPut(`${apiPath.orderList}${orderId}/status`, {
+  const response = await apiPut(`${apiPath.updateOrderStatus}${orderId}/status`, {
     status,
     comment: comment || `Status changed to ${status}`
   });
@@ -32,17 +32,66 @@ export const useOrders = () => {
   });
 };
 
+// export const useUpdateOrderStatus = () => {
+//   const queryClient = useQueryClient();
+  
+//   return useMutation({
+//     mutationFn: updateOrderStatus,
+//     onSuccess: () => {
+//       // Invalidate and refetch orders
+//       queryClient.invalidateQueries(['orders'])
+//     },
+//     onError: (error) => {
+//       console.error('Failed to update status:', error);
+//     }
+//   });
+// };
+
 export const useUpdateOrderStatus = () => {
   const queryClient = useQueryClient();
   
   return useMutation({
     mutationFn: updateOrderStatus,
+    onMutate: async (variables) => {
+      // Cancel any outgoing refetches
+      await queryClient.cancelQueries(['orders']);
+      
+      // Snapshot the previous value
+      const previousOrders = queryClient.getQueryData(['orders']);
+      
+      // Optimistically update to the new value
+      queryClient.setQueryData(['orders'], (old) => {
+        if (!old) return old;
+        
+        return old.map(order => {
+          if (order._id === variables.orderId) {
+            return {
+              ...order,
+              status: variables.status,
+              // Add any other fields that might be updated
+            };
+          }
+          return order;
+        });
+      });
+      
+      // Return context with the snapshotted value
+      return { previousOrders };
+    },
     onSuccess: () => {
-      // Invalidate and refetch orders
+      // Invalidate and refetch to ensure data consistency
       queryClient.invalidateQueries(['orders']);
     },
-    onError: (error) => {
+    onError: (error, variables, context) => {
+      // Rollback to the previous value on error
+      if (context?.previousOrders) {
+        queryClient.setQueryData(['orders'], context.previousOrders);
+      }
       console.error('Failed to update status:', error);
+    },
+    onSettled: () => {
+      // Always refetch after error or success
+      queryClient.invalidateQueries(['orders']);
     }
   });
 };

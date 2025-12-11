@@ -47,6 +47,7 @@ const apiPath = Object.freeze({
   updateStock:"v1/merchant/inventory/update",
   orderList: "/v1/merchant/order",
   orderDetails: "/v1/merchant/order",
+  updateOrderStatus: "/v1/merchant/order/",
 
 
 
