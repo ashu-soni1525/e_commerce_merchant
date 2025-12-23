@@ -48,6 +48,7 @@ const apiPath = Object.freeze({
   orderList: "/v1/merchant/order",
   orderDetails: "/v1/merchant/order",
   updateOrderStatus: "/v1/merchant/order/",
+  
 
 
 
@@ -89,7 +90,7 @@ const apiPath = Object.freeze({
   notifications: "v1/admin/notification",
   getSettings: "/v1/admin/setting",
   getUserTransaction: "/v1/admin/transaction/getUserTransaction",
-  getDashboardDetails: "/v1/admin/dashboard",
+  getDashboardDetails: "/v1/merchant/dashboard",
   earningManagerGraph: "/v1/admin/earningManagerGraph",
   addMoneyToUserWallet: "/v1/admin/user/addMoneyToUserWallet",
   transactionList: "/v1/admin/transaction/transactionList",
