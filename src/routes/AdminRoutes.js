@@ -5,6 +5,7 @@ import AuthorizationRoute from "utils/AuthorizationRoute";
 import OrderTable from "pages/order-manager/OrdersTable";
 import Orders from "pages/order-manager/Orders";
 import ViewOrders from "pages/order-manager/ViewOrders";
+import MerchantWalletManager from "pages/wallet_manager/MerchantWalletManager";
 
 
 const Home = lazy(() => import('pages/Home'))
@@ -44,7 +45,7 @@ const Restaurent = lazy(() => import("pages/restaurent-manager/Restaurent"));
 const ViewRestaurent = lazy(() => import("pages/restaurent-manager/ViewRestaurent"));
 const DeliveryMan = lazy(() => import("pages/deliveryMan-manager/DeliveryMan"));
 const ViewDeliveryMan = lazy(() => import("pages/deliveryMan-manager/ViewDeliveryMan"));
-const Support = lazy(() => import("pages/support-manager/Support"));
+const Support = lazy(() => import("pages/support-manager/Support.jsx"));
 const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
 const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
 const Brand = lazy(() => import("pages/brand_manager/Brand.js"));
@@ -53,17 +54,17 @@ const Merchant = lazy(() => import("pages/merchant_manager/Merchant.js"));
 const MerchanView = lazy(() => import("pages/merchant_manager/MerchantView.js"));
 const ProductView = lazy(() => import("pages/product_manager/ProductView.js"));
 const ProductAdd = lazy(() => import("pages/product_manager/productadd/ProductFormStepper"));
-const ProductEdit = lazy(()=>import("pages/product_manager/productedit/ProductFormStepper"));
-const AddVariant = lazy(()=>import("pages/product_manager/productadd/useablecomponents/AddVariant"));
-const ProductVarient =lazy(()=>import("pages/product-varient-manager/ProductVarient.js"));
-const ProductVariantView =lazy(()=>import("pages/product-varient-manager/ProductVariantView"));
-const EditVariant=lazy(()=>import("pages/product-varient-manager/EditVariant"));
-const VariantDetailByProduct=lazy(()=>import("pages/product_manager/VariantDetailByProduct"));
-const Warehouse =lazy(()=>import("pages/warehouse/Warehouse"));
-const WarehouseAdd =lazy(()=>import("pages/warehouse/WarehouseAdd"));
-const WarehouseEdit =lazy(()=>import("pages/warehouse/WarehouseEdit"));
-const Inventory =lazy(()=>import("pages/inventory-manager/Inventory"));
-const OrderDetailsModal=lazy(()=>import("pages/order-manager/components/OrderDetailsModal"));
+const ProductEdit = lazy(() => import("pages/product_manager/productedit/ProductFormStepper"));
+const AddVariant = lazy(() => import("pages/product_manager/productadd/useablecomponents/AddVariant"));
+const ProductVarient = lazy(() => import("pages/product-varient-manager/ProductVarient.js"));
+const ProductVariantView = lazy(() => import("pages/product-varient-manager/ProductVariantView"));
+const EditVariant = lazy(() => import("pages/product-varient-manager/EditVariant"));
+const VariantDetailByProduct = lazy(() => import("pages/product_manager/VariantDetailByProduct"));
+const Warehouse = lazy(() => import("pages/warehouse/Warehouse"));
+const WarehouseAdd = lazy(() => import("pages/warehouse/WarehouseAdd"));
+const WarehouseEdit = lazy(() => import("pages/warehouse/WarehouseEdit"));
+const Inventory = lazy(() => import("pages/inventory-manager/Inventory"));
+const OrderDetailsModal = lazy(() => import("pages/order-manager/components/OrderDetailsModal"));
 
 
 
@@ -165,7 +166,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="WAREHOUSE" />,
     },
-        {
+    {
       path: "/inventories",
       element: (
         <AuthorizationRoute>
@@ -174,7 +175,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="INVENTORY" />,
     },
-          {
+    {
       path: "/order/view/:id",
       element: (
         <AuthorizationRoute>
@@ -191,6 +192,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="ATTRIBUTE_MANAGER" />,
+    },
+    {
+      path: "/wallet-manager",
+      element: (
+        <AuthorizationRoute>
+          <MerchantWalletManager />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="WALLET_MANAGER" />,
     },
     {
       path: "/merchant-manager",
@@ -246,7 +256,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_ADD" />,
     },
-     {
+    {
       path: "/product/edit/:id",
       element: (
         <AuthorizationRoute>
@@ -255,7 +265,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_ADD" />,
     },
-      {
+    {
       path: "/product/add-variant/:id",
       element: (
         <AuthorizationRoute>
@@ -264,7 +274,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="ADD_VARIENT" />,
     },
-     {
+    {
       path: "/product/variants",
       element: (
         <AuthorizationRoute>
@@ -273,7 +283,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_VARIENT" />,
     },
-     {
+    {
       path: "/product/variant-view/:id",
       element: (
         <AuthorizationRoute>
@@ -282,7 +292,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_VARIENT" />,
     },
-     {
+    {
       path: "/product/edit-variant/:id",
       element: (
         <AuthorizationRoute>
@@ -291,7 +301,7 @@ const AdminRoutes = {
       ),
       name: <UseChange data="PRODUCT_VARIENT" />,
     },
-      {
+    {
       path: "/product/variants/:id",
       element: (
         <AuthorizationRoute>

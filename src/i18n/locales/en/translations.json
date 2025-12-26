@@ -858,6 +858,7 @@
   "SEARCH_BY_SUPPLIER_NAME": "Search by supplier name, mobile and email",
   "SEARCH_BY_SUB_CATEGORY_NAME": "Search by sub category name",
   "CLASSIFICATION_OF_CATGORY": "Classification of category",
+  "RETRUN_ORDERS":"Retrun Orders",
   "BUYING": "Buy",
   "HIRING": "Hire",
   "ADD_SUB_CATEGORY": "Add sub category",
@@ -1126,5 +1127,12 @@
   "WALLET_BALANCE": "Wallet Balance",
   "ADD_BRANND":"Add Brand",
   "ADD_WAREHOUSE":"Add Warehouse",
-  "INVENTORY_MANAGER":"Inventory Manager"
+  "INVENTORY_MANAGER":"Inventory Manager",
+  "TOTAL_NUMBER_OF_DELIVERED_ORDERS":"Delivered Orders",
+  "TOTAL_PRODUCTS":"Total Products",
+  "TOTAL_ORDERS":"Total Orders",
+"PENDING_SETTLEMENT":"Pending Settlement",
+"TOP_SELLING_PRODUCTS":"Top Selling Products",
+"TOTAL_EARNING":"Total Earnings"
+
 }

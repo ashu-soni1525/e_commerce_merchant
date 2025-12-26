@@ -43,11 +43,14 @@ const apiPath = Object.freeze({
   deleteWarehouse: "v1/merchant/warehouse/delete",
   getWarehouseById: "v1/merchant/warehouse/details",
   updateWarehouse: "v1/merchant/warehouse/edit",
-  inventoryList:"v1/merchant/warehouse/stock-list",
-  updateStock:"v1/merchant/inventory/update",
+  inventoryList: "v1/merchant/warehouse/stock-list",
+  updateStock: "v1/merchant/inventory/update",
   orderList: "/v1/merchant/order",
   orderDetails: "/v1/merchant/order",
   updateOrderStatus: "/v1/merchant/order/",
+  merchantPayoutList:"/v1/merchant/payouts/list",
+  merchantSupport:"/v1/merchant/support/addLead",
+  
 
 
 
@@ -89,7 +92,7 @@ const apiPath = Object.freeze({
   notifications: "v1/admin/notification",
   getSettings: "/v1/admin/setting",
   getUserTransaction: "/v1/admin/transaction/getUserTransaction",
-  getDashboardDetails: "/v1/admin/dashboard",
+  getDashboardDetails: "/v1/merchant/dashboard",
   earningManagerGraph: "/v1/admin/earningManagerGraph",
   addMoneyToUserWallet: "/v1/admin/user/addMoneyToUserWallet",
   transactionList: "/v1/admin/transaction/transactionList",
@@ -161,7 +164,8 @@ const apiPath = Object.freeze({
   foodTypeUpate: "/v1/admin/food-type/food-type-update",
   foodTypeStatus: "/v1/admin/food-type/food-type-status-change",
   // orderList: "/v1/admin/order",
-
+  merchantWallet: '/v1/merchant/wallet',
+  merchantPayoutReq: "/v1/admin/payouts/request"
 
 
 });
