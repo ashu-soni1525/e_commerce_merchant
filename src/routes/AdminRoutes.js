@@ -45,7 +45,7 @@ const Restaurent = lazy(() => import("pages/restaurent-manager/Restaurent"));
 const ViewRestaurent = lazy(() => import("pages/restaurent-manager/ViewRestaurent"));
 const DeliveryMan = lazy(() => import("pages/deliveryMan-manager/DeliveryMan"));
 const ViewDeliveryMan = lazy(() => import("pages/deliveryMan-manager/ViewDeliveryMan"));
-const Support = lazy(() => import("pages/support-manager/Support"));
+const Support = lazy(() => import("pages/support-manager/Support.jsx"));
 const ViewSupport = lazy(() => import("pages/support-manager/ViewSupport"));
 const FoodType = lazy(() => import("pages/food_type_manager/FoodType.js"));
 const Brand = lazy(() => import("pages/brand_manager/Brand.js"));

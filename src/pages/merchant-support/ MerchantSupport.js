@@ -12,7 +12,7 @@ import { BiSupport } from 'react-icons/bi'
 const MerchantSupport = () => {
   const notification = useToastContext()
   const { t } = useTranslation()
-  const [openModal, setOpenModal] = useState(false)
+  // const [openModal, setOpenModal] = useState(false)
 
   // Form handling
   const {
@@ -37,7 +37,8 @@ const MerchantSupport = () => {
 
       if (result?.data?.success === true) {
         notification.success(result.data?.message || 'Merchant support added successfully')
-        handleCloseModal()
+        // handleCloseModal()
+        reset();
       } else {
         notification.error(result?.data?.message || 'Operation failed')
       }
@@ -48,49 +49,49 @@ const MerchantSupport = () => {
   }
 
   // Open modal
-  const handleOpenModal = () => {
-    setOpenModal(true)
-    reset() // Reset form to empty state
-  }
+  // const handleOpenModal = () => {
+  //   setOpenModal(true)
+  //   reset() // Reset form to empty state
+  // }
 
   // Close modal
-  const handleCloseModal = () => {
-    setOpenModal(false)
-    reset()
-  }
+  // const handleCloseModal = () => {
+  //   setOpenModal(false)
+  //   reset()
+  // }
 
   return (
     <div className=''>
-      <div className='px-3 py-4'>
+      {/* <div className='px-3 py-4'>
         <div className='bg-white border border-border rounded-lg'>
           <div className='p-6 text-center'>
             <button
               title={t('ADD_MERCHANT_SUPPORT')}
               className='bg-btnBg flex text-sm px-6 py-3 rounded-lg items-center border border-transparent text-white hover:bg-btnBg/30 mx-auto'
-              onClick={handleOpenModal}
+              // onClick={handleOpenModal}
             >
               <BiSupport size={20} className="mr-2" />
               {t('ADD_MERCHANT_SUPPORT')}
             </button>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Add Modal */}
-      {openModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl p-6 border border-gray-200 animate-scaleIn">
+
+        <div className=" p-4  bg-opacity-50">
+          <div className="bg-white rounded-2xl shadow-xl w-full h-[90vh] p-6 border border-gray-200 animate-scaleIn">
             {/* MODAL HEADER */}
             <div className="flex justify-between items-center border-b pb-3 mb-4">
               <h2 className="text-xl font-semibold text-gray-800">
                 {t('ADD_MERCHANT_SUPPORT')}
               </h2>
               <button
-                onClick={handleCloseModal}
+                // onClick={handleCloseModal}
                 className="p-1 rounded-full hover:bg-gray-100 transition-colors"
                 aria-label="Close modal"
               >
-                <MdClose size={24} className="text-gray-500" />
+                {/* <MdClose size={24} className="text-gray-500" /> */}
               </button>
             </div>
 
@@ -138,11 +139,11 @@ const MerchantSupport = () => {
               </div>
 
               {/* MODAL FOOTER */}
-              <div className="flex justify-end gap-3 mt-6 pt-4 border-t">
+              <div className="flex justify-end gap-3  pt-6 border-t">
                 <button
                   type="button"
                   className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors font-medium"
-                  onClick={handleCloseModal}
+                  // onClick={handleCloseModal}
                 >
                   {t("CANCEL")}
                 </button>
@@ -156,7 +157,7 @@ const MerchantSupport = () => {
             </form>
           </div>
         </div>
-      )}
+      
     </div>
   )
 }

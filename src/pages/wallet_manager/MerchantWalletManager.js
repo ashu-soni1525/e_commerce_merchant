@@ -12,13 +12,14 @@ import useToastContext from "hooks/useToastContext";
 import WalletStats from "./WalletStats";
 import AuthContext from "context/AuthContext";
 import MerchantSupport from "pages/merchant-support/ MerchantSupport";
+import PayoutRequestsTable from "./PayoutRequestTable";
 
 const MerchantWalletManager = () => {
     const { t } = useTranslation();
     const notification = useToastContext();
     const queryClient = useQueryClient();
     const { user } = useContext(AuthContext);
-
+    const [activeTab, setActiveTab] = useState("history");
     const [page, setPage] = useState(1);
     const [pageSize] = useState(10);
     const [searchTerm, setSearchTerm] = useState("");
@@ -46,7 +47,7 @@ const MerchantWalletManager = () => {
     const {
         data: walletData,
         isFetching: walletLoading,
-        refetch,
+        refetch: refetchWallet,
     } = useQuery({
         queryKey: ["merchant-wallet", page, pageSize, filterData, searchTerm],
         queryFn: async () => {
@@ -71,12 +72,43 @@ const MerchantWalletManager = () => {
             return {
                 wallet: res.data.results.wallet,
                 history: res.data.results.history || [],
-                stats: res.data.results.wallet?.stats || null
+                total: res.data.total || 0,
+                stats: res.data.results.wallet?.stats || null,
             };
+
         },
         keepPreviousData: true,
         onError: (err) => notification.error(err.message),
     });
+
+    const {
+        data: payoutData,
+        isFetching: payoutLoading,
+        refetch: refetchPayouts,
+    } = useQuery({
+        queryKey: ["merchant-payoutlist", page, pageSize],
+        enabled: activeTab === "payouts",
+        queryFn: async () => {
+            const res = await apiGet(apiPath.merchantPayoutList, {
+                page,
+                limit: pageSize,
+            });
+
+            if (!res?.data?.success) {
+                throw new Error(res?.data?.message || "Error fetching payout list");
+            }
+
+            return {
+                payouts: res.data.results.items || [],
+                total: res.data.results.total || 0,
+            };
+
+        },
+        keepPreviousData: true,
+        onError: (err) => notification.error(err.message),
+    });
+
+
 
     // Payout request mutation
     const payoutMutation = useMutation({
@@ -123,7 +155,11 @@ const MerchantWalletManager = () => {
     };
 
     const handleRefresh = () => {
-        refetch();
+        if (activeTab === "history") {
+            refetchWallet();
+        } else {
+            refetchPayouts();
+        }
         notification.success(t("WALLET_DATA_REFRESHED"));
     };
 
@@ -221,14 +257,14 @@ const MerchantWalletManager = () => {
         return method ? `${method.icon} ${method.label}` : value;
     };
 
+
+    const transactionHistory = walletData?.history;
+
+
     return (
         <div className="p-4">
             {/* Payout Request Modal */}
 
-            <MerchantSupport
-                isModalOpen={isModalOpen}
-                closeModal={closeModal}
-            />
             {showPayoutModal && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
@@ -498,15 +534,86 @@ const MerchantWalletManager = () => {
                         </div>
                     </div>
 
+                    {/* Tabs */}
+                    <div className="flex gap-4 border-b mb-6">
+                        <button
+                            onClick={() => setActiveTab("history")}
+                            className={`pb-2 px-1 text-sm font-medium border-b-2 transition ${activeTab === "history"
+                                ? "border-blue-600 text-blue-600"
+                                : "border-transparent text-gray-500 hover:text-gray-700"
+                                }`}
+                        >
+                            All History
+                        </button>
+
+                        <button
+                            onClick={() => setActiveTab("payouts")}
+                            className={`pb-2 px-1 text-sm font-medium border-b-2 transition ${activeTab === "payouts"
+                                ? "border-blue-600 text-blue-600"
+                                : "border-transparent text-gray-500 hover:text-gray-700"
+                                }`}
+                        >
+                            Payout Requests
+                        </button>
+                    </div>
 
 
-                    <WalletHistoryTable
+                    {/* <WalletHistoryTable
                         history={walletData?.history || []}
                         isLoading={walletLoading}
                         currency={walletData?.wallet?.currency || "INR"}
-                    />
+                    /> */}
+                    {activeTab === "history" && (
+                        <>
+                            <WalletHistoryTable
+                                history={transactionHistory}
+                                isLoading={walletLoading}
+                                currency={walletData?.wallet?.currency || "INR"}
+                            />
 
-                    {walletData?.history?.length > 0 && (
+                            {transactionHistory.length > 0 && (
+                                <Pagination
+                                    handlePageClick={handlePageClick}
+                                    page={page}
+                                    options={{
+                                        page,
+                                        pageCount: Math.ceil(transactionHistory.length / pageSize),
+                                        totalItems: transactionHistory.length,
+                                        perPageItem: pageSize,
+                                    }}
+                                />
+                            )}
+                        </>
+                    )}
+
+                    {activeTab === "payouts" && (
+                        <>
+                            <PayoutRequestsTable
+                                payouts={payoutData?.payouts || []}
+                                isLoading={payoutLoading}
+                                currency={walletData?.wallet?.currency || "INR"}
+                            />
+
+                            {(payoutData?.total || 0) > 0 && (
+                                <Pagination
+                                    handlePageClick={handlePageClick}
+                                    page={page}
+                                    options={{
+                                        page,
+                                        pageCount: Math.ceil(
+                                            (payoutData?.total || 0) / pageSize
+                                        ),
+                                        totalItems: payoutData?.total || 0,
+                                        perPageItem: pageSize,
+                                    }}
+                                />
+                            )}
+                        </>
+                    )}
+
+
+
+                    {/* {walletData?.history?.length > 0 && (
                         <div className="mt-6">
                             <Pagination
                                 handlePageClick={handlePageClick}
@@ -519,7 +626,7 @@ const MerchantWalletManager = () => {
                                 }}
                             />
                         </div>
-                    )}
+                    )} */}
 
                     {!walletLoading && (!walletData?.history || walletData.history.length === 0) && (
                         <div className="text-center py-12 bg-gray-50 rounded-lg">
