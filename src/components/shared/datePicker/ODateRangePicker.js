@@ -35,7 +35,7 @@ const ODateRangePicker = (props) => {
   };
   const onChangeEndDate = ([date]) => {
     setEndDate(date);
-    props.handleDateChange(startDate, date);
+    props?.handleDateChange(startDate, date);
   };
   const handleReset = () => {
     setStartDate("");
