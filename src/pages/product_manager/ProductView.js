@@ -313,10 +313,11 @@ export default function ProductView() {
   const [selectedItem, setSelectedItem] = useState({});
 
   const [modalVisibility, setModalVisibility] = useState(false);
-    const [reviewData, setReviewData] = useState({
+  const [reviewData, setReviewData] = useState({
     rating: null,
-    review: '',
-    fullname: ''
+    review: "",
+    fullname: "",
+    images: [],
   });
 
   // Fetch product details
@@ -339,20 +340,28 @@ export default function ProductView() {
     isFetching: attributesLoading,
     isPreviousData,
   } = useQuery({
-    queryKey: ["merchant-product-review", id, filterData, debouncedSearchTerm, page, pageSize],
+    queryKey: [
+      "merchant-product-review",
+      id,
+      filterData,
+      debouncedSearchTerm,
+      page,
+      pageSize,
+    ],
     enabled: !!id,
     queryFn: async () => {
       const payload = {
-          page,
-          pageSize: pageSize,
-          // status: filterData.status,
-          // category: filterData.category,
-          searchTerm: debouncedSearchTerm,
-          startDate: filterData.startDate,
-          endDate: filterData.endDate,
+        page,
+        pageSize: pageSize,
+        // status: filterData.status,
+        // category: filterData.category,
+        searchTerm: debouncedSearchTerm,
+        startDate: filterData.startDate,
+        endDate: filterData.endDate,
       };
       const res = await apiGet(
-        `${apiPath.merchantProductReviewList}/${id}/null`, payload
+        `${apiPath.merchantProductReviewList}/${id}/null`,
+        payload
       );
       if (!res?.data?.success)
         throw new Error(res?.data?.message || "Error fetching attributes");
@@ -361,7 +370,6 @@ export default function ProductView() {
     keepPreviousData: true,
     onError: (err) => notification.error(err.message),
   });
-  console.log("productdata", productdata);
 
   // Approve API
   const approveMutation = useMutation({
@@ -461,8 +469,7 @@ export default function ProductView() {
     label: value ? "Yes" : "No",
     icon: value ? "✓" : "✕",
   });
-  
-  
+
   const handlePageClick = (event) => setPage(event.selected + 1);
   const { t } = useTranslation();
   // const abc = (option) => {
@@ -471,41 +478,44 @@ export default function ProductView() {
   //       setFilterData((prev) => ({ ...prev, category: option?.value || "" }));
   //       setPage(1);
   //   };
-  
-  const [reviewUser, setReviewUser] = useState({ label: t("USER_REVIEW"), value: "" });
 
+  const [reviewUser, setReviewUser] = useState({
+    label: t("USER_REVIEW"),
+    value: "",
+  });
 
   const handleReset = () => {
-        setSearchTerm("");
-        setFilterData({
-            status: "",
-            startDate: "",
-            endDate: "",
-            user: "",
-            isReset: true,
-        });
-        setReviewUser({ label: t("USER_REVIEW"), value: "" });
-        setPage(1);
-        queryClient.invalidateQueries({ queryKey: ["attributes"] });
+    setSearchTerm("");
+    setFilterData({
+      status: "",
+      startDate: "",
+      endDate: "",
+      user: "",
+      isReset: true,
+    });
+    setReviewUser({ label: t("USER_REVIEW"), value: "" });
+    setPage(1);
+    queryClient.invalidateQueries({ queryKey: ["attributes"] });
+  };
+
+  // debounce the serchTerm
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm.trim());
+    }, 500);
+    return () => {
+      clearTimeout(timeoutId);
     };
+  }, [searchTerm]);
 
-    // debounce the serchTerm
-    useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            setDebouncedSearchTerm(searchTerm.trim());
-        }, 500);
-        return () => {
-            clearTimeout(timeoutId);
-        };
-    }, [searchTerm]);
-
-function setReviewModalVisibility(data) {
+  function setReviewModalVisibility(data) {
     // Set review data
     setReviewData({
       rating: data.rating,
       review: data.review,
       fullName: data.user.fullName,
-      reviewDate: data.createdAt
+      reviewDate: data.createdAt,
+      images: data.images || []
     });
 
     // Set modal visibility to true
@@ -514,7 +524,6 @@ function setReviewModalVisibility(data) {
 
   // Close the modal
   function closeModal() {
-    console.log("close")
     setModalVisibility(false);
   }
 

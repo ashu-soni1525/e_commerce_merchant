@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 
 const ReviewModal = ({ isOpen, data, onClose }) => {
-  const { review, rating, fullName, reviewDate } = data || {};
+  const { review, rating, fullName, reviewDate, images } = data || {};
 
-  console.log("review data", data)
+  console.log("review data", data);
 
   // Close modal on ESC key
   useEffect(() => {
@@ -59,8 +59,18 @@ const ReviewModal = ({ isOpen, data, onClose }) => {
           className="absolute top-6 right-6 text-gray-800 hover:text-gray-600 transition-colors p-3"
           aria-label="Close modal"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
 
@@ -69,7 +79,9 @@ const ReviewModal = ({ isOpen, data, onClose }) => {
           {/* Reviewer Name and Date */}
           <div className="flex justify-between items-center mb-4">
             <p className="text-lg font-semibold text-gray-800">{fullName}</p>
-            <div className="text-sm text-gray-500">Reviewed on: {new Date(reviewDate).toLocaleDateString()}</div>
+            <div className="text-sm text-gray-500">
+              Reviewed on: {new Date(reviewDate).toLocaleDateString()}
+            </div>
           </div>
 
           {/* Review Rating */}
@@ -82,6 +94,29 @@ const ReviewModal = ({ isOpen, data, onClose }) => {
           <div className="p-6 bg-gray-100 rounded-lg shadow-md">
             <p className="text-sm text-gray-800">{review}</p>
           </div>
+
+          {/* Images Section */}
+          {images && images.length > 0 && (
+            <div>
+              <h3 className="text-md font-semibold text-gray-800 mb-2">
+                Images
+              </h3>
+              <div className="grid grid-cols-3 gap-4">
+                {images.map((img, index) => (
+                  <div
+                    key={index}
+                    className="overflow-hidden rounded-lg shadow-md"
+                  >
+                    <img
+                      src={img}
+                      alt={`review-img`}
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Close Button */}
