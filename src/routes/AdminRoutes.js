@@ -65,6 +65,7 @@ const WarehouseAdd = lazy(() => import("pages/warehouse/WarehouseAdd"));
 const WarehouseEdit = lazy(() => import("pages/warehouse/WarehouseEdit"));
 const Inventory = lazy(() => import("pages/inventory-manager/Inventory"));
 const OrderDetailsModal = lazy(() => import("pages/order-manager/components/OrderDetailsModal"));
+const Refund = lazy(()=>import("pages/refund_manager/Refund.js"));;
 
 
 
@@ -363,6 +364,15 @@ const AdminRoutes = {
         </AuthorizationRoute>
       ),
       name: <UseChange data="ORDER_MANAGER" />,
+    },
+        {
+      path: "/refund-manager",
+      element: (
+        <AuthorizationRoute>
+          <Refund />
+        </AuthorizationRoute>
+      ),
+      name: <UseChange data="REFUND_MANGER" />,
     },
     {
       path: "/order-manager/view",

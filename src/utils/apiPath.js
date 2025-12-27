@@ -168,8 +168,10 @@ const apiPath = Object.freeze({
   merchantPayoutReq: "/v1/admin/payouts/request",
 
 
-  merchantProductReviewList: '/v1/merchant/review/product'
-
+  merchantProductReviewList: '/v1/merchant/review/product',
+  refundRequest:"/v1/merchant/returns/list",
+  refundApprove:"/v1/merchant/returns",
+  refundReject:"/v1/merchant/returns"
 
 });
 
