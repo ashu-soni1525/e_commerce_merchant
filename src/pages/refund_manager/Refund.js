@@ -104,6 +104,7 @@ export default function ProductVariantView() {
   const closeModal = () => setModalVisibility(false);
 
   const setReviewModalVisibility = (data) => {
+    console.log("consoledata",data);
     setReviewData({
       productName: data.productName,
       fullName: data.fullName,

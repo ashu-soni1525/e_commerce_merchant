@@ -1,7 +1,7 @@
 import React from "react";
 import { AiFillEye } from "react-icons/ai";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiPut } from "utils/apiFetch";
+import { apiPut ,apiPost} from "utils/apiFetch";
 import apiPath from "utils/apiPath";
 import useToastContext from "hooks/useToastContext";
 import { isEmpty } from "lodash";
@@ -15,7 +15,7 @@ const RefundTable = ({ attributes = [], page = 1, setReviewModalVisibility }) =>
   /* ================= QC UPDATE MUTATION ================= */
   const qcUpdateMutation = useMutation({
     mutationFn: ({ returnId, qcStatus, productId, variantId }) =>
-      apiPut(
+      apiPost(
         `${apiPath.refundApprove}/${returnId}/qc`,
         {
           qcStatus,
@@ -33,8 +33,9 @@ const RefundTable = ({ attributes = [], page = 1, setReviewModalVisibility }) =>
   });
 
   const handleApprove = (row) => {
+    console.log("row",row);
     qcUpdateMutation.mutate({
-      returnId: row._id,
+      returnId: row.returnId,
       qcStatus: "PASSED",
       productId: row.productId,
       variantId: row.variantId || null,

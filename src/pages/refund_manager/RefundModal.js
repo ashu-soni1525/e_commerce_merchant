@@ -20,7 +20,7 @@ const RefundModal = ({ isOpen, data, onClose }) => {
 
   // ⬇️ SAFE to return after hooks
   if (!isOpen) return null;
-
+console.log("data",data);
   const {
     productName,
     fullName,

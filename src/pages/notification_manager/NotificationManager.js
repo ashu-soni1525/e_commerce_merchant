@@ -59,15 +59,18 @@ function NotificationManager() {
 
       const path = apiPath.notifications;
       const result = await apiGet(path, payload);
+
       if (result?.status === 200) {
         const response = result?.data?.results;
         const resultStatus = result?.data?.success;
+        console.log("result", response);
         setAllNotifications(response?.docs);
+
         setPaginationObj({
           ...paginationObj,
           page: helpers.ternaryCondition(resultStatus, response.page, null),
           pageCount: helpers.ternaryCondition(resultStatus, response.totalPages, null),
-          perPageItem: helpers.ternaryCondition(resultStatus, response?.docs.length, null),
+          perPageItem: helpers.ternaryCondition(resultStatus, response?.docs?.length, null),
           totalItems: helpers.ternaryCondition(resultStatus, response.totalDocs, null),
         });
       }
@@ -79,6 +82,9 @@ function NotificationManager() {
       }
     }
   };
+
+
+  console.log("notifications", notifications);
 
   useEffect(() => {
     getAllNotifications();
@@ -148,6 +154,8 @@ function NotificationManager() {
                   >
                     <option value="">{t("ALL")}</option>
                     <option value="user">{t("USER")}</option>
+                    <option value="merchant">{t("MERCHANT")}</option>
+
                   </select>
                   <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} />
@@ -160,7 +168,7 @@ function NotificationManager() {
                 <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray900 sr-only text-text ">
                   {t("O_SEARCH")}
                 </label>
-                <div className="flex">
+                {/* <div className="flex">
                   {(manager?.add || user?.role === "admin") && (
                     <button
                       title={t("SEND_NOTIFICATION")}
@@ -172,7 +180,7 @@ function NotificationManager() {
                       {t("SEND_NOTIFICATION")}
                     </button>
                   )}
-                </div>
+                </div> */}
               </div>
             </form>
             <NotificationTable notifications={notifications} notification={notification} getAllNotifications={getAllNotifications} page={page} setSort={setSort} sort={sort} pageSize={pageSize} manager={manager} paginationObj={paginationObj} setPageSize={setPageSize} />
