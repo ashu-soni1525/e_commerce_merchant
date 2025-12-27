@@ -165,7 +165,10 @@ const apiPath = Object.freeze({
   foodTypeStatus: "/v1/admin/food-type/food-type-status-change",
   // orderList: "/v1/admin/order",
   merchantWallet: '/v1/merchant/wallet',
-  merchantPayoutReq: "/v1/admin/payouts/request"
+  merchantPayoutReq: "/v1/admin/payouts/request",
+
+
+  merchantProductReviewList: '/v1/merchant/review/product'
 
 
 });
