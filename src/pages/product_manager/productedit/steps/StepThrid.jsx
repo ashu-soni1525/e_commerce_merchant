@@ -116,7 +116,9 @@ export default function StepAdditionalDetails() {
           type="textarea"
           inputLabel="Care Instructions"
           placeholder="Washing / cleaning / storage instructions…"
-          register={register("careInstructions")}
+          register={register("careInstructions",{
+            required:"Care Instruction is required"
+          })}
           errors={errors}
         />
 

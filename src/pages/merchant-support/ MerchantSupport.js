@@ -9,6 +9,7 @@ import { MdClose } from 'react-icons/md'
 import apiPath from 'utils/apiPath'
 import { BiSupport } from 'react-icons/bi'
 
+
 const MerchantSupport = () => {
   const notification = useToastContext()
   const { t } = useTranslation()
@@ -16,7 +17,7 @@ const MerchantSupport = () => {
 
   // Form handling
   const {
-    register,
+    register,clearErrors,
     handleSubmit,
     formState: { errors },
     reset,
@@ -113,7 +114,16 @@ const MerchantSupport = () => {
                   minLength: {
                     value: 3,
                     message: "Title must be at least 3 characters"
-                  }
+                  },
+                   pattern: {
+                                value: /^[a-zA-Z ]+$/,
+                                message: "Special characters are not allowed",
+                            },
+                            onChange: (e) => {
+                                // remove special characters if pasted
+                                e.target.value = e.target.value.replace(/[^a-zA-Z ]/g, "");
+                                clearErrors("title");
+                            },
                 })}
                 errors={errors}
               />

@@ -657,7 +657,7 @@ export default function StepBasicInfo() {
                 {/* ------------------ LEFT SIDE ------------------ */}
                 <div className="col-span-8 space-y-6">
                     {/* Product Name */}
-                    <OInputField
+                    {/* <OInputField
                         name="title"
                         type="text"
                         inputLabel="Product Title"
@@ -668,6 +668,29 @@ export default function StepBasicInfo() {
                             onChange: () => {
                                 clearErrors("title");
                             }
+                        })}
+                        errors={errors}
+                    /> */}
+                    <OInputField
+                        name="title"
+                        type="text"
+                        inputLabel="Product Title"
+                        placeholder="e.g. Men's Cotton T-shirt"
+                        register={register("title", {
+                            required: "Product name is required",
+                            maxLength: {
+                                value: 50,
+                                message: "Maximum 50 characters allowed",
+                            },
+                            pattern: {
+                                value: /^[a-zA-Z0-9 ]+$/,
+                                message: "Special characters are not allowed",
+                            },
+                            onChange: (e) => {
+                                // remove special characters if pasted
+                                e.target.value = e.target.value.replace(/[^a-zA-Z0-9 ]/g, "");
+                                clearErrors("title");
+                            },
                         })}
                         errors={errors}
                     />
@@ -757,10 +780,27 @@ export default function StepBasicInfo() {
                                 name="tags"
                                 type="text"
                                 inputLabel="Tags (comma separated)"
-                                placeholder="e.g. shoes, men, sport"
-                                register={register("tags")}
-                                onBlur={handleTagsBlur} // Convert to array on blur
+                                placeholder="e.g. shoes,men,sport"
+                                register={register("tags", {
+                                    pattern: {
+                                        value: /^[a-zA-Z0-9,]+$/,
+                                        message: "Special characters are not allowed",
+                                    },
+                                    onChange: (e) => {
+                                        // paste ke time special characters hatao
+                                        e.target.value = e.target.value.replace(/[^a-zA-Z0-9,]/g, "");
+                                        clearErrors("tags");
+                                    },
+                                })}
+                                errors={errors}
+                                onKeyDown={(e) => {
+                                    if (e.key === " ") {
+                                        e.preventDefault();        // ❌ space ko roko
+                                        e.target.value += ",";     // ✅ comma add karo
+                                    }
+                                }}
                             />
+
                         </div>
 
                         <div>
@@ -769,7 +809,17 @@ export default function StepBasicInfo() {
                                 type="textarea"
                                 inputLabel="Key Features"
                                 placeholder="List product key features (one per line)..."
-                                register={register("keyFeatures")}
+                                register={register("keyFeatures",{
+                                     pattern: {
+                                        value: /^[a-zA-Z0-9,]+$/,
+                                        message: "Special characters are not allowed",
+                                    },
+                                    onChange: (e) => {
+                                        // paste ke time special characters hatao
+                                        e.target.value = e.target.value.replace(/[^a-zA-Z0-9,]/g, "");
+                                        clearErrors("keyFeatures");
+                                    },
+                                })}
                                 onBlur={handleKeyFeaturesBlur} // Convert to array on blur
                             />
                         </div>

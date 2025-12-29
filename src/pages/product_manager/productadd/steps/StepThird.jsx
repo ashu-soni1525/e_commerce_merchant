@@ -259,26 +259,36 @@ export default function StepAdditionalDetails() {
             Manufacturer Details (Required)
           </label>
 
-          <OInputField
-            name="manufacturerDetails.name"
-            type="text"
-            inputLabel="Manufacturer Name"
-            placeholder="Enter manufacturer name…"
-            register={register("manufacturerDetails.name", {
-              required: "Manufacturer name is required",
-              // onChange: () => clearErrors("manufacturerDetails.name"),
-            })}
-            errors={errors}
-          />
+         <OInputField
+  name="manufacturerDetails.name"
+  type="text"
+  inputLabel="Manufacturer Name"
+  placeholder="Enter manufacturer name…"
+  register={register("manufacturerDetails.name", {
+    required: "Manufacturer name is required",
+    pattern: {
+      value: /^[a-zA-Z ]+$/,
+      message: "Only letters, numbers and spaces are allowed",
+    },
+    onChange: (e) => {
+      // remove special characters if pasted or typed
+      e.target.value = e.target.value.replace(/[^a-zA-Z ]/g, "");
+      clearErrors("manufacturerDetails.name");
+    },
+  })}
+  errors={errors}
+/>
+
 
           <OInputField
             name="manufacturerDetails.address"
             type="textarea"
             inputLabel="Manufacturer Address"
-            placeholder="Enter manufacturer address…"
+            placeholder="Enter manufacturer address"
             register={register("manufacturerDetails.address", {
               required: "Manufacturer address is required",
-              // onChange: () => clearErrors("manufacturerDetails.address"),
+              onChange: () => clearErrors("manufacturerDetails.address"),
+
             })}
             errors={errors}
           />
@@ -308,7 +318,17 @@ export default function StepAdditionalDetails() {
             type="text"
             inputLabel="Material"
             placeholder="Cotton, Plastic, Metal…"
-            register={register("material")}
+            register={register("material",{
+                 pattern: {
+                value: /^[a-zA-Z0-9, ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9, ]/g, "");
+                clearErrors("material");
+              },
+            })}
             errors={errors}
           />
         </div>
@@ -318,7 +338,17 @@ export default function StepAdditionalDetails() {
           type="textarea"
           inputLabel="Ingredients"
           placeholder="Aqua, Vitamin E, Aloe Vera Extract"
-          register={register("ingredients")}
+          register={register("ingredients",{
+              pattern: {
+                value: /^[a-zA-Z0-9, ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9, ]/g, "");
+                clearErrors("ingredients");
+              },
+          })}
           errors={errors}
         />
 
@@ -336,7 +366,17 @@ export default function StepAdditionalDetails() {
             type="textarea"
             inputLabel="Safety Warning"
             placeholder="Choking hazard. Not for kids under 3 years."
-            register={register("safetyWarning")}
+            register={register("safetyWarning",{
+                pattern: {
+                value: /^[a-zA-Z0-9. ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9. ]/g, "");
+                clearErrors("safetyWarning");
+              },
+            })}
             errors={errors}
           />
         </div>
@@ -354,7 +394,19 @@ export default function StepAdditionalDetails() {
           type="textarea"
           inputLabel="Care Instructions"
           placeholder="Washing / cleaning / storage instructions…"
-          register={register("careInstructions")}
+          register={register("careInstructions", {
+            required: "Care instruciton is required.",
+              pattern: {
+                value: /^[a-zA-Z0-9 ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9 ]/g, "");
+                clearErrors("careInstructions");
+              },
+            // onChange: () => clearErrors("careInstructions"),
+          })}
           errors={errors}
         />
 
@@ -467,7 +519,17 @@ export default function StepAdditionalDetails() {
             type="text"
             inputLabel="Meta Title"
             placeholder="Men's Cotton T-Shirt - Blue | BrandName"
-            register={register("metaTitle")}
+            register={register("metaTitle",{
+                pattern: {
+                value: /^[a-zA-Z ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z ]/g, "");
+                clearErrors("metaTitle");
+              },
+            })}
             errors={errors}
           />
 
@@ -476,7 +538,17 @@ export default function StepAdditionalDetails() {
             type="textarea"
             inputLabel="Meta Description"
             placeholder="Soft cotton men's blue t-shirt with premium stitching…"
-            register={register("metaDescription")}
+            register={register("metaDescription",{
+                pattern: {
+                value: /^[a-zA-Z0-9 ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9 ]/g, "");
+                clearErrors("metaDescription");
+              },
+            })}
             errors={errors}
           />
 
@@ -485,7 +557,17 @@ export default function StepAdditionalDetails() {
             type="textarea"
             inputLabel="Meta Keywords"
             placeholder="cotton tshirt, men clothing, blue tshirt"
-            register={register("metaKeywords")}
+            register={register("metaKeywords",{
+                pattern: {
+                value: /^[a-zA-Z0-9 ]+$/,
+                message: "Special characters are not allowed",
+              },
+              onChange: (e) => {
+                // remove special characters if pasted
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9 ]/g, "");
+                clearErrors("metaKeywords");
+              },
+            })}
             errors={errors}
           />
         </div>

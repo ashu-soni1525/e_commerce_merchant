@@ -180,24 +180,25 @@ export default function ProductFormStepper({ defaultValues }) {
     if (step === 1 && type === "variable") {
       // example: variable products often don’t use these fields
       return [
-        // validate only what exists in StepPricing (variable)
-        // e.g. variations, attributes, etc.
+        "manufacturerDetails.name",
+        "manufacturerDetails.address",
+        "careInstructions",
       ];
     }
 
     // STEP 2 (only exists for SIMPLE)
-     if (step === 2 && type === "simple") {
-    return [
-      // REQUIRED
-      "manufacturerDetails.name",
-      "manufacturerDetails.address",
-
-      // REQUIRED PACKAGE DIMENSIONS
-      "packageDimensions.length",
-      "packageDimensions.width",
-      "packageDimensions.height",
-    ];
-  }
+    if (step === 2 && type === "simple") {
+      return [
+        // REQUIRED
+        "manufacturerDetails.name",
+        "manufacturerDetails.address",
+        "careInstructions",
+        // REQUIRED PACKAGE DIMENSIONS
+        // "packageDimensions.length",
+        // "packageDimensions.width",
+        // "packageDimensions.height",
+      ];
+    }
 
     return [];
   };
@@ -285,28 +286,28 @@ export default function ProductFormStepper({ defaultValues }) {
 
   //   setActiveStep((p) => p + 1);
   // };
-const handleNext = async () => {
-  const fieldsToValidate = getStepFields(activeStep, productType); // ✅ FIX
-console.log(
-  "Validating step:",
-  activeStep,
-  "fields:",
-  getStepFields(activeStep, productType)
-);
+  const handleNext = async () => {
+    const fieldsToValidate = getStepFields(activeStep, productType); // ✅ FIX
+    console.log(
+      "Validating step:",
+      activeStep,
+      "fields:",
+      getStepFields(activeStep, productType)
+    );
 
-  const isValid = await methods.trigger(fieldsToValidate, {
-    shouldFocus: true,
-  });
+    const isValid = await methods.trigger(fieldsToValidate, {
+      shouldFocus: true,
+    });
 
-  if (!isValid) return;
+    if (!isValid) return;
 
-  if (activeStep === steps.length - 1) {
-    onFinalSubmit();
-    return;
-  }
+    if (activeStep === steps.length - 1) {
+      onFinalSubmit();
+      return;
+    }
 
-  setActiveStep((prev) => prev + 1);
-};
+    setActiveStep((prev) => prev + 1);
+  };
 
 
   /** ---- RENDER STEP ---- */

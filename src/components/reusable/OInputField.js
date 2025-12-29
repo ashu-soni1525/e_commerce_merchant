@@ -68,30 +68,29 @@ const OInputField = props => {
       )
 
     case 'textarea':
-      return (
-        <div className={wrapperClassName || 'relative z-0 mb-6 w-full group'}>
-          <label
-            htmlFor={name}
-            className='block mb-2 text-sm font-medium  text-text '
-          >
-            {inputLabel}
-            {labelType && <span className='text-red-500'>*</span>}
-          </label>
-          <textarea
-            type={type}
-            name={name}
-            id={name}
-            className={`block py-4 px-3 w-full b-bg text-sm  bg-transparent border-2 rounded-lg border-border appearance-none text-text    focus:outline-none focus:ring-0  peer ${disable ? 'bg-bg' : ''}`}
-            placeholder={placeholder || ' '}
-            maxLength={maxLength}
-            {...register}
-            {...rest}
-            disabled={disable}
-          />
+  return (
+    <div className={wrapperClassName || 'relative z-0 mb-6 w-full group'}>
+      <label htmlFor={name} className='block mb-2 text-sm font-medium text-text'>
+        {inputLabel}
+        {labelType && <span className='text-red-500'>*</span>}
+      </label>
 
-          <ErrorMessage message={errors?.[name]?.message} />
-        </div>
-      )
+      <textarea
+        name={name}
+        id={name}
+        className='block py-4 px-3 w-full text-sm bg-transparent border-2 rounded-lg'
+        placeholder={placeholder || ' '}
+        maxLength={maxLength}
+        {...register}
+        {...rest}
+        disabled={disable}
+      />
+
+      {/* ✅ FIX */}
+      <ErrorMessage message={get(errors, `${name}.message`)} />
+    </div>
+  )
+
 
     case 'select':
       return (
@@ -146,7 +145,9 @@ const OInputField = props => {
               disabled={disable}
             />
 
-            <ErrorMessage message={errors?.[name]?.message} />
+<ErrorMessage message={get(errors, `${name}.message`)} />
+
+
           </div>
         </>
       )

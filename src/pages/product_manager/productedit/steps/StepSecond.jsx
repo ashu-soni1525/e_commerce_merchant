@@ -73,7 +73,15 @@ export default function StepPriceStock() {
           placeholder="TSHIRT-BLACK-M-001"
           register={register("sellerSKU", {
             required: "Seller SKU required",
-            onChange: () => clearErrors("sellerSKU"),
+            pattern: {
+              value: /^[a-zA-Z0-9,]+$/,
+              message: "Special characters are not allowed",
+            },
+            onChange: (e) => {
+              // paste ke time special characters hatao
+              e.target.value = e.target.value.replace(/[^a-zA-Z0-9,]/g, "");
+              clearErrors("sellerSKU");
+            },
           })}
           errors={errors}
         />

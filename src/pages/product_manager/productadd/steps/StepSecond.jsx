@@ -3,9 +3,11 @@ import { useFormContext } from "react-hook-form";
 import Select from "react-select";
 import countryList from "react-select-country-list";
 import OInputField from "components/reusable/OInputField";
+import { Controller } from "react-hook-form";
+
 
 export default function StepPriceStock() {
-  const { register, watch, setValue, clearErrors, formState: { errors } } =
+  const { register, watch, setValue,control, clearErrors, formState: { errors } } =
     useFormContext();
 
   const mrp = watch("mrp");
@@ -66,17 +68,29 @@ export default function StepPriceStock() {
           errors={errors}
         />
 
-        <OInputField
-          name="sellerSKU"
-          type="text"
-          inputLabel="Seller SKU"
-          placeholder="TSHIRT-BLACK-M-001"
-          register={register("sellerSKU", {
-            required: "Seller SKU required",
-            onChange: () => clearErrors("sellerSKU"),
-          })}
-          errors={errors}
-        />
+     <OInputField
+  name="sellerSKU"
+  type="text"
+  inputLabel="Seller SKU"
+  placeholder="TSHIRT-BLACK-M-001"
+  register={register("sellerSKU", {
+    required: "Seller SKU required",
+    pattern: {
+      value: /^[A-Z0-9-]+$/,
+      message: "Only letters, numbers and hyphen (-) are allowed",
+    },
+    onChange: (e) => {
+      let value = e.target.value.toUpperCase();
+
+      // ✅ allow only A-Z, 0-9 and -
+      value = value.replace(/[^A-Z0-9-]/g, "");
+
+      e.target.value = value;
+      clearErrors("sellerSKU");
+    },
+  })}
+  errors={errors}
+/>
 
         <OInputField
           name="barcode"
@@ -156,7 +170,7 @@ export default function StepPriceStock() {
             Country of Origin
           </label>
 
-          <Select
+          {/* <Select
             options={countryOptions}
             className="mt-1"
             onChange={(selected) =>
@@ -177,7 +191,45 @@ export default function StepPriceStock() {
 
           <p className="text-xs text-red-500">
             {errors.countryOfOrigin?.message}
-          </p>
+          </p> */}
+       <Controller
+    name="countryOfOrigin"
+    control={control}
+    rules={{ required: "Country of origin is required" }}
+    render={({ field }) => (
+      <Select
+        {...field}
+        options={countryOptions}
+        className="mt-1"
+        placeholder="Select country"
+
+        /* ✅ IMPORTANT FIX */
+        value={field.value || null}
+         onChange={(selected) => {
+          field.onChange(selected);          // ✅ update value
+          clearErrors("countryOfOrigin");    // ✅ remove error immediately
+        }}
+
+        styles={{
+          control: (base) => ({
+            ...base,
+            borderRadius: "8px",
+            padding: "2px",
+            borderColor: errors.countryOfOrigin ? "#EF4444" : "#d1d5db",
+            boxShadow: "none",
+            "&:hover": { borderColor: "#9ca3af" },
+          }),
+        }}
+      />
+    )}
+  />
+
+  {/* ✅ ERROR MESSAGE */}
+  {errors.countryOfOrigin && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.countryOfOrigin.message}
+    </p>
+  )}
         </div>
 
         <OInputField
