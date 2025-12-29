@@ -266,7 +266,7 @@ export default function StepAdditionalDetails() {
             placeholder="Enter manufacturer name…"
             register={register("manufacturerDetails.name", {
               required: "Manufacturer name is required",
-              onChange: () => clearErrors("manufacturerDetails.name"),
+              // onChange: () => clearErrors("manufacturerDetails.name"),
             })}
             errors={errors}
           />
@@ -278,7 +278,7 @@ export default function StepAdditionalDetails() {
             placeholder="Enter manufacturer address…"
             register={register("manufacturerDetails.address", {
               required: "Manufacturer address is required",
-              onChange: () => clearErrors("manufacturerDetails.address"),
+              // onChange: () => clearErrors("manufacturerDetails.address"),
             })}
             errors={errors}
           />
@@ -371,7 +371,7 @@ export default function StepAdditionalDetails() {
               inputLabel="Length"
               placeholder="10"
               register={register("dimensions.length", {
-                onChange: () => clearErrors("dimensions?.length"),
+                // onChange: () => clearErrors("dimensions?.length"),
               })}
               errors={errors}
             />
@@ -382,7 +382,7 @@ export default function StepAdditionalDetails() {
               inputLabel="Width"
               placeholder="5"
               register={register("dimensions.width", {
-                onChange: () => clearErrors("dimensions?.width"),
+                // onChange: () => clearErrors("dimensions?.width"),
               })}
               errors={errors}
             />
@@ -393,7 +393,7 @@ export default function StepAdditionalDetails() {
               inputLabel="Height"
               placeholder="2"
               register={register("dimensions.height", {
-                onChange: () => clearErrors("dimensions?.height"),
+                // onChange: () => clearErrors("dimensions?.height"),
               })}
               errors={errors}
             />
@@ -430,7 +430,7 @@ export default function StepAdditionalDetails() {
             placeholder="12"
             register={register("packageDimensions.length", {
               required: "Required",
-              onChange: () => clearErrors("packageDimensions?.length"),
+              // onChange: () => clearErrors("packageDimensions?.length"),
             })}
             errors={errors}
           />
@@ -442,7 +442,7 @@ export default function StepAdditionalDetails() {
             placeholder="6"
             register={register("packageDimensions.width", {
               required: "Required",
-              onChange: () => clearErrors("packageDimensions?.width"),
+              // onChange: () => clearErrors("packageDimensions?.width"),
             })}
             errors={errors}
           />
@@ -454,7 +454,7 @@ export default function StepAdditionalDetails() {
             placeholder="3"
             register={register("packageDimensions.height", {
               required: "Required",
-              onChange: () => clearErrors("packageDimensions?.height"),
+              // onChange: () => clearErrors("packageDimensions?.height"),
             })}
             errors={errors}
           />

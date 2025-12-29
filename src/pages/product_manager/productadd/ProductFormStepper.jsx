@@ -137,14 +137,71 @@ import { useNavigate } from "react-router-dom";
 import useToastContext from "hooks/useToastContext";
 import StepBasicInfo from "./steps/StepBasicInfo";
 import StepMedia from "./steps/StepSecond";
-import StepPricing from "./steps/StepThird";
-// import StepAdditionalDetails from "./steps/StepAdditionalDetails";
+// import StepPricing from "./steps/StepThird";
+import StepAdditionalDetails from "./steps/StepThird";
 
 import { useAddProduct } from "./hooks/useAddProduct";
 
 const STORAGE_KEY = "product_form_draft";
 
 export default function ProductFormStepper({ defaultValues }) {
+  const getStepFields = (step, type) => {
+    // STEP 0 – BASIC INFO (same for all)
+    if (step === 0) {
+      return [
+        "title",
+        "description",
+        "categoryId",
+        "brandId",
+        "type",
+        "images", // media is here
+      ];
+    }
+
+    // STEP 1
+    if (step === 1 && type === "simple") {
+      return [
+        "mrp",
+        "price",
+        "sellerSKU",
+        "hsnCode",
+        "gstPercent",
+        "stockType",
+        "stock",
+        "countryOfOrigin",
+        "procurementSLA",
+        "returnable",
+        "replaceable",
+        "returnWindow",
+      ];
+    }
+
+    // STEP 1 for VARIABLE product
+    if (step === 1 && type === "variable") {
+      // example: variable products often don’t use these fields
+      return [
+        // validate only what exists in StepPricing (variable)
+        // e.g. variations, attributes, etc.
+      ];
+    }
+
+    // STEP 2 (only exists for SIMPLE)
+     if (step === 2 && type === "simple") {
+    return [
+      // REQUIRED
+      "manufacturerDetails.name",
+      "manufacturerDetails.address",
+
+      // REQUIRED PACKAGE DIMENSIONS
+      "packageDimensions.length",
+      "packageDimensions.width",
+      "packageDimensions.height",
+    ];
+  }
+
+    return [];
+  };
+
 
   /** ---- LOAD SAVED DRAFT SAFELY ---- */
   let savedDraft = {};
@@ -216,18 +273,40 @@ export default function ProductFormStepper({ defaultValues }) {
 
 
   /** ---- NEXT BUTTON ---- */
-  const handleNext = async () => {
-    console.log("het");
-    // const valid = await methods.trigger();
-    // if (!valid) return;
+  // const handleNext = async () => {
+  //   console.log("het");
+  //   // const valid = await methods.trigger();
+  //   // if (!valid) return;
 
-    if (activeStep === steps.length - 1) {
-      onFinalSubmit();
-      return;
-    }
+  //   if (activeStep === steps.length - 1) {
+  //     onFinalSubmit();
+  //     return;
+  //   }
 
-    setActiveStep((p) => p + 1);
-  };
+  //   setActiveStep((p) => p + 1);
+  // };
+const handleNext = async () => {
+  const fieldsToValidate = getStepFields(activeStep, productType); // ✅ FIX
+console.log(
+  "Validating step:",
+  activeStep,
+  "fields:",
+  getStepFields(activeStep, productType)
+);
+
+  const isValid = await methods.trigger(fieldsToValidate, {
+    shouldFocus: true,
+  });
+
+  if (!isValid) return;
+
+  if (activeStep === steps.length - 1) {
+    onFinalSubmit();
+    return;
+  }
+
+  setActiveStep((prev) => prev + 1);
+};
 
 
   /** ---- RENDER STEP ---- */
@@ -235,7 +314,7 @@ export default function ProductFormStepper({ defaultValues }) {
     if (productType === "variable") {
       switch (activeStep) {
         case 0: return <StepBasicInfo />;
-        case 1: return <StepPricing />;
+        case 1: return <StepAdditionalDetails />;
         default: return null;
       }
     }
@@ -243,7 +322,7 @@ export default function ProductFormStepper({ defaultValues }) {
     switch (activeStep) {
       case 0: return <StepBasicInfo />;
       case 1: return <StepMedia />;
-      case 2: return <StepPricing />;
+      case 2: return <StepAdditionalDetails />;
       // case 3: return <StepAdditionalDetails />;
       default: return null;
     }
@@ -252,7 +331,7 @@ export default function ProductFormStepper({ defaultValues }) {
 
   return (
     <FormProvider {...methods}>
-      <button onClick={()=>navigate(-1)} className="bg-gray-300 rounded mt-3 ml-3 py-1 px-3">Back</button>
+      <button onClick={() => navigate(-1)} className="bg-gray-300 rounded mt-3 ml-3 py-1 px-3">Back</button>
       <Paper sx={{ p: 4 }}>
         <Stepper activeStep={activeStep} alternativeLabel>
           {steps.map((label, idx) => (

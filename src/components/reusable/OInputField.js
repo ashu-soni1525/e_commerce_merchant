@@ -4,6 +4,8 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import helpers from 'utils/helpers'
 import { v4 as uuidv4 } from 'uuid';
+import {  get } from 'lodash';
+
 
 const OInputField = props => {
   const {
@@ -60,7 +62,8 @@ const OInputField = props => {
             disabled={disable}
           />
 
-          <ErrorMessage message={errors?.[name]?.message} />
+<ErrorMessage message={get(errors, `${name}.message`)} />
+
         </div>
       )
 

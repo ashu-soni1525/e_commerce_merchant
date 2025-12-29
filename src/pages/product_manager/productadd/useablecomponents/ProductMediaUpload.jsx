@@ -229,15 +229,26 @@
 // ProductMediaUpload.jsx
 import { useFormContext } from "react-hook-form";
 import { useState, useEffect, useRef } from "react";
+// import { useFormContext } from "react-hook-form";
+// import { useEffect } from "react";
 
 export default function ProductMediaUpload() {
   const { watch, setValue, formState: { errors } } = useFormContext();
+  const { register } = useFormContext();
+
   // watch images from the form so reset() values (from backend) are picked up automatically
   const formImages = watch("images") || [];
   const [images, setImages] = useState([]);
   const [videos, setVideos] = useState([]);
   const hasInitialized = useRef(false);
-
+useEffect(() => {
+  register("images", {
+    validate: (value) =>
+      Array.isArray(value) && value.length > 0
+        ? true
+        : "At least one image is required",
+  });
+}, [register]);
   // Initialize images state from formImages once (or whenever formImages changes on first load)
   // useEffect(() => {
   //   // Avoid reinitializing if user already interacted (hasInitialized true)
