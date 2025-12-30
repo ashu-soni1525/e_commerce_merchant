@@ -86,7 +86,7 @@ const AddStockModal = ({ open, onClose, productId, variantId, flag, selecteditem
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-            <div className="bg-white p-5 rounded-md w-[350px] shadow">
+            <div className="bg-bg text-text p-5 rounded-md w-[350px] shadow">
                 <h2 className="text-lg font-semibold mb-4">Update Stock</h2>
 
                 <form onSubmit={handleSubmit(onSubmit)}>
@@ -106,7 +106,7 @@ const AddStockModal = ({ open, onClose, productId, variantId, flag, selecteditem
                     ) : (
                         // Normal mode → dropdown
                         <select
-                            className="border p-2 w-full mb-3 rounded"
+                            className="border p-2  w-full mb-3 rounded"
                             {...register("warehouseId", { required: "Warehouse is required" })}
                         >
                             <option value="">Select Warehouse</option>

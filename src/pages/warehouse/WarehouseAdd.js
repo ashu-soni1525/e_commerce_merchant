@@ -129,13 +129,13 @@ const WarehouseAdd = ({ selectedItem, type }) => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-10 px-4">
+        <div className="min-h-screen bg-bg py-10 px-4">
             <div className="max-w-6xl mx-auto">
 
                 {/* ✅ HEADER */}
                 <div className="mb-8 flex justify-between items-center">
                     <div>
-                        <h2 className="text-3xl font-bold">
+                        <h2 className="text-3xl text-text font-bold">
                             {type === "edit" ? "Edit Warehouse" : "Create Warehouse"}
                         </h2>
                         <p className="text-sm text-gray-500 mt-1">
@@ -153,7 +153,7 @@ const WarehouseAdd = ({ selectedItem, type }) => {
 
                 <form
                     onSubmit={handleSubmit(onSubmit)}
-                    className="bg-white/80 backdrop-blur rounded-2xl shadow-xl border p-8 grid grid-cols-1 md:grid-cols-2 gap-6"
+                    className="bg-bg/80 text-text backdrop-blur rounded-2xl shadow-xl border p-8 grid grid-cols-1 md:grid-cols-2 gap-6"
                 >
                     {/* ✅ BASIC */}
                     <OInputField name="name" type="text" inputLabel="Warehouse Name" register={register("name", { required: "Warehouse name is required" })} errors={errors} />

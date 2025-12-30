@@ -135,7 +135,7 @@ const WarehouseAdd = ({ selectedItem, type }) => {
                 {/* ✅ HEADER */}
                 <div className="mb-8 flex justify-between items-center">
                     <div>
-                        <h2 className="text-3xl font-bold">
+                        <h2 className="text-3xl text-text font-bold">
                             {type === "edit" ? "Edit Warehouse" : "Create Warehouse"}
                         </h2>
                         <p className="text-sm text-gray-500 mt-1">

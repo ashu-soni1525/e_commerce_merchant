@@ -43,7 +43,7 @@ console.log("order.status",order.status);
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          <div className="absolute right-0 bottom-25 mt-2 w-48 bg-white rounded-lg shadow-lg border z-[9999] py-1">
+          <div className="absolute right-0 bottom-25 mt-2 w-48 bg-bg rounded-lg shadow-lg border z-[9999] py-1">
             <div className="px-4 py-2 text-xs font-medium text-gray-500 border-b">
               Update Status
             </div>
@@ -51,7 +51,7 @@ console.log("order.status",order.status);
               <button
                 key={status}
                 onClick={() => handleStatusChange(status)}
-                className="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                className="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-bg transition-colors"
                 disabled={isLoading}
               >
                 {statusLabels[status]}

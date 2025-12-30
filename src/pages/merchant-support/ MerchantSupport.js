@@ -81,7 +81,7 @@ const MerchantSupport = () => {
       {/* Add Modal */}
 
         <div className=" p-4  bg-opacity-50">
-          <div className="bg-white rounded-2xl shadow-xl w-full h-[90vh] p-6 border border-gray-200 animate-scaleIn">
+          <div className="bg-bg text-text rounded-2xl shadow-xl w-full h-[90vh] p-6 border border-gray-200 animate-scaleIn">
             {/* MODAL HEADER */}
             <div className="flex justify-between items-center border-b pb-3 mb-4">
               <h2 className="text-xl font-semibold text-gray-800">

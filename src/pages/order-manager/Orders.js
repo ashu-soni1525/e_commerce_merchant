@@ -204,21 +204,21 @@ const generatePageNumbers = () => {
 
     return (
         <>
-        <div className="min-h-screen bg-gray-50 p-4 md:p-6">
+        <div className="min-h-screen bg-bg text-text p-4 md:p-6">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="mb-8">
                     <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Order Management</h1>
-                    <p className="text-gray-600 mt-2">Manage and track all customer orders</p>
+                    <p className="text-text mt-2">Manage and track all customer orders</p>
                 </div>
 
                 {/* Stats Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                    <div className="bg-bg rounded-xl p-6 shadow-sm border">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600">Total Orders</p>
-                                <p className="text-2xl font-bold text-gray-900">{paginationInfo.totalItems.toLocaleString()}</p>
+                                <p className="text-sm text-text">Total Orders</p>
+                                <p className="text-2xl font-bold text-text">{paginationInfo.totalItems.toLocaleString()}</p>
                             </div>
                             <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
                                 <FiPackage className="w-6 h-6 text-blue-600" />
@@ -226,11 +226,11 @@ const generatePageNumbers = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                    <div className="bg-bg text-text rounded-xl p-6 shadow-sm border">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600">Page Results</p>
-                                <p className="text-2xl font-bold text-gray-900">{orders.length}</p>
+                                <p className="text-sm text-text">Page Results</p>
+                                <p className="text-2xl font-bold text-text">{orders.length}</p>
                             </div>
                             <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
                                 <FiCheckCircle className="w-6 h-6 text-green-600" />
@@ -238,11 +238,11 @@ const generatePageNumbers = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                    <div className="bg-bg text-text rounded-xl p-6 shadow-sm border">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600">Current Page</p>
-                                <p className="text-2xl font-bold text-gray-900">{page}</p>
+                                <p className="text-sm text-text">Current Page</p>
+                                <p className="text-2xl font-bold text-text">{page}</p>
                             </div>
                             <div className="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center">
                                 <FiTruck className="w-6 h-6 text-yellow-600" />
@@ -250,11 +250,11 @@ const generatePageNumbers = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-xl p-6 shadow-sm border">
+                    <div className="bg-bg rounded-xl p-6 shadow-sm border">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600">Total Pages</p>
-                                <p className="text-2xl font-bold text-gray-900">{paginationInfo.totalPages}</p>
+                                <p className="text-sm text-text">Total Pages</p>
+                                <p className="text-2xl font-bold text-text">{paginationInfo.totalPages}</p>
                             </div>
                             <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
                                 <FiXCircle className="w-6 h-6 text-red-600" />
@@ -264,7 +264,7 @@ const generatePageNumbers = () => {
                 </div>
 
                 {/* Filters Bar */}
-                <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm border mb-6">
+                <div className="bg-bg text-text rounded-xl p-4 md:p-6 shadow-sm border mb-6">
                       <div className="relative flex-1 max-w-md mb-4">
                             <FiSearch className="absolute left-1 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <input
@@ -284,7 +284,7 @@ const generatePageNumbers = () => {
                             {/* Status Filter */}
                             <div className="relative">
                                 <select
-                                    className="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    className="appearance-none bg-bg border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                                     value={statusFilter}
                                     onChange={(e) => handleStatusFilterChange(e.target.value)}
                                 >
@@ -325,7 +325,7 @@ const generatePageNumbers = () => {
                             {/* Page Size Selector */}
                             <div className="relative">
                                 <select
-                                    className="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                    className="appearance-none bg-bg border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                                     value={pageSize}
                                     onChange={handlePageSizeChange}
                                 >
@@ -372,7 +372,7 @@ const generatePageNumbers = () => {
                     <div className="mt-4 flex flex-wrap gap-2">
                         <button
                             onClick={() => handleStatusFilterChange('all')}
-                            className={`px-3 py-1 rounded-full text-sm ${statusFilter === 'all' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                            className={`px-3 py-1 rounded-full text-sm ${statusFilter === 'all' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-text '}`}
                         >
                             All ({paginationInfo.totalItems})
                         </button>
@@ -380,7 +380,7 @@ const generatePageNumbers = () => {
                             <button
                                 key={status}
                                 onClick={() => handleStatusFilterChange(status)}
-                                className={`px-3 py-1 rounded-full text-sm ${statusFilter === status ? statusColors[status] : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                                className={`px-3 py-1 rounded-full text-sm ${statusFilter === status ? statusColors[status] : 'bg-gray-100 text-text '}`}
                             >
                                 {statusLabels[status]} ({count})
                             </button>
@@ -413,10 +413,10 @@ const generatePageNumbers = () => {
                 </div>
 
                 {/* Orders Table */}
-                <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm border mb-6">
+                <div className="bg-bg text-text rounded-xl p-4 md:p-6 shadow-sm border mb-6">
                     <div className="flex items-center justify-between mb-4">
-                        <h2 className="text-lg font-semibold text-gray-900">Orders</h2>
-                        <div className="text-sm text-gray-500">
+                        <h2 className="text-lg font-semibold text-text">Orders</h2>
+                        <div className="text-sm text-text">
                             Showing {paginationInfo.startItem} to {paginationInfo.endItem} of {paginationInfo.totalItems} orders
                             {paginationInfo.totalItems === 0 && ' - No orders found'}
                         </div>
@@ -431,10 +431,10 @@ const generatePageNumbers = () => {
 
                 {/* Pagination Component */}
                 {paginationInfo.totalPages > 1 && (
-                    <div className="bg-white rounded-xl p-4 shadow-sm border">
+                    <div className="bg-bg text-text rounded-xl p-4 shadow-sm border">
                         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                             {/* Page Info */}
-                            <div className="text-sm text-gray-700">
+                            <div className="text-sm text-text">
                                 Showing <span className="font-semibold">{paginationInfo.startItem}-{paginationInfo.endItem}</span> of{' '}
                                 <span className="font-semibold">{paginationInfo.totalItems.toLocaleString()}</span> orders
                             </div>
@@ -465,7 +465,7 @@ const generatePageNumbers = () => {
                                 <div className="flex items-center space-x-1">
                                     {generatePageNumbers().map((pageNum, index) => (
                                         pageNum === '...' ? (
-                                            <span key={`ellipsis-${index}`} className="px-3 py-2 text-gray-500">
+                                            <span key={`ellipsis-${index}`} className="px-3 py-2 text-text">
                                                 ...
                                             </span>
                                         ) : (
@@ -473,8 +473,8 @@ const generatePageNumbers = () => {
                                                 key={pageNum}
                                                 onClick={() => handlePageChange(pageNum)}
                                                 className={`w-10 h-10 flex items-center justify-center rounded-lg border ${page === pageNum
-                                                        ? 'bg-blue-600 border-blue-600 text-white'
-                                                        : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                                                        ? 'bg-blue-600 border-blue-600 text-text'
+                                                        : 'border-gray-300 text-text hover:bg-gray-50'
                                                     }`}
                                             >
                                                 {pageNum}

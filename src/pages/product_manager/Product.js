@@ -138,7 +138,7 @@ console.log("productdata",productdata);
     return (
         <div className="md:p-4 p-2">
             <div className="flex justify-between items-center mb-4">
-                <h2 className="text-2xl font-semibold">Product List</h2>
+                <h2 className="text-2xl text-text font-semibold">Product List</h2>
                 {/* <button
                     onClick={() => { setType("add"); setSelectedItem({}); setADDShowModal(true); }}
                     className="bg-btnBg text-white px-4 py-2 rounded"

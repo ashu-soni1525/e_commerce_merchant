@@ -37,10 +37,10 @@ const OrdersTable = ({
                 return <FiPackage className="w-4 h-4 text-orange-600" />;
             case 'UPI':
                 return <div className="w-4 h-4 bg-purple-600 rounded flex items-center text-[10px] justify-center">
-                    <span className="text-white text-xs font-bold">U</span>
+                    <span className="text-text text-xs font-bold">U</span>
                 </div>;
             default:
-                return <FiDollarSign className="w-4 h-4 text-gray-600" />;
+                return <FiDollarSign className="w-4 h-4 text-text" />;
         }
     };
 
@@ -57,12 +57,12 @@ const OrdersTable = ({
 
     if (orders.length === 0) {
         return (
-            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+            <div className="bg-bg text-text rounded-xl border border-gray-200 p-12 text-center">
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center text-[10px] justify-center mx-auto mb-4">
-                    <FiPackage className="w-8 h-8 text-gray-400" />
+                    <FiPackage className="w-8 h-8 text-text" />
                 </div>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No orders found</h3>
-                <p className="text-gray-600 max-w-md mx-auto">
+                <h3 className="text-lg font-medium text-text mb-2">No orders found</h3>
+                <p className="text-text max-w-md mx-auto">
                     When you receive orders from customers, they will appear here.
                 </p>
             </div>
@@ -70,43 +70,43 @@ const OrdersTable = ({
     }
 
     return (
-        <div className={`bg-white rounded-xl border border-gray-200 overflow-visible ${className}`}>
+        <div className={`bg-bg text-text rounded-xl border border-gray-200 overflow-visible ${className}`}>
    <div className="overflow-x-auto  overflow-visible">{/* Add relative here */}
                 <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
+                    <thead className="bg-bg">
                         <tr>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            <th className="px-6 py-4 text-left text-xs font-semibold text-text uppercase tracking-wider">
                                 Order Details
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            <th className="px-6 py-4 text-left text-xs font-semibold text-text uppercase tracking-wider">
                                 Customer
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            <th className="px-6 py-4 text-left text-xs font-semibold text-text uppercase tracking-wider">
                                 Items
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            <th className="px-6 py-4 text-left text-xs font-semibold text-text uppercase tracking-wider">
                                 Amount
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            <th className="px-6 py-4 text-left text-xs font-semibold text-text uppercase tracking-wider">
                                 Status
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            <th className="px-6 py-4 text-left text-xs font-semibold text-text uppercase tracking-wider">
                                 Actions
                             </th>
                         </tr>
                     </thead>
 
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody className="bg-bg text-text divide-y divide-gray-200">
                         {orders.map((order) => (
                             <tr
                                 key={order._id}
-                                className="hover:bg-gray-50 relative transition-colors group"
+                                className=" relative transition-colors group"
                             >
                                 {/* Order Details */}
                                 <td className="px-6 py-4">
                                     <div className="space-y-1">
                                         <div className="flex items-center text-[10px] space-x-2">
-                                            <div className="font-mono font-semibold text-[12px] text-gray-900">
+                                            <div className="font-mono font-semibold text-[12px] text-text">
                                                 #{order._id.slice(-8).toUpperCase()}
                                             </div>
                                             {order.couponCode && (
@@ -116,7 +116,7 @@ const OrdersTable = ({
                                             )}
                                         </div>
 
-                                        <div className="flex items-center text-[10px] space-x-4 text-[10px] text-gray-600">
+                                        <div className="flex items-center text-[10px] space-x-4 text-[10px] text-text">
                                             <div className="flex items-center text-[10px]">
                                                 <BiCalendar className="w-4 h-4 mr-1" />
                                                 {formatDate(order.createdAt)}
@@ -129,7 +129,7 @@ const OrdersTable = ({
                       </div> */}
                                         </div>
 
-                                        <div className="text-[10px] text-gray-500">
+                                        <div className="text-[10px] text-text">
                                             {timeAgo(order.createdAt)}
                                         </div>
                                     </div>
@@ -138,13 +138,13 @@ const OrdersTable = ({
                                 {/* Customer */}
                                 <td className="px-6 py-4">
                                     <div className="space-y-1">
-                                        <div className="font-medium text-[12px] text-gray-900">
+                                        <div className="font-medium text-[12px] text-text">
                                             {order.shippingAddress.fullName}
                                         </div>
-                                        <div className="text-[10px] text-gray-600">
+                                        <div className="text-[10px] text-text">
                                             {order.shippingAddress.phone}
                                         </div>
-                                        <div className="text-[10px] text-gray-500 truncate max-w-[180px]">
+                                        <div className="text-[10px] text-text truncate max-w-[180px]">
                                             {order.shippingAddress.city}, {order.shippingAddress.state}
                                         </div>
                                     </div>
@@ -160,25 +160,25 @@ const OrdersTable = ({
                                                 className="w-12 h-12 rounded-lg object-cover border"
                                             />
                                         ) : (
-                                            <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center text-[10px] justify-center">
-                                                <FiPackage className="w-6 h-6 text-gray-400" />
+                                            <div className="w-12 h-12 rounded-lg bg-bg flex items-center text-[10px] justify-center">
+                                                <FiPackage className="w-6 h-6 text-text" />
                                             </div>
                                         )}
 
                                         <div className="flex-1 min-w-0">
-                                            <div className="font-medium text-[12px] text-gray-900 truncate">
+                                            <div className="font-medium text-[12px] text-text truncate">
                                                 {order.items[0].productName}
                                             </div>
-                                            <div className="text-[10px] text-gray-600">
+                                            <div className="text-[10px] text-text">
                                                 {order.items.length} item{order.items.length > 1 ? 's' : ''}
                                                 {order.items.length > 1 && (
-                                                    <span className="ml-1 text-gray-500">
+                                                    <span className="ml-1 text-text">
                                                         +{order.items.length - 1} more
                                                     </span>
                                                 )}
                                             </div>
                                             {order.items[0].sku && (
-                                                <div className="text-[10px] text-gray-500 mt-1">
+                                                <div className="text-[10px] text-text mt-1">
                                                     SKU: {order.items[0].sku}
                                                 </div>
                                             )}
@@ -189,12 +189,12 @@ const OrdersTable = ({
                                 {/* Amount */}
                                 <td className="px-6 py-4">
                                     <div className="space-y-1">
-                                        <div className="font-semibold text-[12px] text-gray-900">
+                                        <div className="font-semibold text-[12px] text-text">
                                             {formatCurrency(order.totalAmount)}
                                         </div>
 
                                         {order.discountAmount > 0 && (
-                                            <div className="text-[10px] text-gray-600">
+                                            <div className="text-[10px] text-text">
                                                 <span className="line-through mr-2">
                                                     {formatCurrency(order.subTotal)}
                                                 </span>
@@ -221,7 +221,7 @@ const OrdersTable = ({
                                         <StatusBadge status={order.status} />
 
                                         {order.trackingNumber && (
-                                            <div className="text-xs text-gray-600">
+                                            <div className="text-xs text-text">
                                                 <div className="flex items-center text-[10px]">
                                                     <FiTruck className="w-3 h-3 mr-1" />
                                                     Track: {order.trackingNumber}
@@ -230,7 +230,7 @@ const OrdersTable = ({
                                         )}
 
                                         {order.courierName && (
-                                            <div className="text-[10px] text-gray-500">
+                                            <div className="text-[10px] text-text">
                                                 Via {order.courierName}
                                             </div>
                                         )}
@@ -249,7 +249,7 @@ const OrdersTable = ({
                                                 navigate(`/order/view/${order._id}`);
 
                                             }}
-                                            className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                                            className="p-2 text-text hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                                             title="View Details"
                                         >
                                             <FiEye className="w-5 h-5" />
@@ -272,8 +272,8 @@ const OrdersTable = ({
             </div>
 
             {/* Footer with summary */}
-            <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                <div className="flex items-center text-[10px] justify-between text-[10px] text-gray-600">
+            <div className="px-6 py-4 bg-bg border-t border-gray-200">
+                <div className="flex items-center text-[10px] justify-between text-[10px] text-text">
                     <div>
                         Showing <span className="font-semibold">{orders.length}</span> orders
                     </div>
