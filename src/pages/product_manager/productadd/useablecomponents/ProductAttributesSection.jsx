@@ -439,7 +439,7 @@ export default function ProductAttributesSection({ categoryId }) {
 
   const { setValue, watch } = useFormContext();
   const { data: attributes } = useCategoryAttributes(categoryId);
-
+console.log("attributes",attributes);
   // Watch the form's attributes field to get existing data
   const formAttributes = watch("attributes") || [];
 

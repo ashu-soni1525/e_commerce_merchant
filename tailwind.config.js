@@ -27,6 +27,17 @@ module.exports = {
         shadowClr: ("Var(--shadow-color)"),
         btnBg: ("var(--btn-bg)")
       },
+       keyframes: {
+        loader: {
+          "0%": { transform: "translateX(-100%)" },
+          "50%": { transform: "translateX(150%)" },
+          "100%": { transform: "translateX(300%)" },
+        },
+      },
+      animation: {
+        loader: "loader 1.2s infinite ease-in-out",
+      },
+    
 
       backgroundImage: {
         calendar: "url('../public/images/calendar.png')",

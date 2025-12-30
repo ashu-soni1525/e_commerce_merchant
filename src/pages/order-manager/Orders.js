@@ -505,7 +505,7 @@ const generatePageNumbers = () => {
                             </div>
 
                             {/* Page Size Selector (Mobile friendly) */}
-                            <div className="flex items-center gap-2">
+                            {/* <div className="flex items-center gap-2">
                                 <span className="text-sm text-gray-700">Show:</span>
                                 <select
                                     className="border border-gray-300 rounded-lg px-3 py-1 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
@@ -518,7 +518,7 @@ const generatePageNumbers = () => {
                                     <option value="50">50</option>
                                 </select>
                                 <span className="text-sm text-gray-700">per page</span>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Jump to Page (Desktop only) */}

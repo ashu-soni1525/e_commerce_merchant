@@ -28,7 +28,7 @@ export default function StepPriceStock() {
   }, [mrp, discountPercent]);
 
   return (
-    <div className="w-full mt-6 grid grid-cols-2 gap-8">
+    <div className="w-full mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
 
       {/* LEFT SIDE */}
       <div className="space-y-6 bg-white p-6 rounded-xl shadow-sm border border-gray-200">

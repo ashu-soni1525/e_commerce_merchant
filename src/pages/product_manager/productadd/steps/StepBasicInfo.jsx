@@ -653,7 +653,7 @@ export default function StepBasicInfo() {
 
     return (
         <>
-            <div className="grid grid-cols-12 gap-6 w-full">
+            <div className="grid  md:grid-cols-12 gap-6 w-full">
                 {/* ------------------ LEFT SIDE ------------------ */}
                 <div className="col-span-8 space-y-6">
                     {/* Product Name */}

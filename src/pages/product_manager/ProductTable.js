@@ -39,7 +39,9 @@ const ProductTable = ({
   const [selectedItems, setSelectedItems] = useState(null);
   console.log("selectedItems", selectedItems);
 
-
+console.log(
+  "attributes",attributes
+)
 
   const handleEdit = (item) => {
     navigate(`/product/edit/${item?._id}`);
@@ -211,7 +213,7 @@ const ProductTable = ({
                       className="sr-only peer"
                       onChange={() =>
                         helpers.alertFunction(
-                          `Are you sure to ${a.status === 'active' ? 'deactivate' : 'activate'} "${a.name}"?`,
+                          `Are you sure to ${a.status === 'active' ? 'deactivate' : 'activate'} "${a.title}"?`,
                           a,
                           (confirmed) => toggleStatusMutation.mutate(confirmed)
                         )

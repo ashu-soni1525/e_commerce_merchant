@@ -77,12 +77,14 @@ const TopNavBar = () => {
   }, []);
 
   return (
-    <div className="linHeader border-b py-4 px-2 md:px-8 bg-bg relative">
+    <div className="linHeader border-b  py-4 px-2 md:px-8 bg-bg relative">
       <header className="bg-bg flex items-center justify-between">
         {/* Left side - Menu and Page Title */}
         <div className="flex items-center">
-          <div
-            className={`mr-4 text-text z-50 cursor-pointer ${sidebarStatus === "open" ? "showToggleMenu" : ""
+         {
+          sidebarStatus!=='open'&&(
+             <div
+            className={`mr-4 text-text z-50 md:hidden cursor-pointer ${sidebarStatus === "open" ? "showToggleMenu" : ""
               }`}
             onClick={() => handleSidebar()}
           >
@@ -101,6 +103,8 @@ const TopNavBar = () => {
               />
             </svg>
           </div>
+          )
+         }
 
           <h1 className="flex hidden items-center text-sm text-text font-medium">
             {pageName}

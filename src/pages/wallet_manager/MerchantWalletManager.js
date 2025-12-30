@@ -470,7 +470,7 @@ const MerchantWalletManager = () => {
                         </svg>
                         Request Payout
                     </button>
-                    <button
+                    {/* <button
                         onClick={handleDownloadStatement}
                         className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded flex items-center gap-2"
                     >
@@ -478,7 +478,7 @@ const MerchantWalletManager = () => {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                         Download Statement
-                    </button>
+                    </button> */}
                     <button
                         onClick={handleRefresh}
                         className="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded flex items-center gap-2"
@@ -492,12 +492,7 @@ const MerchantWalletManager = () => {
             </div>
 
             {/* Wallet Stats Section */}
-            {walletLoading ? (
-                <div className="bg-white p-8 rounded-lg shadow-sm mb-6 text-center">
-                    <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                    <p className="mt-2 text-gray-600">Loading wallet details...</p>
-                </div>
-            ) : walletData?.wallet && walletData?.stats ? (
+ { walletData?.wallet && walletData?.stats ? (
                 <div className="mb-6">
                     <WalletStats
                         wallet={walletData.wallet}
@@ -506,33 +501,36 @@ const MerchantWalletManager = () => {
                         onRequestPayout={handleRequestPayout}
                     />
                 </div>
-            ) : (
-                <div className="bg-white p-8 rounded-lg shadow-sm mb-6 text-center">
-                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                    </div>
-                    <h3 className="text-lg font-medium text-gray-900 mb-2">Wallet Not Activated</h3>
-                    <p className="text-gray-500 mb-4">
-                        Your wallet has not been activated yet. Please contact support.
-                    </p>
-                    <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
-                        Contact Support
-                    </button>
-                </div>
-            )}
+            ) : 
+            // (
+            //     <div className="bg-white p-8 rounded-lg shadow-sm mb-6 text-center">
+            //         <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            //             <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            //                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            //             </svg>
+            //         </div>
+            //         <h3 className="text-lg font-medium text-gray-900 mb-2">Wallet Not Activated</h3>
+            //         <p className="text-gray-500 mb-4">
+            //             Your wallet has not been activated yet. Please contact support.
+            //         </p>
+            //         <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+            //             Contact Support
+            //         </button>
+            //     </div>
+            // )
+            ""
+            }
 
             {/* Filters and History Table */}
             {walletData?.wallet && (
                 <div className="bg-white p-6 rounded-lg shadow-sm">
                     {/* ... rest of your existing JSX for filters and table ... */}
-                    <div className="flex justify-between items-center mb-6">
+                    {/* <div className="flex justify-between items-center mb-6">
                         <h3 className="text-xl font-semibold">Transaction History</h3>
                         <div className="text-sm text-gray-600">
                             Showing {walletData?.history?.length || 0} transactions
                         </div>
-                    </div>
+                    </div> */}
 
                     {/* Tabs */}
                     <div className="flex gap-4 border-b mb-6">
