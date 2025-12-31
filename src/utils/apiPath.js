@@ -21,11 +21,11 @@ const apiPath = Object.freeze({
   merchantApproval: "/v1/admin/merchant/approval",
   productList: "/v1/merchant/product/list",
   getParticularProduct: "/v1/merchant/product/details",
-  getSingleProduct: "/v1/admin/product/approval/details",
+  getSingleProduct: "/v1/merchant/product/details",
   productbulkApprove: "/v1/admin/product/approval/bulk-approve",
   productApprove: "/v1/admin/product/approval/approve",
   productReject: "/v1/admin/product/approval/reject",
-  updateProductStatus: "v1/admin/product/approval/change-status",
+  updateProductStatus: "v1/merchant/product/status",
   brandListForProduct: "v1/merchant/product/brands",
   categoryListForProduct: "v1/merchant/product/categories",
   productAttributes: "v1/merchant/product/attributes",
@@ -50,7 +50,7 @@ const apiPath = Object.freeze({
   updateOrderStatus: "/v1/merchant/order/",
   merchantPayoutList:"/v1/merchant/payouts/list",
   merchantSupport:"/v1/merchant/support/addLead",
-  
+  getMerchantProfile:"/v1/merchant/user/profile",
 
 
 
@@ -71,7 +71,7 @@ const apiPath = Object.freeze({
   bannerEdit: "v1/admin/banner",
   forgetPassword: "/v1/admin/forgot-password",
   resetPassword: "/v1/admin/reset-password",
-  changePassword: "/v1/admin/change-password",
+  changePassword: "v1/merchant/user/change-password",
   userVerify: "/v1/admin/user/verify",
   editProfile: "/v1/admin/edit-profile",
   getStaticContent: "/v1/admin/static-content",

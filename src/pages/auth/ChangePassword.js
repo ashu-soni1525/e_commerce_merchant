@@ -1,7 +1,7 @@
 import useToastContext from "hooks/useToastContext";
 import React, { useState, useContext, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { apiPost } from "utils/apiFetch";
+import { apiPost,apiPut } from "utils/apiFetch";
 import pathObj from "utils/apiPath";
 import OButton from "components/reusable/OButton";
 import { validationRules } from "utils/constants";
@@ -38,7 +38,7 @@ const ChangePassword = () => {
       }
       setChangePasswordLoading(true);
 
-      const res = await apiPost(pathObj.changePassword, {
+      const res = await apiPut(pathObj.changePassword, {
         oldPassword: data.oldPassword,
         newPassword: data.newPassword,
       });

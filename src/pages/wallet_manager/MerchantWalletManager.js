@@ -66,7 +66,7 @@ const MerchantWalletManager = () => {
                 apiPath.merchantWallet,
                 payload
             );
-
+console.log("res",walletData);
             if (!res?.data?.success) throw new Error(res?.data?.message || "Error fetching wallet details");
 
             return {
