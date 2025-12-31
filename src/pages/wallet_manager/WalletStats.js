@@ -86,11 +86,11 @@ const WalletStats = ({ wallet, stats, user }) => {
     ];
 
     return (
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-6 border">
+        <div className="bg-bg rounded-xl shadow-sm p-6 mb-6 border">
             <div className="flex justify-between items-start mb-6">
                 <div>
-                    <h3 className="text-xl font-semibold text-gray-900">Wallet Overview</h3>
-                    <p className="text-gray-600 mt-1">Real-time balance and transaction summary</p>
+                    <h3 className="text-xl font-semibold text-text">Wallet Overview</h3>
+                    <p className="text-text mt-1">Real-time balance and transaction summary</p>
                 </div>
                 {/* <div className="flex items-center gap-3">
                     <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${wallet.status === 'active'
@@ -145,20 +145,20 @@ const WalletStats = ({ wallet, stats, user }) => {
             <div className="mt-6 pt-6 border-t border-gray-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="text-center">
-                        <p className="text-sm text-gray-600">Last Payout</p>
-                        <p className="font-medium mt-1">
+                        <p className="text-sm text-text">Last Payout</p>
+                        <p className="font-medium mt-1 text-text">
                             {wallet.lastPayoutAt ? formatDate(wallet.lastPayoutAt) : 'Never'}
                         </p>
                     </div>
                     <div className="text-center">
-                        <p className="text-sm text-gray-600">Total Paid Out</p>
-                        <p className="font-medium mt-1">
+                        <p className="text-sm text-text">Total Paid Out</p>
+                        <p className="font-medium mt-1 text-text">
                             {formatCurrency(wallet.totalPaidOut, wallet.currency)}
                         </p>
                     </div>
                     <div className="text-center">
-                        <p className="text-sm text-gray-600">Last Activity</p>
-                        <p className="font-medium mt-1">
+                        <p className="text-sm text-text">Last Activity</p>
+                        <p className="font-medium mt-1 text-text">
                             {wallet.lastActivityAt ? formatDate(wallet.lastActivityAt) : 'No activity'}
                         </p>
                     </div>

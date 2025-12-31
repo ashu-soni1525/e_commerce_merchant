@@ -89,7 +89,7 @@ const OrderDetailsPage = () => {
     if (error || !order) {
         return (
             <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
-                <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full">
+                <div className="bg-bg rounded-2xl shadow-xl p-8 max-w-md w-full">
                     <div className="text-red-500 mb-6 flex justify-center">
                         <FiAlertCircle className="w-20 h-20" />
                     </div>
@@ -117,13 +117,13 @@ const OrderDetailsPage = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 md:p-6">
+        <div className="min-h-screen bg-bg text-text p-4 md:p-6">
             <div className="max-w-7xl mx-auto">
                 {/* Header with Back Button */}
                 <div className="mb-8">
                     <button
                         onClick={() => navigate(-1)}
-                        className="inline-flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-white rounded-lg transition-colors mb-4"
+                        className="inline-flex items-center gap-2 px-4 py-2 text-text hover:text-blue-600 hover:bg-white rounded-lg transition-colors mb-4"
                     >
                         <FiArrowLeft className="w-5 h-5" />
                         Back to Orders
@@ -133,9 +133,9 @@ const OrderDetailsPage = () => {
                         <div>
                             <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Order Details</h1>
                             <div className="flex flex-wrap items-center gap-3 mt-2">
-                                <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 rounded-full">
-                                    <FiHash className="w-4 h-4 text-gray-600" />
-                                    <span className="font-mono font-semibold text-gray-800">#{order._id?.slice(-8).toUpperCase()}</span>
+                                <div className="inline-flex items-center gap-2 px-3 py-1 bg-bg rounded-full">
+                                    <FiHash className="w-4 h-4 text-text" />
+                                    <span className="font-mono font-semibold text-text">#{order._id?.slice(-8).toUpperCase()}</span>
                                 </div>
                                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-full">
                                     <FiCalendar className="w-4 h-4" />
@@ -148,14 +148,14 @@ const OrderDetailsPage = () => {
                         <div className="flex flex-wrap gap-2">
                             <button
                                 onClick={() => copyToClipboard(order._id, 'Order ID copied!')}
-                                className="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
+                                className="px-4 py-2 bg-bg border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
                             >
                                 <FiCopy className="w-4 h-4" />
                                 Copy ID
                             </button>
                             <button
                                 onClick={() => window.print()}
-                                className="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
+                                className="px-4 py-2 bg-bg border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
                             >
                                 <FiPrinter className="w-4 h-4" />
                                 Print
@@ -169,9 +169,9 @@ const OrderDetailsPage = () => {
                     {/* Left Column - Order Summary */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Order Status Card */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <div className="bg-bg text-text rounded-2xl shadow-sm border border-gray-200 p-6">
                             <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                                <h2 className="text-xl font-bold text-text flex items-center gap-2">
                                     <FiPackage className="w-6 h-6 text-blue-600" />
                                     Order Status & Timeline
                                 </h2>
@@ -200,14 +200,14 @@ const OrderDetailsPage = () => {
                         ? 'w-5 h-5 bg-green-600 ring-4 ring-green-100 rounded-full animate-pulse'
                         : 'w-4 h-4 bg-blue-500 ring-2 ring-blue-100 rounded-full'
                 }`}></div>
-                <div className={`bg-gray-50 rounded-xl p-4 border ${
+                <div className={`bg-bg rounded-xl p-4 border ${
                     isFirst ? 'border-blue-200 shadow-sm' : 
                     isLast ? 'border-green-200 shadow-sm' : 
                     'border-gray-200'
                 }`}>
                     <div className="flex justify-between items-start">
                         <div className="flex items-center gap-2">
-                            <h4 className="font-semibold text-gray-900 capitalize">{history.status}</h4>
+                            <h4 className="font-semibold text-text capitalize">{history.status}</h4>
                             {isLast && (
                                 <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
                                     Current
@@ -220,13 +220,13 @@ const OrderDetailsPage = () => {
                             )}
                         </div>
                         <div className="text-right">
-                            <p className="text-sm text-gray-700">{formatDateTime(history.createdAt)}</p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-sm text-text">{formatDateTime(history.createdAt)}</p>
+                            <p className="text-xs text-text mt-1">
                                 {dayjs(history.createdAt).format('hh:mm A')}
                             </p>
                         </div>
                     </div>
-                    <p className="text-gray-600 text-sm mt-1">{history.comment}</p>
+                    <p className="text-text text-sm mt-1">{history.comment}</p>
                 </div>
             </div>
         );
@@ -235,15 +235,15 @@ const OrderDetailsPage = () => {
                         </div>
 
                         {/* Order Items Card */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
+                            <h2 className="text-xl font-bold text-text mb-6 flex items-center gap-2">
                                 <FiShoppingBag className="w-6 h-6 text-blue-600" />
                                 Order Items ({order.items?.length || 0})
                             </h2>
 
                             <div className="space-y-4">
                                 {order.items?.map((item, index) => (
-                                    <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200 hover:bg-white transition-colors">
+                                    <div key={index} className="flex items-center gap-4 p-4 bg-bg rounded-xl border border-gray-200  transition-colors">
                                         <div className="relative">
                                             {item.thumbnail ? (
                                                 <img
@@ -253,23 +253,23 @@ const OrderDetailsPage = () => {
                                                 />
                                             ) : (
                                                 <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                                    <BiBox className="w-10 h-10 text-gray-400" />
+                                                    <BiBox className="w-10 h-10 text-text" />
                                                 </div>
                                             )}
-                                            <div className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
+                                            <div className="absolute -top-2 -right-2 bg-blue-600 text-text text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
                                                 {item.quantity}
                                             </div>
                                         </div>
 
                                         <div className="flex-1">
-                                            <h4 className="font-semibold text-gray-900">{item.productName || 'Unnamed Product'}</h4>
+                                            <h4 className="font-semibold text-text">{item.productName || 'Unnamed Product'}</h4>
                                             <div className="flex flex-wrap gap-3 mt-2">
                                                 {item.sku && (
-                                                    <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium">
+                                                    <span className="px-2 py-1 bg-gray-100 text-text rounded text-xs font-medium">
                                                         SKU: {item.sku}
                                                     </span>
                                                 )}
-                                                <span className="text-sm text-gray-600">Unit Price: {formatCurrency(item.price)}</span>
+                                                <span className="text-sm text-text">Unit Price: {formatCurrency(item.price)}</span>
                                                 {item.attributes?.map((attr, idx) => (
                                                     <span key={idx} className="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs">
                                                         {attr.value}
@@ -279,8 +279,8 @@ const OrderDetailsPage = () => {
                                         </div>
 
                                         <div className="text-right">
-                                            <p className="text-xl font-bold text-gray-900">{formatCurrency(item.lineTotal)}</p>
-                                            <p className="text-sm text-gray-600">{item.quantity} × {formatCurrency(item.price)}</p>
+                                            <p className="text-xl font-bold text-text">{formatCurrency(item.lineTotal)}</p>
+                                            <p className="text-sm text-text">{item.quantity} × {formatCurrency(item.price)}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -291,8 +291,8 @@ const OrderDetailsPage = () => {
                     {/* Right Column - Sidebar */}
                     <div className="space-y-6">
                         {/* Customer Information Card */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
+                            <h2 className="text-xl font-bold text-text mb-4 flex items-center gap-2">
                                 <FiUser className="w-6 h-6 text-blue-600" />
                                 Customer Details
                             </h2>
@@ -303,31 +303,31 @@ const OrderDetailsPage = () => {
                                         <FiUser className="w-6 h-6 text-blue-600" />
                                     </div>
                                     <div>
-                                        <p className="font-semibold text-gray-900">{order.shippingAddress?.fullName}</p>
-                                        <p className="text-sm text-gray-600">{order.shippingAddress?.email}</p>
+                                        <p className="font-semibold text-text">{order.shippingAddress?.fullName}</p>
+                                        <p className="text-sm text-text">{order.shippingAddress?.email}</p>
                                     </div>
                                 </div>
 
                                 <div className="space-y-3">
-                                    <div className="flex items-center gap-2 text-gray-700">
-                                        <FiPhone className="w-4 h-4 text-gray-500" />
+                                    <div className="flex items-center gap-2 text-text">
+                                        <FiPhone className="w-4 h-4 text-text" />
                                         <span>{order.shippingAddress?.phone}</span>
                                     </div>
 
                                     <div className="pt-3 border-t border-gray-200">
-                                        <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                                            <FiHome className="w-5 h-5 text-gray-500" />
+                                        <h3 className="font-semibold text-text mb-2 flex items-center gap-2">
+                                            <FiHome className="w-5 h-5 text-text" />
                                             Shipping Address
                                         </h3>
-                                        <p className="text-gray-600 text-sm leading-relaxed">{formatAddress(order.shippingAddress)}</p>
+                                        <p className="text-text text-sm leading-relaxed">{formatAddress(order.shippingAddress)}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         {/* Payment Information Card */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
+                            <h2 className="text-xl font-bold text-text mb-4 flex items-center gap-2">
                                 <FiCreditCard className="w-6 h-6 text-blue-600" />
                                 Payment Details
                             </h2>
@@ -335,7 +335,7 @@ const OrderDetailsPage = () => {
                             <div className="space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Payment Method</p>
+                                        <p className="text-sm text-text mb-1">Payment Method</p>
                                         <div className="flex items-center gap-2">
                                             <div className="p-2 bg-blue-50 rounded-lg">
                                                 {order.paymentMethod === 'CARD' ? (
@@ -344,12 +344,12 @@ const OrderDetailsPage = () => {
                                                     <TbCurrencyRupee className="w-5 h-5 text-green-600" />
                                                 )}
                                             </div>
-                                            <span className="font-medium text-gray-900">{order.paymentMethod || 'COD'}</span>
+                                            <span className="font-medium text-text">{order.paymentMethod || 'COD'}</span>
                                         </div>
                                     </div>
 
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Payment Status</p>
+                                        <p className="text-sm text-text mb-1">Payment Status</p>
                                         <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full ${order.paymentStatus === 'paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
                                             {getStatusIcon(order.paymentStatus)}
                                             <span className="font-medium">{order.paymentStatus?.toUpperCase()}</span>
@@ -359,14 +359,14 @@ const OrderDetailsPage = () => {
 
                                 {order.paymentIntentId && (
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Payment ID</p>
-                                        <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                                        <p className="text-sm text-text mb-1">Payment ID</p>
+                                        <div className="flex items-center justify-between p-2 bg-bg rounded-lg">
                                             <code className="font-mono text-sm text-gray-900 truncate">
                                                 {order.paymentIntentId?.slice(-12)}
                                             </code>
                                             <button
                                                 onClick={() => copyToClipboard(order.paymentIntentId)}
-                                                className="p-1 text-gray-400 hover:text-blue-600"
+                                                className="p-1 text-text hover:text-blue-600"
                                             >
                                                 <FiCopy className="w-4 h-4" />
                                             </button>
@@ -376,59 +376,59 @@ const OrderDetailsPage = () => {
 
                                 {order.paymentAttemptAt && (
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Payment Attempt</p>
-                                        <p className="font-medium text-gray-900">{formatDateTime(order.paymentAttemptAt)}</p>
+                                        <p className="text-sm text-text mb-1">Payment Attempt</p>
+                                        <p className="font-medium text-text">{formatDateTime(order.paymentAttemptAt)}</p>
                                     </div>
                                 )}
                             </div>
                         </div>
 
                         {/* Order Summary Card */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+                        <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
+                            <h2 className="text-xl font-bold text-text mb-4">Order Summary</h2>
 
                             <div className="space-y-3">
                                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                    <span className="text-gray-600">Subtotal</span>
-                                    <span className="font-medium text-gray-900">{formatCurrency(order.subTotal)}</span>
+                                    <span className="text-text">Subtotal</span>
+                                    <span className="font-medium text-text">{formatCurrency(order.subTotal)}</span>
                                 </div>
 
                                 {order.discountAmount > 0 && (
                                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                        <span className="text-gray-600">Discount</span>
+                                        <span className="text-text">Discount</span>
                                         <span className="font-medium text-green-600">-{formatCurrency(order.discountAmount)}</span>
                                     </div>
                                 )}
 
                                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                    <span className="text-gray-600">Shipping</span>
+                                    <span className="text-text">Shipping</span>
                                     <span className="font-medium text-gray-900">{formatCurrency(order.shippingAmount || 0)}</span>
                                 </div>
 
                                 {order.taxAmount > 0 && (
                                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                        <span className="text-gray-600">Tax</span>
+                                        <span className="text-text">Tax</span>
                                         <span className="font-medium text-gray-900">{formatCurrency(order.taxAmount)}</span>
                                     </div>
                                 )}
 
                                 {order.codCharges > 0 && (
                                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                        <span className="text-gray-600">COD Charges</span>
-                                        <span className="font-medium text-gray-900">{formatCurrency(order.codCharges)}</span>
+                                        <span className="text-text">COD Charges</span>
+                                        <span className="font-medium text-text">{formatCurrency(order.codCharges)}</span>
                                     </div>
                                 )}
 
                                 <div className="flex justify-between items-center pt-3 border-t border-gray-300">
-                                    <span className="text-lg font-bold text-gray-900">Total</span>
-                                    <span className="text-2xl font-bold text-gray-900">{formatCurrency(order.finalAmount)}</span>
+                                    <span className="text-lg font-bold text-text">Total</span>
+                                    <span className="text-2xl font-bold text-text">{formatCurrency(order.finalAmount)}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Shipping Information Card */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
+                            <h2 className="text-xl font-bold text-text mb-4 flex items-center gap-2">
                                 <FiTruck className="w-6 h-6 text-blue-600" />
                                 Shipping Details
                             </h2>
@@ -436,11 +436,11 @@ const OrderDetailsPage = () => {
                             <div className="space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Shipping Method</p>
-                                        <p className="font-medium text-gray-900 capitalize">{order.shippingMethod || 'Standard'}</p>
+                                        <p className="text-sm text-text mb-1">Shipping Method</p>
+                                        <p className="font-medium text-text capitalize">{order.shippingMethod || 'Standard'}</p>
                                     </div>
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Shipping Status</p>
+                                        <p className="text-sm text-text mb-1">Shipping Status</p>
                                         <div className="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-800 rounded-full">
                                             <FiTruck className="w-4 h-4" />
                                             <span className="font-medium capitalize">{order.shippingStatus || 'Pending'}</span>
@@ -450,12 +450,12 @@ const OrderDetailsPage = () => {
 
                                 {order.trackingNumber && (
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Tracking Number</p>
+                                        <p className="text-sm text-text mb-1">Tracking Number</p>
                                         <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
-                                            <code className="font-mono text-sm text-gray-900">{order.trackingNumber}</code>
+                                            <code className="font-mono text-sm tex-text">{order.trackingNumber}</code>
                                             <button
                                                 onClick={() => copyToClipboard(order.trackingNumber, 'Tracking number copied!')}
-                                                className="p-1 text-gray-400 hover:text-blue-600"
+                                                className="p-1 text-text hover:text-blue-600"
                                             >
                                                 <FiCopy className="w-4 h-4" />
                                             </button>
@@ -465,15 +465,15 @@ const OrderDetailsPage = () => {
 
                                 {order.courierName && (
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Courier</p>
-                                        <p className="font-medium text-gray-900">{order.courierName}</p>
+                                        <p className="text-sm text-text mb-1">Courier</p>
+                                        <p className="font-medium text-text">{order.courierName}</p>
                                     </div>
                                 )}
 
                                 {order.deliveryEstimate && (
                                     <div>
-                                        <p className="text-sm text-gray-600 mb-1">Estimated Delivery</p>
-                                        <p className="font-medium text-gray-900">{order.deliveryEstimate}</p>
+                                        <p className="text-sm text-text mb-1">Estimated Delivery</p>
+                                        <p className="font-medium text-text">{order.deliveryEstimate}</p>
                                     </div>
                                 )}
                             </div>
@@ -482,11 +482,11 @@ const OrderDetailsPage = () => {
                 </div>
 
                 {/* Additional Information Footer */}
-                <div className="mt-8 bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <div className="mt-8 bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
-                            <h3 className="font-semibold text-gray-900 mb-2">Order Information</h3>
-                            <div className="space-y-1 text-sm text-gray-600">
+                            <h3 className="font-semibold text-text mb-2">Order Information</h3>
+                            <div className="space-y-1 text-sm text-text">
                                 <p>Order Placed: {formatDateTime(order.placedAt)}</p>
                                 <p>Order Created: {formatDateTime(order.createdAt)}</p>
                                 <p>Last Updated: {formatDateTime(order.updatedAt)}</p>
@@ -495,8 +495,8 @@ const OrderDetailsPage = () => {
                         </div>
 
                         <div>
-                            <h3 className="font-semibold text-gray-900 mb-2">Merchant Information</h3>
-                            <div className="space-y-1 text-sm text-gray-600">
+                            <h3 className="font-semibold text-text mb-2">Merchant Information</h3>
+                            <div className="space-y-1 text-sm text-text">
                                 <p>Merchant ID: {order.merchantId?.slice(-8)}</p>
                                 {order.parentOrderId && (
                                     <p>Parent Order: {order.parentOrderId?.slice(-8)}</p>
@@ -506,8 +506,8 @@ const OrderDetailsPage = () => {
                         </div>
 
                         <div>
-                            <h3 className="font-semibold text-gray-900 mb-2">Additional Details</h3>
-                            <div className="space-y-1 text-sm text-gray-600">
+                            <h3 className="font-semibold text-text mb-2">Additional Details</h3>
+                            <div className="space-y-1 text-sm text-text">
                                 <p>Coupon: {order.couponCode || 'No coupon applied'}</p>
                                 <p>Settlement: {order.isSettled ? 'Settled' : 'Pending'}</p>
                                 {order.settledAt && <p>Settled At: {formatDateTime(order.settledAt)}</p>}

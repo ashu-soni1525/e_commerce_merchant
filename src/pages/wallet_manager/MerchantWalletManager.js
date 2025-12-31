@@ -267,7 +267,7 @@ const MerchantWalletManager = () => {
 
             {showPayoutModal && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
+                    <div className="bg-bg rounded-xl shadow-xl w-full max-w-md">
                         <div className="p-6">
                             <div className="flex justify-between items-center mb-6">
                                 <h3 className="text-xl font-semibold text-gray-900">Request Payout</h3>
@@ -329,7 +329,7 @@ const MerchantWalletManager = () => {
                                         {formErrors.amount && (
                                             <p className="mt-1 text-sm text-red-600">{formErrors.amount}</p>
                                         )}
-                                        <div className="mt-2 text-xs text-gray-500">
+                                        <div className="mt-2 text-xs text-text">
                                             Available: {formatCurrency(walletData?.wallet?.availableBalance || 0)}
                                         </div>
                                     </div>
@@ -381,7 +381,7 @@ const MerchantWalletManager = () => {
                                     </div>
 
                                     {/* Summary */}
-                                    <div className="bg-gray-50 p-4 rounded-lg">
+                                    <div className="bg-bg p-4 rounded-lg">
                                         <div className="space-y-2">
                                             <div className="flex justify-between text-sm">
                                                 <span className="text-gray-600">Withdrawal Amount:</span>
@@ -405,7 +405,7 @@ const MerchantWalletManager = () => {
                                     </div>
 
                                     {/* Processing Info */}
-                                    <div className="text-xs text-gray-500 bg-yellow-50 p-3 rounded-lg">
+                                    <div className="text-xs text-text bg-yellow-50 p-3 rounded-lg">
                                         <div className="flex items-start gap-2">
                                             <svg className="w-4 h-4 text-yellow-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -454,8 +454,8 @@ const MerchantWalletManager = () => {
             {/* Main Content */}
             <div className="flex justify-between items-center mb-6">
                 <div>
-                    <h2 className="text-2xl font-semibold">My Wallet</h2>
-                    <p className="text-gray-600 mt-1">
+                    <h2 className="text-2xl text-text font-semibold">My Wallet</h2>
+                    <p className="text-text mt-1">
                         Manage your wallet balance and transaction history
                     </p>
                 </div>
@@ -481,7 +481,7 @@ const MerchantWalletManager = () => {
                     </button> */}
                     <button
                         onClick={handleRefresh}
-                        className="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded flex items-center gap-2"
+                        className="bg-gray-200 hover:bg-gray-300 text-text px-4 py-2 rounded flex items-center gap-2"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -510,7 +510,7 @@ const MerchantWalletManager = () => {
             //             </svg>
             //         </div>
             //         <h3 className="text-lg font-medium text-gray-900 mb-2">Wallet Not Activated</h3>
-            //         <p className="text-gray-500 mb-4">
+            //         <p className="text-text mb-4">
             //             Your wallet has not been activated yet. Please contact support.
             //         </p>
             //         <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
@@ -523,7 +523,7 @@ const MerchantWalletManager = () => {
 
             {/* Filters and History Table */}
             {walletData?.wallet && (
-                <div className="bg-white p-6 rounded-lg shadow-sm">
+                <div className="bg-bg p-6 rounded-lg shadow-sm">
                     {/* ... rest of your existing JSX for filters and table ... */}
                     {/* <div className="flex justify-between items-center mb-6">
                         <h3 className="text-xl font-semibold">Transaction History</h3>
@@ -538,7 +538,7 @@ const MerchantWalletManager = () => {
                             onClick={() => setActiveTab("history")}
                             className={`pb-2 px-1 text-sm font-medium border-b-2 transition ${activeTab === "history"
                                 ? "border-blue-600 text-blue-600"
-                                : "border-transparent text-gray-500 hover:text-gray-700"
+                                : "border-transparent text-text "
                                 }`}
                         >
                             All History
@@ -548,7 +548,7 @@ const MerchantWalletManager = () => {
                             onClick={() => setActiveTab("payouts")}
                             className={`pb-2 px-1 text-sm font-medium border-b-2 transition ${activeTab === "payouts"
                                 ? "border-blue-600 text-blue-600"
-                                : "border-transparent text-gray-500 hover:text-gray-700"
+                                : "border-transparent text-text"
                                 }`}
                         >
                             Payout Requests
@@ -628,11 +628,11 @@ const MerchantWalletManager = () => {
 
                     {!walletLoading && (!walletData?.history || walletData.history.length === 0) && (
                         <div className="text-center py-12 bg-gray-50 rounded-lg">
-                            <svg className="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-16 h-16 text-text mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                             </svg>
-                            <h3 className="text-lg font-medium text-gray-900 mb-2">No transactions yet</h3>
-                            <p className="text-gray-500 max-w-md mx-auto mb-6">
+                            <h3 className="text-lg font-medium text-text mb-2">No transactions yet</h3>
+                            <p className="text-text max-w-md mx-auto mb-6">
                                 You don't have any transactions in your wallet yet. Once you receive payments or make payouts, they will appear here.
                             </p>
                         </div>

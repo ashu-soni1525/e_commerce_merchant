@@ -426,12 +426,12 @@ const Sidebar = () => {
       <motion.aside
         initial={false}
         animate={{
-          width: isCollapsed ? "88px" : "300px",
+          width: isCollapsed ? "88px" : "280px",
           x: window.innerWidth < 1024 && sidebarStatus === "close" ? "-100%" : 0,
         }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         className={classNames(
-          "fixed top-0 left-0 h-screen z-50 shadow-2xl",
+          "fixed top-0 left-0 h-screen z-50  shadow-2xl",
           "flex flex-col overflow-hidden transition-all duration-300",
           "bg-[var(--sideBarNavColor)] border-r border-[var(--sideBarNavActiveColor)]"
         )}

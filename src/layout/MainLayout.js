@@ -35,7 +35,7 @@ function MainLayout({ children, type }) {
       <Toast />
       {type}
       <div className={`right_panel ${user?.isPasswordSet ? 
-        (sidebarStatus === 'open' ? 'xl:ml-[300px] lg:ml-[300px]' : 'lg:ml-[88px]') : ''} 
+        (sidebarStatus === 'open' ? 'xl:ml-[280px] lg:ml-[280px]' : 'lg:ml-[88px]') : ''} 
         transition-all duration-300`}>
         <TopNavBar />
         {children}

@@ -84,7 +84,7 @@ const MerchantSupport = () => {
           <div className="bg-bg text-text rounded-2xl shadow-xl w-full h-[90vh] p-6 border border-gray-200 animate-scaleIn">
             {/* MODAL HEADER */}
             <div className="flex justify-between items-center border-b pb-3 mb-4">
-              <h2 className="text-xl font-semibold text-gray-800">
+              <h2 className="text-xl font-semibold text-text">
                 {t('ADD_MERCHANT_SUPPORT')}
               </h2>
               <button
@@ -129,11 +129,11 @@ const MerchantSupport = () => {
               />
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-text mb-2">
                   {t("DESCRIPTION")} <span className="text-red-500">*</span>
                 </label>
                 <textarea
-                  className="w-full border border-gray-300 rounded-lg p-3 min-h-[120px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                  className="w-full border text-text bg-bg border-gray-300 rounded-lg p-3 min-h-[120px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
                   {...register("description", {
                     required: "Description is required",
                     minLength: {

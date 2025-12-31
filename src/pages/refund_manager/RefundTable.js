@@ -54,7 +54,7 @@ const RefundTable = ({ attributes = [], page = 1, setReviewModalVisibility }) =>
   return (
     <div className="rounded-lg overflow-x-auto border">
       <table className="w-full text-xs text-left">
-        <thead className="bg-gray-50 text-gray-700">
+        <thead className="bg-bg text-text">
           <tr>
             <th className="px-3 py-2">S.NO</th>
             <th className="px-3 py-2">Product</th>
@@ -70,7 +70,7 @@ const RefundTable = ({ attributes = [], page = 1, setReviewModalVisibility }) =>
 
         <tbody>
           {docs.map((a, idx) => (
-            <tr key={a._id} className="border-b">
+            <tr key={a._id} className="border-b text-text">
               <td className="px-3 py-2">
                 {idx + 1 + 10 * (page - 1)}
               </td>
