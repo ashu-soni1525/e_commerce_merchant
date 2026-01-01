@@ -66,13 +66,14 @@ const MerchantWalletManager = () => {
                 apiPath.merchantWallet,
                 payload
             );
-console.log("res",walletData);
+        console.log("first",res);
+console.log("walletdata",walletData);
             if (!res?.data?.success) throw new Error(res?.data?.message || "Error fetching wallet details");
 
             return {
                 wallet: res.data.results.wallet,
-                history: res.data.results.history || [],
-                total: res.data.total || 0,
+                history: res?.data?.results?.transactions || [],
+                total: res?.data?.results?.pagination?.totalPages || 0,
                 stats: res.data.results.wallet?.stats || null,
             };
 
@@ -570,16 +571,17 @@ console.log("res",walletData);
                             />
 
                             {transactionHistory.length > 0 && (
-                                <Pagination
-                                    handlePageClick={handlePageClick}
-                                    page={page}
-                                    options={{
-                                        page,
-                                        pageCount: Math.ceil(transactionHistory.length / pageSize),
-                                        totalItems: transactionHistory.length,
-                                        perPageItem: pageSize,
-                                    }}
-                                />
+                               <Pagination
+  handlePageClick={handlePageClick}
+  page={page}
+  options={{
+    page,
+    pageCount: walletData?.total || 0,
+    totalItems: walletData?.history?.length || 0,
+    perPageItem: pageSize,
+  }}
+/>
+
                             )}
                         </>
                     )}
