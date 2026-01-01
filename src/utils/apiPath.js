@@ -51,6 +51,7 @@ const apiPath = Object.freeze({
   merchantPayoutList:"/v1/merchant/payouts/list",
   merchantSupport:"/v1/merchant/support/addLead",
   getMerchantProfile:"/v1/merchant/user/profile",
+  updateMerchantProfile:"/v1/merchant/user/profile/edit",
 
 
 
