@@ -24,25 +24,25 @@ export const ToastContextProvider = ({ children }) => {
   const success = useCallback(function (msg) {
     const toast = { msg }
     toast.className = 'green'
-    setToasts([toast])
+    setToasts(prev => [...prev, toast])
   }, [setToasts])
 
   const error = useCallback(function (msg) {
     const toast = { msg }
     toast.className = 'red'
-    setToasts([toast])
+    setToasts(prev => [...prev, toast])
   }, [setToasts])
 
   const warning = useCallback(function (msg) {
     const toast = { msg }
     toast.className = 'orange'
-    setToasts([toast])
+    setToasts(prev => [...prev, toast])
   }, [setToasts])
 
   const info = useCallback(function (msg) {
     const toast = { msg }
     toast.className = 'blue'
-    setToasts([toast])
+    setToasts(prev => [...prev, toast])
   }, [setToasts])
 
   const notification = useMemo(() => ({
