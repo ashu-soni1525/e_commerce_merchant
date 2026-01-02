@@ -30,6 +30,7 @@ export default function Profile() {
     pickupAddresses: [],
     returnAddresses: []
   });
+  console.log("addressArrays",addressArrays);
   const [customFields, setCustomFields] = useState([]);
   const [metadata, setMetadata] = useState([]);
   const [storeImages, setStoreImages] = useState({});
