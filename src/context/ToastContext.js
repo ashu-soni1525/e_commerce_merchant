@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 const ToastContext = createContext()
 
 export default ToastContext
+
 export const ToastContextProvider = ({ children }) => {
   const [hasToast, setToasts] = useState([])
 

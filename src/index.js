@@ -4,16 +4,19 @@ import './index.css'
 import './i18n'
 import App from './App'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
+import {ToastContextProvider} from './context/ToastContext'
 import reportWebVitals from './reportWebVitals'
-
+ 
 const root = ReactDOM.createRoot(document.getElementById('root'))
 const queryClient = new QueryClient();
 
 root.render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
+      <ToastContextProvider>
       <App />
+      </ToastContextProvider>
+      
     </QueryClientProvider>
 
   </React.StrictMode>

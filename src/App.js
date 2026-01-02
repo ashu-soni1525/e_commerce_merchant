@@ -8,7 +8,6 @@ import "react-phone-input-2/lib/style.css";
 import { StrictMode, Suspense } from "react";
 import Loader from "layout/Loader";
 import ErrorBoundary from "utils/ErrorBoundary";
-import { QueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { getMerchantSocket } from "./sockets/socket";
 import useToastContext from "hooks/useToastContext";
@@ -19,8 +18,8 @@ import {
 
 //run build for test
 function App() {
-  const queryClient = new QueryClient();
   const notification = useToastContext();
+ 
 
   useEffect(() => {
     const socket = getMerchantSocket();
@@ -49,7 +48,6 @@ function App() {
     });
 
     socket.on("MERCHANT_ORDER_STATUS_UPDATED", (data) => {
-      playNotificationSound();
       notification.info(`Order status updated: ${data.status}`);
     });
 

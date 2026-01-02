@@ -44,6 +44,56 @@ const FormValidation = () => {
         whiteSpace: (value) => (value.trim() ? true : t("WHITE_SPACES_NOT_ALLOWED")),
       },
     },
+    socialLink: {
+  validate: {
+    validUrl: (value) => {
+      if (!value) return true; // optional field
+
+      const urlPattern =
+        /^(https?:\/\/)?(www\.)?[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})(\/.*)?$/;
+
+      return urlPattern.test(value) || "Please enter a valid URL";
+    },
+    noLeadingSpace: (value) =>
+      value.trimStart() === value || "URL cannot start with a space",
+  },
+},
+
+    businessName: {
+      required: "Please enter the business name",
+      pattern: {
+        value: /^[A-Za-z\s]+$/,
+        message: "Numbers and special characters are not allowed"
+      }
+    },
+
+metadataKey : {
+  required: "Key is required",
+  validate: {
+    noOnlySpaces: (v) => v.trim() !== "" || "Only spaces not allowed",
+    onlyAlphabets: (v) =>
+      /^[A-Za-z ]+$/.test(v) || "Only letters are allowed"
+  }
+},
+metadataValue : {
+  required: "Value is required",
+  validate: {
+    noOnlySpaces: (v) => v.trim() !== "" || "Only spaces not allowed"
+  }},
+        ownerName: {
+      required: "Please enter the owner name",
+      pattern: {
+        value: /^[A-Za-z\s]+$/,
+        message: "Numbers and special characters are not allowed"
+      }
+    },
+            number: {
+      required: "Please enter the phone number",
+      pattern: {
+        value: /^[0-9\s]+$/,
+        message: "Only digits allowed"
+      }
+    },
     numbersOfCoupon: {
       required: t("PLEASE_ENTER_NUMBER_OF_COUPONS"),
       validate: {
