@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import OImage from "components/reusable/OImage";
+import FormValidation from 'utils/formValidation';
+import { useFieldArray } from "react-hook-form";
 import {
   HiOutlineUser,
   HiOutlineLocationMarker,
@@ -21,16 +23,18 @@ import {
 import { apiGet, apiPut } from 'utils/apiFetch';
 import apiPath from 'utils/apiPath';
 import OInputField from 'components/reusable/OInputField';
+import { validationRules } from 'utils/constants';
 
 export default function Profile() {
   const [activeTab, setActiveTab] = useState('personal');
   const [isEditing, setIsEditing] = useState(false);
+  const formValidation = FormValidation()
   const [addressArrays, setAddressArrays] = useState({
     warehouseAddresses: [],
     pickupAddresses: [],
     returnAddresses: []
   });
-  console.log("addressArrays",addressArrays);
+  console.log("addressArrays", addressArrays);
   const [customFields, setCustomFields] = useState([]);
   const [metadata, setMetadata] = useState([]);
   const [storeImages, setStoreImages] = useState({});
@@ -45,6 +49,7 @@ export default function Profile() {
     handleSubmit,
     setValue,
     watch,
+    control,
     formState: { errors, isDirty },
   } = useForm({
     defaultValues: {
@@ -64,6 +69,11 @@ export default function Profile() {
       store: {}
     }
   });
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "metadata"
+  });
+  console.log("fields", fields);
 
   /* =======================
      GET PROFILE (RQ)
@@ -216,7 +226,7 @@ export default function Profile() {
           socialLinks: profile.store.socialLinks || {}
         } : {}
       };
-
+      console.log("editablefields", editableFields);
       // Set address arrays state for rendering
       setAddressArrays({
         warehouseAddresses: editableFields.warehouseAddresses,
@@ -472,7 +482,7 @@ export default function Profile() {
     return (
       <div className="mt-8 pt-8 border-t border-gray-200">
         <div className="flex justify-between items-center mb-6">
-          <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+          <h3 className="text-lg font-semibold text-text">{title}</h3>
           {isEditing && (
             <button
               type="button"
@@ -492,7 +502,7 @@ export default function Profile() {
             {addresses.map((address, idx) => (
               <div key={idx} className="bg-gray-50 rounded-xl p-6 border border-gray-200">
                 <div className="flex justify-between items-start mb-4">
-                  <h4 className="font-medium text-gray-900">
+                  <h4 className="font-medium text-text">
                     {address.label || `Address ${idx + 1}`}
                   </h4>
                   {isEditing && addresses.length > 1 && (
@@ -508,7 +518,7 @@ export default function Profile() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Label</label>
+                    <label className="block text-sm font-medium text-text mb-1">Label</label>
                     <input
                       type="text"
                       value={address.label}
@@ -519,7 +529,7 @@ export default function Profile() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Address Line 1</label>
+                    <label className="block text-sm font-medium text-text mb-1">Address Line 1</label>
                     <input
                       type="text"
                       value={address.addressLine1}
@@ -530,7 +540,7 @@ export default function Profile() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                    <label className="block text-sm font-medium text-text mb-1">City</label>
                     <input
                       type="text"
                       value={address.city}
@@ -541,7 +551,7 @@ export default function Profile() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                    <label className="block text-sm font-medium text-text mb-1">State</label>
                     <input
                       type="text"
                       value={address.state}
@@ -552,7 +562,7 @@ export default function Profile() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Pin Code</label>
+                    <label className="block text-sm font-medium text-text mb-1">Pin Code</label>
                     <input
                       type="text"
                       value={address.pinCode}
@@ -563,7 +573,7 @@ export default function Profile() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                    <label className="block text-sm font-medium text-text mb-1">Phone</label>
                     <input
                       type="text"
                       value={address.phone}
@@ -588,12 +598,12 @@ export default function Profile() {
     return (
       <div className="mt-6">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+          <h3 className="text-lg font-semibold text-text">{title}</h3>
           {isEditing && (
             <button
               type="button"
               onClick={onAdd}
-              className="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center text-sm"
+              className="px-3 py-1 bg-gray-100 text-text rounded-lg hover:bg-gray-200 transition-colors flex items-center text-sm"
             >
               <HiOutlinePlus className="w-4 h-4 mr-1" />
               Add
@@ -605,35 +615,46 @@ export default function Profile() {
           <p className="text-gray-500 text-center py-4">No items found</p>
         ) : (
           <div className="space-y-3">
-            {items.map((item, idx) => (
-              <div key={idx} className="flex items-center space-x-4">
-                <input
-                  type="text"
-                  placeholder="Key"
-                  value={item.key}
-                  onChange={(e) => onUpdate(idx, 'key', e.target.value)}
-                  disabled={!isEditing}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg disabled:bg-gray-100 disabled:text-gray-500"
-                />
-                <input
-                  type="text"
-                  placeholder="Value"
-                  value={item.value}
-                  onChange={(e) => onUpdate(idx, 'value', e.target.value)}
-                  disabled={!isEditing}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg disabled:bg-gray-100 disabled:text-gray-500"
-                />
-                {isEditing && items.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => onRemove(idx)}
-                    className="text-red-600 hover:text-red-800 p-2"
-                  >
-                    <HiOutlineTrash className="w-4 h-4" />
+            {fields.map((field, index) => (
+              <div key={field.id} className="flex gap-4">
+                <div className="flex-1">
+                  <input
+                    placeholder="Key"
+                    {...register(`metadata.${index}.key`, formValidation.metadataKey)}
+                    readOnly={!isEditing}
+                    className="border p-2 w-full"
+                  />
+
+                  {errors?.metadata?.[index]?.key && (
+                    <p className="text-red-500 text-sm">
+                      {errors.metadata[index].key.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex-1">
+                  <input
+                    placeholder="Value"
+                    {...register(`metadata.${index}.value`, formValidation.metadataValue)}
+                    readOnly={!isEditing}
+                    className="border p-2 w-full"
+                  />
+
+                  {errors?.metadata?.[index]?.value && (
+                    <p className="text-red-500 text-sm">
+                      {errors.metadata[index].value.message}
+                    </p>
+                  )}
+                </div>
+
+                {isEditing && (
+                  <button type="button" onClick={() => remove(index)}>
+                    <HiOutlineTrash />
                   </button>
                 )}
               </div>
             ))}
+
           </div>
         )}
       </div>
@@ -657,6 +678,7 @@ export default function Profile() {
     return (
       <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor()}`}>
         {status === 'active' && <HiOutlineCheckCircle className="w-4 h-4 mr-1" />}
+        {/* {status?.charAt(0).toUpperCase() + status?.slice(1)} */}
         {status?.charAt(0).toUpperCase() + status?.slice(1)}
       </div>
     );
@@ -667,7 +689,7 @@ export default function Profile() {
       <div className="text-center">
         <HiOutlineXCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
         <h2 className="text-xl font-semibold text-gray-800 mb-2">Failed to load profile</h2>
-        <p className="text-gray-600">Please try again later</p>
+        <p className="text-text">Please try again later</p>
       </div>
     </div>
   );
@@ -684,14 +706,14 @@ export default function Profile() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-6">
+    <div className="min-h-screen bg-bg p-4 md:p-6">
       <div className="max-w-7xl mx-auto">
         {/* HEADER */}
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Merchant Profile</h1>
-              <p className="text-gray-600 mt-2">Manage your business profile and settings</p>
+              <h1 className="text-2xl md:text-3xl font-bold text-text">Merchant Profile</h1>
+              <p className="text-text mt-2">Manage your business profile and settings</p>
             </div>
             <div className="flex items-center space-x-3">
               {renderStatusBadge()}
@@ -711,7 +733,7 @@ export default function Profile() {
                         setIsEditing(false);
                         queryClient.invalidateQueries(['merchant-profile']);
                       }}
-                      className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                      className="px-4 py-2 border border-gray-300 text-text rounded-lg hover:bg-gray-50 transition-colors"
                     >
                       Cancel
                     </button>
@@ -730,30 +752,30 @@ export default function Profile() {
           </div>
 
           {/* PROFILE SUMMARY CARD */}
-          <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
+          <div className="bg-bg rounded-2xl shadow-lg p-6 mb-8">
             <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
               {/* Profile Avatar */}
               <div className="relative">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold">
+                <div className="w-24 h-24 rounded-full bg-btnBg flex items-center justify-center text-white text-3xl font-bold">
                   {profile?.businessName?.charAt(0) || 'B'}
                 </div>
               </div>
 
               {/* Profile Info */}
               <div className="flex-1">
-                <h2 className="text-2xl font-bold text-gray-900">{profile?.businessName}</h2>
-                <p className="text-gray-600 mt-1">Owned by {profile?.ownerName}</p>
+                <h2 className="text-2xl font-bold text-text">{profile?.businessName}</h2>
+                <p className="text-text mt-1">Owned by {profile?.ownerName}</p>
 
                 <div className="flex flex-wrap gap-4 mt-4">
-                  <div className="flex items-center text-gray-700">
+                  <div className="flex items-center text-text">
                     <span className="font-medium mr-2">Email:</span>
                     {profile?.email}
                   </div>
-                  <div className="flex items-center text-gray-700">
+                  <div className="flex items-center text-text">
                     <span className="font-medium mr-2">Mobile:</span>
                     {profile?.mobile}
                   </div>
-                  <div className="flex items-center text-gray-700">
+                  <div className="flex items-center text-text">
                     <span className="font-medium mr-2">Business Type:</span>
                     {profile?.businessType}
                   </div>
@@ -778,7 +800,7 @@ export default function Profile() {
         <div className="flex flex-col lg:flex-row gap-6">
           {/* SIDEBAR TABS */}
           <div className="lg:w-64">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sticky top-6">
+            <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-4 sticky top-6">
               <nav className="space-y-1">
                 {tabs.map(tab => {
                   const Icon = tab.icon;
@@ -790,11 +812,11 @@ export default function Profile() {
                         w-full flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all
                         ${activeTab === tab.key
                           ? 'bg-blue-50 text-blue-700 border border-blue-100'
-                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                          : 'text-text hover:bg-gray-50 hover:text-text'
                         }
                       `}
                     >
-                      <Icon className={`w-5 h-5 mr-3 ${activeTab === tab.key ? 'text-blue-600' : 'text-gray-400'}`} />
+                      <Icon className={`w-5 h-5 mr-3 ${activeTab === tab.key ? 'text-blue-600' : 'text-text'}`} />
                       {tab.label}
                     </button>
                   );
@@ -806,14 +828,14 @@ export default function Profile() {
           {/* CONTENT AREA */}
           <div className="flex-1">
             <form onSubmit={handleSubmit(onSubmit)}>
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+              <div className="bg-bg rounded-2xl shadow-sm border border-gray-200 p-6">
                 {/* Tab Header */}
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h2 className="text-xl font-bold text-gray-900">
+                    <h2 className="text-xl font-bold text-text">
                       {tabs.find(t => t.key === activeTab)?.label} Information
                     </h2>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text mt-1">
                       {isEditing ? 'Edit the fields below' : 'View your information'}
                     </p>
                   </div>
@@ -840,16 +862,16 @@ export default function Profile() {
                           name="businessName"
                           type="text"
                           inputLabel="Business Name"
-                          register={register('businessName')}
+                          register={register('businessName', formValidation.businessName)}
                           errors={errors}
-                          disabled={!isEditing}
+                          readOnly={!isEditing}
                           required
                         />
                         <OInputField
                           name="ownerName"
                           type="text"
                           inputLabel="Owner Name"
-                          register={register('ownerName')}
+                          register={register('ownerName', formValidation.ownerName)}
                           errors={errors}
                           disabled={!isEditing}
                           required
@@ -858,7 +880,7 @@ export default function Profile() {
                           name="mobile"
                           type="text"
                           inputLabel="Mobile Number"
-                          register={register('mobile')}
+                          register={register('mobile', formValidation.number)}
                           errors={errors}
                           disabled={!isEditing}
                           required
@@ -867,7 +889,7 @@ export default function Profile() {
                           name="alternateMobile"
                           type="text"
                           inputLabel="Alternate Mobile"
-                          register={register('alternateMobile')}
+                          register={register('alternateMobile', formValidation.number)}
                           errors={errors}
                           disabled={!isEditing}
                         />
@@ -875,7 +897,7 @@ export default function Profile() {
                           name="alternateEmail"
                           type="email"
                           inputLabel="Alternate Email"
-                          register={register('alternateEmail')}
+                          register={register('alternateEmail', formValidation.email)}
                           errors={errors}
                           disabled={!isEditing}
                         />
@@ -932,7 +954,7 @@ export default function Profile() {
                             disabled={!isEditing}
                             className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
                           />
-                          <span className="ml-2 text-sm text-gray-700">Enable notifications</span>
+                          <span className="ml-2 text-sm text-text">Enable notifications</span>
                         </label>
                       </div>
 
@@ -953,7 +975,7 @@ export default function Profile() {
                       {/* Business Address */}
                       {/* Business Address */}
                       <div className="border-b border-gray-200 pb-8">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-6">Business Address</h3>
+                        <h3 className="text-lg font-semibold text-text mb-6">Business Address</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <OInputField
                             name="businessAddress.label"
@@ -1038,10 +1060,10 @@ export default function Profile() {
 
                           {/* Location Coordinates */}
                           <div className="col-span-1 md:col-span-2">
-                            <h4 className="text-md font-semibold text-gray-900 mb-4">Location Coordinates</h4>
+                            <h4 className="text-md font-semibold text-text mb-4">Location Coordinates</h4>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Longitude</label>
+                                <label className="block text-sm font-medium text-text mb-1">Longitude</label>
                                 <input
                                   type="number"
                                   step="any"
@@ -1054,7 +1076,7 @@ export default function Profile() {
                                 />
                               </div>
                               <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Latitude</label>
+                                <label className="block text-sm font-medium text-text mb-1">Latitude</label>
                                 <input
                                   type="number"
                                   step="any"
@@ -1128,7 +1150,7 @@ export default function Profile() {
                           name="store.supportEmail"
                           type="email"
                           inputLabel="Support Email"
-                          register={register('store.supportEmail')}
+                          register={register('store.supportEmail',formValidation.email)}
                           errors={errors}
                           disabled={!isEditing}
                         />
@@ -1136,7 +1158,7 @@ export default function Profile() {
                           name="store.supportPhone"
                           type="text"
                           inputLabel="Support Phone"
-                          register={register('store.supportPhone')}
+                          register={register('store.supportPhone',formValidation.number)}
                           errors={errors}
                           disabled={!isEditing}
                         />
@@ -1153,12 +1175,12 @@ export default function Profile() {
                       {/* Brand List */}
                       <div className="mt-6">
                         <div className="flex justify-between items-center mb-4">
-                          <h3 className="text-lg font-semibold text-gray-900">Brand List</h3>
+                          <h3 className="text-lg font-semibold text-text">Brand List</h3>
                           {isEditing && (
                             <button
                               type="button"
                               onClick={handleAddBrand}
-                              className="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center text-sm"
+                              className="px-3 py-1 bg-gray-100 text-text rounded-lg hover:bg-gray-200 transition-colors flex items-center text-sm"
                             >
                               <HiOutlinePlus className="w-4 h-4 mr-1" />
                               Add Brand
@@ -1192,10 +1214,10 @@ export default function Profile() {
 
                       {/* Store Images (Read-only) */}
                       <div className="mt-8 pt-8 border-t border-gray-200">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-4">Store Images</h3>
+                        <h3 className="text-lg font-semibold text-text mb-4">Store Images</h3>
                         <div className="flex gap-12">
                           <div>
-                            <div className='font-semibold text-gray-700 mb-2'>Store Logo</div>
+                            <div className='font-semibold text-text mb-2'>Store Logo</div>
                             <img
                               width={200}
                               src={profile?.store?.storeLogo}
@@ -1204,7 +1226,7 @@ export default function Profile() {
                             />
                           </div>
                           <div>
-                            <div className='font-semibold text-gray-700 mb-2'>Store Banner</div>
+                            <div className='font-semibold text-text mb-2'>Store Banner</div>
                             <img
                               width={200}
                               src={profile?.store?.storeBanner}
@@ -1224,33 +1246,33 @@ export default function Profile() {
                         name="store.socialLinks.website"
                         type="url"
                         inputLabel="Website"
-                        register={register('store.socialLinks.website')}
+                        register={register('store.socialLinks.website', formValidation.socialLink)}
                         errors={errors}
-                        disabled={!isEditing}
+ readOnly={!isEditing}
                       />
                       <OInputField
                         name="store.socialLinks.instagram"
                         type="url"
                         inputLabel="Instagram"
-                        register={register('store.socialLinks.instagram')}
+                        register={register('store.socialLinks.instagram', formValidation.socialLink)}
                         errors={errors}
-                        disabled={!isEditing}
+ readOnly={!isEditing}
                       />
                       <OInputField
                         name="store.socialLinks.facebook"
                         type="url"
                         inputLabel="Facebook"
-                        register={register('store.socialLinks.facebook')}
+                        register={register('store.socialLinks.facebook', formValidation.socialLink)}
                         errors={errors}
-                        disabled={!isEditing}
+ readOnly={!isEditing}
                       />
                       <OInputField
                         name="store.socialLinks.youtube"
                         type="url"
                         inputLabel="YouTube"
-                        register={register('store.socialLinks.youtube')}
+                        register={register('store.socialLinks.youtube', formValidation.socialLink)}
                         errors={errors}
-                        disabled={!isEditing}
+  readOnly={!isEditing}
                       />
                     </div>
                   )}
