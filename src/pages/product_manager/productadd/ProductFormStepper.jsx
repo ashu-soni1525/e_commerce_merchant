@@ -222,6 +222,7 @@ export default function ProductFormStepper({ defaultValues }) {
       ...savedDraft,
     },
   });
+  console.log("methods",methods);
 
   const { control } = methods;
   const notification = useToastContext();

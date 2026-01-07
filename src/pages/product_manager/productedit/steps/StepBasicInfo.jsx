@@ -176,7 +176,7 @@ export default function StepBasicInfo() {
                         placeholder="e.g. Men's Cotton T-shirt"
                         register={register("title", {
                             required: "Product name is required",
-                            maxLength: 50,
+                            maxLength: 80,
                             onChange: () => {
                                 clearErrors("title");
                             }

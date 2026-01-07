@@ -38,10 +38,18 @@ const handleOrderSelect = (orderId) => {
         }
 
         // Add date range filter
-        if (dateRange.start && dateRange.end) {
-            filterObj.startDate = dayjs(dateRange.start).format('YYYY-MM-DD');
-            filterObj.endDate = dayjs(dateRange.end).format('YYYY-MM-DD');
-        }
+        // if (dateRange.start && dateRange.end) {
+        //     filterObj.startDate = dayjs(dateRange.start).format('YYYY-MM-DD');
+        //     filterObj.endDate = dayjs(dateRange.end).format('YYYY-MM-DD');
+        // }
+// ✅ works for start-only AND start+end
+if (dateRange.start) {
+  filterObj.startDate = dayjs(dateRange.start).format('YYYY-MM-DD');
+}
+
+if (dateRange.end) {
+  filterObj.endDate = dayjs(dateRange.end).format('YYYY-MM-DD');
+}
 
         // Add search filter
         if (debouncedSearchTerm.trim()) {

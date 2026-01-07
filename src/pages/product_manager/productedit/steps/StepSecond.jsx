@@ -74,12 +74,12 @@ export default function StepPriceStock() {
           register={register("sellerSKU", {
             required: "Seller SKU required",
             pattern: {
-              value: /^[a-zA-Z0-9,]+$/,
+              value: /^[a-zA-Z0-9,-]+$/,
               message: "Special characters are not allowed",
             },
             onChange: (e) => {
               // paste ke time special characters hatao
-              e.target.value = e.target.value.replace(/[^a-zA-Z0-9,]/g, "");
+              e.target.value = e.target.value.replace(/[^a-zA-Z0-9,-]/g, "");
               clearErrors("sellerSKU");
             },
           })}

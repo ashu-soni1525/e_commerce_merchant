@@ -251,7 +251,7 @@ const navigate = useNavigate();
                                     />
 
                                     <div className="flex mt-3 md:mt-auto items-center ml-3 mb-3">
-                                        <select
+                                        {/* <select
                                             id=""
                                             name="category"
                                             className="block p-2 w-full text-sm text-[#A5A5A5] bg-transparent border-2 dark:border-[#fff] rounded-lg border border-black dark:text-[#A5A5A5] "
@@ -263,7 +263,7 @@ const navigate = useNavigate();
                                             </option>
                                             <option value="active">{t("O_ACTIVE")}</option>
                                             <option value="inactive">{t("O_INACTIVE")}</option>
-                                        </select>
+                                        </select> */}
 
                                         {/* <ReactSelect
                                             name="category"

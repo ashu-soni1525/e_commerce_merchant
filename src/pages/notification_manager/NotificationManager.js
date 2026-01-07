@@ -142,7 +142,7 @@ function NotificationManager() {
                   <div className="relative flex items-center mb-3">
                     <OSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} placeholder={t("SEARCH_BY_TITLE")} />
                   </div>
-                  <select
+                  {/* <select
                     onChange={(e) =>
                       setFilterData({
                         ...filterData,
@@ -156,7 +156,7 @@ function NotificationManager() {
                     <option value="user">{t("USER")}</option>
                     <option value="merchant">{t("MERCHANT")}</option>
 
-                  </select>
+                  </select> */}
                   <button type="button" onClick={handleReset} title={t("O_RESET")} className="bg-btnBg text-sm px-6 flex gap-2 ml-3 mb-3 py-2  rounded-lg items-center border border-transparent text-white   hover:bg-btnBg/30 sm:w-auto w-1/2">
                     <BiReset size={18} />
                     {t("O_RESET")}

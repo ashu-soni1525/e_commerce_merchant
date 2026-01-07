@@ -66,7 +66,7 @@ const ODateRangePicker = (props) => {
     <>
       <div className=" relative   flex items-center ">
         <label className="mx-2 text-text text-xs whitespace-nowrap">{t("O_FROM")}</label>
-        <Flatpickr
+        {/* <Flatpickr
           className={pickerClasses.join(" ")}
           name="start_date"
           placeholder={t("O_START_DATE")}
@@ -76,7 +76,19 @@ const ODateRangePicker = (props) => {
             dateFormat: "d-m-Y",
           }}
           onChange={onChangeStartDate}
+        /> */}
+        <Flatpickr
+          className={pickerClasses.join(" ")}
+          name="start_date"
+          placeholder={t("O_START_DATE")}
+          value={startDate}
+          options={{
+            maxDate: endDate || "today",   // 👈 prevents future dates
+            dateFormat: "d-m-Y",
+          }}
+          onChange={onChangeStartDate}
         />
+
       </div>
       <div className="relative flex items-center">
         <label className="mx-2 text-text text-xs whitespace-nowrap">{t("O_TO")}</label>
@@ -84,7 +96,7 @@ const ODateRangePicker = (props) => {
           className={pickerClasses.join(" ")}
           name="end_date"
           placeholder={t("O_END_DATE")}
-          value={endDate}x
+          value={endDate} x
           options={{
             minDate: startDate,
             dateFormat: "d-m-Y",

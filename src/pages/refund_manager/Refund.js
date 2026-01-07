@@ -139,7 +139,7 @@ export default function ProductVariantView() {
                   isReset={filterData.isReset}
                   setIsReset={setFilterData}
                 />
-                <select
+                {/* <select
                   value={filterData.status}
                   onChange={(e) =>
                     setFilterData((p) => ({ ...p, status: e.target.value }))
@@ -149,7 +149,7 @@ export default function ProductVariantView() {
                   <option value="">{t("O_ALL")}</option>
                   <option value="active">{t("O_ACTIVE")}</option>
                   <option value="inactive">{t("O_INACTIVE")}</option>
-                </select>
+                </select> */}
                 {/* <div style={{ width: 240 }}>
                         <ReactSelect options={categoryOptions} value={selectedCategory} onChange={onCategorySelect} isClearable placeholder={t("SELECT_CATEGORY")} />
                     </div> */}

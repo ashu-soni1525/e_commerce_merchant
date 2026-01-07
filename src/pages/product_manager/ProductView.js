@@ -527,24 +527,24 @@ export default function ProductView() {
     setModalVisibility(false);
   }
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="relative">
-            <div className="w-20 h-20 border-4 border-gray-200 rounded-full"></div>
-            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-blue-600 rounded-full animate-spin border-t-transparent"></div>
-          </div>
-          <p className="mt-6 text-gray-700 font-medium">
-            Loading product details...
-          </p>
-          <p className="text-gray-500 text-sm mt-2">
-            Please wait while we fetch your data
-          </p>
-        </div>
-      </div>
-    );
-  }
+  // if (isLoading) {
+  //   return (
+  //     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 flex items-center justify-center">
+  //       <div className="text-center">
+  //         <div className="relative">
+  //           <div className="w-20 h-20 border-4 border-gray-200 rounded-full"></div>
+  //           <div className="absolute top-0 left-0 w-20 h-20 border-4 border-blue-600 rounded-full animate-spin border-t-transparent"></div>
+  //         </div>
+  //         <p className="mt-6 text-gray-700 font-medium">
+  //           Loading product details...
+  //         </p>
+  //         <p className="text-gray-500 text-sm mt-2">
+  //           Please wait while we fetch your data
+  //         </p>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   if (isError || !product) {
     return (

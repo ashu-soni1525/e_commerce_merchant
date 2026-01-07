@@ -23,6 +23,53 @@ export default function ProductFormStepper({ defaultValues = {} }) {
     const notification = useToastContext();
     const editProduct = useEditProduct();
     const firstLoadRef = useRef(true);
+ const getStepFields = (step, type) => {
+  if (step === 0) {
+    return [
+      "title",
+      "description",
+      "categoryId",
+      "brandId",
+      "type",
+      "images",
+    ];
+  }
+
+  if (step === 1 && type === "simple") {
+    return [
+      "mrp",
+      "price",
+      "sellerSKU",
+      "hsnCode",
+      "gstPercent",
+      "stockType",
+      "stock",
+      "countryOfOrigin",
+      "procurementSLA",
+      "returnable",
+      "replaceable",
+      "returnWindow",
+    ];
+  }
+
+  if (step === 1 && type === "variable") {
+    return [
+      "manufacturerDetails.name",
+      "manufacturerDetails.address",
+      "careInstructions",
+    ];
+  }
+
+  if (step === 2 && type === "simple") {
+    return [
+      "manufacturerDetails.name",
+      "manufacturerDetails.address",
+      "careInstructions",
+    ];
+  }
+
+  return [];
+};
 
     // Fetch product data for editing (expected axios-like response: { data: { results: {...} } })
     const { data: productResp, isLoading } = useQuery({
@@ -180,13 +227,29 @@ export default function ProductFormStepper({ defaultValues = {} }) {
 
     };
 
-    const handleNext = () => {
-        if (activeStep === steps.length - 1) {
-            onFinalSubmit();
-            return;
-        }
-        setActiveStep(p => p + 1);
-    };
+    // const handleNext = () => {
+    //     if (activeStep === steps.length - 1) {
+    //         onFinalSubmit();
+    //         return;
+    //     }
+    //     setActiveStep(p => p + 1);
+    // };
+const handleNext = async () => {
+  const fieldsToValidate = getStepFields(activeStep, productType);
+
+  const isValid = await methods.trigger(fieldsToValidate, {
+    shouldFocus: true,
+  });
+
+  if (!isValid) return;
+
+  if (activeStep === steps.length - 1) {
+    onFinalSubmit();
+    return;
+  }
+
+  setActiveStep((prev) => prev + 1);
+};
 
     const renderStep = () => {
         if (productType === "variable") {

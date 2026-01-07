@@ -1,206 +1,4 @@
-// import React, { useContext } from "react";
-// import { Link, NavLink } from "react-router-dom";
-// import AuthContext from "../../context/AuthContext";
-// import Dashboard from "../../assets/images/sidebar_icon1.svg";
-// import SubAdmin from "../../assets/images/subadmin.png";
-// import UserManager from "../../assets/images/user-manager.svg";
-// import Product from "../../assets/images/product.png";
-// import { useEffect } from "react";
 
-// import Category from "../../assets/images/category.png";
-// import subCategory from "../../assets/images/subcategory.png";
-// import customer from "../../assets/images/customer.png";
-// import Earning from "../../assets/images/earning_manager.png";
-// import notificationManager from "../../assets/images/Notification-manager.svg";
-// import manageStaticContents from "../../assets/images/manage-static-contents.svg";
-// import subscriptionManager from "../../assets/images/reward-withdrawal-request.svg";
-// import bannerManager from "../../assets/images/report-manager.svg";
-// import globalSettings from "../../assets/images/global-settings.svg";
-// import faqs from "../../assets/images/faqs.svg";
-// import emailManager from "../../assets/images/email-manager.svg";
-// import transactionManager from "../../assets/images/transaction-manager.svg";
-// import Logout from "../../assets/images/logout.svg";
-// import { useTranslation } from "react-i18next";
-// import Swal from "sweetalert2";
-// import { IoDiamondOutline } from "react-icons/io5";
-// import Attribute from "pages/attribute_manager/Attribute";
-
-
-
-
-// import helpers from "utils/helpers";
-// import AnimatedComponent from "components/reusable/AnimatedComponent";
-// import { TbActivityHeartbeat } from "react-icons/tb";
-
-// const classNames = require("classnames");
-// // const closeSidebarOnMobile = () => {
-// //   if (window.innerWidth < 1024) {  
-// //     sidebarStatus === "open" && user.updateSidebarStatus("close");
-// //   }
-// // };
-
-// const Sidebar = () => {
-//   const { t } = useTranslation();
-//   const { logoutUser, user, sidebarStatus, updatePageName, updateSidebarStatus } = useContext(AuthContext);
-//   useEffect(() => {
-//     if (window.innerWidth >= 1024) {
-//       updateSidebarStatus("open");     // Laptop → open
-//     } else {
-//       updateSidebarStatus("close");    // Phone → closed
-//     }
-//   }, []);
-
-//   const generateNavLink = (to, label, icon) => (
-
-//     <NavLink
-//       to={to}
-//       className={({ isActive }) =>
-//         classNames("flex items-center px-4 lg:px-7  py-4  text-white", {
-//           "bg-sideBarNavActiveColor": isActive,
-//           "text-white": isActive,
-//           // active: isActive,
-//         })
-//       }
-//       // onClick={() => updatePageName(t(label))}
-//       onClick={() => {
-//         updatePageName(t(label));
-
-//         if (window.innerWidth < 1024) {
-//           updateSidebarStatus("close");
-//         }
-//       }}
-//     >
-
-//       {icon && <span className="mr-2">{icon}</span>}
-//       {TbActivityHeartbeat}
-//       {t(label)}
-//     </NavLink>
-//   );
-
-
-//   const handleLogout = () => {
-//     Swal.fire({
-//       html: "<b>Are you sure you want to logout?</b>",
-//       icon: "question",
-//       showCancelButton: true,
-//       confirmButtonColor: "#3085d6",
-//       cancelButtonColor: "#d33",
-//       confirmButtonText: "Yes",
-//       cancelButtonText: "No",
-//     }).then((result) => {
-//       if (result.isConfirmed) {
-//         logoutUser();
-//       }
-//     });
-//   };
-
-//   const checkSidebarPermission = (arg) => {
-//     if (!user) {
-//       return false;
-//     }
-//     const localPermissions = [...user?.permission];
-
-//     if (user?.permission?.length === 0) {
-//       return true;
-//     }
-//     const perIndex = localPermissions?.findIndex((item) => item?.manager === arg);
-//     if (perIndex < 0) {
-//       return false;
-//     }
-//     return !!(localPermissions?.[perIndex]?.view);
-//   };
-
-//   const andOperator = (condition, text) => {
-//     return condition && text;
-//   };
-
-//   const SidebarNavItem = ({ permission, path, label, imgSrc, icon }) => {
-//     const navLink = generateNavLink(path, label, helpers.orOperator(icon, <img src={imgSrc} className="max-w-[18px]" title={t(label)} alt="" />));
-
-//     if (permission) {
-//       return andOperator(checkSidebarPermission(permission), navLink);
-//     }
-
-//     return navLink;
-//   };
-//   return (
-//     <div
-//       className={`sidebar z-10 bg-sideBarNavColor w-[220px] xl:w-[280px] fixed h-full overflow-y-auto
-//     ${window.innerWidth >= 1024 ? "block" : sidebarStatus === "open" ? "block" : "sidebarHide"}`}
-//     >
-
-//       <div className="">
-//         <Link to="/dashboard" onClick={() => updatePageName("Dashboard")} className={` w-full text-center flex justify-center ${sidebarStatus === "open" ? "showToggle" : ""}`}>
-//           <img src={"https://plus.unsplash.com/premium_photo-1666739387925-5841368970a7?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZWNvbW1lcmNlJTIwbG9nb3xlbnwwfHwwfHx8MA%3D%3D"} className="inline w-[50px] h-[50px] rounded-full" alt="dashboard_logo" />
-//         </Link>
-//         <div className="profile text-center text-white">
-//           <small className="block text-sm">Welcome</small>
-//           <strong className="block text-lg overflow-hidden text-ellipsis px-2 whitespace-nowrap ">{user?.ownerName}</strong>
-//         </div>
-//         <AnimatedComponent>
-// <nav className="flex flex-col flex-1 pt-4 pb-5 text-xs overflow-y-auto">
-//             <SidebarNavItem path="/dashboard" label="NAV_DASHBOARD" imgSrc={Dashboard} />
-//             {/* <SidebarNavItem permission="subAdmin-manager" path="/sub-admin-manager" label="SUB_ADMIN_MANAGERS" imgSrc={SubAdmin} /> */}
-//             {/* <SidebarNavItem permission="category-manager" path="/category-manager" label="CATEGORY_MANAGER" imgSrc={Category} /> */}
-//             {/* <SidebarNavItem permission="brand-manager" path="/brand-manager" label="Brand Manager" imgSrc={Category} /> */}
-//             {/* <SidebarNavItem permission="attribute-manager" path="/attribute-manager" label="Attribute Manager" imgSrc={Category} /> */}
-//             {/* <SidebarNavItem permission="merchant-manager" path="/merchant-manager" label="Merchant Manager" imgSrc={UserManager} /> */}
-//             <SidebarNavItem permission="product-manager" path="/product-manager" label="Product Manager" imgSrc={Product} />
-//             <SidebarNavItem permission="product-Variant" path="/product/variants" label="Product Variant" imgSrc={Product} />
-//             <SidebarNavItem permission="warehouse" path="/warehouses" label="Warehouse" imgSrc={Product} />
-//             {/* <SidebarNavItem permission="warehouse" path="/warehouses" label="Warehouse" imgSrc={Product} /> */}
-//             <SidebarNavItem permission="inventory-manager" path="/inventories" label="INVENTORY_MANAGER" imgSrc={SubAdmin} />
-//             <SidebarNavItem permission="wallet-manager" path="/wallet-manager" label="Wallet Manager" imgSrc={SubAdmin} />
-
-
-
-
-
-
-
-
-//             {/* <SidebarNavItem permission="sub-category-manager" path="/sub-category-manager" label="SUB_CATEGORY_MANAGER" imgSrc={subCategory} /> */}
-//             {/* <SidebarNavItem permission="food-type-manager" path="/food-type-manager" label="FOOD_TYPE_MANAGER" imgSrc={Category} / */}
-
-//             {/* <SidebarNavItem permission="restaurent-manager" path="/restaurent-manager" label="RESTAURENT_MANAGER" imgSrc={subCategory} /> */}
-//             {/* <SidebarNavItem permission="deliveryman-manager" path="/deliveryman-manager" label="DELIVERYMAN_MANAGER" imgSrc={subCategory} /> */}
-//             <SidebarNavItem permission="order-manager" path="/order-manager" label="ORDER_MANAGER" imgSrc={subCategory} />
-//             <SidebarNavItem permission="refund-manager" path="/refund-manager" label="REFUND_MANAGER" imgSrc={subCategory} />
-
-
-//             <SidebarNavItem permission="support-manager" path="/support-manager" label="SUPPORT_MANAGER" imgSrc={subCategory} />
-
-//             {/* <SidebarNavItem permission="country-manager" path="/country-manager" label="COUNTRY_MANAGER" imgSrc={subCategory} /> */}
-//             {/* <SidebarNavItem permission="city-manager" path="/city-manager" label="CITY_MANAGER" imgSrc={subCategory} /> */}
-//             {/* <SidebarNavItem permission="customer-manager" path="/customer-manager" label="CUSTOMER_MANAGER" imgSrc={customer} /> */}
-//             {/* <SidebarNavItem permission="earning-manager" path="/earning-manager" label="EARNING_MANAGER" imgSrc={Earning} /> */}
-//             {/* <SidebarNavItem permission="email-manager" path="/email-manager" label="EMAIL_MANAGER" imgSrc={emailManager} /> */}
-//             {/* <SidebarNavItem permission="transaction-manager" path="/transaction-manager" label="TRANSACTION_MANAGER" imgSrc={transactionManager} /> */}
-//             <SidebarNavItem permission="notification-manager" path="/notification-manager" label="NOTIFICATION_MANAGER" imgSrc={notificationManager} />
-//             {/* <SidebarNavItem permission="static-page-manager" path="/static-content" label="NAV_STATIC_CONTENTS" imgSrc={manageStaticContents} /> */}
-//             {/* <SidebarNavItem permission="subscription-manager" path="/subscription-manager" label="SUBSCRIPTION_MANAGER" imgSrc={subscriptionManager} /> */}
-//             {/* <SidebarNavItem permission="banner-manager" path="/banner-manager" label="BANNER_MANAGER" imgSrc={bannerManager} /> */}
-//             {/* <SidebarNavItem permission="language-manager" path="/language-manager" label="LANGUAGE_MANAGER" imgSrc={bannerManager} /> */}
-//             {/* <SidebarNavItem permission="media-manager" path="/media-manager" label="MEDIA_MANAGER" imgSrc={bannerManager} /> */}
-//             {/* <SidebarNavItem permission="genre-manager" path="/genre-manager" label="GENRE_MANAGER" imgSrc={bannerManager} /> */}
-//             {/* <SidebarNavItem permission="FAQ" path="/faqs" label="NAV_FAQS" imgSrc={faqs} /> */}
-//             {/* <SidebarNavItem permission="settings" path="/setting" label="SETTINGS" imgSrc={globalSettings} /> */}
-//            <div>
-//              <Link onClick={handleLogout} className="flex items-center px-4 lg:px-7 py-4 mt-auto  text-white">
-//               <span className="mr-2">
-//                 <img src={Logout} className="max-w-[18px] " title={t("NAV_LOGOUT")} alt="logout" />
-//               </span>
-//               {t("NAV_LOGOUT")}
-//             </Link>
-//            </div>
-//           </nav>
-//         </AnimatedComponent>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Sidebar;
 import React, { useContext, useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -251,11 +49,26 @@ import {
 } from "react-icons/md";
 
 const classNames = require("classnames");
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(
+    window.matchMedia("(max-width: 1023px)").matches
+  );
 
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1023px)");
+    const listener = () => setIsMobile(media.matches);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }, []);
+
+  return isMobile;
+};
 const Sidebar = () => {
+  const isMobile = useIsMobile();
+
   const { t } = useTranslation();
   const { logoutUser, user, sidebarStatus, updatePageName, updateSidebarStatus } = useContext(AuthContext);
-  
+
   const [isCollapsed, setIsCollapsed] = useState(sidebarStatus === "close");
   const [darkMode, setDarkMode] = useState(document.documentElement.classList.contains('dark'));
 
@@ -288,7 +101,7 @@ const Sidebar = () => {
   useEffect(() => {
     // Sync with AuthContext sidebarStatus
     setIsCollapsed(sidebarStatus === "close");
-    
+
     // Listen for dark mode changes
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
@@ -319,7 +132,7 @@ const Sidebar = () => {
 
   const generateNavLink = (to, label, iconName, description = "") => {
     const IconComponent = iconComponents[iconName] || HiOutlineHome;
-    
+
     return (
       <NavLink
         to={to}
@@ -336,21 +149,21 @@ const Sidebar = () => {
         }
         onClick={() => {
           updatePageName(t(label));
-          if (window.innerWidth < 1024) {
+          if (isMobile) {
             updateSidebarStatus("close");
             setIsCollapsed(true);
           }
         }}
       >
         <div className="absolute inset-0 bg-btnBg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        
-        <IconComponent 
+
+        <IconComponent
           className={classNames(
             "flex-shrink-0 text-white transition-all duration-300 relative z-10",
             isCollapsed ? "text-xl" : "text-lg mr-3"
           )}
         />
-        
+
         {!isCollapsed && (
           <div className="flex-1 min-w-0 relative text-white z-10">
             <span className="font-medium block">{t(label)}</span>
@@ -361,7 +174,7 @@ const Sidebar = () => {
             )}
           </div>
         )}
-        
+
         {!isCollapsed && (
           <div className="relative z-10">
             <HiOutlineChevronRight className="text-current text-sm opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" />
@@ -396,7 +209,7 @@ const Sidebar = () => {
   const checkSidebarPermission = (arg) => {
     if (!user) return false;
     const localPermissions = [...user?.permission];
-    
+
     if (user?.permission?.length === 0) return true;
     const perIndex = localPermissions?.findIndex((item) => item?.manager === arg);
     return perIndex >= 0 ? !!localPermissions?.[perIndex]?.view : false;
@@ -413,7 +226,7 @@ const Sidebar = () => {
 
   return (
     <>
-      {window.innerWidth < 1024 && sidebarStatus === "open" && (
+      {isMobile && sidebarStatus === "open" && (
         <div
           className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => {
@@ -422,23 +235,22 @@ const Sidebar = () => {
           }}
         />
       )}
-
-      <motion.aside
-        initial={false}
-        animate={{
-          width: isCollapsed ? "88px" : "280px",
-          x: window.innerWidth < 1024 && sidebarStatus === "close" ? "-100%" : 0,
-        }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      <aside
         className={classNames(
-          "fixed top-0 left-0 h-screen z-50  shadow-2xl",
-          "flex flex-col overflow-hidden transition-all duration-300",
-          "bg-[var(--sideBarNavColor)] border-r border-[var(--sideBarNavActiveColor)]"
+          "fixed top-0 left-0 h-screen z-50 shadow-2xl flex flex-col overflow-hidden",
+          "bg-[var(--sideBarNavColor)] border-r border-[var(--sideBarNavActiveColor)]",
+          isCollapsed ? "w-[88px]" : "w-[280px]",
+          isMobile && sidebarStatus === "close"
+            ? "-translate-x-full"
+            : "translate-x-0"
         )}
         style={{
-          background: `linear-gradient(180deg, var(--sideBarNavColor) 0%, ${darkMode ? '#0f172a' : '#1f2937'} 100%)`,
+          background: `linear-gradient(180deg, var(--sideBarNavColor) 0%, ${darkMode ? "#0f172a" : "#1f2937"
+            } 100%)`,
+          transition: "none", // 🚀 INSTANT
         }}
       >
+
         <div className="p-6 border-b border-[var(--sideBarNavActiveColor)]">
           <div className="flex items-center justify-between">
             <AnimatePresence mode="wait">
@@ -451,7 +263,7 @@ const Sidebar = () => {
                   className="flex items-center gap-3"
                 >
                   <div className="relative">
-                    <div className="w-12 h-12 bg-gradient-to-br from-[var(--gradientFrom)] to-[var(--gradientTo)] rounded-2xl flex items-center justify-center shadow-lg">
+                    <div className="w-12 h-12 relative z-[500] bg-gradient-to-br from-[var(--gradientFrom)] to-[var(--gradientTo)] rounded-2xl flex items-center justify-center shadow-lg">
                       <HiOutlineShoppingBag className="text-white text-2xl" />
                     </div>
                     <div className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-[var(--gradientFrom)] to-[var(--gradientTo)] rounded-full flex items-center justify-center">
@@ -472,27 +284,39 @@ const Sidebar = () => {
                   className="relative mx-auto"
                 >
                   <div className="w-12 h-12 bg-gradient-to-br from-[var(--gradientFrom)] to-[var(--gradientTo)] rounded-2xl flex items-center justify-center shadow-lg">
-                    <HiOutlineShoppingBag className="text-white text-2xl" />
+                    <HiOutlineShoppingBag className="text-white  text-2xl" />
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
-            
+
             <button
               onClick={toggleSidebar}
-              className="p-2 rounded-xl bg-[var(--sideBarNavActiveColor)] text-white hover:bg-[var(--gradientFrom)]/20 hover:text-[var(--gradpurple)] transition-all duration-300 shadow-md"
-              title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+              className="
+    absolute
+    top-6
+    -right-3
+    z-[200]
+    p-2
+    rounded-xl
+    bg-[var(--sideBarNavActiveColor)]
+    text-white
+    shadow-md
+    hover:bg-[var(--gradientFrom)]/20
+    transition-all
+  "
             >
               {isCollapsed ? (
-                <HiOutlineChevronRight className="text-lg" />
+                <HiOutlineChevronRight />
               ) : (
-                <HiOutlineChevronLeft className="text-lg" />
+                <HiOutlineChevronLeft />
               )}
             </button>
+
           </div>
         </div>
 
-       
+
 
         <div className="flex-1 overflow-y-auto py-6 custom-scrollbar">
           <nav className="space-y-2 px-3">
@@ -503,13 +327,13 @@ const Sidebar = () => {
                 </span>
               </div>
             )}
-            
-            <SidebarNavItem 
-              path="/dashboard" 
-              label="NAV_DASHBOARD" 
+
+            <SidebarNavItem
+              path="/dashboard"
+              label="NAV_DASHBOARD"
               iconName="dashboard"
             />
-            
+
             {!isCollapsed && (
               <div className="px-3 mt-6 mb-3">
                 <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
@@ -517,35 +341,35 @@ const Sidebar = () => {
                 </span>
               </div>
             )}
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="product-manager"
-              path="/product-manager" 
-              label="Product Manager" 
+              path="/product-manager"
+              label="Product Manager"
               iconName="product"
             />
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="product-Variant"
-              path="/product/variants" 
-              label="Product Variant" 
+              path="/product/variants"
+              label="Product Variant"
               iconName="variant"
             />
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="warehouse"
-              path="/warehouses" 
-              label="Warehouse" 
+              path="/warehouses"
+              label="Warehouse"
               iconName="warehouse"
             />
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="inventory-manager"
-              path="/inventories" 
-              label="INVENTORY_MANAGER" 
+              path="/inventories"
+              label="INVENTORY_MANAGER"
               iconName="inventory"
             />
-            
+
             {!isCollapsed && (
               <div className="px-3 mt-6 mb-3">
                 <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
@@ -553,28 +377,28 @@ const Sidebar = () => {
                 </span>
               </div>
             )}
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="order-manager"
-              path="/order-manager" 
-              label="ORDER_MANAGER" 
+              path="/order-manager"
+              label="ORDER_MANAGER"
               iconName="order"
             />
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="refund-manager"
-              path="/refund-manager" 
-              label="REFUND_MANAGER" 
+              path="/refund-manager"
+              label="REFUND_MANAGER"
               iconName="refund"
             />
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="wallet-manager"
-              path="/wallet-manager" 
-              label="Wallet Manager" 
+              path="/wallet-manager"
+              label="Wallet Manager"
               iconName="wallet"
             />
-            
+
             {!isCollapsed && (
               <div className="px-3 mt-6 mb-3">
                 <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
@@ -582,18 +406,18 @@ const Sidebar = () => {
                 </span>
               </div>
             )}
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="support-manager"
-              path="/support-manager" 
-              label="SUPPORT_MANAGER" 
+              path="/support-manager"
+              label="SUPPORT_MANAGER"
               iconName="support"
             />
-            
-            <SidebarNavItem 
+
+            <SidebarNavItem
               permission="notification-manager"
-              path="/notification-manager" 
-              label="NOTIFICATION_MANAGER" 
+              path="/notification-manager"
+              label="NOTIFICATION_MANAGER"
               iconName="notification"
             />
           </nav>
@@ -642,9 +466,9 @@ const Sidebar = () => {
             {!isCollapsed && "Logout"}
           </button>
         </div>
-      </motion.aside>
+      </aside>
 
-      {window.innerWidth < 1024 && (
+      {isMobile && (
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -680,3 +504,6 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
+
+
+

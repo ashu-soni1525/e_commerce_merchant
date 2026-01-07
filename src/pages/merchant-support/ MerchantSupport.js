@@ -30,8 +30,8 @@ const MerchantSupport = () => {
   const onSubmit = async (data) => {
     try {
       const payload = {
-        title: data.title,
-        description: data.description
+        title: data.title.trim(),
+        description: data.description.trim(),
       }
 
       const result = await apiPost(apiPath.merchantSupport, payload)

@@ -71,7 +71,7 @@ const Product = () => {
         keepPreviousData: true,
         onError: (err) => notification.error(err.message),
     });
-console.log("productdata",productdata);
+    console.log("productdata", productdata);
     const fetchSingleAttribute = async (id) => {
         try {
             const res = await apiGet(`${apiPath.getSingleProduct}/${id}`);
@@ -177,7 +177,7 @@ console.log("productdata",productdata);
                     setSelectedItem={setSelectedItem}
                     setADDShowModal={setADDShowModal}
                     fetchSingleAttribute={fetchSingleAttribute}
-                    // onDelete={(id) => deleteMutation.mutate(id)}
+                // onDelete={(id) => deleteMutation.mutate(id)}
                 />
 
                 {productdata?.totalDocs > 0 && (
