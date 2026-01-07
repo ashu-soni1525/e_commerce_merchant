@@ -307,7 +307,7 @@ const generatePageNumbers = () => {
                             </div>
 
                             {/* Date Range */}
-                            <div className="flex items-center gap-2">
+                            <div className="flex md:block items-center gap-2">
                                 {/* <input
                                     type="date"
                                     value={dateRange.start || ''}
@@ -422,7 +422,7 @@ const generatePageNumbers = () => {
 
                 {/* Orders Table */}
                 <div className="bg-bg text-text rounded-xl p-4 md:p-6 shadow-sm border mb-6">
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="md:flex  items-center justify-between mb-4">
                         <h2 className="text-lg font-semibold text-text">Orders</h2>
                         <div className="text-sm text-text">
                             Showing {paginationInfo.startItem} to {paginationInfo.endItem} of {paginationInfo.totalItems} orders

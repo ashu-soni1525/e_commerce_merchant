@@ -93,7 +93,7 @@ const ODateRangePicker = (props) => {
       <div className="relative flex items-center">
         <label className="mx-2 text-text text-xs whitespace-nowrap">{t("O_TO")}</label>
         <Flatpickr
-          className={pickerClasses.join(" ")}
+          className={pickerClasses.join(" ") + (props.flag === 2 ? " mt-3 md:mt-auto mb-2 md:mb-auto" : "")}
           name="end_date"
           placeholder={t("O_END_DATE")}
           value={endDate} x

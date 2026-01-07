@@ -453,7 +453,7 @@ console.log("walletdata",walletData);
             )}
 
             {/* Main Content */}
-            <div className="flex justify-between items-center mb-6">
+            <div className="md:flex justify-between items-center mb-6">
                 <div>
                     <h2 className="text-2xl text-text font-semibold">My Wallet</h2>
                     <p className="text-text mt-1">
@@ -629,7 +629,7 @@ console.log("walletdata",walletData);
                     )} */}
 
                     {!walletLoading && (!walletData?.history || walletData.history.length === 0) && (
-                        <div className="text-center py-12 bg-gray-50 rounded-lg">
+                        <div className="text-center py-12 bg-bg rounded-lg">
                             <svg className="w-16 h-16 text-text mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                             </svg>

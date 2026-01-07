@@ -1015,15 +1015,16 @@ useEffect(() => {
               Overview of your platform performance
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="md:flex  items-center gap-3">
             <ODateRangePicker 
+            flag={2}
               handleDateChange={handleDashboardDateChange} 
               isReset={filterData?.isReset} 
               setIsReset={setFilterData} 
             />
             <button
               onClick={handleResetDashboard}
-              className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 bg-bg border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="flex items-center md:mt-3 gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 bg-bg border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
               <BiReset size={18} />
               Reset

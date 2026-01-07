@@ -139,7 +139,7 @@ const ProductVarient = () => {
         <div className="md:p-4 p-2">
       
             <div className="flex justify-between items-center mb-4">
-                <h2 className="text-2xl text-text font-semibold">Product List</h2>
+                <h2 className="text-2xl text-text font-semibold">Variant List</h2>
                 {/* <button
                     onClick={() => { setType("add"); setSelectedItem({}); setADDShowModal(true); }}
                     className="bg-btnBg text-white px-4 py-2 rounded"
@@ -157,7 +157,7 @@ const ProductVarient = () => {
                             setSearchTerm={setSearchTerm}
 
                         />
-                    </div>                    <ODateRangePicker handleDateChange={(s, e) => setFilterData((p) => ({ ...p, startDate: s, endDate: e }))} isReset={filterData.isReset} setIsReset={setFilterData} />
+                    </div>                    <ODateRangePicker flag={2} handleDateChange={(s, e) => setFilterData((p) => ({ ...p, startDate: s, endDate: e }))} isReset={filterData.isReset} setIsReset={setFilterData} />
                     <select value={filterData.status} onChange={(e) => setFilterData(p => ({ ...p, status: e.target.value }))} className="p-2 border mt-2 md:mt-auto mr-2 md:mr-0 rounded">
                         <option value="">{t("O_ALL")}</option>
                         <option value="active">{t("O_ACTIVE")}</option>

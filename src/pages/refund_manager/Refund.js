@@ -126,13 +126,15 @@ export default function ProductVariantView() {
       {/* FILTER BAR */}
      <div className="relative md:flex   gap-3 items-center mb-3">
                 <div className="relative flex mb-2 md:mb-auto items-center">
-                  <OSearch
+                  <OSearch 
+          
                     searchTerm={searchTerm}
                     placeholder={"Search by product"}
                     setSearchTerm={setSearchTerm}
                   />
                 </div>{" "}
                 <ODateRangePicker
+                        flag={2}
                   handleDateChange={(s, e) =>
                     setFilterData((p) => ({ ...p, startDate: s, endDate: e }))
                   }

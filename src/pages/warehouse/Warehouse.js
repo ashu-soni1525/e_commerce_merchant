@@ -233,10 +233,12 @@ const navigate = useNavigate();
             <div className="bg-bg dark:bg-LightBlue">
                 <div className="px-3 py-4">
                     <div className="bg-bg border border-border rounded-lg ">
-                        <form className="border-b border-b-[#E3E3E3] 2xl:flex gap-2 px-4 py-3 flex-wrap justify-between">
-                            <div className="col-span-2 flex flex-wrap items-center">
+                      <form className="border-b border-b-[#E3E3E3]   flex-wrap gap-2 px-4 py-3 justify-between md:block 2xl:block">
+
+                 <div className="col-span-2  flex-wrap items-center md:block md:items-start">
+
                                 <div className="md:flex items-center lg:pt-0 pt-3 flex-wrap justify-center mb-2 2xl:mb-0">
-                                    <div className="relative flex items-center mb-3">
+                                    <div className="relative flex md:block items-center mb-3">
                                         <OSearch
                                             searchTerm={searchTerm}
                                             placeholder={t("SEARCH_BY_SUB_CATEGORY_NAME")}
@@ -245,6 +247,7 @@ const navigate = useNavigate();
                                     </div>
 
                                     <ODateRangePicker
+                                    flag={2}
                                         handleDateChange={handleDateChange}
                                         isReset={filterData?.isReset}
                                         setIsReset={setFilterData}
